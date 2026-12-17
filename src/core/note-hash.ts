@@ -1,6 +1,6 @@
 /** Remove a leading YAML frontmatter block — mirrors renderer.ts before render. */
 export function stripFrontmatter(raw: string): string {
-	return raw.replace(/^---[\s\S]*?---\n?/, "");
+	return raw.replace(/^---[ \t]*\r?\n(?:[^\n]*\n)*?---[ \t]*(?:\r?\n|$)/, "");
 }
 
 /**

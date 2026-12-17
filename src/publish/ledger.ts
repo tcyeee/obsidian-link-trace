@@ -17,7 +17,7 @@ export interface LedgerEntry {
 	notePath: string;
 	/** ISO timestamp of the last successful upload. */
 	publishedAt: string;
-	/** djb2 hash of the note body at upload time (mirrors `share_hash`). */
+	/** djb2 hash of the note body and any note-specific styles at upload time (mirrors `share_hash`). */
 	bodyHash: string;
 	/** Whether the object is currently believed to be live on OSS. */
 	live: boolean;

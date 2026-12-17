@@ -4,7 +4,7 @@ import { exportToZip, prepareExport, generateUniqueName, collectSubNoteTree, fla
 import { uploadPage, deletePage, listPublishedNames, ensureKatexAssets, katexBaseUrl, getStore } from "./src/publish/storage";
 import { t, setLanguage } from "./src/core/i18n";
 import { getAnalyticsInjectConfig } from "./src/analytics/analytics";
-import { hashBody, stripFrontmatter } from "./src/core/note-hash";
+import { noteHash, readNoteStyles } from "./src/render/note-styles";
 import { isPublishedFrontmatter, extractNoteName } from "./src/core/share-status";
 import {
 	type LedgerData,
@@ -105,6 +105,7 @@ export default class ShareOnlinePlugin extends Plugin {
 		this.registerEvent(
 			this.app.workspace.on("editor-change", () => debouncedStatusRefresh())
 		);
+		this.registerEvent(this.app.workspace.on("css-change", () => debouncedStatusRefresh()));
 	}
 
 	async loadSettings() {
@@ -180,9 +181,7 @@ export default class ShareOnlinePlugin extends Plugin {
 		return isPublishedFrontmatter(this.app.metadataCache.getFileCache(file)?.frontmatter);
 	}
 
-	private async setShareMeta(file: TFile, url: string, sub = false): Promise<void> {
-		const raw = await this.app.vault.read(file);
-		const hash = hashBody(stripFrontmatter(raw));
+	private async setShareMeta(file: TFile, url: string, hash: string, sub = false): Promise<void> {
 		const time = new Date().toISOString();
 		await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
 			fm["share_link"] = url;
@@ -318,7 +317,7 @@ export default class ShareOnlinePlugin extends Plugin {
 		return getStore(this.settings).isConfigured;
 	}
 
-	/** True when the note's current body differs from the published snapshot. */
+	/** True when the note's current body or note-specific CSS differs from the published snapshot. */
 	async isStale(file: TFile): Promise<boolean> {
 		const shareHash =
 			(this.app.metadataCache.getFileCache(file)?.frontmatter?.["share_hash"] as string | undefined) ?? "";
@@ -329,7 +328,7 @@ export default class ShareOnlinePlugin extends Plugin {
 			view?.file?.path === file.path && view.editor
 				? view.editor.getValue()
 				: await this.app.vault.cachedRead(file);
-		return hashBody(stripFrontmatter(raw)) !== shareHash;
+		return noteHash(raw, readNoteStyles(raw)) !== shareHash;
 	}
 
 	// ── Popover-driven actions ─────────────────────────────────────────────
@@ -468,7 +467,7 @@ export default class ShareOnlinePlugin extends Plugin {
 					subHtml,
 					p.result.images
 				);
-				await this.setShareMeta(p.file, subUrl, true);
+				await this.setShareMeta(p.file, subUrl, p.result.shareHash, true);
 				done++;
 				progress(t("toast.progress.subPage", { done: String(done), total: String(total) }));
 			}
@@ -483,7 +482,7 @@ export default class ShareOnlinePlugin extends Plugin {
 				mainHtml,
 				result.images
 			);
-			await this.setShareMeta(file, url);
+			await this.setShareMeta(file, url, result.shareHash);
 			void this.updateStatusBar();
 			this.refreshStatsView();
 			if (copyToClipboard) {

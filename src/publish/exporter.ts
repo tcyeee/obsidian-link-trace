@@ -1,6 +1,8 @@
 import { App, Vault, TFile } from "obsidian";
 import { zipSync, strToU8 } from "fflate";
 import { renderNote } from "../render/renderer";
+import { buildCss } from "../render/page-css";
+import { noteHash } from "../render/note-styles";
 import { queryBaseFiles, queryBaseFilesFromRaw } from "../render/base-renderer";
 import { buildHtml, containsMath } from "../render/page-template";
 import type { GoatCounterInjectConfig } from "../analytics/analytics";
@@ -326,6 +328,8 @@ export async function makeUniquePrefixStripper(
 }
 
 export interface ExportResult {
+	/** Fingerprint of the exact source and styles rendered before upload. */
+	shareHash: string;
 	noteName: string;
 	html: string;
 	css: string;
@@ -344,10 +348,12 @@ export async function prepareExport(
 	title?: string
 ): Promise<ExportResult> {
 	const raw = await vault.read(file);
-	const { html: htmlBody, css, images } = await renderNote(app, file, raw);
+	const { html: htmlBody, styles, images } = await renderNote(app, file, raw);
 	const hasMath = containsMath(htmlBody);
-	const html = buildHtml(title ?? file.basename, htmlBody, css, katexBase, analytics).replace(/src="images\//g, `src="${noteName}/images/`);
-	return { noteName, html, css, images, hasMath };
+	const css = buildCss(styles?.css);
+	const body = htmlBody.replace(/src="images\//g, `src="${noteName}/images/`);
+	const html = buildHtml(title ?? file.basename, body, css, katexBase, analytics, styles);
+	return { noteName, html, css, images, hasMath, shareHash: noteHash(raw, styles) };
 }
 
 /**

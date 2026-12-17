@@ -3,7 +3,7 @@ import { renderBaseAsTable, renderInlineBaseAsTable, resolveBaseEmbeds } from ".
 import { resolveDataviewBlocks, runDataviewQuery } from "./dataview-renderer";
 import { registerImage, processImgsBlocks } from "./imgs-renderer";
 import { stripFrontmatter } from "../core/note-hash";
-import { buildCss } from "./page-css";
+import { readNoteStyles, type NoteStyles } from "./note-styles";
 
 /* ── Math extraction ──────────────────────────────────────────────────────
    Extract $$...$$ and $...$ before Obsidian processes the markdown,
@@ -281,7 +281,8 @@ export async function renderNote(
   app: App,
   file: TFile,
   rawContent: string
-): Promise<{ html: string; css: string; images: Map<string, TFile> }> {
+): Promise<{ html: string; styles?: NoteStyles; images: Map<string, TFile> }> {
+  const styles = readNoteStyles(rawContent);
   let content = stripFrontmatter(rawContent);
   content = resolveSelfEmbeds(app, file, content, rawContent);
   content = resolveBaseEmbeds(content);
@@ -291,6 +292,7 @@ export async function renderNote(
   const { processed, entries } = extractMath(content);
 
   const el = createDiv({ cls: "markdown-preview-view markdown-rendered opal-render-scratch" });
+  if (styles) el.classList.add(...styles.classes);
   // Attach off-screen so mermaid (and other renderers) can use DOM layout APIs.
   activeDocument.body.appendChild(el);
 
@@ -429,5 +431,5 @@ export async function renderNote(
 
   const html = el.innerHTML;
   activeDocument.body.removeChild(el);
-  return { html, css: buildCss(), images };
+  return { html, styles, images };
 }

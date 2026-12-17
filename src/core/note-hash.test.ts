@@ -7,6 +7,11 @@ describe("stripFrontmatter", () => {
 		expect(stripFrontmatter(raw)).toBe("# Title\nbody");
 	});
 
+	it("only treats a delimiter on its own line as the end of note properties", () => {
+		expect(stripFrontmatter("---\ncssclasses: [report---wide]\n---\nbody")).toBe("body");
+		expect(stripFrontmatter("---\n---\nbody\n---\nmore")).toBe("body\n---\nmore");
+	});
+
 	it("returns the input unchanged when there is no frontmatter", () => {
 		expect(stripFrontmatter("# Title\nbody")).toBe("# Title\nbody");
 	});
