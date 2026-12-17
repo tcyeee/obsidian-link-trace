@@ -2,17 +2,18 @@
 // including its constants, and independent of the plugin and vault.
 export function trackReading(collect: string, visitor: string, randomId: () => string,
 	post: (url: string, body: string) => Promise<Response>): void {
+	const doc = window.document;
 	const visit = randomId();
 	const opened = post(collect, JSON.stringify({ visit, visitor: visitor || undefined })).catch(() => null);
 	const endpoint = collect.replace("/collect/", "/reading/");
 	const idleMs = 30_000;
 	const start = () => {
-		const article = document.querySelector<HTMLElement>(".markdown-preview-view");
+		const article = doc.querySelector<HTMLElement>(".markdown-preview-view");
 		// Images without a reserved size can make the initial page look complete.
 		// Don't wait for off-screen lazy images that may never start loading.
 		const pending = article ? Array.from(article.querySelectorAll("img"))
 			.filter(img => !img.complete && img.loading !== "lazy") : [];
-		let visible = !document.hidden;
+		let visible = !doc.hidden;
 		let last = performance.now();
 		let deadline = last + idleMs;
 		let active = 0;
@@ -70,13 +71,13 @@ export function trackReading(collect: string, visitor: string, randomId: () => s
 			visible = false;
 		};
 		const resume = () => {
-			if (visible || document.hidden) return;
+			if (visible || doc.hidden) return;
 			visible = true;
 			last = performance.now();
 			deadline = last + idleMs;
 			measure();
 		};
-		document.addEventListener("visibilitychange", () => document.hidden ? pause() : resume());
+		doc.addEventListener("visibilitychange", () => doc.hidden ? pause() : resume());
 		window.addEventListener("pagehide", pause);
 		window.addEventListener("pageshow", resume);
 		for (const event of ["pointerdown", "pointermove", "keydown", "touchstart", "wheel"]) {
@@ -91,8 +92,8 @@ export function trackReading(collect: string, visitor: string, randomId: () => s
 			if (typeof ResizeObserver !== "undefined") new ResizeObserver(measure).observe(article);
 		}
 		measure();
-		setInterval(report, 10_000);
+		window.setInterval(report, 10_000);
 	};
-	if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+	if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", start, { once: true });
 	else start();
 }

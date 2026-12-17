@@ -150,6 +150,7 @@ const zh: Translations = {
 	"toast.updateSuccess": "更新成功",
 	"toast.republishSuccess": "重新上架成功",
 	"toast.publishFailed": "发布失败：{error}",
+	"toast.unknownError": "未知错误",
 	"toast.exportFailed": "导出失败：{error}",
 	"toast.stopFailed": "停止分享失败：{error}",
 
@@ -352,6 +353,7 @@ const en: Translations = {
 	"toast.updateSuccess": "Updated successfully",
 	"toast.republishSuccess": "Republished successfully",
 	"toast.publishFailed": "Publish failed: {error}",
+	"toast.unknownError": "Unknown error",
 	"toast.exportFailed": "Export failed: {error}",
 	"toast.stopFailed": "Stop sharing failed: {error}",
 

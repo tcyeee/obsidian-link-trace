@@ -1,4 +1,4 @@
-import { App, TFile, parseYaml, CachedMetadata } from "obsidian";
+import { App, TFile, normalizePath, parseYaml, CachedMetadata } from "obsidian";
 import { registerImage } from "./imgs-renderer";
 
 /* ── Types ─────────────────────────────────────────────────────────────── */
@@ -597,6 +597,14 @@ function queryBaseFromRaw(
   if (view.limit) matched = matched.slice(0, view.limit);
 
   return { config, view, formulas, properties, vaultName, matched };
+}
+
+/** Resolve the same Base for rendering and sub-page collection, even with duplicate filenames. */
+export function resolveBaseFile(app: App, link: string, sourcePath: string): TFile | null {
+  if (!/\.base$/i.test(link)) return null;
+  const target = app.metadataCache.getFirstLinkpathDest(link, sourcePath)
+    ?? app.vault.getFileByPath(normalizePath(link));
+  return target?.extension.toLowerCase() === "base" ? target : null;
 }
 
 /** Parse a `.base` file and run its query. Thin wrapper over `queryBaseFromRaw`. */

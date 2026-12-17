@@ -1,5 +1,6 @@
 import { mountShareStats } from "./share-stats";
 import { readDetail, type LinkTraceDetail } from "../analytics/link-trace";
+import { onRepublishClick } from "../analytics/native-stats";
 import { Notice, TFile, setIcon, setTooltip } from "obsidian";
 import type ShareOnlinePlugin from "../../main";
 import { t } from "../core/i18n";
@@ -456,6 +457,7 @@ export class SharePopover {
 			this.close();
 			return this.plugin.updateFromUi(file);
 		};
+		const onUpdateClick = onRepublishClick(update);
 
 		// Stale hint + emphasized re-publish
 		if (stale) {
@@ -465,7 +467,7 @@ export class SharePopover {
 				cls: "opal-share-popover-republish mod-cta",
 				text: t("popover.btn.update"),
 			});
-			updateBtn.addEventListener("click", update);
+			updateBtn.addEventListener("click", onUpdateClick);
 		}
 
 		// Action row: compact icon buttons (re-publish lives in the hint when stale).
@@ -477,7 +479,7 @@ export class SharePopover {
 			this.plugin.openShareLink(file);
 		});
 		const updateIcon = stale || banner?.kind === "progress" ? null
-			: this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), update);
+			: this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), onUpdateClick);
 		this.iconAction(left, "download", t("menu.exportLocal"), () => {
 			this.close();
 			void this.plugin.exportFromUi(file);

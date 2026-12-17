@@ -7,20 +7,20 @@ describe("analytics migration prompt", () => {
 	it("keeps the hint, prevents duplicate uploads and allows retry", async () => {
 		const button = { disabled: false, setText: vi.fn(), addEventListener: vi.fn() };
 		const parent = { createDiv: vi.fn(), createEl: vi.fn(() => button) };
-		const republish = vi.fn(async () => {});
+		const republish = vi.fn(async () => {}).mockRejectedValueOnce(new Error("offline"));
 		renderRepublishPrompt(parent as unknown as HTMLElement, republish);
 		expect(parent.createDiv).toHaveBeenCalledWith(expect.objectContaining({ text: t("stats.republish") }));
 		expect(parent.createEl).toHaveBeenCalledWith("button", expect.objectContaining({
 			text: t("popover.btn.update"), cls: expect.stringContaining("mod-cta"),
 		}));
 		const click = button.addEventListener.mock.calls[0][1];
-		const pending = click();
+		expect(click()).toBeUndefined();
 		expect(button.disabled).toBe(true);
-		await click();
+		click();
 		expect(republish).toHaveBeenCalledTimes(1);
-		await pending;
+		await Promise.resolve();
 		expect(button.disabled).toBe(false);
-		await click();
+		click();
 		expect(republish).toHaveBeenCalledTimes(2);
 	});
 

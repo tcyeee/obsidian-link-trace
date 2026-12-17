@@ -1,5 +1,51 @@
-import { describe, it, expect } from "vitest";
-import { extractSubpathContent, resolveInlineBases } from "./renderer";
+import { describe, it, expect, vi } from "vitest";
+import type { Vault } from "obsidian";
+import { extractSubpathContent, prepareBookmarkIcons, resolveInlineBases } from "./renderer";
+
+describe("bookmark icons", () => {
+  const path = ".custom/plugins/better-link-display/favicon-cache/logos-lg/example.org.png";
+  const resource = (file: string) => `app://vault/My%20Notes/${file}?123`;
+  const png = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]).buffer;
+
+  async function render(src: string, readBinary = vi.fn().mockResolvedValue(png), srcset = src) {
+    const vault = { configDir: ".custom", adapter: { getResourcePath: resource, readBinary } } as unknown as Vault;
+    const image = {
+      src, srcset, classList: { add: vi.fn() },
+      getAttribute(key: "src" | "srcset") { return this[key]; },
+      removeAttribute(key: "src" | "srcset") { delete this[key]; },
+    };
+    const el = { querySelectorAll: (selector: string) => selector.includes("app-tile") ? [image] : [] };
+    await prepareBookmarkIcons(vault, el as unknown as HTMLElement);
+    return { image, readBinary };
+  }
+
+  it("inlines only a verified PNG from the configured vault's cache", async () => {
+    const { image, readBinary } = await render(resource(path).replace("?123", "?456"));
+    expect(readBinary).toHaveBeenCalledExactlyOnceWith(path);
+    expect(image.src).toBe("data:image/png;base64,iVBORw0KGgo=");
+    expect(image.srcset).toBeUndefined();
+  });
+
+  it("rejects unrelated app resources without reading their contents", async () => {
+    for (const src of [resource("private.png"), resource(path).replace("vault", "other"),
+      resource(path.replace("example.org", "..%2Fprivate")), "app://[invalid"]) {
+      const { image, readBinary } = await render(src);
+      expect(readBinary).not.toHaveBeenCalled();
+      expect(image.src).toBeUndefined();
+      expect(image.srcset).toBeUndefined();
+    }
+  });
+
+  it("drops local paths on read errors and invalid PNGs, preserving exported images", async () => {
+    const read = vi.fn().mockRejectedValueOnce(new Error("missing")).mockResolvedValueOnce(new ArrayBuffer(0));
+    expect((await render(resource(path), read)).image.src).toBeUndefined();
+    expect((await render(resource(path), read)).image.src).toBeUndefined();
+    const { image } = await render("images/icon.png", read, resource(path));
+    expect(image.src).toBe("images/icon.png");
+    expect(image.srcset).toBeUndefined();
+    expect(read).toHaveBeenCalledTimes(2);
+  });
+});
 
 // A small note whose offsets we compute directly so the cache entries are honest.
 const raw = [

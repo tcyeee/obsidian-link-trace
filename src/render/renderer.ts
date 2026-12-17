@@ -1,5 +1,5 @@
-import { App, TFile, MarkdownRenderer, Component, FileSystemAdapter, arrayBufferToBase64 } from "obsidian";
-import { renderBaseAsTable, renderInlineBaseAsTable, resolveBaseEmbeds } from "./base-renderer";
+import { App, TFile, type Vault, MarkdownRenderer, Component, FileSystemAdapter, arrayBufferToBase64, normalizePath } from "obsidian";
+import { renderBaseAsTable, renderInlineBaseAsTable, resolveBaseEmbeds, resolveBaseFile } from "./base-renderer";
 import { resolveDataviewBlocks, runDataviewQuery } from "./dataview-renderer";
 import { registerImage, processImgsBlocks } from "./imgs-renderer";
 import { stripFrontmatter } from "../core/note-hash";
@@ -89,7 +89,7 @@ function collectImages(
   return images;
 }
 
-async function prepareBookmarkIcons(el: HTMLElement): Promise<void> {
+export async function prepareBookmarkIcons(vault: Vault, el: HTMLElement): Promise<void> {
   // Inline bookmarks retain this Markdown shape even without Better Link Display enabled.
   el.querySelectorAll<HTMLImageElement>('a.external-link > img[src^="data:image/"]').forEach(img => {
     if (!img.alt && img.parentElement?.textContent?.trim()) img.classList.add("lt-link-icon");
@@ -98,13 +98,27 @@ async function prepareBookmarkIcons(el: HTMLElement): Promise<void> {
   const tiles = el.querySelectorAll<HTMLImageElement>(".better-link-display-app-tile img");
   await Promise.all(Array.from(tiles, async img => {
     img.classList.add("lt-link-icon");
-    // A grid's cached PNG can live under .obsidian, outside the vault's TFile index.
-    if (!img.src.startsWith("app://") || !new URL(img.src).pathname.endsWith(".png")) return;
+    // Normal vault images have already been rewritten to relative URLs.
+    const src = img.getAttribute("src")?.trim() ?? "";
+    const local = /^app:/i.test(src);
+    if (local || /app:/i.test(img.getAttribute("srcset") ?? "")) img.removeAttribute("srcset");
+    if (!local) return;
+    img.removeAttribute("src");
     try {
-      const response = await fetch(img.src);
-      if (response.ok && response.headers.get("Content-Type") === "image/png") {
-        img.src = `data:image/png;base64,${arrayBufferToBase64(await response.arrayBuffer())}`;
-      }
+      // Better Link Display's default cache is outside the TFile index. Never
+      // pass an arbitrary path from the rendered note to the vault adapter.
+      const url = new URL(src);
+      const name = url.pathname.split("/").pop();
+      if (!name || !/^[a-z0-9._-]+\.png$/.test(name)) return;
+      const path = normalizePath(`${vault.configDir}/plugins/better-link-display/favicon-cache/logos-lg/${name}`);
+      const expected = new URL(vault.adapter.getResourcePath(path));
+      // The adapter can append a cache-busting timestamp.
+      if (url.host !== expected.host || url.pathname !== expected.pathname) return;
+      const bytes = await vault.adapter.readBinary(path);
+      const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+      const header = new Uint8Array(bytes);
+      if (!signature.every((byte, i) => header[i] === byte)) return;
+      img.src = `data:image/png;base64,${arrayBufferToBase64(bytes)}`;
     } catch { /* An unavailable cached icon should not prevent exporting the link. */ }
   }));
 }
@@ -338,9 +352,7 @@ export async function renderNote(
   for (const placeholder of basePlaceholders) {
     const name = placeholder.getAttribute("data-base-embed") ?? "";
     const viewName = placeholder.getAttribute("data-base-view") ?? undefined;
-    const baseFile = app.vault.getFiles().find(
-      f => f.path === name || f.name === name || f.name === name.split("/").pop()
-    );
+    const baseFile = resolveBaseFile(app, name, file.path);
     if (baseFile) {
       const parsed = new DOMParser().parseFromString(
         await renderBaseAsTable(app, baseFile, images, viewName), "text/html"
@@ -392,11 +404,8 @@ export async function renderNote(
   for (const embed of internalEmbeds) {
     const rawSrc = embed.getAttribute("src") ?? "";
     const [src, viewName] = rawSrc.split("#");
-    if (!src.endsWith(".base")) continue;
-    const baseName = src.split("/").pop() ?? src;
-    const baseFile = app.vault.getFiles().find(
-      f => f.path === src || f.name === baseName
-    );
+    if (!/\.base$/i.test(src)) continue;
+    const baseFile = resolveBaseFile(app, src, file.path);
     if (baseFile) {
       const parsed = new DOMParser().parseFromString(
         await renderBaseAsTable(app, baseFile, images, viewName || undefined), "text/html"
@@ -420,7 +429,7 @@ export async function renderNote(
   processImgsBlocks(app, file, el, images);
   collectImages(app, file, el, images);
 
-  await prepareBookmarkIcons(el);
+  await prepareBookmarkIcons(app.vault, el);
 
   // Defer off-screen image loading so the first screen paints without waiting
   // on every image (covers vault, gallery and any external <img>).

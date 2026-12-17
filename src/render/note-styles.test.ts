@@ -10,8 +10,11 @@ vi.mock("obsidian", () => ({
 }));
 
 const note = (fm: object) => `---\n${JSON.stringify(fm)}\n---\nbody`;
+class StyleRule {}
+class KeyframesRule {}
+class NestedDeclarations {}
 const rule = (selectorText: string, cssText: string, cssRules: unknown[] = []) =>
-	({ type: 1, selectorText, style: { cssText }, cssRules });
+	Object.assign(new StyleRule(), { selectorText, style: { cssText }, cssRules });
 
 function documentWith(...rules: unknown[]): Document {
 	return {
@@ -22,6 +25,7 @@ function documentWith(...rules: unknown[]): Document {
 		],
 		body: { classList: { contains: (name: string) => name === "theme-dark" } },
 		defaultView: {
+			CSSStyleRule: StyleRule, CSSKeyframesRule: KeyframesRule, CSSNestedDeclarations: NestedDeclarations,
 			getComputedStyle: () => ({
 				getPropertyValue: (key: string) => key === "--accent" ? "red" : "",
 			}),
@@ -31,7 +35,6 @@ function documentWith(...rules: unknown[]): Document {
 
 beforeEach(() => {
 	vi.stubGlobal("CSS", { escape: (name: string) => name });
-	vi.stubGlobal("CSSRule", { STYLE_RULE: 1, KEYFRAMES_RULE: 7 });
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -46,6 +49,7 @@ describe("note-specific styles", () => {
 	it("ignores malformed YAML, invalid class names and notes with no classes without reading CSS", () => {
 		expect(readNoteStyles("---\n[\n---\nbody")).toBeUndefined();
 		expect(readNoteStyles(note({ cssclasses: ['a"b', "<script>", null] }))).toBeUndefined();
+		expect(noteClasses(note({ cssclasses: ["a\u0000b", "c\u001fd", "safe"] }))).toEqual(["safe"]);
 		expect(readNoteStyles(note({ tags: ["report"] }))).toBeUndefined();
 		expect(readNoteStyles("body")).toBeUndefined();
 	});
@@ -66,7 +70,6 @@ describe("note-specific styles", () => {
 
 	it("preserves conditional rules, nested styles, inherited variables and the theme", () => {
 		const doc = documentWith({
-			type: 4,
 			cssText: "@media (width > 600px) { ... }",
 			cssRules: [
 				rule(".theme-dark .report", "--h1-color: var(--accent); --file-line-width: 900px;", [
@@ -85,6 +88,13 @@ describe("note-specific styles", () => {
 		expect(css).not.toContain("--secret");
 	});
 
+	it("keeps scoped nested declarations but skips keyframes", () => {
+		const nested = Object.assign(new NestedDeclarations(), { style: { cssText: "color: red;" } });
+		const frames = Object.assign(new KeyframesRule(), { cssText: "@keyframes fade {}", cssRules: [nested] });
+		const doc = documentWith(rule(".report", "", [frames, nested]));
+		expect(collectNoteStyles(["report"], doc).css).toBe(".report { color: red; }\n");
+	});
+
 	it("excludes resource declarations while keeping safe properties", () => {
 		const style = {
 			cssText: 'color: red; background-image: url("app://local/private.png");',
@@ -92,7 +102,7 @@ describe("note-specific styles", () => {
 			getPropertyValue: (name: string) => name === "color" ? "red" : "url(app://local/private.png)",
 			getPropertyPriority: () => "",
 		};
-		const doc = documentWith({ ...rule(".report", ""), style });
+		const doc = documentWith(Object.assign(rule(".report", ""), { style }));
 		const { css } = collectNoteStyles(["report"], doc);
 		expect(css).toContain("color: red;");
 		expect(css).not.toContain("private.png");

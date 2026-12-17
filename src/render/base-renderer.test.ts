@@ -1,6 +1,6 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import type { App, TFile, CachedMetadata } from "obsidian";
-import { evalExpr, evalFilterAtom, formatListItem, type EvalCtx } from "./base-renderer";
+import { evalExpr, evalFilterAtom, formatListItem, resolveBaseFile, type EvalCtx } from "./base-renderer";
 
 /* ── Test fixtures ──────────────────────────────────────────────────────── */
 
@@ -33,6 +33,22 @@ function fakeCtx(opts: Partial<{ file: TFile; fm: Record<string, unknown>; resol
     vaultName: "Vault",
   };
 }
+
+describe("resolveBaseFile", () => {
+  it("uses the source note for ambiguous names and falls back only to the exact path", () => {
+    const nearby = fakeFile({ path: "work/tasks.base", ext: "base" });
+    const root = fakeFile({ path: "tasks.base", ext: "base" });
+    const getFirstLinkpathDest = vi.fn().mockReturnValueOnce(nearby).mockReturnValue(null);
+    const getFileByPath = vi.fn((path: string) => path === root.path ? root : null);
+    const app = { metadataCache: { getFirstLinkpathDest }, vault: { getFileByPath } } as unknown as App;
+    expect(resolveBaseFile(app, "tasks.base", "work/index.md")).toBe(nearby);
+    expect(getFirstLinkpathDest).toHaveBeenCalledWith("tasks.base", "work/index.md");
+    expect(getFileByPath).not.toHaveBeenCalled();
+    expect(resolveBaseFile(app, "tasks.base", "index.md")).toBe(root);
+    expect(resolveBaseFile(app, "missing/tasks.base", "index.md")).toBeNull();
+    expect(resolveBaseFile(app, "tasks.md", "index.md")).toBeNull();
+  });
+});
 
 /* ── Filter compatibility (priority 1 — correctness) ────────────────────── */
 

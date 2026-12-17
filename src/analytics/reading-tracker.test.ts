@@ -24,9 +24,9 @@ function openPage(height: number, hidden = false, loading = false) {
 		addEventListener: listen, querySelector: () => article,
 	};
 	runInNewContext(script.slice(script.indexOf(">") + 1, script.indexOf("</script>")), {
-		document, window: { addEventListener: listen }, innerHeight: 500,
+		document, innerHeight: 500,
+		window: { document, addEventListener: listen, setInterval: (fn: () => void) => listen("timer", fn) },
 		location: { protocol: "https:" }, crypto: webcrypto, performance: { now: () => now },
-		setInterval: (fn: () => void) => listen("timer", fn),
 		fetch: async (url: string, options: RequestInit) => {
 			expect(options).toMatchObject({ method: "POST", referrerPolicy: "no-referrer",
 				credentials: "omit", keepalive: true, mode: "no-cors" });
