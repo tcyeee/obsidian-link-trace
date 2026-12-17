@@ -12,20 +12,12 @@ import {
 } from "./analytics";
 import { publishedRows, visitLabel, type ListMode } from "./native-stats";
 import { readSummaries } from "./link-trace";
-import { fetchAllPathHits } from "./analytics-client";
 import { StatsDetailModal } from "./stats-detail-modal";
 import { isPublishedFrontmatter, isUnpublishedVisibleFrontmatter } from "../core/share-status";
 import type { Orphan, LedgerEntry } from "../publish/ledger";
 import { makeUniquePrefixStripper } from "../publish/exporter";
 
 export const VIEW_TYPE_SHARE_STATS = "share-stats-view";
-
-/**
- * Frontmatter key an unpublished page's view count is frozen into, once known
- * (see {@link ShareStatsView.cacheUnpublishedViews}). A taken-down page's traffic
- * can't change again, so caching it avoids re-querying GoatCounter forever.
- */
-const SHARE_VIEWS_CACHE_KEY = "share_views_cached";
 
 /** Format a timestamp as a local date, e.g. "2026-06-15"; null → em dash. */
 function formatDate(ms: number | null): string {
@@ -59,14 +51,12 @@ function collectPages(
 		if (!path) continue;
 		const shareTime = fm?.["share_time"] as unknown;
 		const parsed = typeof shareTime === "string" ? Date.parse(shareTime) : NaN;
-		const cachedViewsRaw: unknown = fm?.[SHARE_VIEWS_CACHE_KEY];
 		pages.push({
 			path,
 			title: titleFor(file.basename),
 			shareLink,
 			publishedAt: isNaN(parsed) ? null : parsed,
 			filePath: file.path,
-			cachedViews: typeof cachedViewsRaw === "number" ? cachedViewsRaw : undefined,
 		});
 	}
 	return pages;
@@ -75,7 +65,7 @@ function collectPages(
 /**
  * Every currently-live published page (main notes and sub-notes alike) — the
  * canonical local record of what this plugin has published. Pages with zero
- * views still show up here; GoatCounter only knows the visited ones.
+ * views or no registered tracker still show up here.
  */
 export function collectPublishedPages(
 	app: App,
@@ -88,7 +78,7 @@ export function collectPublishedPages(
  * Every taken-down page that hasn't been hidden — shown in the stats page's
  * "unpublished" section so it can be republished (reusing the same address)
  * or hidden from that list. `share_link` survives an unpublish so it stays
- * joinable with GoatCounter's historical hit counts even after takedown.
+ * joinable with historical counts even after takedown.
  */
 export function collectUnpublishedPages(
 	app: App,
@@ -100,7 +90,7 @@ export function collectUnpublishedPages(
 /**
  * A dedicated tab listing every published share page and its cumulative views.
  * The page list comes from local frontmatter; statistics come from a single
- * bulk call, joined by full URL for Link Trace or pathname for GoatCounter.
+ * bulk call, joined by full URL.
  */
 const UNPUBLISHED_PAGE_SIZE = 20;
 
@@ -124,7 +114,7 @@ export class ShareStatsView extends ItemView {
 	private cardsEl: HTMLElement | null = null;
 	private bodyEl: HTMLElement | null = null;
 	private listMode: ListMode = "views";
-	private lastHitsMap: ReadonlyMap<string, number | PageSummary> = new Map();
+	private lastHitsMap: ReadonlyMap<string, PageSummary> = new Map();
 	private lastCountsAvailable = false;
 	private lastConfigured = false;
 
@@ -169,7 +159,7 @@ export class ShareStatsView extends ItemView {
 	}
 
 	/**
-	 * Re-run the full scan + GoatCounter fetch and repaint. Only triggered by
+	 * Re-run the full scan + statistics fetch and repaint. Only triggered by
 	 * an explicit ask for fresh counts — the manual refresh button, or opening/
 	 * revealing the tab. Publish-state changes (publish, unpublish, hide,
 	 * republish) never call this: they go through {@link refreshList} instead,
@@ -244,12 +234,11 @@ export class ShareStatsView extends ItemView {
 			const pages = collectPublishedPages(this.app, titleFor);
 			const unpublishedPages = collectUnpublishedPages(this.app, titleFor);
 			const configured = canReadAnalytics(this.plugin.settings);
-			const { settings } = this.plugin;
-			const hits = !configured ? null : settings.analyticsProvider === "link-trace"
+			const hits = configured
 				? await readSummaries(this.app.secretStorage, [...pages, ...unpublishedPages].map(p => p.shareLink))
-				: await fetchAllPathHits(settings);
+				: null;
 			const countsAvailable = hits !== null;
-			const hitsMap = hits ?? new Map<string, number>();
+			const hitsMap = hits ?? new Map<string, PageSummary>();
 			this.lastHitsMap = hitsMap;
 			this.lastCountsAvailable = countsAvailable;
 			this.lastConfigured = configured;
@@ -286,7 +275,7 @@ export class ShareStatsView extends ItemView {
 	private paintList(
 		pages: PublishedPage[],
 		unpublishedPages: PublishedPage[],
-		hitsMap: ReadonlyMap<string, number | PageSummary>,
+		hitsMap: ReadonlyMap<string, PageSummary>,
 		countsAvailable: boolean,
 		configured: boolean
 	): void {
@@ -294,15 +283,10 @@ export class ShareStatsView extends ItemView {
 		const body = this.bodyEl;
 		if (!cardsEl || !body) return;
 
-		const native = this.plugin.settings.analyticsProvider === "link-trace";
-		const rows = buildStatsRows(pages, hitsMap, native);
-		const unpublishedRows = buildStatsRows(unpublishedPages, hitsMap, native);
+		const rows = buildStatsRows(pages, hitsMap);
+		const unpublishedRows = buildStatsRows(unpublishedPages, hitsMap);
 		const totalViews = countsAvailable && !rows.some(row => row.untracked)
 			? rows.reduce((sum, r) => sum + r.views, 0) : null;
-
-		// A taken-down page's view count is frozen the first time it's known —
-		// write it into frontmatter so later renders never re-query it.
-		if (!native && countsAvailable) void this.cacheUnpublishedViews(unpublishedRows);
 
 		// Header stat cards: page count + total views (— when counts unavailable).
 		this.renderCards(cardsEl, pages.length, totalViews);
@@ -322,7 +306,7 @@ export class ShareStatsView extends ItemView {
 		}
 
 		if (rows.length > 0) {
-			if (native && countsAvailable) {
+			if (countsAvailable) {
 				this.renderPublishedFilters(body, rows);
 			} else {
 				this.renderListHeader(body, t("stats.list.title"), rows.length);
@@ -606,9 +590,7 @@ export class ShareStatsView extends ItemView {
 			setTooltip(nameEl, t("stats.openNote"));
 			nameEl.addEventListener("click", () => void this.openNote(row.filePath));
 
-			// A cached (frozen) view count is always shown; otherwise it falls back
-			// to this render's live join, same as the published list.
-			const viewsKnown = row.cachedViews !== undefined || (countsAvailable && !row.untracked);
+			const viewsKnown = countsAvailable && !row.untracked;
 			const viewsEl = titleRow.createDiv({ cls: "opal-stats-metaitem" });
 			setIcon(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
 			viewsEl.createSpan({
@@ -716,22 +698,6 @@ export class ShareStatsView extends ItemView {
 			trigger.removeClass("is-loading");
 		}
 		await this.refreshList();
-	}
-
-	/**
-	 * Persist each not-yet-cached unpublished row's just-fetched view count into
-	 * frontmatter (`share_views_cached`), so later renders never re-fetch it — a
-	 * taken-down page's traffic is frozen, there's nothing left to refresh.
-	 */
-	private async cacheUnpublishedViews(rows: StatsRow[]): Promise<void> {
-		for (const row of rows) {
-			if (row.cachedViews !== undefined) continue;
-			const file = this.app.vault.getAbstractFileByPath(row.filePath);
-			if (!(file instanceof TFile)) continue;
-			await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
-				fm[SHARE_VIEWS_CACHE_KEY] = row.views;
-			});
-		}
 	}
 
 	private async openNote(filePath: string): Promise<void> {

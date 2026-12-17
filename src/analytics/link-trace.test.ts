@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SecretStorage } from "obsidian";
 import { pageId, readSummaries, readDetail, registerPage } from "./link-trace";
-import { buildStatsRows, canReadAnalytics, getAnalyticsInjectConfig, getAnalyticsScriptTag } from "./analytics";
+import { buildStatsRows, canReadAnalytics, getAnalyticsScriptTag } from "./analytics";
 
 const request = vi.hoisted(() => vi.fn());
 vi.mock("obsidian", () => ({ requestUrl: request }));
@@ -61,12 +61,23 @@ describe("Link Trace analytics", () => {
 
 	it("never enrolls on read or shares keys across vaults", async () => {
 		const storage = secrets();
-		expect(await readDetail(storage, link)).toBeNull();
+		expect(await readDetail(storage, link)).toBeUndefined();
 		expect(request).not.toHaveBeenCalled();
 		await registerPage(storage, link);
-		expect(await readDetail(secrets(), link)).toBeNull();
-		expect(await readSummaries(secrets(), [link])).toBeNull();
+		expect(await readDetail(secrets(), link)).toBeUndefined();
+		expect(await readSummaries(secrets(), [link])).toEqual(new Map());
 		expect(request).toHaveBeenCalledTimes(2);
+	});
+
+	it("distinguishes a page awaiting republication from an outage", async () => {
+		const storage = secrets();
+		await registerPage(storage, link);
+		request.mockResolvedValueOnce({ status: 404 });
+		expect(await readDetail(storage, other)).toBeUndefined();
+		request.mockResolvedValueOnce({ status: 503 });
+		expect(await readDetail(storage, link)).toBeNull();
+		request.mockResolvedValueOnce({ status: 404 });
+		expect(await readSummaries(storage, [link])).toBeNull();
 	});
 
 	it("reuses the existing production credential and sends all reads to the built-in origin", async () => {
@@ -93,7 +104,7 @@ describe("Link Trace analytics", () => {
 		const pages = [link, other].map(shareLink => ({
 			shareLink, path: "/notes/abc", title: "", publishedAt: null, filePath: "", cachedViews: 123,
 		}));
-		expect(buildStatsRows(pages, counts!, true).map(p => [p.views, p.untracked])).toEqual([[0, false], [0, true]]);
+		expect(buildStatsRows(pages, counts!).map(p => [p.views, p.untracked])).toEqual([[0, false], [0, true]]);
 	});
 
 	it("reads last visit times in a single batch and never turns a failed batch into zeroes", async () => {
@@ -115,7 +126,6 @@ describe("Link Trace analytics", () => {
 	it("handles outages without falling back to the public backend", async () => {
 		const storage = secrets();
 		const settings = { analyticsProvider: "link-trace" as const, goatcounterEndpoint: endpoint };
-		expect(getAnalyticsInjectConfig(settings)).toBeUndefined();
 		expect(canReadAnalytics(settings)).toBe(true);
 		expect(canReadAnalytics({ ...settings, analyticsProvider: "off" })).toBe(false);
 		request.mockRejectedValueOnce(new Error("offline"));

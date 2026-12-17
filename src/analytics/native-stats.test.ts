@@ -98,10 +98,10 @@ describe("native analytics", () => {
 			["a", { views: 9, lastVisit: null }], ["b", { views: 0, lastVisit: null }],
 			["c", { views: 1, lastVisit: new Date(2000) }], ["d", { views: 5, lastVisit: new Date(1000) }],
 		]);
-		const rows = buildStatsRows(pages, summaries, true);
+		const rows = buildStatsRows(pages, summaries);
 		expect(publishedRows(rows, "zero").map(r => r.title)).toEqual(["b"]);
 		expect(publishedRows(rows, "recent").map(r => r.title)).toEqual(["c", "d", "a", "b", "e"]);
 		expect(publishedRows(rows, "views")[0].title).toBe("a");
-		expect(publishedRows(buildStatsRows(pages, new Map(), true), "zero")).toEqual([]);
+		expect(publishedRows(buildStatsRows(pages, new Map()), "zero")).toEqual([]);
 	});
 });

@@ -48,6 +48,6 @@ Views include refreshes and your own visits. Reading time pauses in the backgrou
 
 When enabled, published pages send visits to the [Link Trace analytics service](https://github.com/tcyeee/obsidian-link-trace/blob/main/server/analytics/README.md) at `stats.viii.me`. A random ID in browser local storage estimates visitors separately per page for 30 days. The service keeps lifetime view counts and up to 30 days of visit details. It does not store raw IP addresses, page titles, note contents or full URLs.
 
-Turn off analytics and **re-publish existing pages** to remove their trackers. [Data retention, credentials and legacy GoatCounter setups](https://github.com/tcyeee/obsidian-link-trace/blob/main/docs/publishing.md#what-analytics-stores)
+Turn off analytics and **re-publish existing pages** to remove their trackers. [Data retention, credentials and upgrading from GoatCounter](https://github.com/tcyeee/obsidian-link-trace/blob/main/docs/publishing.md#what-analytics-stores)
 
 [MIT license](https://github.com/tcyeee/obsidian-link-trace/blob/main/LICENSE)

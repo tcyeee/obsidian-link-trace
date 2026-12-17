@@ -168,9 +168,9 @@ function renderRecent(parent: HTMLElement, data: LinkTraceDetail) {
 /** Keep the period controls and the footer mounted through refreshes and range changes. */
 export function mountShareStats(
 	root: HTMLElement, actions: HTMLElement, published: string, cached: LinkTraceDetail | undefined,
-	load: () => Promise<LinkTraceDetail | null>,
+	load: () => Promise<LinkTraceDetail | undefined | null>,
 ): void {
-	let data = cached;
+	let data: LinkTraceDetail | undefined | null = cached;
 	let days: StatsDays = 14;
 	let expanded = false;
 	let previous: Period | null = null;
@@ -242,13 +242,17 @@ export function mountShareStats(
 	function paint() {
 		more.hidden = !data;
 		header.hidden = !data;
-		summary.toggleClass("opal-trend-error", !data);
+		summary.toggleClass("opal-trend-error", data === null);
 		if (!data) {
 			setExpanded(false);
 			previous = null;
 			summary.empty();
-			summary.createSpan({ text: t("stats.loadError") });
-			summary.appendChild(refresh);
+			if (data === undefined) {
+				summary.createDiv({ cls: "opal-period-note", text: t("stats.republish") });
+			} else {
+				summary.createSpan({ text: t("stats.loadError") });
+				summary.appendChild(refresh);
+			}
 			return;
 		}
 		total.appendChild(refresh);

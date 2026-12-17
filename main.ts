@@ -4,7 +4,6 @@ import { exportToZip, prepareExport, generateUniqueName, collectSubNoteTree, fla
 import { uploadPage, deletePage, listPublishedNames, ensureKatexAssets, katexBaseUrl, getStore } from "./src/publish/storage";
 import { t, setLanguage } from "./src/core/i18n";
 import { registerPage } from "./src/analytics/link-trace";
-import { getAnalyticsInjectConfig } from "./src/analytics/analytics";
 import { noteHash, readNoteStyles } from "./src/render/note-styles";
 import { isPublishedFrontmatter, extractNoteName } from "./src/core/share-status";
 import {
@@ -115,14 +114,29 @@ export default class ShareOnlinePlugin extends Plugin {
 		// `{ settings, ledger }`. Legacy blobs always carry `storageProvider`.
 		const wrapped = !!raw && typeof raw === "object" && "settings" in raw && !("storageProvider" in raw);
 		const rawSettings = (wrapped ? raw["settings"] : raw) as
-			| (Partial<ShareOnlineSettings> & { includeLinkedNotes?: boolean; analyticsOrigin?: string })
+			| (Partial<Omit<ShareOnlineSettings, "analyticsProvider">> & {
+				includeLinkedNotes?: boolean;
+				analyticsProvider?: string;
+				analyticsOrigin?: string;
+				analyticsEnabled?: boolean;
+				goatcounterEndpoint?: string;
+				goatcounterApiToken?: string;
+			})
 			| null
 			| undefined;
-		// A saved server address must never override the built-in service.
-		const { analyticsOrigin: _oldOrigin, includeLinkedNotes, ...saved } = rawSettings ?? {};
+		const {
+			analyticsOrigin: _oldOrigin, includeLinkedNotes, analyticsProvider, analyticsEnabled,
+			goatcounterEndpoint, goatcounterApiToken: _oldToken, ...saved
+		} = rawSettings ?? {};
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, saved);
-		if (rawSettings && !rawSettings.analyticsProvider) {
-			this.settings.analyticsProvider = rawSettings.goatcounterEndpoint?.trim() ? "goatcounter" : "off";
+		// Before provider selection, a nonempty endpoint enabled statistics. Never
+		// redirect a custom installation's traffic to a different operator.
+		const endpoint = typeof goatcounterEndpoint === "string" ? goatcounterEndpoint.trim() : "";
+		const legacy = analyticsProvider === "goatcounter" || (!analyticsProvider && !!endpoint);
+		const wasEnabled = legacy && analyticsEnabled !== false;
+		const useBuiltIn = !endpoint || endpoint === "https://stats.viii.me/count";
+		if (analyticsProvider === "link-trace" || (wasEnabled && useBuiltIn)) {
+			this.settings.analyticsProvider = "link-trace";
 		}
 		// Migrate the legacy boolean toggle to the export-level dropdown.
 		if (rawSettings && rawSettings.exportLevel === undefined && typeof includeLinkedNotes === "boolean") {
@@ -130,6 +144,15 @@ export default class ShareOnlinePlugin extends Plugin {
 		}
 		setLanguage(this.settings.language);
 		this.ledger = normalizeLedger(wrapped ? raw["ledger"] : null);
+		if (legacy || goatcounterEndpoint !== undefined || _oldToken !== undefined) {
+			if (wasEnabled) new Notice(t(useBuiltIn ? "stats.migrated" : "stats.customDisabled"), 10000);
+			try {
+				await this.persist();
+			} catch {
+				// A temporarily read-only vault must still start without legacy requests.
+				new Notice(t("stats.migrationSaveFailed"));
+			}
+		}
 	}
 
 	async saveSettings() {
@@ -419,8 +442,7 @@ export default class ShareOnlinePlugin extends Plugin {
 			// if registration fails. Avoid retrying once per sub-page during an outage.
 			let unavailable = false;
 			const analyticsFor = async (name: string) => {
-				if (this.settings.analyticsProvider !== "link-trace") return getAnalyticsInjectConfig(this.settings);
-				if (unavailable) return undefined;
+				if (this.settings.analyticsProvider !== "link-trace" || unavailable) return undefined;
 				try {
 					const store = getStore(this.settings);
 					const link = store.publicUrl(`${store.prefix}/${name}`);

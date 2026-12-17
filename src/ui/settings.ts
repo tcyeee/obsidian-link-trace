@@ -8,8 +8,6 @@ import {
 import type ShareOnlinePlugin from "../../main";
 import { Language, t, setLanguage, formatPageCount } from "../core/i18n";
 
-export const RECENT_VISITS_SECRET_ID = "link-trace-recent-visits";
-
 export interface ShareOnlineSettings {
 	/** Export depth: 1 = main note only, 2 = + direct sub-pages, 3 = + one more level. */
 	exportLevel: number;
@@ -29,8 +27,7 @@ export interface ShareOnlineSettings {
 	cosPrefix: string;
 	cosDomain: string;
 	pageLinkLength: number;
-	analyticsProvider: "off" | "goatcounter" | "link-trace";
-	goatcounterEndpoint: string;
+	analyticsProvider: "off" | "link-trace";
 	language: Language;
 }
 
@@ -52,7 +49,6 @@ export const DEFAULT_SETTINGS: ShareOnlineSettings = {
 	cosDomain: "",
 	pageLinkLength: 3,
 	analyticsProvider: "off",
-	goatcounterEndpoint: "",
 	language: "zh",
 };
 
@@ -135,11 +131,10 @@ export class ShareOnlineSettingTab extends PluginSettingTab {
 				items: [
 					{
 						name: t("settings.analytics.enabled"),
-						desc: t(this.plugin.settings.analyticsProvider === "goatcounter"
-							? "settings.analytics.legacy" : "settings.analytics.description"),
+						desc: t("settings.analytics.description"),
 						render: (setting: Setting) => {
 							setting.addToggle(toggle => toggle
-								.setValue(this.plugin.settings.analyticsProvider !== "off")
+								.setValue(this.plugin.settings.analyticsProvider === "link-trace")
 								.onChange(async enabled => {
 									this.plugin.settings.analyticsProvider = enabled ? "link-trace" : "off";
 									await this.plugin.saveSettings();
