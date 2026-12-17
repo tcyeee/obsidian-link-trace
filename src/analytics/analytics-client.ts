@@ -10,7 +10,7 @@ import {
 	buildLocationRows,
 	extractPathname,
 	deriveApiBase,
-	canReadAnalytics,
+	getAnalyticsInjectConfig,
 	type PageViewStats,
 	type PageDetail,
 	type DimensionItem,
@@ -41,7 +41,7 @@ export async function fetchPageViews(
 	settings: ShareOnlineSettings,
 	shareLink: string
 ): Promise<PageViewStats | null> {
-	if (!canReadAnalytics(settings)) return null;
+	if (!getAnalyticsInjectConfig(settings)) return null;
 
 	const apiBase = deriveApiBase(settings.goatcounterEndpoint.trim());
 	if (!apiBase) return null;
@@ -82,7 +82,7 @@ export async function fetchRecentActiveDays(
 	shareLink: string,
 	opts: { days: number; limit: number }
 ): Promise<DailyPoint[] | null> {
-	if (!canReadAnalytics(settings)) return null;
+	if (!getAnalyticsInjectConfig(settings)) return null;
 
 	const apiBase = deriveApiBase(settings.goatcounterEndpoint.trim());
 	if (!apiBase) return null;
@@ -121,7 +121,7 @@ const MAX_HITS_PAGES = 100;
 export async function fetchAllPathHits(
 	settings: ShareOnlineSettings
 ): Promise<Map<string, number> | null> {
-	if (!canReadAnalytics(settings)) return null;
+	if (!getAnalyticsInjectConfig(settings)) return null;
 	const apiBase = deriveApiBase(settings.goatcounterEndpoint.trim());
 	if (!apiBase) return null;
 
@@ -279,7 +279,7 @@ export async function fetchPageDetail(
 	shareLink: string,
 	onPart?: (key: PageDetailPartKey, value: PageDetail["daily"] | DimensionItem[]) => void
 ): Promise<PageDetail | null> {
-	if (!canReadAnalytics(settings)) return null;
+	if (!getAnalyticsInjectConfig(settings)) return null;
 	const apiBase = deriveApiBase(settings.goatcounterEndpoint.trim());
 	if (!apiBase) return null;
 	const urlPath = extractPathname(shareLink);
@@ -329,6 +329,7 @@ export async function fetchRecentVisits(
 	shareLink: string,
 	token: string
 ): Promise<RecentVisit[] | null> {
+	if (!getAnalyticsInjectConfig(settings)) return null;
 	const apiBase = deriveApiBase(settings.goatcounterEndpoint.trim());
 	if (!apiBase?.startsWith("https://")) return null;
 	try {
@@ -359,7 +360,7 @@ export async function fetchPopoverDimensions(
 	shareLink: string,
 	onPart?: (key: PopoverDimensionKey, items: DimensionItem[]) => void
 ): Promise<Record<PopoverDimensionKey, DimensionItem[]> | null> {
-	if (!canReadAnalytics(settings)) return null;
+	if (!getAnalyticsInjectConfig(settings)) return null;
 	const apiBase = deriveApiBase(settings.goatcounterEndpoint.trim());
 	if (!apiBase) return null;
 	const urlPath = extractPathname(shareLink);
@@ -389,7 +390,7 @@ export async function fetchDailyTrend(
 	shareLink: string,
 	days: number
 ): Promise<DailyPoint[] | null> {
-	if (!canReadAnalytics(settings)) return null;
+	if (!getAnalyticsInjectConfig(settings)) return null;
 	const apiBase = deriveApiBase(settings.goatcounterEndpoint.trim());
 	if (!apiBase) return null;
 	const urlPath = extractPathname(shareLink);

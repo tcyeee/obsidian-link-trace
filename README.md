@@ -29,7 +29,7 @@ You can include the note's directly linked notes (and their links, one level dee
 - **Auto-generated table of contents** sidebar with scroll tracking, collapsible on mobile
 - **Status bar indicator** — the share icon turns green when the current note is published, and flags it as stale after you edit
 - **Share Stats page** — a dedicated tab listing every page you've published, with total pages/views and a per-page detail view (visits over time, referrers, browsers, OS, countries, screen sizes)
-- **Privacy-friendly analytics** — cookieless view tracking via a self-hosted [GoatCounter](https://www.goatcounter.com/) instance
+- **Optional analytics** — cookieless visit counts with a single toggle and no account setup
 - **English / 中文** interface
 
 ### Installation
@@ -112,11 +112,15 @@ Both require the bucket to allow public read access, and a custom domain configu
 
 ### Privacy & analytics
 
-Published pages embed a cookieless [GoatCounter](https://www.goatcounter.com/) tracker. The Obsidian plugin reads aggregate statistics from that service to show view counts and breakdowns. If the site owner enables individual pageviews, the private recent visits endpoint also returns each visit's time, approximate IP-derived location, and operating system to authorized clients.
+Turn on **Settings → Link Trace → Share Analytics → Enable visit statistics**. New installs start with analytics off. Republish existing pages after changing the setting to update their tracker. Local ZIP exports never include a tracker.
+
+On first publish with analytics enabled, the plugin registers your vault with the [Link Trace analytics service](server/analytics/README.md) and stores the credential in Obsidian SecretStorage. Pages report only their public ID. The service keeps cumulative pageviews, a 30-day UTC trend and the five most recent visit times without storing raw IP addresses. Credential recovery is unavailable.
+
+Existing GoatCounter installations retain their previous analytics. Turning the switch off and back on switches to built-in analytics. History does not transfer automatically.
 
 ### Requirements
 
-- Obsidian 1.7.2 or later
+- Obsidian 1.13.0 or later
 - Desktop only (mobile is not supported)
 
 ## License

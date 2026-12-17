@@ -29,6 +29,7 @@ export interface ShareOnlineSettings {
 	cosPrefix: string;
 	cosDomain: string;
 	pageLinkLength: number;
+	analyticsProvider: "off" | "goatcounter" | "link-trace";
 	goatcounterEndpoint: string;
 	language: Language;
 }
@@ -50,7 +51,8 @@ export const DEFAULT_SETTINGS: ShareOnlineSettings = {
 	cosPrefix: "notes",
 	cosDomain: "",
 	pageLinkLength: 3,
-	goatcounterEndpoint: "https://stats.viii.me/count",
+	analyticsProvider: "off",
+	goatcounterEndpoint: "",
 	language: "zh",
 };
 
@@ -132,26 +134,17 @@ export class ShareOnlineSettingTab extends PluginSettingTab {
 				heading: t("settings.analytics.heading"),
 				items: [
 					{
-						name: t("settings.analytics.endpoint"),
+						name: t("settings.analytics.enabled"),
+						desc: t(this.plugin.settings.analyticsProvider === "goatcounter"
+							? "settings.analytics.legacy" : "settings.analytics.description"),
 						render: (setting: Setting) => {
-							setting.addText((text) => text
-								.setValue(this.plugin.settings.goatcounterEndpoint)
-								.onChange(async (value) => {
-									this.plugin.settings.goatcounterEndpoint = value.trim();
+							setting.addToggle(toggle => toggle
+								.setValue(this.plugin.settings.analyticsProvider !== "off")
+								.onChange(async enabled => {
+									this.plugin.settings.analyticsProvider = enabled ? "link-trace" : "off";
 									await this.plugin.saveSettings();
+									this.update();
 								}));
-						},
-					},
-					{
-						name: t("settings.analytics.recentVisitsToken"),
-						desc: t("settings.analytics.recentVisitsTokenDesc"),
-						render: (setting: Setting) => {
-							const storage = this.app.secretStorage;
-							setting.addText((text) => {
-								text.inputEl.type = "password";
-								text.setValue(storage.getSecret(RECENT_VISITS_SECRET_ID) ?? "");
-								text.onChange((value) => storage.setSecret(RECENT_VISITS_SECRET_ID, value.trim()));
-							});
 						},
 					},
 				],

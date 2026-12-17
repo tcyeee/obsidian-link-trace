@@ -1,0 +1,14 @@
+[package]
+name = "link-trace-analytics"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+axum = "0.8"
+chrono = { version = "0.4", features = ["serde"] }
+rand = "0.9"
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.10"
+sqlx = { version = "0.8", default-features = false, features = ["postgres", "runtime-tokio", "tls-rustls-ring-webpki", "chrono", "migrate"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

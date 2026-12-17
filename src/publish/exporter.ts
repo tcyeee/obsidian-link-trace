@@ -5,7 +5,7 @@ import { buildCss } from "../render/page-css";
 import { noteHash } from "../render/note-styles";
 import { queryBaseFiles, queryBaseFilesFromRaw } from "../render/base-renderer";
 import { buildHtml, containsMath } from "../render/page-template";
-import type { GoatCounterInjectConfig } from "../analytics/analytics";
+import type { AnalyticsInjectConfig } from "../analytics/analytics";
 
 /** Base36 alphabet size — names are drawn from [0-9a-z]. */
 const NAME_ALPHABET_SIZE = 36;
@@ -344,7 +344,7 @@ export async function prepareExport(
 	file: TFile,
 	noteName: string,
 	katexBase?: string,
-	analytics?: GoatCounterInjectConfig,
+	analytics?: AnalyticsInjectConfig,
 	title?: string
 ): Promise<ExportResult> {
 	const raw = await vault.read(file);
@@ -370,13 +370,12 @@ export async function exportToZip(
 	file: TFile,
 	exportLevel = 1,
 	pageLinkLength = 3,
-	analytics?: GoatCounterInjectConfig,
 	stripUniquePrefixCompat = false
 ): Promise<{ result: ExportResult; zip: Uint8Array }> {
 	// All names generated in this export share one set so they never collide.
 	const usedNames = new Set<string>();
 	const pageTitle = await makeUniquePrefixStripper(app, stripUniquePrefixCompat);
-	const result = await prepareExport(app, vault, file, generateUniqueName(usedNames, pageLinkLength), undefined, analytics, pageTitle(file.basename));
+	const result = await prepareExport(app, vault, file, generateUniqueName(usedNames, pageLinkLength), undefined, undefined, pageTitle(file.basename));
 
 	// ZIP entries keyed by archive-relative path (always `/`-separated per the spec).
 	const files: Record<string, Uint8Array> = {};
@@ -399,7 +398,7 @@ export async function exportToZip(
 
 		// First pass: render all sub-notes and build the full map before emitting anything.
 		for (const linkedFile of linkedFiles) {
-			const subResult = await prepareExport(app, vault, linkedFile, generateUniqueName(usedNames, pageLinkLength), undefined, analytics, pageTitle(linkedFile.basename));
+			const subResult = await prepareExport(app, vault, linkedFile, generateUniqueName(usedNames, pageLinkLength), undefined, undefined, pageTitle(linkedFile.basename));
 			subFolderMap.set(linkedFile.basename, subResult.noteName);
 			subFolderMap.set(linkedFile.path.replace(/\.md$/i, ""), subResult.noteName);
 			subResults.push(subResult);

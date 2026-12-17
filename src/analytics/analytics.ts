@@ -7,6 +7,14 @@ export interface GoatCounterInjectConfig {
 	endpoint: string;
 }
 
+export type AnalyticsInjectConfig = GoatCounterInjectConfig | { collectUrl: string };
+
+export function getAnalyticsScriptTag(config: AnalyticsInjectConfig): string {
+	if ("endpoint" in config) return getGoatCounterScriptTag(config);
+	const url = escapeAttr(config.collectUrl);
+	return `<script data-collect="${url}">if(/^https?:$/.test(location.protocol))fetch(document.currentScript.dataset.collect,{method:"POST",mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});</script>`;
+}
+
 /** 转义 HTML 属性值（双引号上下文）中的 & 与 " ；不处理 < >，故勿用于文本节点。 */
 function escapeAttr(value: string): string {
 	return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -366,6 +374,7 @@ export interface PublishedPage {
 
 /** 统计页一行：分享页 + 访问数。 */
 export interface StatsRow extends PublishedPage {
+	untracked?: boolean;
 	views: number;
 }
 
@@ -376,35 +385,29 @@ export interface StatsRow extends PublishedPage {
  */
 export function buildStatsRows(
 	pages: PublishedPage[],
-	hitsByPath: Map<string, number>
+	hitsByPath: Map<string, number>,
+	useFullUrl = false
 ): StatsRow[] {
 	return pages
-		.map((p) => ({ ...p, views: p.cachedViews ?? hitsByPath.get(p.path) ?? 0 }))
+		.map((p) => {
+			if (!useFullUrl) return { ...p, views: p.cachedViews ?? hitsByPath.get(p.path) ?? 0 };
+			// Never reuse a frozen GoatCounter value for a private Link Trace page.
+			const count = hitsByPath.get(p.shareLink);
+			return { ...p, cachedViews: undefined, views: count ?? 0, untracked: count === undefined };
+		})
 		.sort((a, b) => b.views - a.views || (b.publishedAt ?? 0) - (a.publishedAt ?? 0));
 }
 
-/** 注入判定所需的设置子集。 */
-type InjectSettings = Pick<ShareOnlineSettings, "goatcounterEndpoint">;
+type AnalyticsSettings = Pick<ShareOnlineSettings, "goatcounterEndpoint"> &
+	Partial<Pick<ShareOnlineSettings, "analyticsProvider">>;
 
-/**
- * endpoint 非空时返回注入配置，否则 undefined。
- * 访问统计默认常开（无开关设置项），故仅以 endpoint 是否配置为准。
- */
-export function getAnalyticsInjectConfig(s: InjectSettings): GoatCounterInjectConfig | undefined {
+/** Existing installations without a provider retain their GoatCounter setting. */
+export function getAnalyticsInjectConfig(s: AnalyticsSettings): GoatCounterInjectConfig | undefined {
+	if (s.analyticsProvider && s.analyticsProvider !== "goatcounter") return undefined;
 	const endpoint = s.goatcounterEndpoint.trim();
-	if (!endpoint) return undefined;
-	return { endpoint };
+	return endpoint ? { endpoint } : undefined;
 }
 
-/** 读取浏览量所需的设置子集。 */
-type ReadSettings = Pick<ShareOnlineSettings, "goatcounterEndpoint">;
-
-/**
- * 是否具备读取浏览量的配置（endpoint 非空即可）。
- * endpoint 用于推导 API 基址。读取无需 token：默认的 stats.viii.me 端点由
- * nginx 在服务端注入只读 token（见 README/CLAUDE.md 的 Analytics backend），
- * 客户端不持有任何 token。访问统计默认常开，无启用开关。
- */
-export function canReadAnalytics(s: ReadSettings): boolean {
-	return !!s.goatcounterEndpoint.trim();
+export function canReadAnalytics(s: AnalyticsSettings): boolean {
+	return s.analyticsProvider === "link-trace" || !!getAnalyticsInjectConfig(s);
 }
