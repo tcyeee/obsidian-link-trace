@@ -1,3 +1,10 @@
+# 0.2.1
+
+- Fix exports that could use the wrong embedded Base when multiple folders contain a `.base` file with the same name. Linked note selection now uses the same Base as the exported page.
+- Show an error notice when republishing fails from the share panel or analytics prompt.
+- Limit local Better Link Display tile icons to verified PNGs from the plugin's cache and remove local icon paths from exported tiles.
+- Require in-memory data for Aliyun OSS uploads and update dependencies to address security advisories.
+
 # 0.2.0
 
 **Upgrading from GoatCounter?** Republish existing pages to replace or remove the old tracker. Historical counts do not transfer. If you used the default service, Link Trace switches to built-in analytics. Analytics stays off if you had disabled it and turns off if you used a custom endpoint. [Migration guide](https://github.com/tcyeee/obsidian-link-trace/blob/0.2.0/docs/publishing.md#upgrading-from-goatcounter)
