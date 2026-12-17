@@ -75,7 +75,7 @@ export class StatsDetailModal extends Modal {
 		// ── Per-part skeletons: each section spins on its own and fills as soon
 		//    as its slice of data arrives (the parts are fetched separately). ──
 		if (this.settings.analyticsProvider === "link-trace") {
-			const recent = this.createSection(body, t("popover.stats.recentVisits"));
+			const recent = this.createSection(body, t("stats.recentWindow"));
 			const data = await readDetail(this.app.secretStorage, this.row.shareLink);
 			if (!data) {
 				recent.empty();

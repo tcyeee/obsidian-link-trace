@@ -30,7 +30,10 @@ async function api(path: string, method: string, token?: string): Promise<unknow
 				timer = setTimeout(() => reject(new Error("Analytics timeout")), 4000);
 			}),
 		]);
-		if (method === "PUT" && response.status === 204) return;
+		if (method === "PUT" && response.status === 204) {
+			return Object.entries(response.headers ?? {}).some(([name, value]) =>
+				name.toLowerCase() === "x-link-trace-reading" && value === "1");
+		}
 		if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
 		return response.json;
 	} finally {
@@ -67,15 +70,33 @@ async function enroll(storage: SecretStorage): Promise<string> {
 export async function registerPage(storage: SecretStorage, link: string): Promise<AnalyticsInjectConfig> {
 	const token = await enroll(storage);
 	const id = pageId(token, link);
-	await api("pages/" + id, "PUT", token);
-	return { collectUrl: ORIGIN + "/v1/collect/" + id };
+	const reading = await api("pages/" + id, "PUT", token);
+	return { collectUrl: ORIGIN + "/v1/collect/" + id, reading: reading === true };
 }
 
 export type StatsDays = 7 | 14 | 30;
 
+export interface ReadingTotals {
+	activeMs: number;
+	durationSamples: number;
+	progressSamples: number;
+	reachedEnd: number;
+	oneScreen: number;
+}
+
+export interface Visit {
+	device: string | null;
+	region: string | null;
+	activeMs: number | null;
+	progress: number | null;
+	oneScreen: boolean | null;
+}
+
 export interface LinkTraceDetail {
+	readingSince?: string | null;
+	visits?: Visit[];
 	views: number;
-	daily: (DailyPoint & { measured?: number })[];
+	daily: (DailyPoint & { measured?: number } & Partial<ReadingTotals>)[];
 	visitors?: Record<StatsDays, number>;
 	recent: Date[];
 }
@@ -94,7 +115,18 @@ export async function readDetail(storage: SecretStorage, link: string): Promise<
 		if (!data.recent.every(t => typeof t === "string")) return null;
 		const recent = data.recent.slice(0, 5).map(t => new Date(t));
 		if (recent.some(t => !Number.isFinite(t.getTime()))) return null;
-		return { views: data.views, daily: data.daily, recent, visitors: data.visitors };
+		const readingSince = data.readingSince === null || (typeof data.readingSince === "string"
+			&& /^\d{4}-\d{2}-\d{2}$/.test(data.readingSince)) ? data.readingSince : undefined;
+		// Never shift samples onto other timestamps if the two arrays don't match.
+		const visits = Array.isArray(data.visits) && data.visits.length === data.recent.length
+			? data.visits.slice(0, 5).map(v => ({
+				activeMs: isCount(v?.activeMs) && v.activeMs <= 86400000 ? v.activeMs : null,
+				progress: isCount(v?.progress) && v.progress <= 100 ? v.progress : null,
+				oneScreen: v?.oneScreen === true && v.progress === 100,
+				device: typeof v?.device === "string" ? v.device : null,
+				region: typeof v?.region === "string" ? v.region : null,
+			})) : undefined;
+		return { views: data.views, daily: data.daily, recent, visitors: data.visitors, readingSince, visits };
 	} catch {
 		return null;
 	}

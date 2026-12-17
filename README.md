@@ -1,130 +1,53 @@
 # Link Trace
 
-Turn any [Obsidian](https://obsidian.md) note into a shareable web page — publish it as a short link and see who's reading it, or export it as a standalone HTML file you can send to anyone.
+Share an Obsidian note as a web page anyone can open. Send a ZIP straight from your vault, or publish a short link on your own domain and see how far readers get.
 
-*[中文说明](README.zh.md)*
+![A published trip guide with a clickable outline, an illustration and links to two notes. The author’s share panel shows a 14-day view chart.](https://raw.githubusercontent.com/tcyeee/obsidian-link-trace/main/docs/images/link-trace.png)
 
-### What it does
+**Obsidian desktop 1.13.0+** · English and Chinese · [中文说明](https://github.com/tcyeee/obsidian-link-trace/blob/main/README.zh.md)
 
-Open a note, click the share icon in the status bar, and you get either:
+## Try it with one note
 
-- A **short share link** (e.g. `https://your-domain.com/notes/ab3`) that anyone can open in a browser — no Obsidian required — with page-view tracking.
-- A **self-contained ZIP file** with the note rendered as HTML, ready to send by email or host anywhere.
+1. In **Settings → Community plugins → Browse**, search for **Link Trace**. Install and enable it.
+2. Open a note and click the **share icon** in the status bar.
+3. Choose **Export as ZIP**, unzip the file and open the generated `.html` page in a browser.
 
-You can include the note's directly linked notes (and their links, one level deeper) so readers can click through a small wiki, not just one page.
+No hosting account required. The ZIP includes styles and local images, with no visit tracker. Pages with math load KaTeX from jsDelivr and may need an internet connection.
 
-### Features
+## Share a guide, a handout or a whole trip
 
-- **One-click publish** to your own Aliyun OSS or Tencent COS bucket, with the link copied to your clipboard automatically
-- **Local ZIP export** — a self-contained package (HTML + CSS + images) that opens in any browser, no server needed
-- **Linked notes** — optionally bundle directly-linked notes (and one level further) with working navigation between them
-- **Faithful rendering** of your note's content:
-  - Math via KaTeX (`$ ... $` and `$$ ... $$`)
-  - Code blocks with syntax highlighting and a one-click copy button
-  - Callouts with fold/unfold
-  - Responsive tables
-  - Image galleries with lightbox (including the [Image Cluster](https://github.com/musSpeaking/obsidian-image-layouts) `imgs` block format)
-  - [Dataview](https://github.com/blacksmithgu/obsidian-dataview) queries rendered as static tables/lists
-  - [Obsidian Bases](https://obsidian.md/bases) rendered as tables or cards
-- **Auto-generated table of contents** sidebar with scroll tracking, collapsible on mobile
-- **Status bar indicator** — the share icon turns green when the current note is published, and flags it as stale after you edit
-- **Share Stats page** — a dedicated tab listing every page you've published, with total pages/views and a per-page detail view (estimated visitors, daily views and recent visits)
-- **Optional analytics** — cookieless visit counts with a single toggle and no account setup
-- **English / 中文** interface
+Send friends the itinerary above. They can follow links to the trail map and packing list without installing Obsidian or opening your vault.
 
-### Installation
+- **Choose what travels together.** Use **Export depth** to include just one note, its direct links or one more level of linked notes.
+- **Make long notes easy to navigate.** Readers can jump between headings, expand callouts, zoom into galleries and copy code. The outline folds away on small screens.
+- **Keep the results of your work.** Share math, highlighted code and snapshots of Dataview queries and Bases tables or cards. Readers don't need your plugins.
 
-1. In Obsidian, open **Settings → Community plugins → Browse**.
-2. Search for **Link Trace** and click **Install**, then **Enable**.
+![From the share menu to a published guide. Choose a format, select the linked notes and expand the visit chart to see reading activity.](https://raw.githubusercontent.com/tcyeee/obsidian-link-trace/main/docs/images/publish.png)
 
-### Usage
+*Example notes and simulated visit data. The statistics panel is visible to the author.*
 
-#### Export a ZIP (no cloud account needed)
+## Keep the same link after edits
 
-Click the share icon in the status bar and choose **Export as ZIP** (also available from the command palette). A `.zip` file is saved containing:
+Choose **Aliyun OSS** or **Tencent COS** under **Settings → Link Trace → Publish route**. Online publishing requires your own storage bucket and custom domain. [Set up hosting and custom styles](https://github.com/tcyeee/obsidian-link-trace/blob/main/docs/publishing.md)
 
-```
-note-name/
-├── index.html
-├── style.css
-└── images/
-```
+Click **Publish Note**, check the linked pages and confirm. Link Trace copies the URL to your clipboard. **Anyone with the link can open the page**, so review the content and attachments first.
 
-Unzip it and open `index.html` in any browser — everything (styles, images, math, etc.) is bundled, nothing needs a server.
+Change of plans? Edit the itinerary in Obsidian. The status icon flags the change so you can **re-publish at the same URL**. Use **Stop sharing** to take the page down.
 
-#### Publish online
+## Did anyone open it?
 
-1. In plugin settings, pick a **Publish route** (Aliyun OSS or Tencent COS) and fill in your bucket credentials — see [Settings](#settings) below.
-2. Click the share icon in the status bar and choose **Publish Note**.
-3. The shareable link is copied to your clipboard automatically.
+Turn on **Settings → Link Trace → Share Analytics → Enable visit statistics**, then publish or re-publish. Analytics is **off by default**.
 
-#### The share popover
+- **At a glance** — See the last visit, daily views and estimated visitors for the past 14 days. Hover over a bar to inspect a day.
+- **See more** — Switch between 7, 14 and 30 days. Compare average active reading time with the share of visits that reached the end. Check the five latest visits for time, device, available region and reading progress.
+- **Share Stats** — Click the bar-chart icon in the ribbon to sort pages by last visit, find pages with no visits or open an individual report.
 
-Click the status bar share icon on any note to open the popover:
+Views include refreshes and your own visits. Reading time pauses in the background or after 30 seconds of inactivity. Reaching the end means the bottom of the page appeared on screen. It cannot confirm that a particular person read your note.
 
-| Action | What it does |
-| --- | --- |
-| Copy link | Copies the published URL |
-| Open link | Opens the published page in your browser |
-| Re-publish | Re-uploads after edits (the link stays the same) — shown when the note has changed since it was last published |
-| Export as ZIP | Saves a local copy |
-| Stop sharing | Deletes the page from the cloud; the link stops working |
+## Privacy
 
-With built-in analytics, the popover shows the last visit, lifetime views, and views and estimated visitors for the last 14 days. Expand to see up to five recent visit times. Only legacy GoatCounter installations need a [private recent visits endpoint](server/recent-visits/README.md).
+When enabled, published pages send visits to the [Link Trace analytics service](https://github.com/tcyeee/obsidian-link-trace/blob/main/server/analytics/README.md) at `stats.viii.me`. A random ID in browser local storage estimates visitors separately per page for 30 days. The service keeps lifetime view counts and up to 30 days of visit details. It does not store raw IP addresses, page titles, note contents or full URLs.
 
-#### Share Stats page
+Turn off analytics and **re-publish existing pages** to remove their trackers. [Data retention, credentials and legacy GoatCounter setups](https://github.com/tcyeee/obsidian-link-trace/blob/main/docs/publishing.md#what-analytics-stores)
 
-Click the bar-chart icon in the left ribbon (or run **"Open share stats page"**) to see every note you've ever published, its cumulative view count, and a link to open the note or its published page — even pages with zero views are listed. With built-in analytics you can sort by last visit, filter for pages with no visits, and switch between 7 and 30 days in the detail view.
-
-#### Keep a note’s custom styles
-
-Enable a snippet in Obsidian under **Appearance → CSS snippets**. Add class names without leading dots to the note’s `cssclasses` list. For example, this note uses the snippet rules `.report h2 { color: teal; }` and `.wide { --file-line-width: 960px; }`.
-
-```yaml
----
-cssclasses: [report, wide]
----
-```
-
-Link Trace embeds matching CSS rules and referenced variable values separately for each page in published and ZIP exports. The legacy `cssclass` property also works. Republish after changing the classes or styles to update an existing page.
-
-Readers can see the exported classes and CSS. Styles that depend on editor elements, theme-specific markup or additional assets may look different. Declarations containing `url()` are skipped.
-
-### Settings
-
-Open **Settings → Link Trace**:
-
-**General**
-- **Language** — interface language, 中文 or English
-
-**Export settings**
-- **Export depth** — how much to include: this note only, + direct linked notes, or + one more level of links
-- **Page name length** — length of the random path segment in share links (2–6 characters); longer means a lower chance of collisions
-- **Unique-note prefix compatibility** — if you use the core "Unique note creator" plugin's timestamp-prefixed filenames, this strips that prefix from the exported page title
-
-**Publish route** — choose one cloud storage backend and fill in its credentials:
-
-| Aliyun OSS | Tencent COS |
-| --- | --- |
-| Region, Bucket, Access Key ID/Secret, upload prefix, custom domain | Region, Bucket (with APPID), SecretId/SecretKey, upload prefix, custom domain |
-
-Both require the bucket to allow public read access, and a custom domain configured so links open directly in the browser instead of triggering a download. A live preview of the resulting URL is shown as you fill these in.
-
-### Privacy & analytics
-
-Turn on **Settings → Link Trace → Share Analytics → Enable visit statistics**. New installs start with analytics off. Republish existing pages after changing the setting to update their tracker. Local ZIP exports never include a tracker.
-
-On first publish with analytics enabled, the plugin registers your vault with the [Link Trace analytics service](server/analytics/README.md) and stores the credential in Obsidian SecretStorage. The service keeps cumulative pageviews, a 30-day UTC trend and the five most recent visit times without storing raw IP addresses. Credential recovery is unavailable.
-
-To estimate visitors, the tracker stores a separate random ID for each page in browser local storage and replaces it on the next visit after 30 days. It sends this ID with the public page ID. The service keeps only a page-specific hash and last visit day for deduplication. Clearing storage or switching devices may count a visitor twice. Republish after upgrading. Older trackers and browsers that block storage contribute views only.
-
-Existing GoatCounter installations retain their previous analytics. Turning the switch off and back on switches to built-in analytics. History does not transfer automatically.
-
-### Requirements
-
-- Obsidian 1.13.0 or later
-- Desktop only (mobile is not supported)
-
-## License
-
-MIT
+[MIT license](https://github.com/tcyeee/obsidian-link-trace/blob/main/LICENSE)

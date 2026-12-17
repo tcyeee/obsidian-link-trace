@@ -42,6 +42,23 @@ describe("Link Trace analytics", () => {
 		expect(html).not.toContain(link);
 	});
 
+	it("only embeds reading tracking after the server advertises support", async () => {
+		const storage = secrets();
+		expect(getAnalyticsScriptTag(await registerPage(storage, link))).not.toContain("visibilitychange");
+		request.mockResolvedValueOnce({ status: 204, headers: { "X-Link-Trace-Reading": "1" } });
+		const tag = getAnalyticsScriptTag(await registerPage(storage, link));
+		expect(tag).toContain("visibilitychange");
+		expect(tag).not.toContain(token);
+		const detail = { views: 1, daily: [], recent: ["2026-12-17T08:00:00Z"], readingSince: "2026-12-17",
+			visits: [{ device: "tablet", activeMs: -5, progress: 150, oneScreen: true }] };
+		request.mockResolvedValueOnce({ status: 200, json: detail });
+		expect((await readDetail(storage, link))?.visits?.[0]).toMatchObject({
+			device: "tablet", activeMs: null, progress: null, oneScreen: false,
+		});
+		request.mockResolvedValueOnce({ status: 200, json: { ...detail, visits: [] } });
+		expect((await readDetail(storage, link))?.visits).toBeUndefined();
+	});
+
 	it("never enrolls on read or shares keys across vaults", async () => {
 		const storage = secrets();
 		expect(await readDetail(storage, link)).toBeNull();

@@ -1,4 +1,5 @@
 // 纯函数模块：禁止 import obsidian，保证可被 vitest 直接单测。
+import { trackReading } from "./reading-tracker";
 import type { ShareOnlineSettings } from "../ui/settings";
 
 /** GoatCounter 埋点脚本注入所需的最小配置。 */
@@ -7,28 +8,34 @@ export interface GoatCounterInjectConfig {
 	endpoint: string;
 }
 
-export type AnalyticsInjectConfig = GoatCounterInjectConfig | { collectUrl: string };
+export type AnalyticsInjectConfig = GoatCounterInjectConfig | { collectUrl: string; reading?: boolean };
 
 export function getAnalyticsScriptTag(config: AnalyticsInjectConfig): string {
 	if ("endpoint" in config) return getGoatCounterScriptTag(config);
 	const url = escapeAttr(config.collectUrl);
-	// A random ID belongs to this page only. If storage is blocked, the
-	// original empty POST still records a view without inventing a visitor.
+	// Servers without the capability header still receive their original PV/UV format.
+	const reading = config.reading ? `if(typeof crypto!=="undefined"&&crypto.getRandomValues){
+ (${trackReading.toString()})(url,body,randomId,post);
+ return;
+}` : "";
 	return `<script data-collect="${url}">(()=>{
 if(!/^https?:$/.test(location.protocol))return;
 const url=document.currentScript.dataset.collect;
+const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 let body="";
 try{
  const key="link-trace:"+url,now=Date.now(),ttl=30*86400000;
  const [id,expires]=(localStorage.getItem(key)||"").split(":");
  if(/^[0-9a-f]{32}$/.test(id)&&+expires>now&&+expires<=now+ttl)body=id;
  else{
-  const next=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+  const next=randomId();
   localStorage.setItem(key,next+":"+(now+ttl));
   body=next;
  }
 }catch{}
-fetch(url,{method:"POST",body,mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});
+const post=(url,body)=>fetch(url,{method:"POST",body,mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true});
+${reading}
+post(url,body).catch(()=>{});
 })();</script>`;
 }
 
