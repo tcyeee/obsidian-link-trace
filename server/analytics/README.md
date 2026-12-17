@@ -75,6 +75,24 @@ location ^~ /v1/ {
 }
 ```
 
+## 停用旧统计服务
+
+先发布新版插件并通知用户升级、重新发布旧页面。新版插件只访问 `/v1/`，无法修改已经上传的 HTML。未升级的插件仍依赖旧统计接口，停服后无法读取统计。
+
+停服时保留 `stats.viii.me` 的域名、TLS 和 `/v1/` 路由。移除旧统计代理及其令牌注入后，可在同一 HTTPS 站点保留下面两条精确匹配规则，避免尚未重新发布的页面请求失效的脚本。空脚本不采集数据，旧版缓存脚本发往 `/count` 的请求也会被丢弃。
+
+```nginx
+location = /count.js {
+    access_log off;
+    default_type application/javascript;
+    return 200 "/* retired */";
+}
+location = /count {
+    access_log off;
+    return 204;
+}
+```
+
 ## 验收
 
 在一次性测试数据库上启动服务后运行 `node smoke.mjs`（Node 22，可用 `TEST_PORT` 指定端口）。会创建两个测试库和一个页面，验证令牌隔离、跨库拒绝、并发上报与去重、旧脚本兼容、重复注册、每日序列、最近访问、重复和乱序阅读上报、设备及地区。若测试服务开启了可信地区头，运行脚本时也设置 `TRUST_REGION_HEADER=1`。脚本会留下测试数据。

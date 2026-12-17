@@ -41,4 +41,8 @@ With analytics enabled, Link Trace registers the vault with the [analytics servi
 - **Reading activity** includes daily totals, visit times, active duration, maximum progress, device category and province when available. The service keeps up to 30 UTC days of detail and retains lifetime view counts. It does not store raw IP addresses, note titles, note contents or full page URLs.
 - **Controls** — Turn off statistics and re-publish existing pages to remove their trackers. Taking a page down does not erase historical counts. Older visits cannot be backfilled with new reading metrics.
 
-Existing GoatCounter setups keep working. Switching analytics off and back on selects built-in analytics. Re-publish to apply the change. Historical counts do not transfer. [Legacy recent visits setup](https://github.com/tcyeee/obsidian-link-trace/blob/main/server/recent-visits/README.md)
+### Upgrading from GoatCounter
+
+Link Trace no longer uses GoatCounter. If you used the default service, the plugin switches to built-in analytics on upgrade. Disabled analytics stays off. If you used a custom endpoint, analytics turns off so you can decide whether to use the built-in service.
+
+**Re-publish existing pages** to replace or remove the old script. Updating the plugin leaves published HTML unchanged. Historical counts do not transfer.

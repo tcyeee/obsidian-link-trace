@@ -2,16 +2,8 @@ import { mountShareStats } from "./share-stats";
 import { readDetail, type LinkTraceDetail } from "../analytics/link-trace";
 import { Notice, TFile, setIcon, setTooltip } from "obsidian";
 import type ShareOnlinePlugin from "../../main";
-import { getLanguage, t } from "../core/i18n";
-import { canReadAnalytics, countryLabel, provinceLabel, type DailyPoint, type DimensionItem } from "../analytics/analytics";
-import {
-	fetchPageViews,
-	fetchDailyTrend,
-	fetchPopoverDimensions,
-	fetchRecentVisits,
-	type PopoverDimensionKey,
-} from "../analytics/analytics-client";
-import { sizeLabel } from "../analytics/stats-detail-modal";
+import { t } from "../core/i18n";
+import { canReadAnalytics } from "../analytics/analytics";
 import {
 	collectSubNoteTree,
 	flattenSubTree,
@@ -19,7 +11,6 @@ import {
 	MAX_SUB_PAGES,
 	type SubNoteNode,
 } from "../publish/exporter";
-import { RECENT_VISITS_SECRET_ID } from "./settings";
 
 /** A linked note plus its current share link (empty when not yet published). */
 type SubNoteStatus = { file: TFile; shareLink: string };
@@ -28,20 +19,6 @@ type SubNoteStatus = { file: TFile; shareLink: string };
 type ConfirmMode = "publish" | "unpublish";
 
 const POPOVER_CLASS = "opal-share-popover";
-
-/** 分享气泡趋势小图的回看天数。 */
-const POPOVER_TREND_DAYS = 14;
-
-/**
- * 单个分享页统计数据的会话内缓存项（按 shareLink 区分）。命中后立即渲染、
- * 不闪烁，再后台刷新顶替。维度存原始 items（sizes 标签在渲染时再推导）。
- */
-interface PopoverStatsCacheEntry {
-	detail?: LinkTraceDetail;
-	views?: number;
-	trend?: DailyPoint[];
-	dimensions?: Record<PopoverDimensionKey, DimensionItem[]>;
-}
 
 /**
  * The banner pinned at the very top of the card: either a publish/update result
@@ -74,7 +51,7 @@ export class SharePopover {
 	private onDocPointerDown?: (e: MouseEvent) => void;
 	private onKeyDown?: (e: KeyboardEvent) => void;
 	/** 统计数据的会话内缓存（按 shareLink 区分），让气泡重开时立即展示旧数据。 */
-	private statsCache = new Map<string, PopoverStatsCacheEntry>();
+	private statsCache = new Map<string, LinkTraceDetail>();
 	/** 进度态的可复用节点引用，用于多次上报时就地更新（不重建、条形可过渡）。 */
 	private progressLabel: HTMLElement | null = null;
 	private progressFill: HTMLElement | null = null;
@@ -428,14 +405,14 @@ export class SharePopover {
 		// Top banner: live progress while busy, or the success line after completion.
 		if (banner) this.renderTopBanner(card, banner);
 
-		const native = this.plugin.settings.analyticsProvider === "link-trace";
+		const analytics = canReadAnalytics(this.plugin.settings);
 		const published = publishedAt && !isNaN(publishedAt.getTime())
 			? t("popover.published", { time: formatDateTime(publishedAt) }) : "";
 		const status = t(stale ? "popover.badge.stale" : "popover.badge.fresh");
 		const header = card.createDiv({ cls: "opal-share-popover-header" });
 		const icon = header.createDiv({ cls: "opal-share-popover-icon" });
 		setIcon(icon, "globe");
-		if (native) {
+		if (analytics) {
 			card.addClass("opal-share-popover--native");
 			setTooltip(icon, [t("popover.title"), status, published].filter(Boolean).join(" · "));
 		} else {
@@ -443,14 +420,14 @@ export class SharePopover {
 			headText.createDiv({ cls: "opal-share-popover-title", text: t("popover.title") });
 			header.createSpan({ cls: "opal-share-popover-badge", text: status });
 		}
-		const urlRow = native ? header : card.createDiv({ cls: "opal-share-popover-urlrow" });
+		const urlRow = analytics ? header : card.createDiv({ cls: "opal-share-popover-urlrow" });
 		const link = urlRow.createEl("a", {
 			cls: "opal-share-popover-url",
-			text: native ? shareLink.replace(/^https?:\/\//, "") : shareLink,
+			text: analytics ? shareLink.replace(/^https?:\/\//, "") : shareLink,
 			href: shareLink,
 			attr: { target: "_blank", rel: "noopener" },
 		});
-		if (native) setTooltip(link, shareLink);
+		if (analytics) setTooltip(link, shareLink);
 		const copyBtn = urlRow.createEl("button", { cls: "clickable-icon opal-share-popover-copy" });
 		setIcon(copyBtn, "copy");
 		setTooltip(copyBtn, t("popover.copy"));
@@ -472,9 +449,8 @@ export class SharePopover {
 			});
 		});
 
-		if (!native && published) card.createDiv({ cls: "opal-share-popover-published", text: published });
-		const stats = native ? card.createDiv({ cls: "opal-trend" }) : null;
-		if (!native) this.renderAnalytics(card, shareLink);
+		if (!analytics && published) card.createDiv({ cls: "opal-share-popover-published", text: published });
+		const stats = analytics ? card.createDiv({ cls: "opal-trend" }) : null;
 
 		// Stale hint + emphasized re-publish
 		if (stale) {
@@ -491,7 +467,7 @@ export class SharePopover {
 		}
 
 		// Action row: compact icon buttons (re-publish lives in the hint when stale).
-		// Primary actions sit on the left; a stats-page shortcut sits on the right.
+		// Leave room on the right for the statistics drawer toggle when enabled.
 		const actions = card.createDiv({ cls: "opal-share-popover-actions" });
 		const left = actions.createDiv({ cls: "opal-share-popover-actions-left" });
 		this.iconAction(left, "external-link", t("menu.openLink"), () => {
@@ -499,7 +475,7 @@ export class SharePopover {
 			this.plugin.openShareLink(file);
 		});
 		if (!stale) {
-			this.iconAction(left, native ? "upload" : "refresh-cw", t("menu.update"), () => {
+			this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), () => {
 				this.close();
 				void this.plugin.updateFromUi(file);
 			});
@@ -517,7 +493,7 @@ export class SharePopover {
 		);
 
 		const right = actions.createDiv({ cls: "opal-share-popover-actions-right" });
-		this.iconAction(native ? left : right, "bar-chart-3", t("stats.title"), () => {
+		this.iconAction(analytics ? left : right, "bar-chart-3", t("stats.title"), () => {
 			this.close();
 			void this.plugin.activateStatsView();
 		});
@@ -528,10 +504,12 @@ export class SharePopover {
 			});
 			this.resize.observe(card);
 			this.resize.observe(card.ownerDocument.documentElement);
-			const entry = this.cacheEntry(shareLink);
-			mountShareStats(stats, right, published, entry.detail, async () => {
+			mountShareStats(stats, right, published, this.statsCache.get(shareLink), async () => {
 				const data = await readDetail(this.plugin.app.secretStorage, shareLink);
-				if (this.el === card && stats.isConnected) entry.detail = data ?? undefined;
+				if (this.el === card && stats.isConnected) {
+					if (data) this.statsCache.set(shareLink, data);
+					else this.statsCache.delete(shareLink);
+				}
 				return data;
 			});
 		}
@@ -854,11 +832,7 @@ export class SharePopover {
 			cls: "opal-share-popover-confirm-views",
 			text: t("modal.views.loading"),
 		});
-		const { app, settings } = this.plugin;
-		const request = settings.analyticsProvider === "link-trace"
-			? readDetail(app.secretStorage, shareLink)
-			: fetchPageViews(settings, shareLink);
-		void request
+		void readDetail(this.plugin.app.secretStorage, shareLink)
 			.then((stats) => {
 				if (!span.isConnected) return;
 				span.setText(
@@ -868,299 +842,6 @@ export class SharePopover {
 			.catch(() => {
 				if (span.isConnected) span.setText(t("modal.views.fail"));
 			});
-	}
-
-	/**
-	 * Render the published-state analytics block (only when analytics is configured):
-	 * a view-count row, a 14-day trend sparkline, and an expandable per-dimension
-	 * breakdown (countries / OS / browsers / screen sizes), loaded lazily on expand.
-	 */
-	private renderAnalytics(card: HTMLElement, shareLink: string): void {
-		if (!canReadAnalytics(this.plugin.settings)) return;
-		const block = card.createDiv({ cls: "opal-share-popover-stats" });
-
-		// Views row: label + number + refresh button.
-		const viewsRow = block.createDiv({ cls: "opal-share-popover-statsviews" });
-		viewsRow.createSpan({ cls: "opal-share-popover-statslabel", text: t("popover.stats.views") });
-		const num = viewsRow.createSpan({ cls: "opal-share-popover-statsnum" });
-		const refresh = viewsRow.createDiv({ cls: "opal-share-popover-statsrefresh" });
-		setIcon(refresh, "refresh-cw");
-		setTooltip(refresh, t("popover.stats.refresh"));
-
-		// 14-day trend sparkline below the views row, filled once fetched.
-		const trend = block.createDiv({ cls: "opal-share-popover-statstrend" });
-
-		// 命中缓存：立即用旧数据渲染、不闪烁；未命中：显示占位 spinner。
-		const cached = this.statsCache.get(this.cacheKey(shareLink));
-		const hasCache = cached?.views !== undefined || cached?.trend !== undefined;
-		if (hasCache) {
-			if (cached?.views !== undefined) num.setText(cached.views.toLocaleString());
-			else num.setText("—");
-			this.renderTrend(trend, cached?.trend ?? null);
-		} else {
-			num.setText("…");
-			trend.createDiv({ cls: "opal-detail-spinner" });
-		}
-
-		// 刷新：有数据时只让按钮转圈、展示区不动（后台刷新）；无数据时才占位 spinner。
-		const load = () => {
-			if (refresh.hasClass("is-loading")) return; // 防抖：上一次刷新未完成时忽略
-			const keepOnError = hasCacheNow();
-			if (!keepOnError) {
-				num.setText("…");
-				num.removeClass("is-error");
-				trend.empty();
-				trend.createDiv({ cls: "opal-detail-spinner" });
-			}
-			refresh.addClass("is-loading");
-			void this.loadAnalytics(card, shareLink, num, trend, keepOnError).finally(() => {
-				refresh.removeClass("is-loading");
-			});
-		};
-		const hasCacheNow = (): boolean => {
-			const c = this.statsCache.get(this.cacheKey(shareLink));
-			return c?.views !== undefined || c?.trend !== undefined;
-		};
-		const refreshVisits = this.renderExpand(block, card, shareLink);
-		refresh.addEventListener("click", (e) => {
-			e.preventDefault();
-			load();
-			refreshVisits();
-		});
-		load();
-	}
-
-	/**
-	 * Fetch this page's cumulative views + 14-day trend and fill the block. Serial
-	 * (not parallel) to avoid GoatCounter's burst rate-limit. Each write is guarded
-	 * against a stale/closed card (same guard `showResult` uses) and the result is
-	 * cached for instant re-display. When `keepOnError` is set (a background refresh
-	 * over already-shown data), a failed fetch keeps the old data instead of clobbering
-	 * it with an error placeholder.
-	 */
-	private async loadAnalytics(
-		card: HTMLElement,
-		shareLink: string,
-		num: HTMLElement,
-		trend: HTMLElement,
-		keepOnError: boolean
-	): Promise<void> {
-		const settings = this.plugin.settings;
-		const entry = this.cacheEntry(shareLink);
-
-		const stats = await fetchPageViews(settings, shareLink);
-		if (this.el !== card || !card.isConnected) return;
-		if (stats === null) {
-			if (!keepOnError) {
-				num.setText("—");
-				num.addClass("is-error");
-			}
-		} else {
-			num.setText(stats.views.toLocaleString());
-			num.removeClass("is-error");
-			entry.views = stats.views;
-		}
-
-		const series = await fetchDailyTrend(settings, shareLink, POPOVER_TREND_DAYS);
-		if (this.el !== card || !card.isConnected) return;
-		if (series !== null) {
-			trend.empty();
-			this.renderTrend(trend, series);
-			entry.trend = series;
-		} else if (!keepOnError) {
-			trend.empty();
-			this.renderTrend(trend, null);
-		}
-		this.position(card, this.anchor);
-	}
-
-	private cacheKey(link: string): string {
-		const s = this.plugin.settings;
-		return JSON.stringify([s.analyticsProvider, s.goatcounterEndpoint, link]);
-	}
-
-	/** Get (or create) the session cache entry for a share link. */
-	private cacheEntry(shareLink: string): PopoverStatsCacheEntry {
-		let entry = this.statsCache.get(this.cacheKey(shareLink));
-		if (!entry) {
-			entry = {};
-			this.statsCache.set(this.cacheKey(shareLink), entry);
-		}
-		return entry;
-	}
-
-	/** A horizontal bar chart of the daily series (height ∝ count, normalized to the max). */
-	private renderTrend(parent: HTMLElement, series: DailyPoint[] | null): void {
-		if (!series || series.length === 0) {
-			parent.createDiv({ cls: "opal-detail-empty", text: t("popover.stats.noTrend") });
-			return;
-		}
-		const max = Math.max(1, ...series.map((d) => d.count));
-		const chart = parent.createDiv({ cls: "opal-detail-spark" });
-		for (const point of series) {
-			const bar = chart.createDiv({ cls: "opal-detail-spark-bar" });
-			bar.setCssProps({ "--opal-bar-h": `${Math.round((point.count / max) * 100)}%` });
-			bar.setAttribute("aria-label", `${point.day}: ${point.count}`);
-			bar.setAttribute("data-tooltip-position", "top");
-			if (point.count > 0) bar.addClass("is-active");
-		}
-	}
-
-	/**
-	 * Render the "expand" toggle plus its collapsed panel. The per-dimension
-	 * breakdown loads on first expansion. The visit list also reloads whenever
-	 * the panel is reopened or the user clicks refresh while it's open.
-	 */
-	private renderExpand(block: HTMLElement, card: HTMLElement, shareLink: string): () => void {
-		const toggle = block.createDiv({ cls: "opal-share-popover-expand-toggle" });
-		const chevron = toggle.createSpan({ cls: "opal-share-popover-expand-chevron" });
-		setIcon(chevron, "chevron-down");
-		const label = toggle.createSpan({ text: t("popover.stats.expand") });
-
-		const panel = block.createDiv({ cls: "opal-share-popover-expand-panel is-collapsed" });
-		const visits = panel.createDiv({ cls: "opal-detail-section" });
-		visits.createDiv({ cls: "opal-detail-section-title", text: t("popover.stats.recentVisits") });
-		const visitsBody = visits.createDiv({ cls: "opal-detail-section-body", attr: { "aria-live": "polite" } });
-		const dimensions = panel.createDiv();
-
-		// Keep the card anchored as the panel grows/shrinks: the max-height transition
-		// changes the card's height over time, so reposition once it finishes settling.
-		panel.addEventListener("transitionend", (e) => {
-			if (e.propertyName !== "max-height") return;
-			this.position(card, this.anchor);
-		});
-
-		let expanded = false;
-		let loaded = false;
-		let loadingVisits = false;
-		const refreshVisits = () => {
-			if (!expanded || loadingVisits) return;
-			loadingVisits = true;
-			void this.loadRecentVisits(card, shareLink, visitsBody).finally(() => {
-				loadingVisits = false;
-			});
-		};
-		toggle.addEventListener("click", () => {
-			expanded = !expanded;
-			toggle.toggleClass("is-expanded", expanded);
-			panel.toggleClass("is-collapsed", !expanded);
-			label.setText(t(expanded ? "popover.stats.collapse" : "popover.stats.expand"));
-			if (expanded && !loaded) {
-				loaded = true;
-				void this.loadExpand(card, shareLink, dimensions);
-			}
-			refreshVisits();
-			this.position(card, this.anchor);
-		});
-		return refreshVisits;
-	}
-
-	private async loadRecentVisits(card: HTMLElement, shareLink: string, body: HTMLElement): Promise<void> {
-		const { app, settings } = this.plugin;
-		const token = app.secretStorage.getSecret(RECENT_VISITS_SECRET_ID);
-		if (!token) {
-			body.empty();
-			body.createDiv({ cls: "opal-detail-empty", text: t("popover.stats.recentVisitsNotConfigured") });
-			return;
-		}
-		if (!body.hasChildNodes()) body.createDiv({ cls: "opal-detail-section-spinner opal-detail-spinner" });
-		const visits = await fetchRecentVisits(settings, shareLink, token);
-		if (this.el !== card || !card.isConnected) return;
-		body.empty();
-		if (!visits?.length) {
-			body.createDiv({
-				cls: "opal-detail-empty",
-				text: t(visits === null ? "popover.stats.recentVisitsUnavailable" : "popover.stats.recentVisitsEmpty"),
-			});
-		} else {
-			const list = body.createDiv({ cls: "opal-detail-list", attr: { role: "list" } });
-			const chinese = getLanguage() === "zh";
-			for (const visit of visits) {
-				const country = chinese ? countryLabel(visit.countryCode, visit.country) : visit.country || visit.countryCode;
-				const region = chinese && visit.countryCode === "CN" ? provinceLabel(visit.region) : visit.region;
-				const location = region || country || t("popover.stats.recentVisitsUnknownLocation");
-				const row = list.createDiv({ cls: "opal-share-popover-visit", attr: { role: "listitem" } });
-				row.createEl("time", {
-					text: `[${formatDateTime(visit.timestamp)}]`,
-					attr: { datetime: visit.timestamp.toISOString() },
-				});
-				row.createSpan({ text: t("popover.stats.recentVisitLine", {
-					location,
-					os: visit.os || t("popover.stats.recentVisitsUnknownOs"),
-				}) });
-			}
-		}
-		this.position(card, this.anchor);
-	}
-
-	/**
-	 * Fetch the four breakdown dimensions and fill the expand panel. Each section
-	 * shows its own spinner and fills the moment its slice arrives (parts are fetched
-	 * separately). Writes are guarded against a stale/closed card.
-	 */
-	private async loadExpand(card: HTMLElement, shareLink: string, panel: HTMLElement): Promise<void> {
-		const titles: Record<PopoverDimensionKey, string> = {
-			locations: t("stats.detail.locations"),
-			systems: t("stats.detail.systems"),
-			browsers: t("stats.detail.browsers"),
-			sizes: t("stats.detail.sizes"),
-		};
-		const order: PopoverDimensionKey[] = ["locations", "systems", "browsers", "sizes"];
-		const cached = this.statsCache.get(this.cacheKey(shareLink))?.dimensions;
-		const slots = {} as Record<PopoverDimensionKey, HTMLElement>;
-		for (const key of order) {
-			const section = panel.createDiv({ cls: "opal-detail-section" });
-			section.createDiv({ cls: "opal-detail-section-title", text: titles[key] });
-			const body = section.createDiv({ cls: "opal-detail-section-body" });
-			// 命中缓存：立即填旧数据、不闪烁；未命中：占位 spinner，等后台到手顶替。
-			if (cached?.[key]) this.fillDimension(body, key, cached[key]);
-			else body.createDiv({ cls: "opal-detail-section-spinner opal-detail-spinner" });
-			slots[key] = body;
-		}
-
-		const result = await fetchPopoverDimensions(this.plugin.settings, shareLink, (key, items) => {
-			if (this.el !== card || !card.isConnected) return;
-			const body = slots[key];
-			if (!body) return;
-			this.fillDimension(body, key, items);
-			const entry = this.cacheEntry(shareLink);
-			(entry.dimensions ??= {} as Record<PopoverDimensionKey, DimensionItem[]>)[key] = items;
-			this.position(card, this.anchor);
-		});
-
-		if (this.el !== card || !card.isConnected) return;
-		// 拉取失败：有缓存就保留旧数据，否则才提示未配置。
-		if (result === null && !cached) {
-			panel.empty();
-			panel.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
-			this.position(card, this.anchor);
-		}
-	}
-
-	/** Render one dimension slot, deriving readable size labels (name is always empty for sizes). */
-	private fillDimension(body: HTMLElement, key: PopoverDimensionKey, items: DimensionItem[]): void {
-		body.empty();
-		// 屏幕尺寸维度 name 恒为空，可读标签需由 id 推导（与详情弹窗一致）。
-		const mapped = key === "sizes" ? items.map((s) => ({ ...s, name: sizeLabel(s.id) })) : items;
-		this.renderDimension(body, mapped);
-	}
-
-	/** A ranked list of one dimension; mini bar per row, normalized to the dimension max. */
-	private renderDimension(parent: HTMLElement, items: DimensionItem[]): void {
-		if (items.length === 0) {
-			parent.createDiv({ cls: "opal-detail-empty", text: t("stats.detail.noData") });
-			return;
-		}
-		const max = Math.max(1, ...items.map((i) => i.count));
-		const list = parent.createDiv({ cls: "opal-detail-list" });
-		for (const item of items) {
-			const rowEl = list.createDiv({ cls: "opal-detail-row" });
-			const fill = rowEl.createDiv({ cls: "opal-detail-row-fill" });
-			fill.setCssProps({ "--opal-bar-w": `${Math.round((item.count / max) * 100)}%` });
-			const label = rowEl.createDiv({ cls: "opal-detail-row-label" });
-			label.setText(item.name || t("stats.detail.unknownName"));
-			rowEl.createDiv({ cls: "opal-detail-row-count", text: item.count.toLocaleString() });
-		}
 	}
 
 	private iconAction(

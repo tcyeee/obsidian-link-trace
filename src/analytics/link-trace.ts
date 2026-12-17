@@ -34,6 +34,7 @@ async function api(path: string, method: string, token?: string): Promise<unknow
 			return Object.entries(response.headers ?? {}).some(([name, value]) =>
 				name.toLowerCase() === "x-link-trace-reading" && value === "1");
 		}
+		if (method === "GET" && path.startsWith("stats/") && response.status === 404) return undefined;
 		if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
 		return response.json;
 	} finally {
@@ -105,11 +106,13 @@ function isCount(n: unknown): n is number {
 	return typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
 }
 
-export async function readDetail(storage: SecretStorage, link: string): Promise<LinkTraceDetail | null> {
+/** Unregistered pages return undefined. Reserve null for actual read failures. */
+export async function readDetail(storage: SecretStorage, link: string): Promise<LinkTraceDetail | undefined | null> {
 	try {
 		const token = credential(storage);
-		if (!token) return null;
+		if (!token) return undefined;
 		const data = await api("stats/" + pageId(token, link), "GET", token) as Omit<LinkTraceDetail, "recent"> & { recent: string[] };
+		if (data === undefined) return undefined;
 		if (!isCount(data.views) || !Array.isArray(data.daily) || !Array.isArray(data.recent) ||
 			!data.daily.every(p => typeof p.day === "string" && isCount(p.count))) return null;
 		if (!data.recent.every(t => typeof t === "string")) return null;
@@ -135,7 +138,7 @@ export async function readDetail(storage: SecretStorage, link: string): Promise<
 export async function readSummaries(storage: SecretStorage, links: string[]): Promise<Map<string, PageSummary> | null> {
 	try {
 		const token = credential(storage);
-		if (!token) return null;
+		if (!token) return new Map();
 		const rows = await api("stats", "GET", token);
 		if (!Array.isArray(rows)) return null;
 		const counts = new Map<string, PageSummary>();

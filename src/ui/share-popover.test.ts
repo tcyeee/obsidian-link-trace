@@ -62,7 +62,7 @@ function fixture({ eol = "\n", bom = "", title = "Demo", preview = false } = {})
 	const anchor = { show: vi.fn(), toggleClass: vi.fn() } as unknown as HTMLElement;
 	Object.assign(plugin, {
 		app, sharePopover: popover, statusBarEl: anchor, persist: vi.fn(),
-		settings: { exportLevel: 1, goatcounterEndpoint: "" },
+		settings: { exportLevel: 1, analyticsProvider: "off" },
 	});
 	// Keep the actual update, success, close and open paths. Replace only DOM work.
 	const badges: boolean[] = [];
@@ -161,16 +161,59 @@ describe("update → success card → reopen", () => {
 });
 
 describe("analytics publication boundaries", () => {
-	it("keeps legacy settings and starts new installs with analytics disabled", async () => {
+	const goatcounterEndpoint = "https://stats.viii.me/count";
+
+	it.each([
+		[null, "off"],
+		[{ analyticsProvider: "off", goatcounterEndpoint }, "off"],
+		[{ analyticsEnabled: false, goatcounterEndpoint }, "off"],
+		[{ goatcounterEndpoint: "  " }, "off"],
+		[{ goatcounterEndpoint }, "link-trace"],
+		[{ analyticsProvider: "goatcounter", goatcounterEndpoint }, "link-trace"],
+		[{ analyticsProvider: "link-trace", goatcounterEndpoint }, "link-trace"],
+		[{ analyticsProvider: "goatcounter", goatcounterEndpoint: "https://custom.example/count" }, "off"],
+	] as const)("normalizes analytics for %j to %s without network access", async (settings, expected) => {
 		const { plugin } = fixture();
-		const loadData = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce({
-			settings: { goatcounterEndpoint: "https://stats.example/count" },
+		const before = request.mock.calls.length;
+		Object.assign(plugin, { loadData: async () => settings });
+		await plugin.loadSettings();
+		expect(plugin.settings.analyticsProvider).toBe(expected);
+		expect(plugin.settings).not.toHaveProperty("goatcounterEndpoint");
+		expect(request.mock.calls).toHaveLength(before);
+	});
+
+	it("persists migration once without losing the ledger or storage settings", async () => {
+		const { plugin } = fixture();
+		const ledger = { version: 1, entries: [{
+			name: "demo", notePath: "Demo.md", url: "https://example.invalid/demo",
+			bodyHash: "abc123", publishedAt: "2026-01-01", live: true, sub: false,
+		}] };
+		let saved: unknown = { ledger, settings: {
+			analyticsProvider: "goatcounter", goatcounterEndpoint, goatcounterApiToken: "old-token",
+			storageProvider: "tencent", cosBucket: "demo",
+		} };
+		const saveData = vi.fn((data: unknown) => { saved = data; });
+		Object.assign(plugin, {
+			loadData: async () => saved, saveData, persist: ShareOnlinePlugin.prototype.persist,
 		});
-		Object.assign(plugin, { loadData });
 		await plugin.loadSettings();
-		expect(plugin.settings.analyticsProvider).toBe("off");
 		await plugin.loadSettings();
-		expect(plugin.settings.analyticsProvider).toBe("goatcounter");
+		expect(saveData).toHaveBeenCalledTimes(1);
+		expect(saved).toMatchObject({ ledger, settings: {
+			analyticsProvider: "link-trace", storageProvider: "tencent", cosBucket: "demo",
+		} });
+		expect(JSON.stringify(saved)).not.toMatch(/goatcounter|old-token/i);
+	});
+
+	it("never falls back to the legacy backend if saving the upgrade fails", async () => {
+		const { plugin } = fixture();
+		Object.assign(plugin, {
+			loadData: async () => ({ settings: { analyticsProvider: "goatcounter", goatcounterEndpoint } }),
+			persist: vi.fn().mockRejectedValue(new Error("read-only")),
+		});
+		await plugin.loadSettings();
+		expect(plugin.settings.analyticsProvider).toBe("link-trace");
+		expect(plugin.settings).not.toHaveProperty("goatcounterEndpoint");
 	});
 
 	it("exposes only one analytics toggle and enables the built-in service without setup", async () => {
@@ -201,13 +244,13 @@ describe("analytics publication boundaries", () => {
 		expect(plugin.persist).toHaveBeenCalledTimes(2);
 	});
 
-	it("uploads the registered page tracker without private credentials", async () => {
+	it.each(["link-trace", "goatcounter"])("publishes only the built-in tracker after loading %s", async (analyticsProvider) => {
 		const { plugin, file } = fixture();
 		const token = "c".repeat(64);
 		const origin = "https://stats.viii.me";
 		Object.assign(plugin.app, { secretStorage: { getSecret: () => token } });
 		Object.assign(plugin, { loadData: async () => ({
-			settings: { analyticsProvider: "link-trace", analyticsOrigin: "https://stale.invalid" },
+			settings: { analyticsProvider, goatcounterEndpoint, analyticsOrigin: "https://stale.invalid" },
 		}) });
 		await plugin.loadSettings();
 		expect(plugin.settings).not.toHaveProperty("analyticsOrigin");
@@ -220,6 +263,17 @@ describe("analytics publication boundaries", () => {
 		expect(html).toContain(origin + "/v1/collect/" + id);
 		expect(html).not.toContain(token);
 		expect(html).not.toContain("data-goatcounter");
+	});
+
+	it("keeps disabled pages free of trackers even when the old endpoint is present", async () => {
+		const { plugin, file } = fixture();
+		Object.assign(plugin, { loadData: async () => ({ settings: { analyticsProvider: "off", goatcounterEndpoint } }) });
+		await plugin.loadSettings();
+		const before = request.mock.calls.length;
+		await plugin.updateFromUi(file);
+		expect(request.mock.calls).toHaveLength(before);
+		const calls = vi.mocked(uploadPage).mock.calls;
+		expect(calls[calls.length - 1][3]).not.toMatch(/data-goatcounter|data-collect/);
 	});
 
 	it("still publishes without a tracker when enrollment is unavailable", async () => {
