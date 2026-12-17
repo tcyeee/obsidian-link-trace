@@ -1,6 +1,6 @@
 import { createHash, createHmac } from "crypto";
 import { requestUrl, type SecretStorage } from "obsidian";
-import type { DailyPoint, AnalyticsInjectConfig } from "./analytics";
+import type { DailyPoint, PageSummary, AnalyticsInjectConfig } from "./analytics";
 
 // Shared by page registration, the published tracker and all statistics reads.
 // Preserve the original origin-scoped secret ID across plugin upgrades.
@@ -71,9 +71,12 @@ export async function registerPage(storage: SecretStorage, link: string): Promis
 	return { collectUrl: ORIGIN + "/v1/collect/" + id };
 }
 
+export type StatsDays = 7 | 14 | 30;
+
 export interface LinkTraceDetail {
 	views: number;
-	daily: DailyPoint[];
+	daily: (DailyPoint & { measured?: number })[];
+	visitors?: Record<StatsDays, number>;
 	recent: Date[];
 }
 
@@ -85,34 +88,39 @@ export async function readDetail(storage: SecretStorage, link: string): Promise<
 	try {
 		const token = credential(storage);
 		if (!token) return null;
-		const data = await api("stats/" + pageId(token, link), "GET", token) as { views: number; daily: DailyPoint[]; recent: string[] };
+		const data = await api("stats/" + pageId(token, link), "GET", token) as Omit<LinkTraceDetail, "recent"> & { recent: string[] };
 		if (!isCount(data.views) || !Array.isArray(data.daily) || !Array.isArray(data.recent) ||
 			!data.daily.every(p => typeof p.day === "string" && isCount(p.count))) return null;
 		if (!data.recent.every(t => typeof t === "string")) return null;
 		const recent = data.recent.slice(0, 5).map(t => new Date(t));
 		if (recent.some(t => !Number.isFinite(t.getTime()))) return null;
-		return { views: data.views, daily: data.daily, recent };
+		return { views: data.views, daily: data.daily, recent, visitors: data.visitors };
 	} catch {
 		return null;
 	}
 }
 
-export async function readCounts(storage: SecretStorage, links: string[]): Promise<Map<string, number> | null> {
+export async function readSummaries(storage: SecretStorage, links: string[]): Promise<Map<string, PageSummary> | null> {
 	try {
 		const token = credential(storage);
 		if (!token) return null;
 		const rows = await api("stats", "GET", token);
 		if (!Array.isArray(rows)) return null;
-		const counts = new Map<string, number>();
+		const counts = new Map<string, PageSummary>();
 		for (const row of rows) {
 			if (typeof row.id !== "string" || !HEX.test(row.id) || !isCount(row.views)) return null;
-			counts.set(row.id, row.views);
+			const summary: PageSummary = { views: row.views };
+			if (row.lastVisit === null) summary.lastVisit = null;
+			else if (typeof row.lastVisit === "string" && Number.isFinite(Date.parse(row.lastVisit))) {
+				summary.lastVisit = new Date(row.lastVisit);
+			}
+			counts.set(row.id, summary);
 		}
-		const result = new Map<string, number>();
+		const result = new Map<string, PageSummary>();
 		for (const link of links) {
 			if (!/^https?:\/\//i.test(link)) continue;
-			const count = counts.get(pageId(token, link));
-			if (count !== undefined) result.set(link, count);
+			const summary = counts.get(pageId(token, link));
+			if (summary) result.set(link, summary);
 		}
 		return result;
 	} catch {

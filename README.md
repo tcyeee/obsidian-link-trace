@@ -28,7 +28,7 @@ You can include the note's directly linked notes (and their links, one level dee
   - [Obsidian Bases](https://obsidian.md/bases) rendered as tables or cards
 - **Auto-generated table of contents** sidebar with scroll tracking, collapsible on mobile
 - **Status bar indicator** — the share icon turns green when the current note is published, and flags it as stale after you edit
-- **Share Stats page** — a dedicated tab listing every page you've published, with total pages/views and a per-page detail view (visits over time, referrers, browsers, OS, countries, screen sizes)
+- **Share Stats page** — a dedicated tab listing every page you've published, with total pages/views and a per-page detail view (estimated visitors, daily views and recent visits)
 - **Optional analytics** — cookieless visit counts with a single toggle and no account setup
 - **English / 中文** interface
 
@@ -70,11 +70,11 @@ Click the status bar share icon on any note to open the popover:
 | Export as ZIP | Saves a local copy |
 | Stop sharing | Deletes the page from the cloud; the link stops working |
 
-Once published, the popover shows the page's view count and recent trend. Expand it to see the five latest visits, followed by country/region, operating system, browser, and screen size. The visit list requires a [private recent visits endpoint](server/recent-visits/README.md).
+With built-in analytics, the popover shows the last visit, lifetime views, and views and estimated visitors for the last 14 days. Expand to see up to five recent visit times. Only legacy GoatCounter installations need a [private recent visits endpoint](server/recent-visits/README.md).
 
 #### Share Stats page
 
-Click the bar-chart icon in the left ribbon (or run **"Open share stats page"**) to see every note you've ever published, its cumulative view count, and a link to open the note or its published page — even pages with zero views are listed.
+Click the bar-chart icon in the left ribbon (or run **"Open share stats page"**) to see every note you've ever published, its cumulative view count, and a link to open the note or its published page — even pages with zero views are listed. With built-in analytics you can sort by last visit, filter for pages with no visits, and switch between 7 and 30 days in the detail view.
 
 #### Keep a note’s custom styles
 
@@ -114,7 +114,9 @@ Both require the bucket to allow public read access, and a custom domain configu
 
 Turn on **Settings → Link Trace → Share Analytics → Enable visit statistics**. New installs start with analytics off. Republish existing pages after changing the setting to update their tracker. Local ZIP exports never include a tracker.
 
-On first publish with analytics enabled, the plugin registers your vault with the [Link Trace analytics service](server/analytics/README.md) and stores the credential in Obsidian SecretStorage. Pages report only their public ID. The service keeps cumulative pageviews, a 30-day UTC trend and the five most recent visit times without storing raw IP addresses. Credential recovery is unavailable.
+On first publish with analytics enabled, the plugin registers your vault with the [Link Trace analytics service](server/analytics/README.md) and stores the credential in Obsidian SecretStorage. The service keeps cumulative pageviews, a 30-day UTC trend and the five most recent visit times without storing raw IP addresses. Credential recovery is unavailable.
+
+To estimate visitors, the tracker stores a separate random ID for each page in browser local storage and replaces it on the next visit after 30 days. It sends this ID with the public page ID. The service keeps only a page-specific hash and last visit day for deduplication. Clearing storage or switching devices may count a visitor twice. Republish after upgrading. Older trackers and browsers that block storage contribute views only.
 
 Existing GoatCounter installations retain their previous analytics. Turning the switch off and back on switches to built-in analytics. History does not transfer automatically.
 
