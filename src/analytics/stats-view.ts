@@ -1,4 +1,4 @@
-import { ItemView, WorkspaceLeaf, TFile, debounce, setIcon, setTooltip } from "obsidian";
+import { ItemView, Notice, WorkspaceLeaf, TFile, debounce, setIcon, setTooltip } from "obsidian";
 import type { App } from "obsidian";
 import type ShareOnlinePlugin from "../../main";
 import { t } from "../core/i18n";
@@ -159,11 +159,8 @@ export class ShareStatsView extends ItemView {
 	}
 
 	/**
-	 * Re-run the full scan + statistics fetch and repaint. Only triggered by
-	 * an explicit ask for fresh counts — the manual refresh button, or opening/
-	 * revealing the tab. Publish-state changes (publish, unpublish, hide,
-	 * republish) never call this: they go through {@link refreshList} instead,
-	 * so those actions update silently with no skeleton flash.
+	 * Fetch fresh counts when opening the tab, refreshing manually, or registering
+	 * a page from its detail modal. Other publish-state changes use {@link refreshList}.
 	 */
 	async refresh(): Promise<void> {
 		await this.render();
@@ -496,7 +493,10 @@ export class ShareStatsView extends ItemView {
 			const item = list.createDiv({ cls: "opal-stats-item" });
 			setTooltip(item, t("stats.openDetail"));
 			item.addEventListener("click", () =>
-				new StatsDetailModal(this.app, this.plugin.settings, row, countsAvailable && !row.untracked).open()
+				new StatsDetailModal(
+					this.app, this.plugin.settings, row, countsAvailable && !row.untracked,
+					() => this.republishForAnalytics(row),
+				).open()
 			);
 
 			// Title row: note name opens the note; a hover-revealed action cluster
@@ -649,6 +649,18 @@ export class ShareStatsView extends ItemView {
 			trigger.removeClass("is-loading");
 		}
 		await this.refreshList();
+	}
+
+	private async republishForAnalytics(row: StatsRow): Promise<boolean> {
+		const file = this.app.vault.getFileByPath(row.filePath);
+		if (!file || !this.plugin.isPublished(file) || this.plugin.getShareLink(file) !== row.shareLink) {
+			new Notice(t("stats.pageChanged"));
+			return false;
+		}
+		const published = await this.plugin.republishFromUi(file);
+		// Registration changes which pages have statistics, even before the first visit.
+		if (published) void this.refresh();
+		return published;
 	}
 
 	/**

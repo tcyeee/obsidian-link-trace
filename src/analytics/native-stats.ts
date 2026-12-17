@@ -4,6 +4,27 @@ import type { LinkTraceDetail, StatsDays, Visit } from "./link-trace";
 
 export type ListMode = "views" | "recent" | "zero";
 
+/** A stale note already has its own prominent update button in the share popover. */
+export function renderRepublishPrompt(parent: HTMLElement, republish?: () => Promise<void>): void {
+	parent.createDiv({ cls: "opal-period-note", text: t("stats.republish") });
+	if (!republish) return;
+	const button = parent.createEl("button", {
+		cls: "opal-stats-republish mod-cta",
+		text: t("popover.btn.update"),
+	});
+	button.addEventListener("click", async () => {
+		if (button.disabled) return;
+		button.disabled = true;
+		button.setText(t("toast.uploading"));
+		try {
+			await republish();
+		} finally {
+			button.disabled = false;
+			button.setText(t("popover.btn.update"));
+		}
+	});
+}
+
 export function publishedRows(rows: StatsRow[], mode: ListMode): StatsRow[] {
 	if (mode === "zero") return rows.filter(row => !row.untracked && row.views === 0);
 	if (mode === "recent") {
