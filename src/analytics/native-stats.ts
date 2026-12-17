@@ -1,6 +1,6 @@
 import { getLanguage, t } from "../core/i18n";
 import type { StatsRow } from "./analytics";
-import type { LinkTraceDetail, StatsDays } from "./link-trace";
+import type { LinkTraceDetail, StatsDays, Visit } from "./link-trace";
 
 export type ListMode = "views" | "recent" | "zero";
 
@@ -23,6 +23,34 @@ export function visitLabel(views: number, latest?: Date | null, now = Date.now()
 	return relative.format(-Math.floor(minutes / 1440), "day");
 }
 
+function readingStats(daily: LinkTraceDetail["daily"]) {
+	let ms = 0, durationSamples = 0, progressSamples = 0, reachedEnd = 0, short = 0;
+	for (const p of daily) {
+		if (![p.activeMs, p.durationSamples, p.progressSamples, p.reachedEnd, p.oneScreen]
+			.every(n => Number.isSafeInteger(n) && n >= 0)
+			|| p.durationSamples > p.count || p.progressSamples > p.count
+			|| p.reachedEnd > p.progressSamples || p.oneScreen > p.reachedEnd
+			|| p.activeMs > p.durationSamples * 86400000) return null;
+		ms += p.activeMs;
+		durationSamples += p.durationSamples;
+		progressSamples += p.progressSamples;
+		reachedEnd += p.reachedEnd;
+		short += p.oneScreen;
+	}
+	return {
+		averageMs: durationSamples ? ms / durationSamples : null, durationSamples,
+		endRate: progressSamples ? reachedEnd / progressSamples : null, progressSamples, reachedEnd, short,
+	};
+}
+
+function duration(ms: number | null): string {
+	if (ms == null) return t("stats.views.unknown");
+	const seconds = Math.round(ms / 1000);
+	return t(seconds >= 60 ? "stats.minutesSeconds" : "stats.seconds", {
+		min: String(Math.floor(seconds / 60)), sec: String(seconds % 60),
+	});
+}
+
 /** All ranges end on the final UTC day in the server snapshot, even across local midnight. */
 export function periodStats(data: LinkTraceDetail, days: StatsDays) {
 	const daily = data.daily.slice(-days);
@@ -33,7 +61,7 @@ export function periodStats(data: LinkTraceDetail, days: StatsDays) {
 	const uv = data.visitors?.[days];
 	const valid = Number.isSafeInteger(uv) && uv >= 0 && uv <= measured && (uv > 0 || views === 0)
 		&& daily.every(p => Number.isSafeInteger(p.measured) && p.measured >= 0 && p.measured <= p.count);
-	return { daily, views, measured, visitors: valid ? uv : null };
+	return { daily, views, measured, visitors: valid ? uv : null, reading: readingStats(daily) };
 }
 
 export function renderPeriod(parent: HTMLElement, data: LinkTraceDetail, days: StatsDays): void {
@@ -49,6 +77,29 @@ export function renderPeriod(parent: HTMLElement, data: LinkTraceDetail, days: S
 		const metric = metrics.createDiv();
 		metric.createSpan({ text: t(key) });
 		metric.createEl("strong", { text: count?.toLocaleString() ?? t("stats.views.unknown") });
+	}
+	const { reading } = period;
+	if (data.readingSince !== undefined) {
+		const average = metrics.createDiv();
+		average.createSpan({ text: t("stats.averageTime") });
+		average.createEl("strong", { text: duration(reading?.averageMs) });
+		if (reading?.durationSamples) {
+			average.createSpan({ text: t("stats.samples", { n: reading.durationSamples.toLocaleString() }) });
+		}
+		const rate = metrics.createDiv();
+		rate.createSpan({ text: t("stats.endRate") });
+		rate.createEl("strong", { text: reading?.endRate == null ? t("stats.views.unknown")
+			: reading.endRate.toLocaleString(getLanguage(), { style: "percent", maximumFractionDigits: 1 }) });
+		if (reading?.progressSamples) {
+			rate.createSpan({ text: ` (${reading.reachedEnd}/${reading.progressSamples})` });
+		}
+		if (reading?.short) parent.createDiv({ cls: "opal-period-note",
+			text: t("stats.shortSamples", { n: reading.short.toLocaleString() }) });
+		if (data.readingSince) parent.createDiv({ cls: "opal-period-note",
+			text: t("stats.readingSince", { day: data.readingSince }) });
+		if (views && (!reading?.durationSamples || !reading?.progressSamples)) {
+			parent.createDiv({ cls: "opal-period-note", text: t("stats.readingUnavailable") });
+		}
 	}
 	if (visitors === null || measured < views) {
 		parent.createDiv({
@@ -72,13 +123,52 @@ export function renderPeriod(parent: HTMLElement, data: LinkTraceDetail, days: S
 	dates.createSpan({ text: daily[days - 1].day });
 }
 
+const provinces = new Map([
+	["AH", "安徽"], ["BJ", "北京"], ["CQ", "重庆"], ["FJ", "福建"], ["GD", "广东"], ["GS", "甘肃"],
+	["GX", "广西"], ["GZ", "贵州"], ["HA", "河南"], ["HB", "湖北"], ["HE", "河北"], ["HI", "海南"],
+	["HK", "香港"], ["HL", "黑龙江"], ["HN", "湖南"], ["JL", "吉林"], ["JS", "江苏"], ["JX", "江西"],
+	["LN", "辽宁"], ["MO", "澳门"], ["NM", "内蒙古"], ["NX", "宁夏"], ["QH", "青海"], ["SC", "四川"],
+	["SD", "山东"], ["SH", "上海"], ["SN", "陕西"], ["SX", "山西"], ["TJ", "天津"], ["TW", "台湾"],
+	["XJ", "新疆"], ["XZ", "西藏"], ["YN", "云南"], ["ZJ", "浙江"],
+]);
+
+export function visitFields(visit?: Visit): string[] {
+	const missing = t("stats.views.unknown");
+	const device = visit?.device;
+	const region = visit?.region;
+	const place = provinces.has(region) ? (getLanguage() === "zh" ? provinces.get(region) : "CN-" + region)
+		: t("stats.device.unknown");
+	const label = ["desktop", "tablet", "phone"].includes(device) ? device : "unknown";
+	return [device ? place : missing, device ? t("stats.device." + label) : missing,
+		duration(visit?.activeMs), visit?.progress == null ? missing
+			: visit.progress + "%" + (visit.oneScreen ? t("stats.oneScreen") : "")];
+}
+
 export function renderVisits(parent: HTMLElement, data: LinkTraceDetail): void {
 	parent.empty();
 	if (!data.recent.length) {
 		parent.createDiv({ cls: "opal-detail-empty", text: visitLabel(data.views, null) });
+		return;
+	}
+	const labels = ["stats.region", "stats.device", "stats.activeTime", "stats.progress"].map(key => t(key));
+	if (data.readingSince !== undefined) {
+		const table = parent.createDiv({ cls: "opal-visits-scroll" }).createEl("table", { cls: "opal-visits-table" });
+		const header = table.createEl("thead").createEl("tr");
+		for (const text of [t("stats.visitTime"), ...labels]) {
+			header.createEl("th", { text, attr: { scope: "col" } });
+		}
+		const body = table.createEl("tbody");
+		for (const [i, date] of data.recent.entries()) {
+			const row = body.createEl("tr");
+			row.createEl("td").createEl("time", {
+				text: date.toLocaleString(getLanguage()), attr: { datetime: date.toISOString() },
+			});
+			for (const text of visitFields(data.visits?.[i])) row.createEl("td", { text });
+		}
+		return;
 	}
 	for (const date of data.recent) {
 		const row = parent.createDiv({ cls: "opal-share-popover-visit" });
-		row.createEl("time", { text: date.toLocaleString(), attr: { datetime: date.toISOString() } });
+		row.createEl("time", { text: date.toLocaleString(getLanguage()), attr: { datetime: date.toISOString() } });
 	}
 }

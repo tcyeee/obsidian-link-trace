@@ -3,7 +3,7 @@ import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 import { buildStatsRows, getAnalyticsScriptTag, type PageSummary } from "./analytics";
 import type { LinkTraceDetail } from "./link-trace";
-import { periodStats, publishedRows, visitLabel } from "./native-stats";
+import { periodStats, publishedRows, visitFields, visitLabel } from "./native-stats";
 
 describe("published page tracker", () => {
 	const day = 86400000;
@@ -60,6 +60,27 @@ describe("native analytics", () => {
 		const visitors = { 7: 0, 14: 0, 30: 0 };
 		expect(periodStats({ ...data, daily: legacy, visitors }, 7)?.visitors).toBeNull();
 		expect(periodStats({ ...data, daily: legacy.map(p => ({ ...p, count: 0 })), visitors }, 7)?.visitors).toBe(0);
+	});
+
+	it("weights time and end rate by their own sample counts across UTC days", () => {
+		const points = daily.map(p => ({ ...p, activeMs: 0, durationSamples: 0, progressSamples: 0, reachedEnd: 0, oneScreen: 0 }));
+		const detail = { ...data, daily: points };
+		expect(periodStats(detail, 7)?.reading).toMatchObject({ averageMs: null, endRate: null });
+		Object.assign(points[29], { activeMs: 6000, durationSamples: 2, progressSamples: 1 });
+		Object.assign(points[22], { activeMs: 9000, durationSamples: 1, progressSamples: 3, reachedEnd: 2, oneScreen: 1 });
+		expect(periodStats(detail, 7)?.reading).toMatchObject({ averageMs: 3000, endRate: 0 });
+		expect(periodStats(detail, 14)?.reading).toMatchObject({ averageMs: 5000, durationSamples: 3, endRate: 0.5, short: 1 });
+		points[29].reachedEnd = 2;
+		expect(periodStats(detail, 30)?.reading).toBeNull();
+		expect(periodStats(data, 30)?.reading).toBeNull();
+	});
+
+	it("distinguishes missing legacy fields from unknown context and genuine zeroes", () => {
+		expect(visitFields()).toEqual(["—", "—", "—", "—"]);
+		expect(visitFields({ device: "unknown", region: null, activeMs: 0, progress: 0, oneScreen: false }))
+			.toEqual(["未知", "未知", "0 秒", "0%"]);
+		expect(visitFields({ device: "phone", region: "SH", activeMs: 72000, progress: 100, oneScreen: true }))
+			.toEqual(["上海", "手机", "1 分 12 秒", "100%（一屏短文）"]);
 	});
 
 	it("distinguishes recent, never visited, expired and missing timestamps", () => {
