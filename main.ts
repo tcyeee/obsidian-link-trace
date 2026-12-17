@@ -4,7 +4,7 @@ import { exportToZip, prepareExport, generateUniqueName, collectSubNoteTree, fla
 import { uploadPage, deletePage, listPublishedNames, ensureKatexAssets, katexBaseUrl, getStore } from "./src/publish/storage";
 import { t, setLanguage } from "./src/core/i18n";
 import { getAnalyticsInjectConfig } from "./src/analytics/analytics";
-import { hashBody, stripFrontmatter } from "./src/core/note-hash";
+import { hashNoteBody } from "./src/core/note-hash";
 import { isPublishedFrontmatter, extractNoteName } from "./src/core/share-status";
 import {
 	type LedgerData,
@@ -180,9 +180,7 @@ export default class ShareOnlinePlugin extends Plugin {
 		return isPublishedFrontmatter(this.app.metadataCache.getFileCache(file)?.frontmatter);
 	}
 
-	private async setShareMeta(file: TFile, url: string, sub = false): Promise<void> {
-		const raw = await this.app.vault.read(file);
-		const hash = hashBody(stripFrontmatter(raw));
+	private async setShareMeta(file: TFile, url: string, hash: string, sub = false): Promise<void> {
 		const time = new Date().toISOString();
 		await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
 			fm["share_link"] = url;
@@ -319,17 +317,16 @@ export default class ShareOnlinePlugin extends Plugin {
 	}
 
 	/** True when the note's current body differs from the published snapshot. */
-	async isStale(file: TFile): Promise<boolean> {
-		const shareHash =
-			(this.app.metadataCache.getFileCache(file)?.frontmatter?.["share_hash"] as string | undefined) ?? "";
-		if (!shareHash) return true;
-		// Prefer the live editor so staleness updates while typing; fall back to disk.
+	async isStale(file: TFile, publishedHash?: string): Promise<boolean> {
+		const shareHash: unknown = publishedHash ?? this.app.metadataCache.getFileCache(file)?.frontmatter?.["share_hash"];
+		if (typeof shareHash !== "string" && typeof shareHash !== "number") return true;
+		// Only source mode has a live editor. In reading mode its buffer can be empty or outdated.
 		const view = this.app.workspace.getActiveViewOfType(MarkdownView);
 		const raw =
-			view?.file?.path === file.path && view.editor
+			view?.file?.path === file.path && view.getMode() === "source" && view.editor
 				? view.editor.getValue()
 				: await this.app.vault.cachedRead(file);
-		return hashBody(stripFrontmatter(raw)) !== shareHash;
+		return hashNoteBody(raw) !== String(shareHash);
 	}
 
 	// ── Popover-driven actions ─────────────────────────────────────────────
@@ -468,7 +465,7 @@ export default class ShareOnlinePlugin extends Plugin {
 					subHtml,
 					p.result.images
 				);
-				await this.setShareMeta(p.file, subUrl, true);
+				await this.setShareMeta(p.file, subUrl, p.result.bodyHash, true);
 				done++;
 				progress(t("toast.progress.subPage", { done: String(done), total: String(total) }));
 			}
@@ -483,14 +480,14 @@ export default class ShareOnlinePlugin extends Plugin {
 				mainHtml,
 				result.images
 			);
-			await this.setShareMeta(file, url);
+			await this.setShareMeta(file, url, result.bodyHash);
 			void this.updateStatusBar();
 			this.refreshStatsView();
 			if (copyToClipboard) {
 				await navigator.clipboard.writeText(url);
 			}
 			if (silent) new Notice(successText);
-			else await this.sharePopover.showResult(this.statusBarEl, file, successText, url);
+			else await this.sharePopover.showResult(this.statusBarEl, file, successText, { url, bodyHash: result.bodyHash });
 		} catch (err: unknown) {
 			const msg = t("toast.publishFailed", { error: (err as Error).message });
 			if (silent) new Notice(msg);
