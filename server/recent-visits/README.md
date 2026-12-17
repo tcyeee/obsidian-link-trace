@@ -14,4 +14,4 @@ This service reads the last five pageviews for a published note from a self-host
    }
    ```
 
-5. In Link Trace's **Share Analytics** settings, enter the site's GoatCounter tracking URL and the same token. Obsidian stores the token in SecretStorage. Expand the share popover on a published note to fetch the latest records.
+5. This endpoint is for legacy installations that already have a GoatCounter URL and token stored in Obsidian. New installations use the [built-in analytics service](../analytics/README.md), which registers credentials automatically.

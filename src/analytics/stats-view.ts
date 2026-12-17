@@ -9,6 +9,7 @@ import {
 	type PublishedPage,
 	type StatsRow,
 } from "./analytics";
+import { readCounts } from "./link-trace";
 import { fetchAllPathHits } from "./analytics-client";
 import { StatsDetailModal } from "./stats-detail-modal";
 import { isPublishedFrontmatter, isUnpublishedVisibleFrontmatter } from "../core/share-status";
@@ -240,7 +241,10 @@ export class ShareStatsView extends ItemView {
 			const pages = collectPublishedPages(this.app, titleFor);
 			const unpublishedPages = collectUnpublishedPages(this.app, titleFor);
 			const configured = canReadAnalytics(this.plugin.settings);
-			const hits = configured ? await fetchAllPathHits(this.plugin.settings) : null;
+			const { settings } = this.plugin;
+			const hits = !configured ? null : settings.analyticsProvider === "link-trace"
+				? await readCounts(this.app.secretStorage, [...pages, ...unpublishedPages].map(p => p.shareLink))
+				: await fetchAllPathHits(settings);
 			const countsAvailable = hits !== null;
 			const hitsMap = hits ?? new Map<string, number>();
 			this.lastHitsMap = hitsMap;
@@ -287,13 +291,15 @@ export class ShareStatsView extends ItemView {
 		const body = this.bodyEl;
 		if (!cardsEl || !body) return;
 
-		const rows = buildStatsRows(pages, hitsMap);
-		const unpublishedRows = buildStatsRows(unpublishedPages, hitsMap);
-		const totalViews = countsAvailable ? rows.reduce((sum, r) => sum + r.views, 0) : null;
+		const native = this.plugin.settings.analyticsProvider === "link-trace";
+		const rows = buildStatsRows(pages, hitsMap, native);
+		const unpublishedRows = buildStatsRows(unpublishedPages, hitsMap, native);
+		const totalViews = countsAvailable && !rows.some(row => row.untracked)
+			? rows.reduce((sum, r) => sum + r.views, 0) : null;
 
 		// A taken-down page's view count is frozen the first time it's known —
 		// write it into frontmatter so later renders never re-query it.
-		if (countsAvailable) void this.cacheUnpublishedViews(unpublishedRows);
+		if (!native && countsAvailable) void this.cacheUnpublishedViews(unpublishedRows);
 
 		// Header stat cards: page count + total views (— when counts unavailable).
 		this.renderCards(cardsEl, pages.length, totalViews);
@@ -303,8 +309,8 @@ export class ShareStatsView extends ItemView {
 		// A line explaining missing counts (unconfigured vs. fetch failure).
 		if (!configured) {
 			body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
-		} else if (!countsAvailable) {
-			body.createDiv({ cls: "opal-stats-notice", text: t("stats.fetchFailed") });
+		} else if (!countsAvailable || rows.some(row => row.untracked)) {
+			body.createDiv({ cls: "opal-stats-notice", text: t(native ? "stats.noData" : "stats.fetchFailed") });
 		}
 
 		if (rows.length === 0 && unpublishedRows.length === 0) {
@@ -472,7 +478,7 @@ export class ShareStatsView extends ItemView {
 			const item = list.createDiv({ cls: "opal-stats-item" });
 			setTooltip(item, t("stats.openDetail"));
 			item.addEventListener("click", () =>
-				new StatsDetailModal(this.app, this.plugin.settings, row, countsAvailable).open()
+				new StatsDetailModal(this.app, this.plugin.settings, row, countsAvailable && !row.untracked).open()
 			);
 
 			// Title row: note name opens the note; a hover-revealed action cluster
@@ -524,7 +530,7 @@ export class ShareStatsView extends ItemView {
 			const viewsEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
 			setIcon(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
 			viewsEl.createSpan({
-				text: countsAvailable
+				text: countsAvailable && !row.untracked
 					? t("stats.viewsCount", { count: row.views.toLocaleString() })
 					: t("stats.views.unknown"),
 			});
@@ -561,7 +567,7 @@ export class ShareStatsView extends ItemView {
 
 			// A cached (frozen) view count is always shown; otherwise it falls back
 			// to this render's live join, same as the published list.
-			const viewsKnown = row.cachedViews !== undefined || countsAvailable;
+			const viewsKnown = row.cachedViews !== undefined || (countsAvailable && !row.untracked);
 			const viewsEl = titleRow.createDiv({ cls: "opal-stats-metaitem" });
 			setIcon(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
 			viewsEl.createSpan({

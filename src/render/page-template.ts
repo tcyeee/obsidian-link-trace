@@ -1,4 +1,4 @@
-import { getGoatCounterScriptTag, type GoatCounterInjectConfig } from "../analytics/analytics";
+import { getAnalyticsScriptTag, type AnalyticsInjectConfig } from "../analytics/analytics";
 import { getLanguage } from "../core/i18n";
 import { THEME } from "./page-css";
 import type { NoteStyles } from "./note-styles";
@@ -19,7 +19,7 @@ export function containsMath(htmlBody: string): boolean {
  * falls back to the jsdelivr CDN. KaTeX assets are referenced only when the
  * page actually contains math, so math-free pages load nothing extra.
  */
-export function buildHtml(title: string, htmlBody: string, css: string, katexBase?: string, analytics?: GoatCounterInjectConfig, styles?: NoteStyles): string {
+export function buildHtml(title: string, htmlBody: string, css: string, katexBase?: string, analytics?: AnalyticsInjectConfig, styles?: NoteStyles): string {
   const svgCopy = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
   const svgCheck = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="${THEME}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
 
@@ -59,7 +59,7 @@ export function buildHtml(title: string, htmlBody: string, css: string, katexBas
   const katexJsTag = hasMath
     ? `\n  <script src="${base}/katex.min.js"></script>`
     : "";
-  const analyticsTag = analytics ? `\n  ${getGoatCounterScriptTag(analytics)}` : "";
+  const analyticsTag = analytics ? `\n  ${getAnalyticsScriptTag(analytics)}` : "";
 
   const noteClasses = styles ? " markdown-rendered " + styles.classes.join(" ") : "";
   const bodyClass = styles?.theme ? ` class="${styles.theme}"` : "";

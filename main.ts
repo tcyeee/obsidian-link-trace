@@ -3,6 +3,7 @@ import { ShareOnlineSettings, DEFAULT_SETTINGS, ShareOnlineSettingTab } from "./
 import { exportToZip, prepareExport, generateUniqueName, collectSubNoteTree, flattenSubTree, rewriteInternalLinks, makeUniquePrefixStripper, type ExportResult } from "./src/publish/exporter";
 import { uploadPage, deletePage, listPublishedNames, ensureKatexAssets, katexBaseUrl, getStore } from "./src/publish/storage";
 import { t, setLanguage } from "./src/core/i18n";
+import { registerPage } from "./src/analytics/link-trace";
 import { getAnalyticsInjectConfig } from "./src/analytics/analytics";
 import { noteHash, readNoteStyles } from "./src/render/note-styles";
 import { isPublishedFrontmatter, extractNoteName } from "./src/core/share-status";
@@ -114,15 +115,19 @@ export default class ShareOnlinePlugin extends Plugin {
 		// `{ settings, ledger }`. Legacy blobs always carry `storageProvider`.
 		const wrapped = !!raw && typeof raw === "object" && "settings" in raw && !("storageProvider" in raw);
 		const rawSettings = (wrapped ? raw["settings"] : raw) as
-			| (Partial<ShareOnlineSettings> & { includeLinkedNotes?: boolean })
+			| (Partial<ShareOnlineSettings> & { includeLinkedNotes?: boolean; analyticsOrigin?: string })
 			| null
 			| undefined;
-		this.settings = Object.assign({}, DEFAULT_SETTINGS, rawSettings);
-		// Migrate the legacy boolean toggle to the export-level dropdown.
-		if (rawSettings && rawSettings.exportLevel === undefined && typeof rawSettings.includeLinkedNotes === "boolean") {
-			this.settings.exportLevel = rawSettings.includeLinkedNotes ? 2 : 1;
+		// A saved server address must never override the built-in service.
+		const { analyticsOrigin: _oldOrigin, includeLinkedNotes, ...saved } = rawSettings ?? {};
+		this.settings = Object.assign({}, DEFAULT_SETTINGS, saved);
+		if (rawSettings && !rawSettings.analyticsProvider) {
+			this.settings.analyticsProvider = rawSettings.goatcounterEndpoint?.trim() ? "goatcounter" : "off";
 		}
-		delete (this.settings as Partial<ShareOnlineSettings> & { includeLinkedNotes?: boolean }).includeLinkedNotes;
+		// Migrate the legacy boolean toggle to the export-level dropdown.
+		if (rawSettings && rawSettings.exportLevel === undefined && typeof includeLinkedNotes === "boolean") {
+			this.settings.exportLevel = includeLinkedNotes ? 2 : 1;
+		}
 		setLanguage(this.settings.language);
 		this.ledger = normalizeLedger(wrapped ? raw["ledger"] : null);
 	}
@@ -410,7 +415,22 @@ export default class ShareOnlinePlugin extends Plugin {
 			const mainName = existingName ?? generateUniqueName(usedNames, this.settings.pageLinkLength);
 			usedNames.add(mainName);
 			const katexBase = katexBaseUrl(this.settings);
-			const analytics = getAnalyticsInjectConfig(this.settings);
+			// Do not block publication or silently fall back to a different provider
+			// if registration fails. Avoid retrying once per sub-page during an outage.
+			let unavailable = false;
+			const analyticsFor = async (name: string) => {
+				if (this.settings.analyticsProvider !== "link-trace") return getAnalyticsInjectConfig(this.settings);
+				if (unavailable) return undefined;
+				try {
+					const store = getStore(this.settings);
+					const link = store.publicUrl(`${store.prefix}/${name}`);
+					return await registerPage(this.app.secretStorage, link);
+				} catch {
+					unavailable = true;
+					new Notice(t("stats.registrationFailed"));
+					return undefined;
+				}
+			};
 			// Self-hosted KaTeX is provisioned once, the first time a math page is published.
 			let katexProvisioned = false;
 			const ensureKatex = async () => {
@@ -419,7 +439,7 @@ export default class ShareOnlinePlugin extends Plugin {
 				katexProvisioned = true;
 			};
 			const pageTitle = await makeUniquePrefixStripper(this.app, this.settings.stripUniquePrefix);
-			const result = await prepareExport(this.app, this.app.vault, file, mainName, katexBase, analytics, pageTitle(file.basename));
+			const result = await prepareExport(this.app, this.app.vault, file, mainName, katexBase, await analyticsFor(mainName), pageTitle(file.basename));
 			// Seed the map with the main note so sub-pages can link back to it.
 			const subFolderMap = new Map<string, string>();
 			subFolderMap.set(file.basename, mainName);
@@ -446,7 +466,7 @@ export default class ShareOnlinePlugin extends Plugin {
 					const noteName =
 						reuseName ?? generateUniqueName(usedNames, this.settings.pageLinkLength);
 					if (reuseName) usedNames.add(reuseName);
-					const subResult = await prepareExport(this.app, this.app.vault, sn.file, noteName, katexBase, analytics, pageTitle(sn.file.basename));
+					const subResult = await prepareExport(this.app, this.app.vault, sn.file, noteName, katexBase, await analyticsFor(noteName), pageTitle(sn.file.basename));
 					subFolderMap.set(sn.file.basename, subResult.noteName);
 					subFolderMap.set(sn.file.path.replace(/\.md$/i, ""), subResult.noteName);
 					pending.push({ file: sn.file, result: subResult });
@@ -635,7 +655,6 @@ export default class ShareOnlinePlugin extends Plugin {
 				file,
 				this.settings.exportLevel,
 				this.settings.pageLinkLength,
-				getAnalyticsInjectConfig(this.settings),
 				this.settings.stripUniquePrefix
 			);
 			this.triggerDownload(zip, `${file.basename}.zip`);

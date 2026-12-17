@@ -1,3 +1,4 @@
+import { readDetail } from "../analytics/link-trace";
 import { Notice, TFile, setIcon, setTooltip } from "obsidian";
 import type ShareOnlinePlugin from "../../main";
 import { getLanguage, t } from "../core/i18n";
@@ -837,7 +838,11 @@ export class SharePopover {
 			cls: "opal-share-popover-confirm-views",
 			text: t("modal.views.loading"),
 		});
-		void fetchPageViews(this.plugin.settings, shareLink)
+		const { app, settings } = this.plugin;
+		const request = settings.analyticsProvider === "link-trace"
+			? readDetail(app.secretStorage, shareLink)
+			: fetchPageViews(settings, shareLink);
+		void request
 			.then((stats) => {
 				if (!span.isConnected) return;
 				span.setText(
@@ -870,7 +875,7 @@ export class SharePopover {
 		const trend = block.createDiv({ cls: "opal-share-popover-statstrend" });
 
 		// 命中缓存：立即用旧数据渲染、不闪烁；未命中：显示占位 spinner。
-		const cached = this.statsCache.get(shareLink);
+		const cached = this.statsCache.get(this.cacheKey(shareLink));
 		const hasCache = cached?.views !== undefined || cached?.trend !== undefined;
 		if (hasCache) {
 			if (cached?.views !== undefined) num.setText(cached.views.toLocaleString());
@@ -897,7 +902,7 @@ export class SharePopover {
 			});
 		};
 		const hasCacheNow = (): boolean => {
-			const c = this.statsCache.get(shareLink);
+			const c = this.statsCache.get(this.cacheKey(shareLink));
 			return c?.views !== undefined || c?.trend !== undefined;
 		};
 		const refreshVisits = this.renderExpand(block, card, shareLink);
@@ -927,7 +932,9 @@ export class SharePopover {
 		const settings = this.plugin.settings;
 		const entry = this.cacheEntry(shareLink);
 
-		const stats = await fetchPageViews(settings, shareLink);
+		const native = settings.analyticsProvider === "link-trace";
+		const detail = native ? await readDetail(this.plugin.app.secretStorage, shareLink) : null;
+		const stats = native ? detail : await fetchPageViews(settings, shareLink);
 		if (this.el !== card || !card.isConnected) return;
 		if (stats === null) {
 			if (!keepOnError) {
@@ -940,7 +947,8 @@ export class SharePopover {
 			entry.views = stats.views;
 		}
 
-		const series = await fetchDailyTrend(settings, shareLink, POPOVER_TREND_DAYS);
+		const series = native ? detail?.daily.slice(-POPOVER_TREND_DAYS) ?? null
+			: await fetchDailyTrend(settings, shareLink, POPOVER_TREND_DAYS);
 		if (this.el !== card || !card.isConnected) return;
 		if (series !== null) {
 			trend.empty();
@@ -953,12 +961,17 @@ export class SharePopover {
 		this.position(card, this.anchor);
 	}
 
+	private cacheKey(link: string): string {
+		const s = this.plugin.settings;
+		return JSON.stringify([s.analyticsProvider, s.goatcounterEndpoint, link]);
+	}
+
 	/** Get (or create) the session cache entry for a share link. */
 	private cacheEntry(shareLink: string): PopoverStatsCacheEntry {
-		let entry = this.statsCache.get(shareLink);
+		let entry = this.statsCache.get(this.cacheKey(shareLink));
 		if (!entry) {
 			entry = {};
-			this.statsCache.set(shareLink, entry);
+			this.statsCache.set(this.cacheKey(shareLink), entry);
 		}
 		return entry;
 	}
@@ -1019,7 +1032,7 @@ export class SharePopover {
 			toggle.toggleClass("is-expanded", expanded);
 			panel.toggleClass("is-collapsed", !expanded);
 			label.setText(t(expanded ? "popover.stats.collapse" : "popover.stats.expand"));
-			if (expanded && !loaded) {
+			if (expanded && !loaded && this.plugin.settings.analyticsProvider !== "link-trace") {
 				loaded = true;
 				void this.loadExpand(card, shareLink, dimensions);
 			}
@@ -1030,14 +1043,20 @@ export class SharePopover {
 	}
 
 	private async loadRecentVisits(card: HTMLElement, shareLink: string, body: HTMLElement): Promise<void> {
-		const token = this.plugin.app.secretStorage.getSecret(RECENT_VISITS_SECRET_ID);
-		if (!token) {
+		const { app, settings } = this.plugin;
+		const native = settings.analyticsProvider === "link-trace";
+		const token = native ? null : app.secretStorage.getSecret(RECENT_VISITS_SECRET_ID);
+		if (!native && !token) {
 			body.empty();
 			body.createDiv({ cls: "opal-detail-empty", text: t("popover.stats.recentVisitsNotConfigured") });
 			return;
 		}
 		if (!body.hasChildNodes()) body.createDiv({ cls: "opal-detail-section-spinner opal-detail-spinner" });
-		const visits = await fetchRecentVisits(this.plugin.settings, shareLink, token);
+		const visits = native
+			? (await readDetail(app.secretStorage, shareLink))?.recent.map(timestamp => ({
+				timestamp, countryCode: "", country: "", region: "", os: "",
+			})) ?? null
+			: await fetchRecentVisits(settings, shareLink, token);
 		if (this.el !== card || !card.isConnected) return;
 		body.empty();
 		if (!visits?.length) {
@@ -1057,7 +1076,7 @@ export class SharePopover {
 					text: `[${formatDateTime(visit.timestamp)}]`,
 					attr: { datetime: visit.timestamp.toISOString() },
 				});
-				row.createSpan({ text: t("popover.stats.recentVisitLine", {
+				if (!native) row.createSpan({ text: t("popover.stats.recentVisitLine", {
 					location,
 					os: visit.os || t("popover.stats.recentVisitsUnknownOs"),
 				}) });
@@ -1079,7 +1098,7 @@ export class SharePopover {
 			sizes: t("stats.detail.sizes"),
 		};
 		const order: PopoverDimensionKey[] = ["locations", "systems", "browsers", "sizes"];
-		const cached = this.statsCache.get(shareLink)?.dimensions;
+		const cached = this.statsCache.get(this.cacheKey(shareLink))?.dimensions;
 		const slots = {} as Record<PopoverDimensionKey, HTMLElement>;
 		for (const key of order) {
 			const section = panel.createDiv({ cls: "opal-detail-section" });

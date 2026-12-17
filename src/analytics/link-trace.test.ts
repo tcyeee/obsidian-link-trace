@@ -1,0 +1,96 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import type { SecretStorage } from "obsidian";
+import { pageId, readCounts, readDetail, registerPage } from "./link-trace";
+import { buildStatsRows, canReadAnalytics, getAnalyticsInjectConfig, getAnalyticsScriptTag } from "./analytics";
+
+const request = vi.hoisted(() => vi.fn());
+vi.mock("obsidian", () => ({ requestUrl: request }));
+
+const token = "a".repeat(64);
+const endpoint = "https://stats.viii.me";
+const link = "https://one.example/notes/abc";
+const other = "https://two.example/notes/abc";
+function secrets() {
+	const values = new Map<string, string>();
+	return {
+		getSecret: (id: string) => values.get(id) ?? null,
+		setSecret: (id: string, value: string) => values.set(id, value),
+	} as unknown as SecretStorage;
+}
+
+beforeEach(() => {
+	request.mockReset().mockImplementation(async ({ url }) =>
+		url.endsWith("/register") ? { status: 200, json: { token } } : { status: 204 });
+});
+
+describe("Link Trace analytics", () => {
+	it("does not leak the URL or credentials into the collector, and reuses registration", async () => {
+		const storage = secrets();
+		const [a, b] = await Promise.all([link, other].map(url => registerPage(storage, url)));
+		expect(request).toHaveBeenCalledTimes(3);
+		expect(request.mock.calls[0][0].headers).toEqual({});
+		expect(request.mock.calls[0][0].url).toBe(endpoint + "/v1/register");
+		expect(request.mock.calls[1][0].headers.Authorization).toBe("Bearer " + token);
+		expect(JSON.stringify(request.mock.calls)).not.toContain("notes/abc");
+		expect(a).not.toEqual(b);
+		expect(await registerPage(storage, link + "?utm=1#section")).toEqual(a);
+		expect(pageId("b".repeat(64), link)).not.toBe(pageId(token, link));
+		const html = getAnalyticsScriptTag(a);
+		expect(html).toContain("/v1/collect/" + pageId(token, link));
+		expect(html).toContain('referrerPolicy:"no-referrer"');
+		expect(html).not.toContain(token);
+		expect(html).not.toContain(link);
+	});
+
+	it("never enrolls on read or shares keys across vaults", async () => {
+		const storage = secrets();
+		expect(await readDetail(storage, link)).toBeNull();
+		expect(request).not.toHaveBeenCalled();
+		await registerPage(storage, link);
+		expect(await readDetail(secrets(), link)).toBeNull();
+		expect(await readCounts(secrets(), [link])).toBeNull();
+		expect(request).toHaveBeenCalledTimes(2);
+	});
+
+	it("reuses the existing production credential and sends all reads to the built-in origin", async () => {
+		const storage = secrets();
+		storage.setSecret("link-trace-ac526c889f9c79b7a4bb585f1c629c97", token);
+		await registerPage(storage, link);
+		request.mockResolvedValueOnce({ status: 200, json: { views: 1, recent: [], daily: [] } });
+		expect((await readDetail(storage, link))?.views).toBe(1);
+		request.mockResolvedValueOnce({ status: 200, json: [] });
+		await readCounts(storage, [link]);
+		expect(request.mock.calls.map(([r]) => r.url)).toEqual([
+			endpoint + "/v1/pages/" + pageId(token, link),
+			endpoint + "/v1/stats/" + pageId(token, link),
+			endpoint + "/v1/stats",
+		]);
+	});
+
+	it("returns per-host counts, distinguishes missing pages, and ignores old public cache", async () => {
+		const storage = secrets();
+		await registerPage(storage, link);
+		request.mockResolvedValueOnce({ status: 200, json: [{ id: pageId(token, link), views: 0 }] });
+		const counts = await readCounts(storage, [link, other]);
+		expect(counts).toEqual(new Map([[link, 0]]));
+		const pages = [link, other].map(shareLink => ({
+			shareLink, path: "/notes/abc", title: "", publishedAt: null, filePath: "", cachedViews: 123,
+		}));
+		expect(buildStatsRows(pages, counts!, true).map(p => [p.views, p.untracked])).toEqual([[0, false], [0, true]]);
+	});
+
+	it("handles outages without falling back to the public backend", async () => {
+		const storage = secrets();
+		const settings = { analyticsProvider: "link-trace" as const, goatcounterEndpoint: endpoint };
+		expect(getAnalyticsInjectConfig(settings)).toBeUndefined();
+		expect(canReadAnalytics(settings)).toBe(true);
+		expect(canReadAnalytics({ ...settings, analyticsProvider: "off" })).toBe(false);
+		request.mockRejectedValueOnce(new Error("offline"));
+		await expect(registerPage(storage, link)).rejects.toThrow();
+		await registerPage(storage, link);
+		request.mockResolvedValueOnce({ status: 401 });
+		expect(await readDetail(storage, link)).toBeNull();
+		request.mockResolvedValueOnce({ status: 200, json: { views: 1, recent: ["2026-07-01T02:30:00Z"], daily: [] } });
+		expect((await readDetail(storage, link))?.recent[0].getUTCHours()).toBe(2);
+	});
+});

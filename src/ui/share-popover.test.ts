@@ -1,12 +1,22 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { App, PluginManifest, TFile } from "obsidian";
+import type { App, PluginManifest, Setting, SettingGroup, TFile } from "obsidian";
 import ShareOnlinePlugin from "../../main";
 import { hashBody } from "../core/note-hash";
+import { pageId } from "../analytics/link-trace";
+import { exportToZip } from "../publish/exporter";
 import { uploadPage } from "../publish/storage";
 import * as noteStyles from "../render/note-styles";
+import { ShareOnlineSettingTab } from "./settings";
 import { SharePopover } from "./share-popover";
 
+const request = vi.hoisted(() => vi.fn());
+vi.mock("obsidian", async (importOriginal) => ({
+	...await importOriginal<typeof import("obsidian")>(),
+	requestUrl: request,
+}));
+
 vi.mock("../publish/storage", () => ({
+	getStore: () => ({ prefix: "notes", publicUrl: (key: string) => "https://example.invalid/" + key }),
 	listPublishedNames: async () => new Set(["demo"]),
 	katexBaseUrl: () => "",
 	uploadPage: vi.fn(async () => "https://example.invalid/demo"),
@@ -147,5 +157,87 @@ describe("update → success card → reopen", () => {
 		note.draft = "";
 		await reopen();
 		expect(badges).toEqual([false, true, false]);
+	});
+});
+
+describe("analytics publication boundaries", () => {
+	it("keeps legacy settings and starts new installs with analytics disabled", async () => {
+		const { plugin } = fixture();
+		const loadData = vi.fn().mockResolvedValueOnce(null).mockResolvedValueOnce({
+			settings: { goatcounterEndpoint: "https://stats.example/count" },
+		});
+		Object.assign(plugin, { loadData });
+		await plugin.loadSettings();
+		expect(plugin.settings.analyticsProvider).toBe("off");
+		await plugin.loadSettings();
+		expect(plugin.settings.analyticsProvider).toBe("goatcounter");
+	});
+
+	it("exposes only one analytics toggle and enables the built-in service without setup", async () => {
+		const { plugin } = fixture();
+		Object.assign(plugin, { loadData: async () => null });
+		await plugin.loadSettings();
+		const tab = new ShareOnlineSettingTab(plugin.app, plugin);
+		Object.assign(tab, { update: vi.fn() });
+		const groups = tab.getSettingDefinitions();
+		const group = groups[groups.length - 1];
+		if (!("type" in group) || group.type !== "group") throw new Error("Missing analytics group");
+		expect(group.items).toHaveLength(1);
+		const row = group.items[0];
+		expect(JSON.stringify(row)).not.toMatch(/https?:|GoatCounter|Rust|密钥|服务地址/);
+		let change: (enabled: boolean) => Promise<void>;
+		const toggle = {
+			setValue: vi.fn().mockReturnThis(),
+			onChange: (callback: typeof change) => { change = callback; },
+		};
+		const setting = { addToggle: (render: (control: typeof toggle) => void) => render(toggle) };
+		if (!("render" in row) || !row.render) throw new Error("Missing analytics toggle");
+		row.render(setting as unknown as Setting, {} as SettingGroup);
+		expect(toggle.setValue).toHaveBeenCalledWith(false);
+		await change(true);
+		expect(plugin.settings.analyticsProvider).toBe("link-trace");
+		await change(false);
+		expect(plugin.settings.analyticsProvider).toBe("off");
+		expect(plugin.persist).toHaveBeenCalledTimes(2);
+	});
+
+	it("uploads the registered page tracker without private credentials", async () => {
+		const { plugin, file } = fixture();
+		const token = "c".repeat(64);
+		const origin = "https://stats.viii.me";
+		Object.assign(plugin.app, { secretStorage: { getSecret: () => token } });
+		Object.assign(plugin, { loadData: async () => ({
+			settings: { analyticsProvider: "link-trace", analyticsOrigin: "https://stale.invalid" },
+		}) });
+		await plugin.loadSettings();
+		expect(plugin.settings).not.toHaveProperty("analyticsOrigin");
+		request.mockResolvedValueOnce({ status: 204 });
+		await plugin.updateFromUi(file);
+		const id = pageId(token, "https://example.invalid/notes/demo");
+		expect(request).toHaveBeenCalledWith(expect.objectContaining({ url: origin + "/v1/pages/" + id, method: "PUT" }));
+		const calls = vi.mocked(uploadPage).mock.calls;
+		const html = calls[calls.length - 1][3];
+		expect(html).toContain(origin + "/v1/collect/" + id);
+		expect(html).not.toContain(token);
+		expect(html).not.toContain("data-goatcounter");
+	});
+
+	it("still publishes without a tracker when enrollment is unavailable", async () => {
+		const { plugin, file } = fixture();
+		Object.assign(plugin.settings, {
+			analyticsProvider: "link-trace",
+			goatcounterEndpoint: "https://example.invalid/count",
+		});
+		const calls = vi.mocked(uploadPage).mock.calls;
+		const before = calls.length;
+		await plugin.updateFromUi(file);
+		expect(calls.length).toBe(before + 1);
+		expect(calls[before][3]).not.toMatch(/data-goatcounter|data-collect/);
+	});
+
+	it("never adds a tracker to local exports", async () => {
+		const { plugin, file } = fixture();
+		const { result } = await exportToZip(plugin.app, plugin.app.vault, file);
+		expect(result.html).not.toMatch(/data-goatcounter|data-collect/);
 	});
 });
