@@ -66,7 +66,7 @@ function fixture({ eol = "\n", bom = "", title = "Demo", preview = false } = {})
 	});
 	// Keep the actual update, success, close and open paths. Replace only DOM work.
 	const badges: boolean[] = [];
-	vi.stubGlobal("window", { setTimeout: vi.fn() });
+	vi.stubGlobal("window", { setTimeout: vi.fn(), clearTimeout: vi.fn() });
 	Object.assign(popover, {
 		showProgress: vi.fn(), position: vi.fn(), registerDismiss: vi.fn(),
 		ensureCard() {

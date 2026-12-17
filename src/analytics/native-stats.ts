@@ -1,8 +1,19 @@
+import { Notice } from "obsidian";
 import { getLanguage, t } from "../core/i18n";
 import type { StatsRow } from "./analytics";
 import type { LinkTraceDetail, StatsDays, Visit } from "./link-trace";
 
 export type ListMode = "views" | "recent" | "zero";
+
+/** DOM listeners cannot await an update or report its rejection. */
+export function onRepublishClick(republish: () => Promise<void>): () => void {
+	return () => {
+		void republish().catch((error: unknown) => {
+			const message = error instanceof Error ? error.message : typeof error === "string" ? error : t("toast.unknownError");
+			new Notice(t("toast.publishFailed", { error: message }));
+		});
+	};
+}
 
 /** A stale note already has its own prominent update button in the share popover. */
 export function renderRepublishPrompt(parent: HTMLElement, republish?: () => Promise<void>): void {
@@ -12,7 +23,7 @@ export function renderRepublishPrompt(parent: HTMLElement, republish?: () => Pro
 		cls: "opal-stats-republish mod-cta",
 		text: t("popover.btn.update"),
 	});
-	button.addEventListener("click", async () => {
+	const submit = async () => {
 		if (button.disabled) return;
 		button.disabled = true;
 		button.setText(t("toast.uploading"));
@@ -22,7 +33,8 @@ export function renderRepublishPrompt(parent: HTMLElement, republish?: () => Pro
 			button.disabled = false;
 			button.setText(t("popover.btn.update"));
 		}
-	});
+	};
+	button.addEventListener("click", onRepublishClick(submit));
 }
 
 export function publishedRows(rows: StatsRow[], mode: ListMode): StatsRow[] {

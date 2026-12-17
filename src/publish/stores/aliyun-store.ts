@@ -35,6 +35,8 @@ export class AliyunStore implements BlobStore {
 	}
 
 	async put(key: string, body: Buffer, opts: PutOptions): Promise<void> {
+		// ali-oss treats string bodies as filesystem paths. Only upload in-memory bytes.
+		if (!Buffer.isBuffer(body)) throw new TypeError("OSS uploads require a Buffer");
 		const headers: Record<string, string> = { "Cache-Control": opts.cacheControl };
 		if (opts.contentEncoding) headers["Content-Encoding"] = opts.contentEncoding;
 		await this.c().put(key, body, { mime: opts.mime, headers });

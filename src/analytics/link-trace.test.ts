@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SecretStorage } from "obsidian";
 import { pageId, readSummaries, readDetail, registerPage } from "./link-trace";
 import { buildStatsRows, canReadAnalytics, getAnalyticsScriptTag } from "./analytics";
@@ -19,9 +19,11 @@ function secrets() {
 }
 
 beforeEach(() => {
+	vi.stubGlobal("window", globalThis);
 	request.mockReset().mockImplementation(async ({ url }) =>
 		url.endsWith("/register") ? { status: 200, json: { token } } : { status: 204 });
 });
+afterEach(() => vi.unstubAllGlobals());
 
 describe("Link Trace analytics", () => {
 	it("does not leak the URL or credentials into the collector, and reuses registration", async () => {
@@ -121,6 +123,31 @@ describe("Link Trace analytics", () => {
 		expect(request).toHaveBeenCalledTimes(3);
 		request.mockResolvedValueOnce({ status: 503 });
 		expect(await readSummaries(storage, [link, other])).toBeNull();
+	});
+
+	it("rejects the whole summary batch when a row is malformed", async () => {
+		const storage = secrets();
+		await registerPage(storage, link);
+		const id = pageId(token, link);
+		for (const invalid of [null, 42, {}, { id: "bad", views: 1 }, { id, views: -1 }, { id, views: "2" }]) {
+			request.mockResolvedValueOnce({ status: 200, json: [{ id, views: 1 }, invalid] });
+			expect(await readSummaries(storage, [link])).toBeNull();
+		}
+	});
+
+	it("clears the window timer on both timeout and successful retry", async () => {
+		vi.useFakeTimers();
+		try {
+			const storage = secrets();
+			request.mockReturnValueOnce(new Promise(() => {}));
+			const failure = expect(registerPage(storage, link)).rejects.toThrow("Analytics timeout");
+			await vi.advanceTimersByTimeAsync(4000);
+			await failure;
+			await registerPage(storage, link);
+			expect(vi.getTimerCount()).toBe(0);
+		} finally {
+			vi.useRealTimers();
+		}
 	});
 
 	it("handles outages without falling back to the public backend", async () => {

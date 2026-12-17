@@ -19,7 +19,7 @@ export function pageId(token: string, link: string): string {
 }
 
 async function api(path: string, method: string, token?: string): Promise<unknown> {
-	let timer: ReturnType<typeof setTimeout>;
+	let timer: number | undefined;
 	try {
 		const response = await Promise.race([
 			requestUrl({
@@ -27,7 +27,7 @@ async function api(path: string, method: string, token?: string): Promise<unknow
 				headers: token ? { Authorization: "Bearer " + token } : {},
 			}),
 			new Promise<never>((_, reject) => {
-				timer = setTimeout(() => reject(new Error("Analytics timeout")), 4000);
+				timer = window.setTimeout(() => reject(new Error("Analytics timeout")), 4000);
 			}),
 		]);
 		if (method === "PUT" && response.status === 204) {
@@ -38,7 +38,7 @@ async function api(path: string, method: string, token?: string): Promise<unknow
 		if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
 		return response.json;
 	} finally {
-		clearTimeout(timer);
+		window.clearTimeout(timer);
 	}
 }
 
@@ -53,7 +53,7 @@ async function enroll(storage: SecretStorage): Promise<string> {
 	const existing = credential(storage);
 	if (existing) return existing;
 	const active = pending.get(storage);
-	if (active) return active;
+	if (active !== undefined) return active;
 	const registration = api("register", "POST").then((data) => {
 		const token = (data as { token?: unknown })?.token;
 		if (typeof token !== "string" || !HEX.test(token)) throw new Error("Invalid registration");
@@ -135,6 +135,12 @@ export async function readDetail(storage: SecretStorage, link: string): Promise<
 	}
 }
 
+function isSummaryRow(row: unknown): row is { id: string; views: number; lastVisit?: unknown } {
+	return typeof row === "object" && row !== null &&
+		"id" in row && typeof row.id === "string" && HEX.test(row.id) &&
+		"views" in row && isCount(row.views);
+}
+
 export async function readSummaries(storage: SecretStorage, links: string[]): Promise<Map<string, PageSummary> | null> {
 	try {
 		const token = credential(storage);
@@ -143,7 +149,7 @@ export async function readSummaries(storage: SecretStorage, links: string[]): Pr
 		if (!Array.isArray(rows)) return null;
 		const counts = new Map<string, PageSummary>();
 		for (const row of rows) {
-			if (typeof row.id !== "string" || !HEX.test(row.id) || !isCount(row.views)) return null;
+			if (!isSummaryRow(row)) return null;
 			const summary: PageSummary = { views: row.views };
 			if (row.lastVisit === null) summary.lastVisit = null;
 			else if (typeof row.lastVisit === "string" && Number.isFinite(Date.parse(row.lastVisit))) {

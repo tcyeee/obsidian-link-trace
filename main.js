@@ -29963,6 +29963,7 @@ var zh = {
   "toast.updateSuccess": "\u66F4\u65B0\u6210\u529F",
   "toast.republishSuccess": "\u91CD\u65B0\u4E0A\u67B6\u6210\u529F",
   "toast.publishFailed": "\u53D1\u5E03\u5931\u8D25\uFF1A{error}",
+  "toast.unknownError": "\u672A\u77E5\u9519\u8BEF",
   "toast.exportFailed": "\u5BFC\u51FA\u5931\u8D25\uFF1A{error}",
   "toast.stopFailed": "\u505C\u6B62\u5206\u4EAB\u5931\u8D25\uFF1A{error}",
   "menu.publish": "\u53D1\u5E03\u7B14\u8BB0",
@@ -30149,6 +30150,7 @@ var en = {
   "toast.updateSuccess": "Updated successfully",
   "toast.republishSuccess": "Republished successfully",
   "toast.publishFailed": "Publish failed: {error}",
+  "toast.unknownError": "Unknown error",
   "toast.exportFailed": "Export failed: {error}",
   "toast.stopFailed": "Stop sharing failed: {error}",
   "menu.publish": "Publish Note",
@@ -30649,9 +30651,6 @@ var ShareOnlineSettingTab = class extends import_obsidian.PluginSettingTab {
     ];
   }
 };
-
-// src/publish/exporter.ts
-var import_obsidian6 = require("obsidian");
 
 // node_modules/.pnpm/fflate@0.8.3/node_modules/fflate/esm/index.mjs
 var import_module = require("module");
@@ -31848,6 +31847,12 @@ function queryBaseFromRaw(app, raw, viewName) {
   if (view.limit) matched = matched.slice(0, view.limit);
   return { config, view, formulas, properties, vaultName, matched };
 }
+function resolveBaseFile(app, link, sourcePath) {
+  var _a2;
+  if (!/\.base$/i.test(link)) return null;
+  const target = (_a2 = app.metadataCache.getFirstLinkpathDest(link, sourcePath)) != null ? _a2 : app.vault.getFileByPath((0, import_obsidian3.normalizePath)(link));
+  return (target == null ? void 0 : target.extension.toLowerCase()) === "base" ? target : null;
+}
 async function queryBase(app, baseFile, viewName) {
   return queryBaseFromRaw(app, await app.vault.read(baseFile), viewName);
 }
@@ -32004,7 +32009,7 @@ async function runDataviewQuery(app, source, originFile) {
     return `> [!error] Dataview
 > ${((_a2 = result.error) != null ? _a2 : "query failed").replace(/\n/g, "\n> ")}`;
   } catch (e) {
-    const message = e instanceof Error ? e.message : String(e);
+    const message = e instanceof Error ? e.message : typeof e === "string" ? e : "query failed";
     return `> [!error] Dataview
 > ${message.replace(/\n/g, "\n> ")}`;
   }
@@ -32818,7 +32823,8 @@ function noteClasses(raw) {
     for (const item of values) {
       if (typeof item !== "string") continue;
       for (const name of item.split(/[\s,]+/)) {
-        if (name && !/["'&<>\x00-\x1f]/.test(name)) names.add(name);
+        if (!name || /["'&<>]/.test(name) || Array.from(name).some((ch) => ch.charCodeAt(0) < 32)) continue;
+        names.add(name);
       }
     }
     return [...names];
@@ -32853,22 +32859,23 @@ function declarations(style) {
   }).join(" ");
 }
 function collectNoteStyles(names, doc) {
-  var _a2, _b2, _c;
+  var _a2, _b2, _c, _d;
+  const win = (_a2 = doc.defaultView) != null ? _a2 : window;
   const classes = new Set(names);
   const needles = names.map((name) => "." + CSS.escape(name));
   function collect(rules, scoped = false) {
     let css2 = "";
     for (const rule of Array.from(rules)) {
-      if (rule.type === CSSRule.STYLE_RULE) {
+      if (rule instanceof win.CSSStyleRule) {
         const { selectorText, cssRules } = rule;
         const selector = scoped ? selectorText : needles.some((token) => selectorText.includes(token)) ? matchingSelector(selectorText, classes) : "";
         const nested = (cssRules == null ? void 0 : cssRules.length) ? collect(cssRules, !!selector) : "";
         const body = (selector ? declarations(rule.style) : "") + nested;
         if (body) css2 += `${selector || selectorText} { ${body} }
 `;
-      } else if (scoped && rule.type === 0 && "style" in rule) {
+      } else if (scoped && win.CSSNestedDeclarations && rule instanceof win.CSSNestedDeclarations) {
         css2 += declarations(rule.style);
-      } else if ("cssRules" in rule && rule.type !== CSSRule.KEYFRAMES_RULE) {
+      } else if ("cssRules" in rule && !(rule instanceof win.CSSKeyframesRule)) {
         const body = collect(rule.cssRules, scoped);
         if (body) css2 += `${rule.cssText.split("{", 1)[0]}{
 ${body}}
@@ -32878,7 +32885,7 @@ ${body}}
     return css2;
   }
   let css = "";
-  for (const sheet of [...Array.from(doc.styleSheets), ...(_a2 = doc.adoptedStyleSheets) != null ? _a2 : []]) {
+  for (const sheet of [...Array.from(doc.styleSheets), ...(_b2 = doc.adoptedStyleSheets) != null ? _b2 : []]) {
     if (sheet.disabled) continue;
     let rules;
     try {
@@ -32888,7 +32895,7 @@ ${body}}
     }
     const body = collect(rules);
     if (!body) continue;
-    const media = (_b2 = sheet.media) == null ? void 0 : _b2.mediaText;
+    const media = (_c = sheet.media) == null ? void 0 : _c.mediaText;
     css += media && media !== "all" ? `@media ${media} {
 ${body}}
 ` : body;
@@ -32897,7 +32904,7 @@ ${body}}
   const vars = /* @__PURE__ */ new Set();
   let computed;
   for (const match of css.matchAll(/\bvar\(\s*(--[\w-]+)/g)) {
-    computed != null ? computed : computed = (_c = doc.defaultView) == null ? void 0 : _c.getComputedStyle(doc.body);
+    computed != null ? computed : computed = (_d = doc.defaultView) == null ? void 0 : _d.getComputedStyle(doc.body);
     const value = computed == null ? void 0 : computed.getPropertyValue(match[1]).trim();
     if (value && !resource.test(value)) vars.add(`${match[1]}: ${value};`);
   }
@@ -32969,20 +32976,32 @@ function collectImages(app, sourceFile, el, images = /* @__PURE__ */ new Map()) 
   });
   return images;
 }
-async function prepareBookmarkIcons(el) {
+async function prepareBookmarkIcons(vault, el) {
   el.querySelectorAll('a.external-link > img[src^="data:image/"]').forEach((img) => {
     var _a2, _b2;
     if (!img.alt && ((_b2 = (_a2 = img.parentElement) == null ? void 0 : _a2.textContent) == null ? void 0 : _b2.trim())) img.classList.add("lt-link-icon");
   });
   const tiles = el.querySelectorAll(".better-link-display-app-tile img");
   await Promise.all(Array.from(tiles, async (img) => {
+    var _a2, _b2, _c;
     img.classList.add("lt-link-icon");
-    if (!img.src.startsWith("app://") || !new URL(img.src).pathname.endsWith(".png")) return;
+    const src = (_b2 = (_a2 = img.getAttribute("src")) == null ? void 0 : _a2.trim()) != null ? _b2 : "";
+    const local = /^app:/i.test(src);
+    if (local || /app:/i.test((_c = img.getAttribute("srcset")) != null ? _c : "")) img.removeAttribute("srcset");
+    if (!local) return;
+    img.removeAttribute("src");
     try {
-      const response = await fetch(img.src);
-      if (response.ok && response.headers.get("Content-Type") === "image/png") {
-        img.src = `data:image/png;base64,${(0, import_obsidian5.arrayBufferToBase64)(await response.arrayBuffer())}`;
-      }
+      const url = new URL(src);
+      const name = url.pathname.split("/").pop();
+      if (!name || !/^[a-z0-9._-]+\.png$/.test(name)) return;
+      const path = (0, import_obsidian5.normalizePath)(`${vault.configDir}/plugins/better-link-display/favicon-cache/logos-lg/${name}`);
+      const expected = new URL(vault.adapter.getResourcePath(path));
+      if (url.host !== expected.host || url.pathname !== expected.pathname) return;
+      const bytes = await vault.adapter.readBinary(path);
+      const signature = [137, 80, 78, 71, 13, 10, 26, 10];
+      const header = new Uint8Array(bytes);
+      if (!signature.every((byte, i2) => header[i2] === byte)) return;
+      img.src = `data:image/png;base64,${(0, import_obsidian5.arrayBufferToBase64)(bytes)}`;
     } catch (e) {
     }
   }));
@@ -33095,7 +33114,7 @@ function restorePluginCodeLangs(el) {
   });
 }
 async function renderNote(app, file, rawContent) {
-  var _a2, _b2, _c, _d, _e, _f;
+  var _a2, _b2, _c, _d, _e;
   const styles = readNoteStyles(rawContent);
   let content = stripFrontmatter(rawContent);
   content = resolveSelfEmbeds(app, file, content, rawContent);
@@ -33137,9 +33156,7 @@ async function renderNote(app, file, rawContent) {
   for (const placeholder of basePlaceholders) {
     const name = (_a2 = placeholder.getAttribute("data-base-embed")) != null ? _a2 : "";
     const viewName = (_b2 = placeholder.getAttribute("data-base-view")) != null ? _b2 : void 0;
-    const baseFile = app.vault.getFiles().find(
-      (f) => f.path === name || f.name === name || f.name === name.split("/").pop()
-    );
+    const baseFile = resolveBaseFile(app, name, file.path);
     if (baseFile) {
       const parsed = new DOMParser().parseFromString(
         await renderBaseAsTable(app, baseFile, images, viewName),
@@ -33182,11 +33199,8 @@ async function renderNote(app, file, rawContent) {
   for (const embed of internalEmbeds) {
     const rawSrc = (_e = embed.getAttribute("src")) != null ? _e : "";
     const [src, viewName] = rawSrc.split("#");
-    if (!src.endsWith(".base")) continue;
-    const baseName = (_f = src.split("/").pop()) != null ? _f : src;
-    const baseFile = app.vault.getFiles().find(
-      (f) => f.path === src || f.name === baseName
-    );
+    if (!/\.base$/i.test(src)) continue;
+    const baseFile = resolveBaseFile(app, src, file.path);
     if (baseFile) {
       const parsed = new DOMParser().parseFromString(
         await renderBaseAsTable(app, baseFile, images, viewName || void 0),
@@ -33207,7 +33221,7 @@ async function renderNote(app, file, rawContent) {
   });
   processImgsBlocks(app, file, el, images);
   collectImages(app, file, el, images);
-  await prepareBookmarkIcons(el);
+  await prepareBookmarkIcons(app.vault, el);
   el.querySelectorAll("img").forEach((img) => {
     img.setAttribute("loading", "lazy");
     img.setAttribute("decoding", "async");
@@ -33219,14 +33233,15 @@ async function renderNote(app, file, rawContent) {
 
 // src/analytics/reading-tracker.ts
 function trackReading(collect, visitor, randomId, post) {
+  const doc = window.document;
   const visit = randomId();
   const opened = post(collect, JSON.stringify({ visit, visitor: visitor || void 0 })).catch(() => null);
   const endpoint = collect.replace("/collect/", "/reading/");
   const idleMs = 3e4;
   const start = () => {
-    const article = document.querySelector(".markdown-preview-view");
+    const article = doc.querySelector(".markdown-preview-view");
     const pending2 = article ? Array.from(article.querySelectorAll("img")).filter((img) => !img.complete && img.loading !== "lazy") : [];
-    let visible = !document.hidden;
+    let visible = !doc.hidden;
     let last = performance.now();
     let deadline = last + idleMs;
     let active = 0;
@@ -33277,13 +33292,13 @@ function trackReading(collect, visitor, randomId, post) {
       visible = false;
     };
     const resume = () => {
-      if (visible || document.hidden) return;
+      if (visible || doc.hidden) return;
       visible = true;
       last = performance.now();
       deadline = last + idleMs;
       measure();
     };
-    document.addEventListener("visibilitychange", () => document.hidden ? pause() : resume());
+    doc.addEventListener("visibilitychange", () => doc.hidden ? pause() : resume());
     window.addEventListener("pagehide", pause);
     window.addEventListener("pageshow", resume);
     for (const event of ["pointerdown", "pointermove", "keydown", "touchstart", "wheel"]) {
@@ -33301,9 +33316,9 @@ function trackReading(collect, visitor, randomId, post) {
       if (typeof ResizeObserver !== "undefined") new ResizeObserver(measure).observe(article);
     }
     measure();
-    setInterval(report, 1e4);
+    window.setInterval(report, 1e4);
   };
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", start, { once: true });
   else start();
 }
 
@@ -33983,15 +33998,13 @@ function generateUniqueName(usedNames, pageLinkLength) {
 var MAX_SUB_PAGES = 50;
 var MAX_COLLECT = 200;
 async function collectBaseLinkedNotes(app, file, seen) {
-  var _a2, _b2, _c, _d;
+  var _a2, _b2;
   const embeds = (_b2 = (_a2 = app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.embeds) != null ? _b2 : [];
   const result = [];
   for (const embed of embeds) {
     const [linkPart, viewName] = embed.link.split("#");
-    if (!/\.base$/i.test(linkPart)) continue;
-    const baseName = (_c = linkPart.split("/").pop()) != null ? _c : linkPart;
-    const baseFile = (_d = app.metadataCache.getFirstLinkpathDest(linkPart, file.path)) != null ? _d : app.vault.getFiles().find((f) => f.path === linkPart || f.name === baseName);
-    if (!(baseFile instanceof import_obsidian6.TFile)) continue;
+    const baseFile = resolveBaseFile(app, linkPart, file.path);
+    if (!baseFile) continue;
     for (const m of await queryBaseFiles(app, baseFile, viewName || void 0)) {
       if (m.extension === "md" && m.path !== file.path && !seen.has(m.path)) {
         seen.add(m.path);
@@ -34189,7 +34202,7 @@ async function exportToZip(app, vault, file, exportLevel = 1, pageLinkLength = 3
 }
 
 // src/publish/storage.ts
-var import_obsidian8 = require("obsidian");
+var import_obsidian7 = require("obsidian");
 
 // src/publish/stores/aliyun-store.ts
 var import_ali_oss = __toESM(require_client());
@@ -34216,6 +34229,7 @@ var AliyunStore = class {
     return this.client;
   }
   async put(key, body, opts) {
+    if (!Buffer.isBuffer(body)) throw new TypeError("OSS uploads require a Buffer");
     const headers = { "Cache-Control": opts.cacheControl };
     if (opts.contentEncoding) headers["Content-Encoding"] = opts.contentEncoding;
     await this.c().put(key, body, { mime: opts.mime, headers });
@@ -34257,7 +34271,7 @@ var AliyunStore = class {
 };
 
 // src/publish/stores/tencent-store.ts
-var import_obsidian7 = require("obsidian");
+var import_obsidian6 = require("obsidian");
 var crypto2 = __toESM(require("crypto"));
 
 // src/publish/stores/tencent-sign.ts
@@ -34353,7 +34367,7 @@ var TencentStore = class {
       "Cache-Control": opts.cacheControl
     };
     if (opts.contentEncoding) headers["Content-Encoding"] = opts.contentEncoding;
-    const res = await (0, import_obsidian7.requestUrl)({
+    const res = await (0, import_obsidian6.requestUrl)({
       url: `${this.apiBase}/${this.encodeKey(key)}`,
       method: "PUT",
       headers,
@@ -34364,7 +34378,7 @@ var TencentStore = class {
   }
   async head(key) {
     const pathname = `/${key}`;
-    const res = await (0, import_obsidian7.requestUrl)({
+    const res = await (0, import_obsidian6.requestUrl)({
       url: `${this.apiBase}/${this.encodeKey(key)}`,
       method: "HEAD",
       headers: { Authorization: this.auth("head", pathname, {}), Host: this.host },
@@ -34380,7 +34394,7 @@ var TencentStore = class {
       const query = { prefix, "max-keys": "1000" };
       if (delimiter) query.delimiter = delimiter;
       if (marker) query.marker = marker;
-      const res = await (0, import_obsidian7.requestUrl)({
+      const res = await (0, import_obsidian6.requestUrl)({
         url: `${this.apiBase}/?${this.queryString(query)}`,
         method: "GET",
         headers: { Authorization: this.auth("get", "/", query), Host: this.host },
@@ -34400,7 +34414,7 @@ var TencentStore = class {
   }
   async delete(key) {
     const pathname = `/${key}`;
-    const res = await (0, import_obsidian7.requestUrl)({
+    const res = await (0, import_obsidian6.requestUrl)({
       url: `${this.apiBase}/${this.encodeKey(key)}`,
       method: "DELETE",
       headers: { Authorization: this.auth("delete", pathname, {}), Host: this.host },
@@ -34414,7 +34428,7 @@ var TencentStore = class {
     const bodyBuf = Buffer.from(body, "utf-8");
     const md5 = crypto2.createHash("md5").update(bodyBuf).digest("base64");
     const query = { delete: "" };
-    const res = await (0, import_obsidian7.requestUrl)({
+    const res = await (0, import_obsidian6.requestUrl)({
       url: `${this.apiBase}/?delete`,
       method: "POST",
       headers: {
@@ -34471,17 +34485,17 @@ async function ensureKatexAssets(settings) {
   const dir = `${store.prefix}/_assets/katex/${KATEX_VERSION}`;
   const cssKey = `${dir}/katex.min.css`;
   if (await store.head(cssKey)) return;
-  const cssText = (await (0, import_obsidian8.requestUrl)({ url: `${KATEX_CDN}/katex.min.css` })).text;
+  const cssText = (await (0, import_obsidian7.requestUrl)({ url: `${KATEX_CDN}/katex.min.css` })).text;
   const fonts = /* @__PURE__ */ new Set();
   for (const m of cssText.matchAll(/url\(fonts\/([^)]+?\.woff2)\)/g)) fonts.add(m[1]);
   for (const font of fonts) {
-    const data = (await (0, import_obsidian8.requestUrl)({ url: `${KATEX_CDN}/fonts/${font}` })).arrayBuffer;
+    const data = (await (0, import_obsidian7.requestUrl)({ url: `${KATEX_CDN}/fonts/${font}` })).arrayBuffer;
     await store.put(`${dir}/fonts/${font}`, Buffer.from(data), {
       mime: "font/woff2",
       cacheControl: IMMUTABLE_CACHE
     });
   }
-  const js = (await (0, import_obsidian8.requestUrl)({ url: `${KATEX_CDN}/katex.min.js` })).arrayBuffer;
+  const js = (await (0, import_obsidian7.requestUrl)({ url: `${KATEX_CDN}/katex.min.js` })).arrayBuffer;
   await store.put(`${dir}/katex.min.js`, Buffer.from(js), {
     mime: "application/javascript; charset=utf-8",
     cacheControl: IMMUTABLE_CACHE
@@ -34549,7 +34563,7 @@ async function deletePage(settings, noteName) {
 
 // src/analytics/link-trace.ts
 var import_crypto = require("crypto");
-var import_obsidian9 = require("obsidian");
+var import_obsidian8 = require("obsidian");
 var ORIGIN = "https://stats.viii.me";
 var SECRET_ID = "link-trace-" + (0, import_crypto.createHash)("sha256").update(ORIGIN).digest("hex").slice(0, 32);
 var HEX = /^[a-f0-9]{64}$/;
@@ -34564,14 +34578,14 @@ async function api(path, method, token) {
   let timer;
   try {
     const response = await Promise.race([
-      (0, import_obsidian9.requestUrl)({
+      (0, import_obsidian8.requestUrl)({
         url: ORIGIN + "/v1/" + path,
         method,
         throw: false,
         headers: token ? { Authorization: "Bearer " + token } : {}
       }),
       new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error("Analytics timeout")), 4e3);
+        timer = window.setTimeout(() => reject(new Error("Analytics timeout")), 4e3);
       })
     ]);
     if (method === "PUT" && response.status === 204) {
@@ -34581,7 +34595,7 @@ async function api(path, method, token) {
     if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
     return response.json;
   } finally {
-    clearTimeout(timer);
+    window.clearTimeout(timer);
   }
 }
 function credential(storage) {
@@ -34593,7 +34607,7 @@ async function enroll(storage) {
   const existing = credential(storage);
   if (existing) return existing;
   const active = pending.get(storage);
-  if (active) return active;
+  if (active !== void 0) return active;
   const registration = api("register", "POST").then((data) => {
     const token = data == null ? void 0 : data.token;
     if (typeof token !== "string" || !HEX.test(token)) throw new Error("Invalid registration");
@@ -34639,6 +34653,9 @@ async function readDetail(storage, link) {
     return null;
   }
 }
+function isSummaryRow(row) {
+  return typeof row === "object" && row !== null && "id" in row && typeof row.id === "string" && HEX.test(row.id) && "views" in row && isCount(row.views);
+}
 async function readSummaries(storage, links) {
   try {
     const token = credential(storage);
@@ -34647,7 +34664,7 @@ async function readSummaries(storage, links) {
     if (!Array.isArray(rows)) return null;
     const counts = /* @__PURE__ */ new Map();
     for (const row of rows) {
-      if (typeof row.id !== "string" || !HEX.test(row.id) || !isCount(row.views)) return null;
+      if (!isSummaryRow(row)) return null;
       const summary = { views: row.views };
       if (row.lastVisit === null) summary.lastVisit = null;
       else if (typeof row.lastVisit === "string" && Number.isFinite(Date.parse(row.lastVisit))) {
@@ -34760,6 +34777,15 @@ function findOrphans(ledger, getFrontmatter, noteExists) {
 var import_obsidian10 = require("obsidian");
 
 // src/analytics/native-stats.ts
+var import_obsidian9 = require("obsidian");
+function onRepublishClick(republish) {
+  return () => {
+    void republish().catch((error) => {
+      const message = error instanceof Error ? error.message : typeof error === "string" ? error : t("toast.unknownError");
+      new import_obsidian9.Notice(t("toast.publishFailed", { error: message }));
+    });
+  };
+}
 function renderRepublishPrompt(parent, republish) {
   parent.createDiv({ cls: "opal-period-note", text: t("stats.republish") });
   if (!republish) return;
@@ -34767,7 +34793,7 @@ function renderRepublishPrompt(parent, republish) {
     cls: "opal-stats-republish mod-cta",
     text: t("popover.btn.update")
   });
-  button.addEventListener("click", async () => {
+  const submit = async () => {
     if (button.disabled) return;
     button.disabled = true;
     button.setText(t("toast.uploading"));
@@ -34777,7 +34803,8 @@ function renderRepublishPrompt(parent, republish) {
       button.disabled = false;
       button.setText(t("popover.btn.update"));
     }
-  });
+  };
+  button.addEventListener("click", onRepublishClick(submit));
 }
 function publishedRows(rows, mode) {
   if (mode === "zero") return rows.filter((row) => !row.untracked && row.views === 0);
@@ -35622,6 +35649,7 @@ var SharePopover = class {
       this.close();
       return this.plugin.updateFromUi(file);
     };
+    const onUpdateClick = onRepublishClick(update);
     if (stale) {
       const hint = card.createDiv({ cls: "opal-share-popover-hint" });
       hint.createSpan({ text: t("popover.hint.stale") });
@@ -35629,7 +35657,7 @@ var SharePopover = class {
         cls: "opal-share-popover-republish mod-cta",
         text: t("popover.btn.update")
       });
-      updateBtn.addEventListener("click", update);
+      updateBtn.addEventListener("click", onUpdateClick);
     }
     const actions = card.createDiv({ cls: "opal-share-popover-actions" });
     const left = actions.createDiv({ cls: "opal-share-popover-actions-left" });
@@ -35637,7 +35665,7 @@ var SharePopover = class {
       this.close();
       this.plugin.openShareLink(file);
     });
-    const updateIcon = stale || (banner == null ? void 0 : banner.kind) === "progress" ? null : this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), update);
+    const updateIcon = stale || (banner == null ? void 0 : banner.kind) === "progress" ? null : this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), onUpdateClick);
     this.iconAction(left, "download", t("menu.exportLocal"), () => {
       this.close();
       void this.plugin.exportFromUi(file);

@@ -3,7 +3,7 @@ import { zipSync, strToU8 } from "fflate";
 import { renderNote } from "../render/renderer";
 import { buildCss } from "../render/page-css";
 import { noteHash } from "../render/note-styles";
-import { queryBaseFiles, queryBaseFilesFromRaw } from "../render/base-renderer";
+import { queryBaseFiles, queryBaseFilesFromRaw, resolveBaseFile } from "../render/base-renderer";
 import { buildHtml, containsMath } from "../render/page-template";
 import type { AnalyticsInjectConfig } from "../analytics/analytics";
 
@@ -82,12 +82,8 @@ async function collectBaseLinkedNotes(app: App, file: TFile, seen: Set<string>):
 	const result: TFile[] = [];
 	for (const embed of embeds) {
 		const [linkPart, viewName] = embed.link.split("#");
-		if (!/\.base$/i.test(linkPart)) continue;
-		const baseName = linkPart.split("/").pop() ?? linkPart;
-		const baseFile =
-			app.metadataCache.getFirstLinkpathDest(linkPart, file.path) ??
-			app.vault.getFiles().find((f) => f.path === linkPart || f.name === baseName);
-		if (!(baseFile instanceof TFile)) continue;
+		const baseFile = resolveBaseFile(app, linkPart, file.path);
+		if (!baseFile) continue;
 		for (const m of await queryBaseFiles(app, baseFile, viewName || undefined)) {
 			if (m.extension === "md" && m.path !== file.path && !seen.has(m.path)) {
 				seen.add(m.path);

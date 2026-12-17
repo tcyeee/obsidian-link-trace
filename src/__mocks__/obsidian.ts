@@ -5,6 +5,8 @@ export const Notice = class {};
 export const TFile = class {};
 export const setIcon = () => {};
 export const setTooltip = () => {};
+export const normalizePath = (path: string) => path.replace(/\\/g, "/").replace(/\/{2,}/g, "/");
+export const arrayBufferToBase64 = (bytes: ArrayBuffer) => Buffer.from(bytes).toString("base64");
 export const getFrontMatterInfo = (_raw: string) => ({ frontmatter: "" });
 export const parseYaml = (_s: string) => ({});
 export const Plugin = class {};

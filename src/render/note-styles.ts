@@ -21,7 +21,8 @@ export function noteClasses(raw: string): string[] {
 		for (const item of values) {
 			if (typeof item !== "string") continue;
 			for (const name of item.split(/[\s,]+/)) {
-				if (name && !/["'&<>\x00-\x1f]/.test(name)) names.add(name);
+				if (!name || /["'&<>]/.test(name) || Array.from(name).some(ch => ch.charCodeAt(0) < 32)) continue;
+				names.add(name);
 			}
 		}
 		return [...names];
@@ -66,24 +67,26 @@ function declarations(style: CSSStyleDeclaration): string {
 }
 
 export function collectNoteStyles(names: string[], doc: Document): NoteStyles {
+	// Popout documents have their own CSS rule constructors.
+	const win = doc.defaultView ?? window;
 	const classes = new Set(names);
 	const needles = names.map(name => "." + CSS.escape(name));
 
 	function collect(rules: CSSRuleList, scoped = false): string {
 		let css = "";
 		for (const rule of Array.from(rules)) {
-			if (rule.type === CSSRule.STYLE_RULE) {
-				const { selectorText, cssRules } = rule as CSSStyleRule;
+			if (rule instanceof win.CSSStyleRule) {
+				const { selectorText, cssRules } = rule;
 				// Avoid parsing thousands of unrelated selectors on every edit.
 				const selector = scoped ? selectorText :
 					needles.some(token => selectorText.includes(token)) ? matchingSelector(selectorText, classes) : "";
 				const nested = cssRules?.length ? collect(cssRules, !!selector) : "";
-				const body = (selector ? declarations((rule as CSSStyleRule).style) : "") + nested;
+				const body = (selector ? declarations(rule.style) : "") + nested;
 				if (body) css += `${selector || selectorText} { ${body} }\n`;
-			} else if (scoped && rule.type === 0 && "style" in rule) {
+			} else if (scoped && win.CSSNestedDeclarations && rule instanceof win.CSSNestedDeclarations) {
 				// Nested declarations after an @media block in newer Chromium.
-				css += declarations(rule.style as CSSStyleDeclaration);
-			} else if ("cssRules" in rule && rule.type !== CSSRule.KEYFRAMES_RULE) {
+				css += declarations(rule.style);
+			} else if ("cssRules" in rule && !(rule instanceof win.CSSKeyframesRule)) {
 				// Keep conditional rules conditional, including native CSS nesting.
 				const body = collect((rule as CSSGroupingRule).cssRules, scoped);
 				if (body) css += `${rule.cssText.split("{", 1)[0]}{\n${body}}\n`;
