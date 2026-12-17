@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { stripFrontmatter, hashBody } from "./note-hash";
+import { stripFrontmatter, hashBody, hashNoteBody } from "./note-hash";
 
 describe("stripFrontmatter", () => {
 	it("removes a leading frontmatter block", () => {
@@ -9,6 +9,32 @@ describe("stripFrontmatter", () => {
 
 	it("returns the input unchanged when there is no frontmatter", () => {
 		expect(stripFrontmatter("# Title\nbody")).toBe("# Title\nbody");
+	});
+
+	it("requires complete delimiter lines and consumes exactly one closing line break", () => {
+		const body = "\r\n# Title\r\n---\r\n| --- | --- |";
+		const header = '\uFEFF--- \r\ntitle: "a --- b"\r\nsummary: |\r\n  ---\r\n---\t\r\n';
+		expect(stripFrontmatter(header + body)).toBe(body);
+		expect(stripFrontmatter("---\n---")).toBe("");
+	});
+
+	it.each(["--- title\ntext\n---\n", "---\n# Title\n|---|---|", "----\ntext\n----", "intro\n---\ntext\n---"])(
+		"keeps incomplete headers and Markdown rules intact: %s",
+		(raw) => expect(stripFrontmatter(raw)).toBe(raw)
+	);
+});
+
+describe("hashNoteBody", () => {
+	it("preserves existing LF fingerprints across BOM, mixed line endings and metadata-only edits", () => {
+		const expected = hashBody("A\nB\nC\n");
+		expect(hashNoteBody("\uFEFFA\r\nB\rC\n")).toBe(expected);
+		expect(hashNoteBody("---\r\nshare_views: 1\r\n---\r\nA\r\nB\r\nC\r\n")).toBe(expected);
+		expect(hashNoteBody("---\nshare_views: 2\n---\nA\nB\nC\n")).toBe(expected);
+	});
+
+	it("keeps hard breaks, indentation, blank lines and final newlines significant", () => {
+		const bodies = ["a\nb", "a  \nb", "a\n    b", "a\n\nb", "a\nb\n"];
+		expect(new Set(bodies.map(hashNoteBody)).size).toBe(bodies.length);
 	});
 });
 

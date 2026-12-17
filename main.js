@@ -28075,7 +28075,13 @@ async function runDataviewQuery(app, source, originFile) {
 
 // src/core/note-hash.ts
 function stripFrontmatter(raw) {
-  return raw.replace(/^---[\s\S]*?---\n?/, "");
+  const text = raw.replace(/^\uFEFF/, "");
+  if (!/^---[ \t]*[\r\n]/.test(text)) return text;
+  const end = /[\r\n]---[ \t]*(?:\r\n?|\n|$)/.exec(text);
+  return end ? text.slice(end.index + end[0].length) : text;
+}
+function hashNoteBody(raw) {
+  return hashBody(stripFrontmatter(raw).replace(/\r\n?/g, "\n"));
 }
 function hashBody(body) {
   let h = 5381;
@@ -30126,7 +30132,7 @@ async function prepareExport(app, vault, file, noteName, katexBase, analytics, t
   const { html: htmlBody, css, images } = await renderNote(app, file, raw);
   const hasMath = containsMath(htmlBody);
   const html = buildHtml(title != null ? title : file.basename, htmlBody, css, katexBase, analytics).replace(/src="images\//g, `src="${noteName}/images/`);
-  return { noteName, html, css, images, hasMath };
+  return { noteName, bodyHash: hashNoteBody(raw), html, css, images, hasMath };
 }
 async function exportToZip(app, vault, file, exportLevel = 1, pageLinkLength = 3, analytics, stripUniquePrefixCompat = false) {
   const usedNames = /* @__PURE__ */ new Set();
@@ -31160,7 +31166,7 @@ var SharePopover = class {
   /**
    * Re-render the busy card to reflect an operation's result, topped with a
    * success banner. `state` pins the publish state when the operation just
-   * changed it (the metadata cache may lag a tick): a link string => freshly
+   * changed it (the metadata cache may lag a tick): a URL and body hash => freshly
    * published at that link; `null` => just unpublished. Omit it to re-derive
    * the current state from the cache (e.g. a local export changes nothing).
    */
@@ -31169,9 +31175,9 @@ var SharePopover = class {
     const card = this.ensureCard(anchor);
     const banner = { kind: "success", text: successText };
     const pinned = state !== void 0;
-    const shareLink = pinned ? state : this.plugin.isPublished(file) ? this.plugin.getShareLink(file) : "";
+    const shareLink = pinned ? state == null ? void 0 : state.url : this.plugin.isPublished(file) ? this.plugin.getShareLink(file) : "";
     if (shareLink) {
-      const stale = pinned ? false : await this.plugin.isStale(file);
+      const stale = await this.plugin.isStale(file, state == null ? void 0 : state.bodyHash);
       if (this.el !== card) return;
       const publishedAt = pinned ? /* @__PURE__ */ new Date() : this.readPublishedAt(file);
       this.renderPublished(card, file, shareLink, publishedAt, stale, banner);
@@ -32569,9 +32575,7 @@ var ShareOnlinePlugin = class extends import_obsidian12.Plugin {
     var _a2;
     return isPublishedFrontmatter((_a2 = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter);
   }
-  async setShareMeta(file, url, sub = false) {
-    const raw = await this.app.vault.read(file);
-    const hash = hashBody(stripFrontmatter(raw));
+  async setShareMeta(file, url, hash, sub = false) {
     const time = (/* @__PURE__ */ new Date()).toISOString();
     await this.app.fileManager.processFrontMatter(file, (fm) => {
       fm["share_link"] = url;
@@ -32686,13 +32690,13 @@ var ShareOnlinePlugin = class extends import_obsidian12.Plugin {
     return getStore(this.settings).isConfigured;
   }
   /** True when the note's current body differs from the published snapshot. */
-  async isStale(file) {
-    var _a2, _b2, _c, _d;
-    const shareHash = (_c = (_b2 = (_a2 = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter) == null ? void 0 : _b2["share_hash"]) != null ? _c : "";
-    if (!shareHash) return true;
+  async isStale(file, publishedHash) {
+    var _a2, _b2, _c;
+    const shareHash = publishedHash != null ? publishedHash : (_b2 = (_a2 = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter) == null ? void 0 : _b2["share_hash"];
+    if (typeof shareHash !== "string" && typeof shareHash !== "number") return true;
     const view = this.app.workspace.getActiveViewOfType(import_obsidian12.MarkdownView);
-    const raw = ((_d = view == null ? void 0 : view.file) == null ? void 0 : _d.path) === file.path && view.editor ? view.editor.getValue() : await this.app.vault.cachedRead(file);
-    return hashBody(stripFrontmatter(raw)) !== shareHash;
+    const raw = ((_c = view == null ? void 0 : view.file) == null ? void 0 : _c.path) === file.path && view.getMode() === "source" && view.editor ? view.editor.getValue() : await this.app.vault.cachedRead(file);
+    return hashNoteBody(raw) !== String(shareHash);
   }
   // ── Popover-driven actions ─────────────────────────────────────────────
   openShareLink(file) {
@@ -32780,7 +32784,7 @@ var ShareOnlinePlugin = class extends import_obsidian12.Plugin {
           subHtml,
           p.result.images
         );
-        await this.setShareMeta(p.file, subUrl, true);
+        await this.setShareMeta(p.file, subUrl, p.result.bodyHash, true);
         done++;
         progress(t("toast.progress.subPage", { done: String(done), total: String(total) }));
       }
@@ -32794,14 +32798,14 @@ var ShareOnlinePlugin = class extends import_obsidian12.Plugin {
         mainHtml,
         result.images
       );
-      await this.setShareMeta(file, url);
+      await this.setShareMeta(file, url, result.bodyHash);
       void this.updateStatusBar();
       this.refreshStatsView();
       if (copyToClipboard) {
         await navigator.clipboard.writeText(url);
       }
       if (silent) new import_obsidian12.Notice(successText);
-      else await this.sharePopover.showResult(this.statusBarEl, file, successText, url);
+      else await this.sharePopover.showResult(this.statusBarEl, file, successText, { url, bodyHash: result.bodyHash });
     } catch (err2) {
       const msg = t("toast.publishFailed", { error: err2.message });
       if (silent) new import_obsidian12.Notice(msg);

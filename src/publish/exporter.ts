@@ -1,6 +1,7 @@
 import { App, Vault, TFile } from "obsidian";
 import { zipSync, strToU8 } from "fflate";
 import { renderNote } from "../render/renderer";
+import { hashNoteBody } from "../core/note-hash";
 import { queryBaseFiles, queryBaseFilesFromRaw } from "../render/base-renderer";
 import { buildHtml, containsMath } from "../render/page-template";
 import type { GoatCounterInjectConfig } from "../analytics/analytics";
@@ -327,6 +328,8 @@ export async function makeUniquePrefixStripper(
 
 export interface ExportResult {
 	noteName: string;
+	/** Fingerprint the same snapshot we rendered, even if the file changes during upload. */
+	bodyHash: string;
 	html: string;
 	css: string;
 	images: Map<string, TFile>;
@@ -347,7 +350,7 @@ export async function prepareExport(
 	const { html: htmlBody, css, images } = await renderNote(app, file, raw);
 	const hasMath = containsMath(htmlBody);
 	const html = buildHtml(title ?? file.basename, htmlBody, css, katexBase, analytics).replace(/src="images\//g, `src="${noteName}/images/`);
-	return { noteName, html, css, images, hasMath };
+	return { noteName, bodyHash: hashNoteBody(raw), html, css, images, hasMath };
 }
 
 /**

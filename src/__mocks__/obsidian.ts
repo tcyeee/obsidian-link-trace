@@ -6,3 +6,7 @@ export const TFile = class {};
 export const setIcon = () => {};
 export const setTooltip = () => {};
 export const parseYaml = (_s: string) => ({});
+export const Plugin = class {};
+export const PluginSettingTab = class {};
+export const ItemView = class {};
+export const Modal = class {};
