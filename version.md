@@ -1,3 +1,13 @@
+# 0.2.0
+
+**Upgrading from GoatCounter?** Republish existing pages to replace or remove the old tracker. Historical counts do not transfer. If you used the default service, Link Trace switches to built-in analytics. Analytics stays off if you had disabled it and turns off if you used a custom endpoint. [Migration guide](https://github.com/tcyeee/obsidian-link-trace/blob/0.2.0/docs/publishing.md#upgrading-from-goatcounter)
+
+- See views, estimated visitors and recent visits in the redesigned share panel. Built-in analytics is optional and off by default for new users. (#18, #21, #22, #24)
+- Compare active reading time, reading progress and how often readers reach the end of a page. (#23)
+- Republish a page directly from the analytics migration prompt. (#25)
+- Preserve note-specific CSS in published pages and ZIP exports, and keep Better Link Display icons at their intended size. (#17, #20)
+- Keep the note's publication status accurate when reopening the share panel. (#19)
+
 # 0.1.28
 
 - fix(render): keep nested task lists below their parent labels (4fb1dfe)
