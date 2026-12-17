@@ -7,8 +7,9 @@ export function stripFrontmatter(raw: string): string {
 }
 
 /** The editor can expose LF even when the vault stores CRLF. Preserve Markdown whitespace. */
-export function hashNoteBody(raw: string): string {
-	return hashBody(stripFrontmatter(raw).replace(/\r\n?/g, "\n"));
+export function hashNoteBody(raw: string, styleSnapshot?: string): string {
+	const body = stripFrontmatter(raw).replace(/\r\n?/g, "\n");
+	return hashBody(styleSnapshot ? body + "\0" + styleSnapshot : body);
 }
 
 /**

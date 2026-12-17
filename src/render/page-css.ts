@@ -2,9 +2,36 @@
 
 export const THEME = "#65A692";
 
+// Only bridge variables defined by matching note rules. Merely referencing
+// a theme variable in one declaration must not change the rest of the page.
+export function noteVariableCss(css: string): string {
+  const defined = new Set(Array.from(css.matchAll(/[{;]\s*(--[\w-]+)\s*:/g), m => m[1]));
+  let rules = "";
+  function bind(selector: string, property: string, variable: string, fallback = "inherit") {
+    if (defined.has(variable)) rules += `${selector} { ${property}: var(${variable}, ${fallback}); }\n`;
+  }
+  const view = ".markdown-preview-view";
+  bind(view, "max-width", "--file-line-width", "780px");
+  bind(view, "color", "--text-normal");
+  bind(view, "background-color", "--background-primary", "transparent");
+  bind(view, "font-family", "--font-text");
+  bind(view, "font-size", "--font-text-size");
+  bind(view, "line-height", "--line-height-normal");
+  bind("a", "color", "--link-color", THEME);
+  bind("pre", "background-color", "--code-background", "#f8f8f8");
+  for (const [index, size] of ["1.75em", "1.4em", "1.15em", "1em", "1em", "1em"].entries()) {
+    const tag = `h${index + 1}`;
+    bind(tag, "color", `--${tag}-color`);
+    bind(tag, "font-size", `--${tag}-size`, size);
+    bind(tag, "font-weight", `--${tag}-weight`, "600");
+    bind(tag, "font-family", `--${tag}-font`);
+  }
+  return rules;
+}
+
 /* ── CSS ───────────────────────────────────────────────────────────────── */
-export function buildCss(): string {
-  return `/* ── Reset ── */
+export function buildCss(noteCss?: string): string {
+  const base = `/* ── Reset ── */
 *, *::before, *::after { box-sizing: border-box; }
 
 /* ── Page ── */
@@ -744,4 +771,6 @@ ul.dv-list li { margin: 0.25em 0; line-height: 1.6; }
 body:hover ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.4); }
 ::-webkit-scrollbar-track { background: transparent; }
 `;
+  if (noteCss === undefined) return base;
+  return base + "\n.markdown-reading-view { display: contents; }\n" + noteCss;
 }

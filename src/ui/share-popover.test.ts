@@ -3,6 +3,7 @@ import type { App, PluginManifest, TFile } from "obsidian";
 import ShareOnlinePlugin from "../../main";
 import { hashBody } from "../core/note-hash";
 import { uploadPage } from "../publish/storage";
+import * as noteStyles from "../render/note-styles";
 import { SharePopover } from "./share-popover";
 
 vi.mock("../publish/storage", () => ({
@@ -11,7 +12,9 @@ vi.mock("../publish/storage", () => ({
 	uploadPage: vi.fn(async () => "https://example.invalid/demo"),
 }));
 vi.mock("../render/renderer", () => ({
-	renderNote: async () => ({ html: "<p>demo</p>", css: "", images: new Map() }),
+	renderNote: async (_app: App, _file: TFile, raw: string) => ({
+		html: "<p>demo</p>", styles: noteStyles.readNoteStyles(raw), images: new Map(),
+	}),
 }));
 
 // Roughly 24k words. Keep the long note in memory and vary one input at a time.
@@ -71,7 +74,10 @@ function fixture({ eol = "\n", bom = "", title = "Demo", preview = false } = {})
 	return { plugin, file, note, frontmatter, badges, reopen };
 }
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+	vi.restoreAllMocks();
+	vi.unstubAllGlobals();
+});
 
 describe("update → success card → reopen", () => {
 	it.each([
@@ -98,6 +104,17 @@ describe("update → success card → reopen", () => {
 		await plugin.updateFromUi(file);
 		await reopen();
 		expect(badges.slice(5)).toEqual([false, false]);
+	});
+
+	it("ignores line-ending differences but detects CSS changes after publishing", async () => {
+		const { plugin, file, badges, reopen } = fixture({ eol: "\r\n" });
+		const styles: noteStyles.NoteStyles = { classes: ["report"], css: ".report { color: red; }", theme: "" };
+		const readStyles = vi.spyOn(noteStyles, "readNoteStyles").mockReturnValue(styles);
+		await plugin.updateFromUi(file);
+		await reopen();
+		readStyles.mockReturnValue({ ...styles, css: ".report { color: blue; }" });
+		await reopen();
+		expect(badges).toEqual([false, false, true]);
 	});
 
 	it("keeps a concurrent edit pending even on the success card", async () => {

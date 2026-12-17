@@ -94,7 +94,7 @@ const zh: Translations = {
 
 	"statusbar.shareNote": "分享笔记",
 	"statusbar.published": "已发布 — 点击管理",
-	"statusbar.stale": "内容有更新 — 点击管理",
+	"statusbar.stale": "内容或样式有更新 — 点击管理",
 	"statusbar.detached": "发布记录丢失 — 打开分享统计页恢复",
 
 	"stats.orphan.title": "异常页面",
@@ -156,7 +156,7 @@ const zh: Translations = {
 	"popover.published": "发布于 {time}",
 	"popover.badge.fresh": "已是最新",
 	"popover.badge.stale": "待更新",
-	"popover.hint.stale": "内容已修改，建议重新发布",
+	"popover.hint.stale": "内容或样式已修改，建议重新发布",
 	"popover.btn.update": "重新发布",
 	"popover.copied": "链接已复制",
 	"popover.copy": "复制链接",
@@ -270,7 +270,7 @@ const en: Translations = {
 
 	"statusbar.shareNote": "Share note",
 	"statusbar.published": "Published — click to manage",
-	"statusbar.stale": "Content changed — click to manage",
+	"statusbar.stale": "Content or styles changed — click to manage",
 	"statusbar.detached": "Publish record lost — open Share Stats to recover",
 
 	"stats.orphan.title": "Orphaned pages",
@@ -332,7 +332,7 @@ const en: Translations = {
 	"popover.published": "Published {time}",
 	"popover.badge.fresh": "Up to date",
 	"popover.badge.stale": "Needs update",
-	"popover.hint.stale": "Content changed — re-publish recommended",
+	"popover.hint.stale": "Content or styles changed — re-publish recommended",
 	"popover.btn.update": "Re-publish",
 	"popover.copied": "Link copied",
 	"popover.copy": "Copy link",

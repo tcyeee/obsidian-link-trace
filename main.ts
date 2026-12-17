@@ -4,7 +4,7 @@ import { exportToZip, prepareExport, generateUniqueName, collectSubNoteTree, fla
 import { uploadPage, deletePage, listPublishedNames, ensureKatexAssets, katexBaseUrl, getStore } from "./src/publish/storage";
 import { t, setLanguage } from "./src/core/i18n";
 import { getAnalyticsInjectConfig } from "./src/analytics/analytics";
-import { hashNoteBody } from "./src/core/note-hash";
+import { noteHash, readNoteStyles } from "./src/render/note-styles";
 import { isPublishedFrontmatter, extractNoteName } from "./src/core/share-status";
 import {
 	type LedgerData,
@@ -105,6 +105,7 @@ export default class ShareOnlinePlugin extends Plugin {
 		this.registerEvent(
 			this.app.workspace.on("editor-change", () => debouncedStatusRefresh())
 		);
+		this.registerEvent(this.app.workspace.on("css-change", () => debouncedStatusRefresh()));
 	}
 
 	async loadSettings() {
@@ -316,7 +317,7 @@ export default class ShareOnlinePlugin extends Plugin {
 		return getStore(this.settings).isConfigured;
 	}
 
-	/** True when the note's current body differs from the published snapshot. */
+	/** True when the note's current body or note-specific CSS differs from the published snapshot. */
 	async isStale(file: TFile, publishedHash?: string): Promise<boolean> {
 		const shareHash: unknown = publishedHash ?? this.app.metadataCache.getFileCache(file)?.frontmatter?.["share_hash"];
 		if (typeof shareHash !== "string" && typeof shareHash !== "number") return true;
@@ -326,7 +327,7 @@ export default class ShareOnlinePlugin extends Plugin {
 			view?.file?.path === file.path && view.getMode() === "source" && view.editor
 				? view.editor.getValue()
 				: await this.app.vault.cachedRead(file);
-		return hashNoteBody(raw) !== String(shareHash);
+		return noteHash(raw, readNoteStyles(raw)) !== String(shareHash);
 	}
 
 	// ── Popover-driven actions ─────────────────────────────────────────────

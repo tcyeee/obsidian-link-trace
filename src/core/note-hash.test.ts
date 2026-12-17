@@ -7,6 +7,11 @@ describe("stripFrontmatter", () => {
 		expect(stripFrontmatter(raw)).toBe("# Title\nbody");
 	});
 
+	it("only treats a delimiter on its own line as the end of note properties", () => {
+		expect(stripFrontmatter("---\ncssclasses: [report---wide]\n---\nbody")).toBe("body");
+		expect(stripFrontmatter("---\n---\nbody\n---\nmore")).toBe("body\n---\nmore");
+	});
+
 	it("returns the input unchanged when there is no frontmatter", () => {
 		expect(stripFrontmatter("# Title\nbody")).toBe("# Title\nbody");
 	});
@@ -34,7 +39,7 @@ describe("hashNoteBody", () => {
 
 	it("keeps hard breaks, indentation, blank lines and final newlines significant", () => {
 		const bodies = ["a\nb", "a  \nb", "a\n    b", "a\n\nb", "a\nb\n"];
-		expect(new Set(bodies.map(hashNoteBody)).size).toBe(bodies.length);
+		expect(new Set(bodies.map(body => hashNoteBody(body))).size).toBe(bodies.length);
 	});
 });
 

@@ -76,6 +76,20 @@ Once published, the popover shows the page's view count and recent trend. Expand
 
 Click the bar-chart icon in the left ribbon (or run **"Open share stats page"**) to see every note you've ever published, its cumulative view count, and a link to open the note or its published page — even pages with zero views are listed.
 
+#### Keep a note’s custom styles
+
+Enable a snippet in Obsidian under **Appearance → CSS snippets**. Add class names without leading dots to the note’s `cssclasses` list. For example, this note uses the snippet rules `.report h2 { color: teal; }` and `.wide { --file-line-width: 960px; }`.
+
+```yaml
+---
+cssclasses: [report, wide]
+---
+```
+
+Link Trace embeds matching CSS rules and referenced variable values separately for each page in published and ZIP exports. The legacy `cssclass` property also works. Republish after changing the classes or styles to update an existing page.
+
+Readers can see the exported classes and CSS. Styles that depend on editor elements, theme-specific markup or additional assets may look different. Declarations containing `url()` are skipped.
+
 ### Settings
 
 Open **Settings → Link Trace**:
