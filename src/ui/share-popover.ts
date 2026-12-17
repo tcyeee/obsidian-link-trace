@@ -253,7 +253,7 @@ export class SharePopover {
 	/**
 	 * Re-render the busy card to reflect an operation's result, topped with a
 	 * success banner. `state` pins the publish state when the operation just
-	 * changed it (the metadata cache may lag a tick): a link string => freshly
+	 * changed it (the metadata cache may lag a tick): a URL and body hash => freshly
 	 * published at that link; `null` => just unpublished. Omit it to re-derive
 	 * the current state from the cache (e.g. a local export changes nothing).
 	 */
@@ -261,17 +261,17 @@ export class SharePopover {
 		anchor: HTMLElement,
 		file: TFile,
 		successText: string,
-		state?: string | null
+		state?: { url: string; bodyHash: string } | null
 	): Promise<void> {
 		// Fill the bar to 100% and let it settle before swapping in the result card.
 		await this.finishProgress();
 		const card = this.ensureCard(anchor);
 		const banner: TopBanner = { kind: "success", text: successText };
 		const pinned = state !== undefined;
-		const shareLink = pinned ? state : this.plugin.isPublished(file) ? this.plugin.getShareLink(file) : "";
+		const shareLink = pinned ? state?.url : this.plugin.isPublished(file) ? this.plugin.getShareLink(file) : "";
 		if (shareLink) {
-			// A freshly published note is by definition up to date, with share_time = now.
-			const stale = pinned ? false : await this.plugin.isStale(file);
+			// Upload may have taken long enough for another edit. Compare against what went live.
+			const stale = await this.plugin.isStale(file, state?.bodyHash);
 			if (this.el !== card) return;
 			const publishedAt = pinned ? new Date() : this.readPublishedAt(file);
 			this.renderPublished(card, file, shareLink, publishedAt, stale, banner);

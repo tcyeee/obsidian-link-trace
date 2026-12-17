@@ -1,5 +1,5 @@
 import { getFrontMatterInfo, parseYaml } from "obsidian";
-import { hashBody, stripFrontmatter } from "../core/note-hash";
+import { hashNoteBody } from "../core/note-hash";
 import { noteVariableCss } from "./page-css";
 import selectorParser from "postcss-selector-parser";
 
@@ -131,6 +131,5 @@ export function readNoteStyles(raw: string): NoteStyles | undefined {
 
 /** Keep existing share_hash values valid on notes without cssclasses. */
 export function noteHash(raw: string, styles: NoteStyles | undefined): string {
-	const body = stripFrontmatter(raw);
-	return hashBody(styles ? body + "\0" + JSON.stringify(styles) : body);
+	return hashNoteBody(raw, styles && JSON.stringify(styles));
 }

@@ -318,17 +318,16 @@ export default class ShareOnlinePlugin extends Plugin {
 	}
 
 	/** True when the note's current body or note-specific CSS differs from the published snapshot. */
-	async isStale(file: TFile): Promise<boolean> {
-		const shareHash =
-			(this.app.metadataCache.getFileCache(file)?.frontmatter?.["share_hash"] as string | undefined) ?? "";
-		if (!shareHash) return true;
-		// Prefer the live editor so staleness updates while typing; fall back to disk.
+	async isStale(file: TFile, publishedHash?: string): Promise<boolean> {
+		const shareHash: unknown = publishedHash ?? this.app.metadataCache.getFileCache(file)?.frontmatter?.["share_hash"];
+		if (typeof shareHash !== "string" && typeof shareHash !== "number") return true;
+		// Only source mode has a live editor. In reading mode its buffer can be empty or outdated.
 		const view = this.app.workspace.getActiveViewOfType(MarkdownView);
 		const raw =
-			view?.file?.path === file.path && view.editor
+			view?.file?.path === file.path && view.getMode() === "source" && view.editor
 				? view.editor.getValue()
 				: await this.app.vault.cachedRead(file);
-		return noteHash(raw, readNoteStyles(raw)) !== shareHash;
+		return noteHash(raw, readNoteStyles(raw)) !== String(shareHash);
 	}
 
 	// ── Popover-driven actions ─────────────────────────────────────────────
@@ -467,7 +466,7 @@ export default class ShareOnlinePlugin extends Plugin {
 					subHtml,
 					p.result.images
 				);
-				await this.setShareMeta(p.file, subUrl, p.result.shareHash, true);
+				await this.setShareMeta(p.file, subUrl, p.result.bodyHash, true);
 				done++;
 				progress(t("toast.progress.subPage", { done: String(done), total: String(total) }));
 			}
@@ -482,14 +481,14 @@ export default class ShareOnlinePlugin extends Plugin {
 				mainHtml,
 				result.images
 			);
-			await this.setShareMeta(file, url, result.shareHash);
+			await this.setShareMeta(file, url, result.bodyHash);
 			void this.updateStatusBar();
 			this.refreshStatsView();
 			if (copyToClipboard) {
 				await navigator.clipboard.writeText(url);
 			}
 			if (silent) new Notice(successText);
-			else await this.sharePopover.showResult(this.statusBarEl, file, successText, url);
+			else await this.sharePopover.showResult(this.statusBarEl, file, successText, { url, bodyHash: result.bodyHash });
 		} catch (err: unknown) {
 			const msg = t("toast.publishFailed", { error: (err as Error).message });
 			if (silent) new Notice(msg);

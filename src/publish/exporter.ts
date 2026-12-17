@@ -329,7 +329,7 @@ export async function makeUniquePrefixStripper(
 
 export interface ExportResult {
 	/** Fingerprint of the exact source and styles rendered before upload. */
-	shareHash: string;
+	bodyHash: string;
 	noteName: string;
 	html: string;
 	css: string;
@@ -353,7 +353,7 @@ export async function prepareExport(
 	const css = buildCss(styles?.css);
 	const body = htmlBody.replace(/src="images\//g, `src="${noteName}/images/`);
 	const html = buildHtml(title ?? file.basename, body, css, katexBase, analytics, styles);
-	return { noteName, html, css, images, hasMath, shareHash: noteHash(raw, styles) };
+	return { noteName, html, css, images, hasMath, bodyHash: noteHash(raw, styles) };
 }
 
 /**
