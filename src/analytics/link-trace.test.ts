@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { SecretStorage } from "obsidian";
-import { pageId, readCounts, readDetail, registerPage } from "./link-trace";
+import { pageId, readSummaries, readDetail, registerPage } from "./link-trace";
 import { buildStatsRows, canReadAnalytics, getAnalyticsInjectConfig, getAnalyticsScriptTag } from "./analytics";
 
 const request = vi.hoisted(() => vi.fn());
@@ -48,7 +48,7 @@ describe("Link Trace analytics", () => {
 		expect(request).not.toHaveBeenCalled();
 		await registerPage(storage, link);
 		expect(await readDetail(secrets(), link)).toBeNull();
-		expect(await readCounts(secrets(), [link])).toBeNull();
+		expect(await readSummaries(secrets(), [link])).toBeNull();
 		expect(request).toHaveBeenCalledTimes(2);
 	});
 
@@ -59,7 +59,7 @@ describe("Link Trace analytics", () => {
 		request.mockResolvedValueOnce({ status: 200, json: { views: 1, recent: [], daily: [] } });
 		expect((await readDetail(storage, link))?.views).toBe(1);
 		request.mockResolvedValueOnce({ status: 200, json: [] });
-		await readCounts(storage, [link]);
+		await readSummaries(storage, [link]);
 		expect(request.mock.calls.map(([r]) => r.url)).toEqual([
 			endpoint + "/v1/pages/" + pageId(token, link),
 			endpoint + "/v1/stats/" + pageId(token, link),
@@ -71,12 +71,28 @@ describe("Link Trace analytics", () => {
 		const storage = secrets();
 		await registerPage(storage, link);
 		request.mockResolvedValueOnce({ status: 200, json: [{ id: pageId(token, link), views: 0 }] });
-		const counts = await readCounts(storage, [link, other]);
-		expect(counts).toEqual(new Map([[link, 0]]));
+		const counts = await readSummaries(storage, [link, other]);
+		expect(counts).toEqual(new Map([[link, { views: 0 }]]));
 		const pages = [link, other].map(shareLink => ({
 			shareLink, path: "/notes/abc", title: "", publishedAt: null, filePath: "", cachedViews: 123,
 		}));
 		expect(buildStatsRows(pages, counts!, true).map(p => [p.views, p.untracked])).toEqual([[0, false], [0, true]]);
+	});
+
+	it("reads last visit times in a single batch and never turns a failed batch into zeroes", async () => {
+		const storage = secrets();
+		await registerPage(storage, link);
+		const timestamp = "2026-07-01T02:30:00Z";
+		request.mockResolvedValueOnce({ status: 200, json: [
+			{ id: pageId(token, link), views: 7, lastVisit: timestamp },
+			{ id: pageId(token, other), views: 3, lastVisit: null },
+		] });
+		const summaries = await readSummaries(storage, [link, other]);
+		expect(summaries?.get(link)).toEqual({ views: 7, lastVisit: new Date(timestamp) });
+		expect(summaries?.get(other)).toEqual({ views: 3, lastVisit: null });
+		expect(request).toHaveBeenCalledTimes(3);
+		request.mockResolvedValueOnce({ status: 503 });
+		expect(await readSummaries(storage, [link, other])).toBeNull();
 	});
 
 	it("handles outages without falling back to the public backend", async () => {

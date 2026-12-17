@@ -7,9 +7,11 @@ import {
 	canReadAnalytics,
 	buildStatsRows,
 	type PublishedPage,
+	type PageSummary,
 	type StatsRow,
 } from "./analytics";
-import { readCounts } from "./link-trace";
+import { publishedRows, visitLabel, type ListMode } from "./native-stats";
+import { readSummaries } from "./link-trace";
 import { fetchAllPathHits } from "./analytics-client";
 import { StatsDetailModal } from "./stats-detail-modal";
 import { isPublishedFrontmatter, isUnpublishedVisibleFrontmatter } from "../core/share-status";
@@ -97,8 +99,8 @@ export function collectUnpublishedPages(
 
 /**
  * A dedicated tab listing every published share page and its cumulative views.
- * The page list comes from local frontmatter; view counts come from one bulk
- * GoatCounter call. The two are joined by URL pathname.
+ * The page list comes from local frontmatter; statistics come from a single
+ * bulk call, joined by full URL for Link Trace or pathname for GoatCounter.
  */
 const UNPUBLISHED_PAGE_SIZE = 20;
 
@@ -121,7 +123,8 @@ export class ShareStatsView extends ItemView {
 	// with (view counts don't need to be live — see refreshList()).
 	private cardsEl: HTMLElement | null = null;
 	private bodyEl: HTMLElement | null = null;
-	private lastHitsMap: Map<string, number> = new Map();
+	private listMode: ListMode = "views";
+	private lastHitsMap: ReadonlyMap<string, number | PageSummary> = new Map();
 	private lastCountsAvailable = false;
 	private lastConfigured = false;
 
@@ -243,7 +246,7 @@ export class ShareStatsView extends ItemView {
 			const configured = canReadAnalytics(this.plugin.settings);
 			const { settings } = this.plugin;
 			const hits = !configured ? null : settings.analyticsProvider === "link-trace"
-				? await readCounts(this.app.secretStorage, [...pages, ...unpublishedPages].map(p => p.shareLink))
+				? await readSummaries(this.app.secretStorage, [...pages, ...unpublishedPages].map(p => p.shareLink))
 				: await fetchAllPathHits(settings);
 			const countsAvailable = hits !== null;
 			const hitsMap = hits ?? new Map<string, number>();
@@ -283,7 +286,7 @@ export class ShareStatsView extends ItemView {
 	private paintList(
 		pages: PublishedPage[],
 		unpublishedPages: PublishedPage[],
-		hitsMap: Map<string, number>,
+		hitsMap: ReadonlyMap<string, number | PageSummary>,
 		countsAvailable: boolean,
 		configured: boolean
 	): void {
@@ -310,7 +313,7 @@ export class ShareStatsView extends ItemView {
 		if (!configured) {
 			body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
 		} else if (!countsAvailable || rows.some(row => row.untracked)) {
-			body.createDiv({ cls: "opal-stats-notice", text: t(native ? "stats.noData" : "stats.fetchFailed") });
+			body.createDiv({ cls: "opal-stats-notice", text: t(countsAvailable ? "stats.noData" : "stats.fetchFailed") });
 		}
 
 		if (rows.length === 0 && unpublishedRows.length === 0) {
@@ -319,8 +322,12 @@ export class ShareStatsView extends ItemView {
 		}
 
 		if (rows.length > 0) {
-			this.renderListHeader(body, t("stats.list.title"), rows.length);
-			this.renderList(body, rows, countsAvailable);
+			if (native && countsAvailable) {
+				this.renderPublishedFilters(body, rows);
+			} else {
+				this.renderListHeader(body, t("stats.list.title"), rows.length);
+				this.renderList(body, rows, countsAvailable);
+			}
 		}
 
 		if (unpublishedRows.length > 0) {
@@ -471,6 +478,33 @@ export class ShareStatsView extends ItemView {
 		});
 	}
 
+	/** Only filter live notes with a successful native snapshot. Other sections
+	 * and vault totals stay unchanged, and no extra requests are needed. */
+	private renderPublishedFilters(parent: HTMLElement, rows: StatsRow[]): void {
+		const modes: ListMode[] = rows.some(row => row.lastVisit !== undefined)
+			? ["views", "recent", "zero"] : ["views", "zero"];
+		if (!modes.includes(this.listMode)) this.listMode = "views";
+		const controls = parent.createDiv({ cls: "opal-stats-controls" });
+		const select = controls.createEl("select", { cls: "dropdown", attr: { "aria-label": t("stats.list.mode") } });
+		for (const mode of modes) {
+			select.createEl("option", { text: t("stats.list." + mode), attr: { value: mode } });
+		}
+		select.value = this.listMode;
+		const results = parent.createDiv();
+		const paint = () => {
+			results.empty();
+			const visible = publishedRows(rows, this.listMode);
+			this.renderListHeader(results, t("stats.list.title"), visible.length);
+			if (visible.length) this.renderList(results, visible, true);
+			else results.createDiv({ cls: "opal-stats-notice", text: t("stats.list.noMatch") });
+		};
+		select.addEventListener("change", () => {
+			this.listMode = modes[select.selectedIndex];
+			paint();
+		});
+		paint();
+	}
+
 	/** Stacked cards — one per published page — sized for a narrow sidebar. */
 	private renderList(parent: HTMLElement, rows: StatsRow[], countsAvailable: boolean): void {
 		const list = parent.createDiv({ cls: "opal-stats-list" });
@@ -538,6 +572,13 @@ export class ShareStatsView extends ItemView {
 			const dateEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
 			setIcon(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
 			dateEl.createSpan({ text: formatDate(row.publishedAt) });
+
+			if (countsAvailable && !row.untracked && row.lastVisit !== undefined) {
+				const time = visitLabel(row.views, row.lastVisit);
+				const last = item.createDiv({ cls: "opal-period-note",
+					text: row.lastVisit ? t("stats.lastVisit", { time }) : time });
+				if (row.lastVisit) setTooltip(last, row.lastVisit.toLocaleString());
+			}
 		}
 	}
 

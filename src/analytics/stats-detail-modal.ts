@@ -1,3 +1,4 @@
+import { renderPeriod, renderVisits } from "./native-stats";
 import { readDetail } from "./link-trace";
 import { Modal, setIcon } from "obsidian";
 import type { App } from "obsidian";
@@ -73,24 +74,35 @@ export class StatsDetailModal extends Modal {
 
 		// ── Per-part skeletons: each section spins on its own and fills as soon
 		//    as its slice of data arrives (the parts are fetched separately). ──
-		const daily = this.createSection(body, t("stats.detail.trend"));
 		if (this.settings.analyticsProvider === "link-trace") {
+			const recent = this.createSection(body, t("popover.stats.recentVisits"));
 			const data = await readDetail(this.app.secretStorage, this.row.shareLink);
-			daily.empty();
 			if (!data) {
-				daily.createDiv({ cls: "opal-detail-empty", text: t("stats.noData") });
+				recent.empty();
+				recent.createDiv({ cls: "opal-detail-empty", text: t("stats.loadError") });
 				return;
 			}
 			numEl.setText(data.views.toLocaleString());
-			this.renderSparkline(daily, data.daily);
-			const recent = this.createSection(body, t("popover.stats.recentVisits"));
-			recent.empty();
-			if (!data.recent.length) recent.createDiv({ cls: "opal-detail-empty", text: t("popover.stats.recentVisitsEmpty") });
-			for (const date of data.recent) {
-				recent.createDiv({ cls: "opal-share-popover-visit", text: date.toLocaleString() });
+			renderVisits(recent, data);
+			const controls = body.createDiv({ cls: "opal-stats-controls" });
+			controls.createSpan({ text: t("stats.range") });
+			const chart = body.createDiv({ attr: { "aria-live": "polite" } });
+			const buttons = new Map<number, HTMLButtonElement>();
+			const select = (days: 7 | 30) => {
+				for (const [value, button] of buttons) {
+					button.setAttribute("aria-pressed", String(value === days));
+				}
+				renderPeriod(chart, data, days);
+			};
+			for (const days of [7, 30] as const) {
+				const button = controls.createEl("button", { text: t("stats.period", { days: String(days) }) });
+				button.addEventListener("click", () => select(days));
+				buttons.set(days, button);
 			}
+			select(30);
 			return;
 		}
+		const daily = this.createSection(body, t("stats.detail.trend"));
 		const grid = body.createDiv({ cls: "opal-detail-grid" });
 		const slots: Record<string, HTMLElement> = {
 			daily,

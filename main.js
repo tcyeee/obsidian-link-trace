@@ -29831,7 +29831,7 @@ var zh = {
   "settings.general.heading": "\u901A\u7528",
   "settings.analytics.heading": "\u5206\u4EAB\u7EDF\u8BA1",
   "settings.analytics.enabled": "\u542F\u7528\u8BBF\u95EE\u7EDF\u8BA1",
-  "settings.analytics.description": "\u7EDF\u8BA1\u5728\u7EBF\u5206\u4EAB\u9875\u9762\u7684\u8BBF\u95EE\u91CF\u548C\u6700\u8FD1\u8BBF\u95EE\u65F6\u95F4\u3002\u66F4\u6539\u540E\u9700\u91CD\u65B0\u53D1\u5E03\u5DF2\u6709\u9875\u9762\u3002\u672C\u5730 ZIP \u4E0D\u542B\u7EDF\u8BA1\u3002",
+  "settings.analytics.description": "\u7EDF\u8BA1\u6D4F\u89C8\u91CF\u548C\u6700\u8FD1\u8BBF\u95EE\u65F6\u95F4\u3002\u6BCF\u9875\u4F7F\u7528\u72EC\u7ACB\u7684\u6D4F\u89C8\u5668\u672C\u5730\u968F\u673A\u6807\u8BC6\u4F30\u7B97\u8BBF\u5BA2\uFF0C\u6709\u6548\u671F 30 \u5929\u3002\u66F4\u6539\u540E\u9700\u91CD\u65B0\u53D1\u5E03\u5DF2\u6709\u9875\u9762\u3002\u672C\u5730 ZIP \u4E0D\u542B\u7EDF\u8BA1\u3002",
   "settings.analytics.legacy": "\u5F53\u524D\u6CBF\u7528\u65E7\u7248\u7EDF\u8BA1\u3002\u5173\u95ED\u540E\u518D\u5F00\u542F\u5C06\u4F7F\u7528\u5185\u7F6E\u7EDF\u8BA1\uFF0C\u9700\u91CD\u65B0\u53D1\u5E03\u5DF2\u6709\u9875\u9762\u3002\u5386\u53F2\u6570\u636E\u4E0D\u4F1A\u81EA\u52A8\u8FC1\u79FB\u3002",
   "stats.registrationFailed": "\u8BBF\u95EE\u7EDF\u8BA1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u5C06\u7EE7\u7EED\u53D1\u5E03\u3002\u8BF7\u7A0D\u540E\u91CD\u65B0\u53D1\u5E03\u4EE5\u542F\u7528\u7EDF\u8BA1\u3002",
   "stats.noData": "\u90E8\u5206\u9875\u9762\u6682\u65E0\u7EDF\u8BA1\uFF0C\u8BF7\u7A0D\u540E\u5237\u65B0\u6216\u91CD\u65B0\u53D1\u5E03\u65E7\u9875\u9762\u3002",
@@ -29868,6 +29868,22 @@ var zh = {
   "modal.views.value": "\u{1F441} {count}",
   "modal.views.fail": "\u{1F441} \u2014",
   "stats.title": "\u5206\u4EAB\u7EDF\u8BA1",
+  "stats.never": "\u5C1A\u65E0\u8BBF\u95EE",
+  "stats.justNow": "\u521A\u521A",
+  "stats.lastVisit": "\u6700\u8FD1\u8BBF\u95EE \xB7 {time}",
+  "stats.period": "\u8FD1 {days} \u5929",
+  "stats.periodViews": "\u6D4F\u89C8\u91CF",
+  "stats.visitors": "\u4F30\u7B97\u8BBF\u5BA2",
+  "stats.coverage": "\u4EC5 {measured} / {views} \u6B21\u6D4F\u89C8\u53C2\u4E0E\u8BBF\u5BA2\u4F30\u7B97",
+  "stats.uvUnavailable": "\u6682\u65E0\u8BBF\u5BA2\u4F30\u7B97\u3002\u8BF7\u68C0\u67E5\u7EDF\u8BA1\u670D\u52A1\u548C\u9875\u9762\u7248\u672C\uFF0C\u6216\u786E\u8BA4\u6D4F\u89C8\u5668\u5141\u8BB8\u672C\u5730\u5B58\u50A8\u3002",
+  "stats.periodUnavailable": "\u8BE5\u65F6\u6BB5\u6570\u636E\u4E0D\u5B8C\u6574",
+  "stats.range": "\u7EDF\u8BA1\u5468\u671F",
+  "stats.list.mode": "\u6392\u5E8F\u4E0E\u7B5B\u9009",
+  "stats.list.views": "\u6700\u591A\u6D4F\u89C8",
+  "stats.list.recent": "\u6700\u8FD1\u8BBF\u95EE",
+  "stats.list.zero": "\u5C1A\u65E0\u8BBF\u95EE",
+  "stats.list.noMatch": "\u6CA1\u6709\u7B26\u5408\u6761\u4EF6\u7684\u7B14\u8BB0",
+  "stats.loadError": "\u7EDF\u8BA1\u6682\u4E0D\u53EF\u7528\uFF0C\u8BF7\u7A0D\u540E\u5237\u65B0\u6216\u91CD\u65B0\u53D1\u5E03\u3002",
   "stats.ribbon": "\u5206\u4EAB\u7EDF\u8BA1",
   "stats.command": "\u6253\u5F00\u5206\u4EAB\u7EDF\u8BA1\u9875",
   "stats.refresh": "\u5237\u65B0",
@@ -29993,7 +30009,7 @@ var en = {
   "settings.general.heading": "General",
   "settings.analytics.heading": "Share Analytics",
   "settings.analytics.enabled": "Enable visit statistics",
-  "settings.analytics.description": "Count visits and record recent visit times on shared pages. Republish existing pages after changing this setting. Local ZIPs contain no tracker.",
+  "settings.analytics.description": "Count views and recent visits. Estimate visitors using a per-page random ID in browser storage, valid for 30 days. Republish existing pages after changing this setting. Local ZIPs contain no tracker.",
   "settings.analytics.legacy": "Legacy analytics is active. Turn it off and back on to use built-in analytics, then republish existing pages. History won\u2019t transfer automatically.",
   "stats.registrationFailed": "Analytics is temporarily unavailable. Publishing will continue. Republish later to enable tracking.",
   "stats.noData": "Some statistics are unavailable. Refresh later or republish older pages.",
@@ -30030,6 +30046,22 @@ var en = {
   "modal.views.value": "\u{1F441} {count}",
   "modal.views.fail": "\u{1F441} \u2014",
   "stats.title": "Share Stats",
+  "stats.never": "No visits yet",
+  "stats.justNow": "Just now",
+  "stats.lastVisit": "Last visit \xB7 {time}",
+  "stats.period": "Last {days} days",
+  "stats.periodViews": "Views",
+  "stats.visitors": "Est. visitors",
+  "stats.coverage": "Visitor estimate covers {measured} of {views} views",
+  "stats.uvUnavailable": "Visitor estimate unavailable. Check the server and page versions or browser storage access.",
+  "stats.periodUnavailable": "Incomplete data for this period",
+  "stats.range": "Date range",
+  "stats.list.mode": "Sort and filter",
+  "stats.list.views": "Most views",
+  "stats.list.recent": "Last visit",
+  "stats.list.zero": "No visits",
+  "stats.list.noMatch": "No matching notes",
+  "stats.loadError": "Statistics unavailable. Refresh later or republish.",
   "stats.ribbon": "Share stats",
   "stats.command": "Open share stats page",
   "stats.refresh": "Refresh",
@@ -33175,7 +33207,22 @@ async function renderNote(app, file, rawContent) {
 function getAnalyticsScriptTag(config) {
   if ("endpoint" in config) return getGoatCounterScriptTag(config);
   const url = escapeAttr(config.collectUrl);
-  return `<script data-collect="${url}">if(/^https?:$/.test(location.protocol))fetch(document.currentScript.dataset.collect,{method:"POST",mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});</script>`;
+  return `<script data-collect="${url}">(()=>{
+if(!/^https?:$/.test(location.protocol))return;
+const url=document.currentScript.dataset.collect;
+let body="";
+try{
+ const key="link-trace:"+url,now=Date.now(),ttl=30*86400000;
+ const [id,expires]=(localStorage.getItem(key)||"").split(":");
+ if(/^[0-9a-f]{32}$/.test(id)&&+expires>now&&+expires<=now+ttl)body=id;
+ else{
+  const next=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+  localStorage.setItem(key,next+":"+(now+ttl));
+  body=next;
+ }
+}catch{}
+fetch(url,{method:"POST",body,mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});
+})();</script>`;
 }
 function escapeAttr(value) {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -33371,10 +33418,17 @@ function parseDailySeries(json) {
 }
 function buildStatsRows(pages, hitsByPath, useFullUrl = false) {
   return pages.map((p) => {
-    var _a2, _b2;
-    if (!useFullUrl) return { ...p, views: (_b2 = (_a2 = p.cachedViews) != null ? _a2 : hitsByPath.get(p.path)) != null ? _b2 : 0 };
-    const count = hitsByPath.get(p.shareLink);
-    return { ...p, cachedViews: void 0, views: count != null ? count : 0, untracked: count === void 0 };
+    var _a2, _b2, _c;
+    const hit = hitsByPath.get(useFullUrl ? p.shareLink : p.path);
+    const summary = typeof hit === "number" ? { views: hit } : hit;
+    if (!useFullUrl) return { ...p, views: (_b2 = (_a2 = p.cachedViews) != null ? _a2 : summary == null ? void 0 : summary.views) != null ? _b2 : 0 };
+    return {
+      ...p,
+      cachedViews: void 0,
+      views: (_c = summary == null ? void 0 : summary.views) != null ? _c : 0,
+      lastVisit: summary == null ? void 0 : summary.lastVisit,
+      untracked: !summary
+    };
   }).sort((a, b) => {
     var _a2, _b2;
     return b.views - a.views || ((_a2 = b.publishedAt) != null ? _a2 : 0) - ((_b2 = a.publishedAt) != null ? _b2 : 0);
@@ -34652,12 +34706,12 @@ async function readDetail(storage, link) {
     if (!data.recent.every((t2) => typeof t2 === "string")) return null;
     const recent = data.recent.slice(0, 5).map((t2) => new Date(t2));
     if (recent.some((t2) => !Number.isFinite(t2.getTime()))) return null;
-    return { views: data.views, daily: data.daily, recent };
+    return { views: data.views, daily: data.daily, recent, visitors: data.visitors };
   } catch (e) {
     return null;
   }
 }
-async function readCounts(storage, links) {
+async function readSummaries(storage, links) {
   try {
     const token = credential(storage);
     if (!token) return null;
@@ -34666,13 +34720,18 @@ async function readCounts(storage, links) {
     const counts = /* @__PURE__ */ new Map();
     for (const row of rows) {
       if (typeof row.id !== "string" || !HEX.test(row.id) || !isCount(row.views)) return null;
-      counts.set(row.id, row.views);
+      const summary = { views: row.views };
+      if (row.lastVisit === null) summary.lastVisit = null;
+      else if (typeof row.lastVisit === "string" && Number.isFinite(Date.parse(row.lastVisit))) {
+        summary.lastVisit = new Date(row.lastVisit);
+      }
+      counts.set(row.id, summary);
     }
     const result = /* @__PURE__ */ new Map();
     for (const link of links) {
       if (!/^https?:\/\//i.test(link)) continue;
-      const count = counts.get(pageId(token, link));
-      if (count !== void 0) result.set(link, count);
+      const summary = counts.get(pageId(token, link));
+      if (summary) result.set(link, summary);
     }
     return result;
   } catch (e) {
@@ -34767,6 +34826,88 @@ function findOrphans(ledger, getFrontmatter, noteExists) {
     if (!healthy) orphans.push({ entry, kind: "detached" });
   }
   return orphans;
+}
+
+// src/analytics/native-stats.ts
+function publishedRows(rows, mode) {
+  if (mode === "zero") return rows.filter((row) => !row.untracked && row.views === 0);
+  if (mode === "recent") {
+    return [...rows].sort((a, b) => {
+      var _a2, _b2, _c, _d;
+      return ((_b2 = (_a2 = b.lastVisit) == null ? void 0 : _a2.getTime()) != null ? _b2 : 0) - ((_d = (_c = a.lastVisit) == null ? void 0 : _c.getTime()) != null ? _d : 0);
+    });
+  }
+  return rows;
+}
+function visitLabel(views, latest, now = Date.now()) {
+  if (!views) return t("stats.never");
+  if (!latest) return t(latest === null ? "stats.detail.noTrend" : "popover.stats.recentVisitsUnavailable");
+  const minutes = Math.floor((now - latest.getTime()) / 6e4);
+  if (minutes < 1) return t("stats.justNow");
+  const relative = new Intl.RelativeTimeFormat(getLanguage());
+  if (minutes < 60) return relative.format(-minutes, "minute");
+  if (minutes < 1440) return relative.format(-Math.floor(minutes / 60), "hour");
+  return relative.format(-Math.floor(minutes / 1440), "day");
+}
+function periodStats(data, days) {
+  var _a2;
+  const daily = data.daily.slice(-days);
+  if (daily.length !== days || !daily.every((p, i2) => Date.parse(p.day) === Date.parse(daily[0].day) + i2 * 864e5)) return null;
+  const views = daily.reduce((sum, p) => sum + p.count, 0);
+  const measured = daily.reduce((sum, p) => {
+    var _a3;
+    return sum + ((_a3 = p.measured) != null ? _a3 : 0);
+  }, 0);
+  const uv = (_a2 = data.visitors) == null ? void 0 : _a2[days];
+  const valid = Number.isSafeInteger(uv) && uv >= 0 && uv <= measured && (uv > 0 || views === 0) && daily.every((p) => Number.isSafeInteger(p.measured) && p.measured >= 0 && p.measured <= p.count);
+  return { daily, views, measured, visitors: valid ? uv : null };
+}
+function renderPeriod(parent, data, days) {
+  var _a2;
+  parent.empty();
+  const period = periodStats(data, days);
+  if (!period) {
+    parent.createDiv({ cls: "opal-detail-empty", text: t("stats.periodUnavailable") });
+    return;
+  }
+  const { daily, views, measured, visitors } = period;
+  const metrics = parent.createDiv({ cls: "opal-period-metrics" });
+  for (const [key, count] of [["stats.periodViews", views], ["stats.visitors", visitors]]) {
+    const metric = metrics.createDiv();
+    metric.createSpan({ text: t(key) });
+    metric.createEl("strong", { text: (_a2 = count == null ? void 0 : count.toLocaleString()) != null ? _a2 : t("stats.views.unknown") });
+  }
+  if (visitors === null || measured < views) {
+    parent.createDiv({
+      cls: "opal-period-note",
+      text: visitors === null ? t("stats.uvUnavailable") : t("stats.coverage", {
+        measured: measured.toLocaleString(),
+        views: views.toLocaleString()
+      })
+    });
+  }
+  const max = Math.max(1, ...daily.map((p) => p.count));
+  const chart = parent.createDiv({ cls: "opal-detail-spark" });
+  for (const point of daily) {
+    const bar = chart.createDiv({ cls: "opal-detail-spark-bar" });
+    bar.setCssProps({ "--opal-bar-h": `${Math.round(point.count / max * 100)}%` });
+    bar.setAttribute("aria-label", `${point.day} UTC \xB7 ${t("stats.viewsCount", { count: point.count.toLocaleString() })}`);
+    if (point.count) bar.addClass("is-active");
+  }
+  const dates = parent.createDiv({ cls: "opal-period-dates" });
+  dates.createSpan({ text: daily[0].day });
+  dates.createSpan({ text: "UTC" });
+  dates.createSpan({ text: daily[days - 1].day });
+}
+function renderVisits(parent, data) {
+  parent.empty();
+  if (!data.recent.length) {
+    parent.createDiv({ cls: "opal-detail-empty", text: visitLabel(data.views, null) });
+  }
+  for (const date of data.recent) {
+    const row = parent.createDiv({ cls: "opal-share-popover-visit" });
+    row.createEl("time", { text: date.toLocaleString(), attr: { datetime: date.toISOString() } });
+  }
 }
 
 // src/ui/share-popover.ts
@@ -35037,24 +35178,35 @@ var StatsDetailModal = class extends import_obsidian11.Modal {
     const numEl = overview.createDiv({ cls: "opal-detail-bignum" });
     numEl.setText(this.countsAvailable ? this.row.views.toLocaleString() : t("stats.views.unknown"));
     overview.createDiv({ cls: "opal-detail-bignum-label", text: t("stats.detail.totalViews") });
-    const daily = this.createSection(body, t("stats.detail.trend"));
     if (this.settings.analyticsProvider === "link-trace") {
+      const recent = this.createSection(body, t("popover.stats.recentVisits"));
       const data = await readDetail(this.app.secretStorage, this.row.shareLink);
-      daily.empty();
       if (!data) {
-        daily.createDiv({ cls: "opal-detail-empty", text: t("stats.noData") });
+        recent.empty();
+        recent.createDiv({ cls: "opal-detail-empty", text: t("stats.loadError") });
         return;
       }
       numEl.setText(data.views.toLocaleString());
-      this.renderSparkline(daily, data.daily);
-      const recent = this.createSection(body, t("popover.stats.recentVisits"));
-      recent.empty();
-      if (!data.recent.length) recent.createDiv({ cls: "opal-detail-empty", text: t("popover.stats.recentVisitsEmpty") });
-      for (const date of data.recent) {
-        recent.createDiv({ cls: "opal-share-popover-visit", text: date.toLocaleString() });
+      renderVisits(recent, data);
+      const controls = body.createDiv({ cls: "opal-stats-controls" });
+      controls.createSpan({ text: t("stats.range") });
+      const chart = body.createDiv({ attr: { "aria-live": "polite" } });
+      const buttons = /* @__PURE__ */ new Map();
+      const select = (days) => {
+        for (const [value, button] of buttons) {
+          button.setAttribute("aria-pressed", String(value === days));
+        }
+        renderPeriod(chart, data, days);
+      };
+      for (const days of [7, 30]) {
+        const button = controls.createEl("button", { text: t("stats.period", { days: String(days) }) });
+        button.addEventListener("click", () => select(days));
+        buttons.set(days, button);
       }
+      select(30);
       return;
     }
+    const daily = this.createSection(body, t("stats.detail.trend"));
     const grid = body.createDiv({ cls: "opal-detail-grid" });
     const slots = {
       daily,
@@ -35829,6 +35981,58 @@ var SharePopover = class {
       if (span.isConnected) span.setText(t("modal.views.fail"));
     });
   }
+  /** One snapshot drives the headline, chart and expandable timestamps. */
+  renderNativeStats(block, card, shareLink) {
+    const entry = this.cacheEntry(shareLink);
+    const header = block.createDiv({ cls: "opal-share-popover-statsviews" });
+    const latest = header.createSpan({ cls: "opal-share-popover-statsnum", text: "\u2026" });
+    const refresh = header.createEl("button", {
+      cls: "clickable-icon opal-share-popover-statsrefresh",
+      attr: { "aria-label": t("stats.refresh") }
+    });
+    (0, import_obsidian12.setIcon)(refresh, "refresh-cw");
+    (0, import_obsidian12.setTooltip)(refresh, t("stats.refresh"));
+    const content = block.createDiv();
+    const visits = block.createEl("details", { cls: "opal-native-visits" });
+    visits.createEl("summary", { text: t("popover.stats.recentVisits") });
+    const records = visits.createDiv();
+    visits.addEventListener("toggle", () => {
+      if (visits.isConnected && this.anchor) this.position(card, this.anchor);
+    });
+    const paint = (data) => {
+      var _a2;
+      content.empty();
+      records.empty();
+      visits.hidden = !(data == null ? void 0 : data.recent.length);
+      if (data) {
+        const time = visitLabel(data.views, (_a2 = data.recent[0]) != null ? _a2 : null);
+        latest.setText(data.recent.length ? t("stats.lastVisit", { time }) : time);
+        const labels = content.createDiv({ cls: "opal-period-labels" });
+        labels.createSpan({ text: t("stats.period", { days: String(POPOVER_TREND_DAYS) }) });
+        labels.createSpan({ text: t("stats.detail.totalViews") + " \xB7 " + data.views.toLocaleString() });
+        renderPeriod(content.createDiv(), data, POPOVER_TREND_DAYS);
+        renderVisits(records, data);
+      } else {
+        latest.setText(t("stats.loadError"));
+      }
+      this.position(card, this.anchor);
+    };
+    const load = async () => {
+      if (refresh.disabled) return;
+      refresh.disabled = true;
+      refresh.addClass("is-loading");
+      const data = await readDetail(this.plugin.app.secretStorage, shareLink);
+      if (this.el !== card || !block.isConnected) return;
+      refresh.disabled = false;
+      refresh.removeClass("is-loading");
+      entry.detail = data != null ? data : void 0;
+      paint(data);
+    };
+    visits.hidden = true;
+    if (entry.detail) paint(entry.detail);
+    refresh.addEventListener("click", () => void load());
+    void load();
+  }
   /**
    * Render the published-state analytics block (only when analytics is configured):
    * a view-count row, a 14-day trend sparkline, and an expandable per-dimension
@@ -35838,6 +36042,7 @@ var SharePopover = class {
     var _a2;
     if (!canReadAnalytics(this.plugin.settings)) return;
     const block = card.createDiv({ cls: "opal-share-popover-stats" });
+    if (this.plugin.settings.analyticsProvider === "link-trace") return this.renderNativeStats(block, card, shareLink);
     const viewsRow = block.createDiv({ cls: "opal-share-popover-statsviews" });
     viewsRow.createSpan({ cls: "opal-share-popover-statslabel", text: t("popover.stats.views") });
     const num = viewsRow.createSpan({ cls: "opal-share-popover-statsnum" });
@@ -35890,12 +36095,9 @@ var SharePopover = class {
    * it with an error placeholder.
    */
   async loadAnalytics(card, shareLink, num, trend, keepOnError) {
-    var _a2;
     const settings = this.plugin.settings;
     const entry = this.cacheEntry(shareLink);
-    const native = settings.analyticsProvider === "link-trace";
-    const detail = native ? await readDetail(this.plugin.app.secretStorage, shareLink) : null;
-    const stats = native ? detail : await fetchPageViews(settings, shareLink);
+    const stats = await fetchPageViews(settings, shareLink);
     if (this.el !== card || !card.isConnected) return;
     if (stats === null) {
       if (!keepOnError) {
@@ -35907,7 +36109,7 @@ var SharePopover = class {
       num.removeClass("is-error");
       entry.views = stats.views;
     }
-    const series = native ? (_a2 = detail == null ? void 0 : detail.daily.slice(-POPOVER_TREND_DAYS)) != null ? _a2 : null : await fetchDailyTrend(settings, shareLink, POPOVER_TREND_DAYS);
+    const series = await fetchDailyTrend(settings, shareLink, POPOVER_TREND_DAYS);
     if (this.el !== card || !card.isConnected) return;
     if (series !== null) {
       trend.empty();
@@ -35982,7 +36184,7 @@ var SharePopover = class {
       toggle.toggleClass("is-expanded", expanded);
       panel.toggleClass("is-collapsed", !expanded);
       label.setText(t(expanded ? "popover.stats.collapse" : "popover.stats.expand"));
-      if (expanded && !loaded && this.plugin.settings.analyticsProvider !== "link-trace") {
+      if (expanded && !loaded) {
         loaded = true;
         void this.loadExpand(card, shareLink, dimensions);
       }
@@ -35992,23 +36194,15 @@ var SharePopover = class {
     return refreshVisits;
   }
   async loadRecentVisits(card, shareLink, body) {
-    var _a2, _b2;
     const { app, settings } = this.plugin;
-    const native = settings.analyticsProvider === "link-trace";
-    const token = native ? null : app.secretStorage.getSecret(RECENT_VISITS_SECRET_ID);
-    if (!native && !token) {
+    const token = app.secretStorage.getSecret(RECENT_VISITS_SECRET_ID);
+    if (!token) {
       body.empty();
       body.createDiv({ cls: "opal-detail-empty", text: t("popover.stats.recentVisitsNotConfigured") });
       return;
     }
     if (!body.hasChildNodes()) body.createDiv({ cls: "opal-detail-section-spinner opal-detail-spinner" });
-    const visits = native ? (_b2 = (_a2 = await readDetail(app.secretStorage, shareLink)) == null ? void 0 : _a2.recent.map((timestamp) => ({
-      timestamp,
-      countryCode: "",
-      country: "",
-      region: "",
-      os: ""
-    }))) != null ? _b2 : null : await fetchRecentVisits(settings, shareLink, token);
+    const visits = await fetchRecentVisits(settings, shareLink, token);
     if (this.el !== card || !card.isConnected) return;
     body.empty();
     if (!(visits == null ? void 0 : visits.length)) {
@@ -36028,7 +36222,7 @@ var SharePopover = class {
           text: `[${formatDateTime2(visit.timestamp)}]`,
           attr: { datetime: visit.timestamp.toISOString() }
         });
-        if (!native) row.createSpan({ text: t("popover.stats.recentVisitLine", {
+        row.createSpan({ text: t("popover.stats.recentVisitLine", {
           location,
           os: visit.os || t("popover.stats.recentVisitsUnknownOs")
         }) });
@@ -36171,6 +36365,7 @@ var ShareStatsView = class extends import_obsidian13.ItemView {
     // with (view counts don't need to be live — see refreshList()).
     this.cardsEl = null;
     this.bodyEl = null;
+    this.listMode = "views";
     this.lastHitsMap = /* @__PURE__ */ new Map();
     this.lastCountsAvailable = false;
     this.lastConfigured = false;
@@ -36266,7 +36461,7 @@ var ShareStatsView = class extends import_obsidian13.ItemView {
       const unpublishedPages = collectUnpublishedPages(this.app, titleFor);
       const configured = canReadAnalytics(this.plugin.settings);
       const { settings } = this.plugin;
-      const hits = !configured ? null : settings.analyticsProvider === "link-trace" ? await readCounts(this.app.secretStorage, [...pages, ...unpublishedPages].map((p) => p.shareLink)) : await fetchAllPathHits(settings);
+      const hits = !configured ? null : settings.analyticsProvider === "link-trace" ? await readSummaries(this.app.secretStorage, [...pages, ...unpublishedPages].map((p) => p.shareLink)) : await fetchAllPathHits(settings);
       const countsAvailable = hits !== null;
       const hitsMap = hits != null ? hits : /* @__PURE__ */ new Map();
       this.lastHitsMap = hitsMap;
@@ -36313,15 +36508,19 @@ var ShareStatsView = class extends import_obsidian13.ItemView {
     if (!configured) {
       body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
     } else if (!countsAvailable || rows.some((row) => row.untracked)) {
-      body.createDiv({ cls: "opal-stats-notice", text: t(native ? "stats.noData" : "stats.fetchFailed") });
+      body.createDiv({ cls: "opal-stats-notice", text: t(countsAvailable ? "stats.noData" : "stats.fetchFailed") });
     }
     if (rows.length === 0 && unpublishedRows.length === 0) {
       body.createDiv({ cls: "opal-stats-empty", text: t("stats.empty") });
       return;
     }
     if (rows.length > 0) {
-      this.renderListHeader(body, t("stats.list.title"), rows.length);
-      this.renderList(body, rows, countsAvailable);
+      if (native && countsAvailable) {
+        this.renderPublishedFilters(body, rows);
+      } else {
+        this.renderListHeader(body, t("stats.list.title"), rows.length);
+        this.renderList(body, rows, countsAvailable);
+      }
     }
     if (unpublishedRows.length > 0) {
       this.renderUnpublishedSection(body, unpublishedRows, countsAvailable);
@@ -36448,6 +36647,31 @@ var ShareStatsView = class extends import_obsidian13.ItemView {
       applyState();
     });
   }
+  /** Only filter live notes with a successful native snapshot. Other sections
+   * and vault totals stay unchanged, and no extra requests are needed. */
+  renderPublishedFilters(parent, rows) {
+    const modes = rows.some((row) => row.lastVisit !== void 0) ? ["views", "recent", "zero"] : ["views", "zero"];
+    if (!modes.includes(this.listMode)) this.listMode = "views";
+    const controls = parent.createDiv({ cls: "opal-stats-controls" });
+    const select = controls.createEl("select", { cls: "dropdown", attr: { "aria-label": t("stats.list.mode") } });
+    for (const mode of modes) {
+      select.createEl("option", { text: t("stats.list." + mode), attr: { value: mode } });
+    }
+    select.value = this.listMode;
+    const results = parent.createDiv();
+    const paint = () => {
+      results.empty();
+      const visible = publishedRows(rows, this.listMode);
+      this.renderListHeader(results, t("stats.list.title"), visible.length);
+      if (visible.length) this.renderList(results, visible, true);
+      else results.createDiv({ cls: "opal-stats-notice", text: t("stats.list.noMatch") });
+    };
+    select.addEventListener("change", () => {
+      this.listMode = modes[select.selectedIndex];
+      paint();
+    });
+    paint();
+  }
   /** Stacked cards — one per published page — sized for a narrow sidebar. */
   renderList(parent, rows, countsAvailable) {
     const list = parent.createDiv({ cls: "opal-stats-list" });
@@ -36501,6 +36725,14 @@ var ShareStatsView = class extends import_obsidian13.ItemView {
       const dateEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
       (0, import_obsidian13.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
       dateEl.createSpan({ text: formatDate(row.publishedAt) });
+      if (countsAvailable && !row.untracked && row.lastVisit !== void 0) {
+        const time = visitLabel(row.views, row.lastVisit);
+        const last = item.createDiv({
+          cls: "opal-period-note",
+          text: row.lastVisit ? t("stats.lastVisit", { time }) : time
+        });
+        if (row.lastVisit) (0, import_obsidian13.setTooltip)(last, row.lastVisit.toLocaleString());
+      }
     }
   }
   /**

@@ -1296,3 +1296,46 @@
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
 }
+
+/* Built-in analytics: keep the time range and the two period totals together. */
+.opal-period-labels,
+.opal-period-dates,
+.opal-period-metrics,
+.opal-stats-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  justify-content: space-between;
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+.opal-period-labels,
+.opal-native-visits,
+.opal-period-metrics {
+  margin-top: 8px;
+}
+.opal-period-metrics strong {
+  margin-left: 6px;
+  font-size: var(--font-ui-medium);
+  color: var(--text-normal);
+}
+.opal-period-note {
+  margin-top: 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+.opal-native-visits summary {
+  cursor: pointer;
+  color: var(--text-accent);
+  font-size: var(--font-ui-smaller);
+}
+.opal-stats-controls {
+  justify-content: flex-start;
+  margin: 12px 0 8px;
+}
+.opal-stats-controls button[aria-pressed="true"] {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}

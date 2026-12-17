@@ -1,4 +1,5 @@
-import { readDetail } from "../analytics/link-trace";
+import { renderPeriod, renderVisits, visitLabel } from "../analytics/native-stats";
+import { readDetail, type LinkTraceDetail } from "../analytics/link-trace";
 import { Notice, TFile, setIcon, setTooltip } from "obsidian";
 import type ShareOnlinePlugin from "../../main";
 import { getLanguage, t } from "../core/i18n";
@@ -36,6 +37,7 @@ const POPOVER_TREND_DAYS = 14;
  * 不闪烁，再后台刷新顶替。维度存原始 items（sizes 标签在渲染时再推导）。
  */
 interface PopoverStatsCacheEntry {
+	detail?: LinkTraceDetail;
 	views?: number;
 	trend?: DailyPoint[];
 	dimensions?: Record<PopoverDimensionKey, DimensionItem[]>;
@@ -854,6 +856,57 @@ export class SharePopover {
 			});
 	}
 
+	/** One snapshot drives the headline, chart and expandable timestamps. */
+	private renderNativeStats(block: HTMLElement, card: HTMLElement, shareLink: string): void {
+		const entry = this.cacheEntry(shareLink);
+		const header = block.createDiv({ cls: "opal-share-popover-statsviews" });
+		const latest = header.createSpan({ cls: "opal-share-popover-statsnum", text: "…" });
+		const refresh = header.createEl("button", { cls: "clickable-icon opal-share-popover-statsrefresh",
+			attr: { "aria-label": t("stats.refresh") } });
+		setIcon(refresh, "refresh-cw");
+		setTooltip(refresh, t("stats.refresh"));
+		const content = block.createDiv();
+		const visits = block.createEl("details", { cls: "opal-native-visits" });
+		visits.createEl("summary", { text: t("popover.stats.recentVisits") });
+		const records = visits.createDiv();
+		visits.addEventListener("toggle", () => {
+			if (visits.isConnected && this.anchor) this.position(card, this.anchor);
+		});
+
+		const paint = (data: LinkTraceDetail | null) => {
+			content.empty();
+			records.empty();
+			visits.hidden = !data?.recent.length;
+			if (data) {
+				const time = visitLabel(data.views, data.recent[0] ?? null);
+				latest.setText(data.recent.length ? t("stats.lastVisit", { time }) : time);
+				const labels = content.createDiv({ cls: "opal-period-labels" });
+				labels.createSpan({ text: t("stats.period", { days: String(POPOVER_TREND_DAYS) }) });
+				labels.createSpan({ text: t("stats.detail.totalViews") + " · " + data.views.toLocaleString() });
+				renderPeriod(content.createDiv(), data, POPOVER_TREND_DAYS);
+				renderVisits(records, data);
+			} else {
+				latest.setText(t("stats.loadError"));
+			}
+			this.position(card, this.anchor);
+		};
+		const load = async () => {
+			if (refresh.disabled) return;
+			refresh.disabled = true;
+			refresh.addClass("is-loading");
+			const data = await readDetail(this.plugin.app.secretStorage, shareLink);
+			if (this.el !== card || !block.isConnected) return;
+			refresh.disabled = false;
+			refresh.removeClass("is-loading");
+			entry.detail = data ?? undefined;
+			paint(data);
+		};
+		visits.hidden = true;
+		if (entry.detail) paint(entry.detail);
+		refresh.addEventListener("click", () => void load());
+		void load();
+	}
+
 	/**
 	 * Render the published-state analytics block (only when analytics is configured):
 	 * a view-count row, a 14-day trend sparkline, and an expandable per-dimension
@@ -862,6 +915,7 @@ export class SharePopover {
 	private renderAnalytics(card: HTMLElement, shareLink: string): void {
 		if (!canReadAnalytics(this.plugin.settings)) return;
 		const block = card.createDiv({ cls: "opal-share-popover-stats" });
+		if (this.plugin.settings.analyticsProvider === "link-trace") return this.renderNativeStats(block, card, shareLink);
 
 		// Views row: label + number + refresh button.
 		const viewsRow = block.createDiv({ cls: "opal-share-popover-statsviews" });
@@ -932,9 +986,7 @@ export class SharePopover {
 		const settings = this.plugin.settings;
 		const entry = this.cacheEntry(shareLink);
 
-		const native = settings.analyticsProvider === "link-trace";
-		const detail = native ? await readDetail(this.plugin.app.secretStorage, shareLink) : null;
-		const stats = native ? detail : await fetchPageViews(settings, shareLink);
+		const stats = await fetchPageViews(settings, shareLink);
 		if (this.el !== card || !card.isConnected) return;
 		if (stats === null) {
 			if (!keepOnError) {
@@ -947,8 +999,7 @@ export class SharePopover {
 			entry.views = stats.views;
 		}
 
-		const series = native ? detail?.daily.slice(-POPOVER_TREND_DAYS) ?? null
-			: await fetchDailyTrend(settings, shareLink, POPOVER_TREND_DAYS);
+		const series = await fetchDailyTrend(settings, shareLink, POPOVER_TREND_DAYS);
 		if (this.el !== card || !card.isConnected) return;
 		if (series !== null) {
 			trend.empty();
@@ -1032,7 +1083,7 @@ export class SharePopover {
 			toggle.toggleClass("is-expanded", expanded);
 			panel.toggleClass("is-collapsed", !expanded);
 			label.setText(t(expanded ? "popover.stats.collapse" : "popover.stats.expand"));
-			if (expanded && !loaded && this.plugin.settings.analyticsProvider !== "link-trace") {
+			if (expanded && !loaded) {
 				loaded = true;
 				void this.loadExpand(card, shareLink, dimensions);
 			}
@@ -1044,19 +1095,14 @@ export class SharePopover {
 
 	private async loadRecentVisits(card: HTMLElement, shareLink: string, body: HTMLElement): Promise<void> {
 		const { app, settings } = this.plugin;
-		const native = settings.analyticsProvider === "link-trace";
-		const token = native ? null : app.secretStorage.getSecret(RECENT_VISITS_SECRET_ID);
-		if (!native && !token) {
+		const token = app.secretStorage.getSecret(RECENT_VISITS_SECRET_ID);
+		if (!token) {
 			body.empty();
 			body.createDiv({ cls: "opal-detail-empty", text: t("popover.stats.recentVisitsNotConfigured") });
 			return;
 		}
 		if (!body.hasChildNodes()) body.createDiv({ cls: "opal-detail-section-spinner opal-detail-spinner" });
-		const visits = native
-			? (await readDetail(app.secretStorage, shareLink))?.recent.map(timestamp => ({
-				timestamp, countryCode: "", country: "", region: "", os: "",
-			})) ?? null
-			: await fetchRecentVisits(settings, shareLink, token);
+		const visits = await fetchRecentVisits(settings, shareLink, token);
 		if (this.el !== card || !card.isConnected) return;
 		body.empty();
 		if (!visits?.length) {
@@ -1076,7 +1122,7 @@ export class SharePopover {
 					text: `[${formatDateTime(visit.timestamp)}]`,
 					attr: { datetime: visit.timestamp.toISOString() },
 				});
-				if (!native) row.createSpan({ text: t("popover.stats.recentVisitLine", {
+				row.createSpan({ text: t("popover.stats.recentVisitLine", {
 					location,
 					os: visit.os || t("popover.stats.recentVisitsUnknownOs"),
 				}) });

@@ -12,7 +12,24 @@ export type AnalyticsInjectConfig = GoatCounterInjectConfig | { collectUrl: stri
 export function getAnalyticsScriptTag(config: AnalyticsInjectConfig): string {
 	if ("endpoint" in config) return getGoatCounterScriptTag(config);
 	const url = escapeAttr(config.collectUrl);
-	return `<script data-collect="${url}">if(/^https?:$/.test(location.protocol))fetch(document.currentScript.dataset.collect,{method:"POST",mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});</script>`;
+	// A random ID belongs to this page only. If storage is blocked, the
+	// original empty POST still records a view without inventing a visitor.
+	return `<script data-collect="${url}">(()=>{
+if(!/^https?:$/.test(location.protocol))return;
+const url=document.currentScript.dataset.collect;
+let body="";
+try{
+ const key="link-trace:"+url,now=Date.now(),ttl=30*86400000;
+ const [id,expires]=(localStorage.getItem(key)||"").split(":");
+ if(/^[0-9a-f]{32}$/.test(id)&&+expires>now&&+expires<=now+ttl)body=id;
+ else{
+  const next=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+  localStorage.setItem(key,next+":"+(now+ttl));
+  body=next;
+ }
+}catch{}
+fetch(url,{method:"POST",body,mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true}).catch(()=>{});
+})();</script>`;
 }
 
 /** 转义 HTML 属性值（双引号上下文）中的 & 与 " ；不处理 < >，故勿用于文本节点。 */
@@ -372,28 +389,34 @@ export interface PublishedPage {
 	cachedViews?: number;
 }
 
-/** 统计页一行：分享页 + 访问数。 */
-export interface StatsRow extends PublishedPage {
-	untracked?: boolean;
+/** 内置服务批量返回的单页统计。 */
+export interface PageSummary {
 	views: number;
+	/** Missing on pre-upgrade servers, null when no timestamp is retained. */
+	lastVisit?: Date | null;
+}
+
+export interface StatsRow extends PublishedPage, PageSummary {
+	untracked?: boolean;
 }
 
 /**
- * 把已发布页与 GoatCounter 命中按 path 对齐，得到带访问数的行。
- * 有 `cachedViews`（已冻结）的页直接用该值；否则按 path 查 hits 映射，未命中
- * （从未访问）计为 0。按访问数降序、再按发布时间降序。
+ * 内置统计按完整链接对齐，缺失时标为未知。旧版按路径对齐并保留已冻结的计数。
+ * 按访问数降序、再按发布时间降序。
  */
 export function buildStatsRows(
 	pages: PublishedPage[],
-	hitsByPath: Map<string, number>,
+	hitsByPath: ReadonlyMap<string, number | PageSummary>,
 	useFullUrl = false
 ): StatsRow[] {
 	return pages
 		.map((p) => {
-			if (!useFullUrl) return { ...p, views: p.cachedViews ?? hitsByPath.get(p.path) ?? 0 };
+			const hit = hitsByPath.get(useFullUrl ? p.shareLink : p.path);
+			const summary = typeof hit === "number" ? { views: hit } : hit;
+			if (!useFullUrl) return { ...p, views: p.cachedViews ?? summary?.views ?? 0 };
 			// Never reuse a frozen GoatCounter value for a private Link Trace page.
-			const count = hitsByPath.get(p.shareLink);
-			return { ...p, cachedViews: undefined, views: count ?? 0, untracked: count === undefined };
+			return { ...p, cachedViews: undefined, views: summary?.views ?? 0,
+				lastVisit: summary?.lastVisit, untracked: !summary };
 		})
 		.sort((a, b) => b.views - a.views || (b.publishedAt ?? 0) - (a.publishedAt ?? 0));
 }
