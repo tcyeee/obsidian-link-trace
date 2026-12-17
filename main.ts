@@ -412,7 +412,7 @@ export default class ShareOnlinePlugin extends Plugin {
 		 * own per-row progress spinner anyway).
 		 */
 		silent = false
-	): Promise<void> {
+	): Promise<boolean> {
 		// Progress + success are shown inside the share popover (anchored to the
 		// status-bar icon) rather than as a separate toast. The popover's bar starts
 		// climbing on a fake ramp the moment publishing begins; the real step count
@@ -531,11 +531,13 @@ export default class ShareOnlinePlugin extends Plugin {
 			}
 			if (silent) new Notice(successText);
 			else await this.sharePopover.showResult(this.statusBarEl, file, successText, { url, bodyHash: result.bodyHash });
+			return true;
 		} catch (err: unknown) {
 			const msg = t("toast.publishFailed", { error: (err as Error).message });
 			if (silent) new Notice(msg);
 			else this.sharePopover.showError(this.statusBarEl, msg);
 			console.error(err);
+			return false;
 		}
 	}
 
@@ -612,20 +614,17 @@ export default class ShareOnlinePlugin extends Plugin {
 		// private, unreviewed content live without explicit confirmation). Sub-notes
 		// dropped from the note simply aren't in `subNotes`, so they're left as-is.
 		const subNotes = (await this.collectSubNotes(file)).filter((sn) => this.isPublished(sn.file));
-		await this.doPublish(file, subNotes, existingName, successText, false, true, silent);
+		return this.doPublish(file, subNotes, existingName, successText, false, true, silent);
 	}
 
 	async updateFromUi(file: TFile): Promise<void> {
 		await this.updateNote(file);
 	}
 
-	/**
-	 * Republish a previously taken-down note from the stats page's "unpublished"
-	 * list: same underlying flow as {@link updateFromUi} (reuses the old
-	 * `share_link` and current sub-note selection), just a different success label.
-	 */
-	async republishFromUi(file: TFile): Promise<void> {
-		await this.updateNote(file, t("toast.republishSuccess"), true);
+	/** Update a live page or restore a taken-down page from the stats view. */
+	async republishFromUi(file: TFile): Promise<boolean> {
+		const success = t(this.isPublished(file) ? "toast.updateSuccess" : "toast.republishSuccess");
+		return this.updateNote(file, success, true);
 	}
 
 	/**

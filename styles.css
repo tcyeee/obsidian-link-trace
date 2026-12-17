@@ -1430,6 +1430,15 @@
   font-size: var(--font-ui-smaller);
   color: var(--text-muted);
 }
+button.opal-stats-republish {
+  margin-top: 12px;
+  min-width: 112px;
+  font-weight: var(--font-semibold);
+  cursor: pointer;
+}
+.opal-trend button.opal-stats-republish {
+  width: 100%;
+}
 .opal-stats-controls {
   justify-content: flex-start;
   margin: 12px 0 8px;

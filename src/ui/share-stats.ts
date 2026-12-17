@@ -1,7 +1,7 @@
 import { setIcon, setTooltip } from "obsidian";
 import { getLanguage, t } from "../core/i18n";
 import type { LinkTraceDetail, StatsDays } from "../analytics/link-trace";
-import { periodStats, visitFields, visitLabel } from "../analytics/native-stats";
+import { periodStats, renderRepublishPrompt, visitFields, visitLabel } from "../analytics/native-stats";
 
 const ranges: StatsDays[] = [7, 14, 30];
 type Period = NonNullable<ReturnType<typeof periodStats>>;
@@ -169,6 +169,7 @@ function renderRecent(parent: HTMLElement, data: LinkTraceDetail) {
 export function mountShareStats(
 	root: HTMLElement, actions: HTMLElement, published: string, cached: LinkTraceDetail | undefined,
 	load: () => Promise<LinkTraceDetail | undefined | null>,
+	republish?: () => Promise<void>,
 ): void {
 	let data: LinkTraceDetail | undefined | null = cached;
 	let days: StatsDays = 14;
@@ -248,7 +249,7 @@ export function mountShareStats(
 			previous = null;
 			summary.empty();
 			if (data === undefined) {
-				summary.createDiv({ cls: "opal-period-note", text: t("stats.republish") });
+				renderRepublishPrompt(summary, republish);
 			} else {
 				summary.createSpan({ text: t("stats.loadError") });
 				summary.appendChild(refresh);

@@ -29836,6 +29836,7 @@ var zh = {
   "stats.migrated": "\u5DF2\u5207\u6362\u5230\u5185\u7F6E\u8BBF\u95EE\u7EDF\u8BA1\u3002\u8BF7\u91CD\u65B0\u53D1\u5E03\u65E7\u9875\u9762\u4EE5\u5F00\u59CB\u7EDF\u8BA1\uFF0C\u5386\u53F2\u6570\u636E\u4E0D\u4F1A\u8FC1\u79FB\u3002\u53EF\u5728 Link Trace \u8BBE\u7F6E\u4E2D\u5173\u95ED\u7EDF\u8BA1\u3002",
   "stats.customDisabled": "\u5DF2\u505C\u6B62\u652F\u6301\u81EA\u5B9A\u4E49\u7EDF\u8BA1\u670D\u52A1\u3002\u8BBF\u95EE\u7EDF\u8BA1\u5DF2\u5173\u95ED\uFF0C\u53EF\u5728 Link Trace \u8BBE\u7F6E\u4E2D\u542F\u7528\u5185\u7F6E\u7EDF\u8BA1\u5E76\u91CD\u65B0\u53D1\u5E03\u9875\u9762\u3002",
   "stats.republish": "\u91CD\u65B0\u53D1\u5E03\u6B64\u9875\u540E\uFF0C\u5185\u7F6E\u7EDF\u8BA1\u5C06\u5F00\u59CB\u8BB0\u5F55\u8BBF\u95EE\u3002",
+  "stats.pageChanged": "\u7B14\u8BB0\u6216\u5206\u4EAB\u94FE\u63A5\u5DF2\u53D8\u66F4\uFF0C\u8BF7\u5237\u65B0\u7EDF\u8BA1\u5217\u8868\u540E\u91CD\u8BD5\u3002",
   "stats.registrationFailed": "\u8BBF\u95EE\u7EDF\u8BA1\u6682\u65F6\u4E0D\u53EF\u7528\uFF0C\u5C06\u7EE7\u7EED\u53D1\u5E03\u3002\u8BF7\u7A0D\u540E\u91CD\u65B0\u53D1\u5E03\u4EE5\u542F\u7528\u7EDF\u8BA1\u3002",
   "stats.noData": "\u90E8\u5206\u9875\u9762\u6682\u65E0\u7EDF\u8BA1\u3002\u65E7\u9875\u9762\u9700\u91CD\u65B0\u53D1\u5E03\uFF0C\u521A\u53D1\u5E03\u7684\u9875\u9762\u8BF7\u5237\u65B0\u3002",
   "settings.export.heading": "\u5BFC\u51FA\u8BBE\u7F6E",
@@ -30021,6 +30022,7 @@ var en = {
   "stats.migrated": "Switched to built-in analytics. Republish existing pages to start counting visits. History won\u2019t transfer. You can turn analytics off in Link Trace settings.",
   "stats.customDisabled": "Custom analytics is no longer supported. Analytics is off. To use built-in analytics, enable it in Link Trace settings and republish.",
   "stats.republish": "Republish this page to start counting visits with built-in analytics.",
+  "stats.pageChanged": "The note or share link has changed. Refresh the statistics list and try again.",
   "stats.registrationFailed": "Analytics is temporarily unavailable. Publishing will continue. Republish later to enable tracking.",
   "stats.noData": "Republish older pages to start counting visits. Refresh for newly published pages.",
   "settings.export.heading": "Export Settings",
@@ -34758,6 +34760,25 @@ function findOrphans(ledger, getFrontmatter, noteExists) {
 var import_obsidian10 = require("obsidian");
 
 // src/analytics/native-stats.ts
+function renderRepublishPrompt(parent, republish) {
+  parent.createDiv({ cls: "opal-period-note", text: t("stats.republish") });
+  if (!republish) return;
+  const button = parent.createEl("button", {
+    cls: "opal-stats-republish mod-cta",
+    text: t("popover.btn.update")
+  });
+  button.addEventListener("click", async () => {
+    if (button.disabled) return;
+    button.disabled = true;
+    button.setText(t("toast.uploading"));
+    try {
+      await republish();
+    } finally {
+      button.disabled = false;
+      button.setText(t("popover.btn.update"));
+    }
+  });
+}
 function publishedRows(rows, mode) {
   if (mode === "zero") return rows.filter((row) => !row.untracked && row.views === 0);
   if (mode === "recent") {
@@ -35126,7 +35147,7 @@ function renderRecent(parent, data) {
     if (visit == null ? void 0 : visit.oneScreen) row.createEl("small", { text: t("stats.oneScreen") });
   }
 }
-function mountShareStats(root, actions, published, cached, load) {
+function mountShareStats(root, actions, published, cached, load, republish) {
   let data = cached;
   let days = 14;
   let expanded = false;
@@ -35203,7 +35224,7 @@ function mountShareStats(root, actions, published, cached, load) {
       previous = null;
       summary.empty();
       if (data === void 0) {
-        summary.createDiv({ cls: "opal-period-note", text: t("stats.republish") });
+        renderRepublishPrompt(summary, republish);
       } else {
         summary.createSpan({ text: t("stats.loadError") });
         summary.appendChild(refresh);
@@ -35597,6 +35618,10 @@ var SharePopover = class {
     });
     if (!analytics && published) card.createDiv({ cls: "opal-share-popover-published", text: published });
     const stats = analytics ? card.createDiv({ cls: "opal-trend" }) : null;
+    const update = () => {
+      this.close();
+      return this.plugin.updateFromUi(file);
+    };
     if (stale) {
       const hint = card.createDiv({ cls: "opal-share-popover-hint" });
       hint.createSpan({ text: t("popover.hint.stale") });
@@ -35604,10 +35629,7 @@ var SharePopover = class {
         cls: "opal-share-popover-republish mod-cta",
         text: t("popover.btn.update")
       });
-      updateBtn.addEventListener("click", () => {
-        this.close();
-        void this.plugin.updateFromUi(file);
-      });
+      updateBtn.addEventListener("click", update);
     }
     const actions = card.createDiv({ cls: "opal-share-popover-actions" });
     const left = actions.createDiv({ cls: "opal-share-popover-actions-left" });
@@ -35615,12 +35637,7 @@ var SharePopover = class {
       this.close();
       this.plugin.openShareLink(file);
     });
-    if (!stale) {
-      this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), () => {
-        this.close();
-        void this.plugin.updateFromUi(file);
-      });
-    }
+    const updateIcon = stale || (banner == null ? void 0 : banner.kind) === "progress" ? null : this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), update);
     this.iconAction(left, "download", t("menu.exportLocal"), () => {
       this.close();
       void this.plugin.exportFromUi(file);
@@ -35646,11 +35663,12 @@ var SharePopover = class {
       mountShareStats(stats, right, published, this.statsCache.get(shareLink), async () => {
         const data = await readDetail(this.plugin.app.secretStorage, shareLink);
         if (this.el === card && stats.isConnected) {
+          if (data === void 0) updateIcon == null ? void 0 : updateIcon.remove();
           if (data) this.statsCache.set(shareLink, data);
           else this.statsCache.delete(shareLink);
         }
         return data;
-      });
+      }, updateIcon ? update : void 0);
     }
   }
   renderUnpublished(card, file, banner) {
@@ -35935,6 +35953,7 @@ var SharePopover = class {
     (0, import_obsidian11.setIcon)(btn, icon);
     (0, import_obsidian11.setTooltip)(btn, tooltip);
     btn.addEventListener("click", onClick);
+    return btn;
   }
 };
 
@@ -35951,11 +35970,12 @@ function formatDateTime2(ms) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 var StatsDetailModal = class extends import_obsidian12.Modal {
-  constructor(app, settings, row, countsAvailable) {
+  constructor(app, settings, row, countsAvailable, republish) {
     super(app);
     this.settings = settings;
     this.row = row;
     this.countsAvailable = countsAvailable;
+    this.republish = republish;
   }
   async onOpen() {
     this.modalEl.addClass("opal-detail-modal");
@@ -35976,7 +35996,13 @@ var StatsDetailModal = class extends import_obsidian12.Modal {
     const data = await readDetail(this.app.secretStorage, this.row.shareLink);
     if (!data) {
       recent.empty();
-      recent.createDiv({ cls: "opal-detail-empty", text: t(data === void 0 ? "stats.republish" : "stats.loadError") });
+      if (data === void 0) {
+        renderRepublishPrompt(recent, async () => {
+          if (await this.republish() && recent.isConnected) this.close();
+        });
+      } else {
+        recent.createDiv({ cls: "opal-detail-empty", text: t("stats.loadError") });
+      }
       return;
     }
     numEl.setText(data.views.toLocaleString());
@@ -36114,11 +36140,8 @@ var ShareStatsView = class extends import_obsidian13.ItemView {
     this.contentEl.empty();
   }
   /**
-   * Re-run the full scan + statistics fetch and repaint. Only triggered by
-   * an explicit ask for fresh counts — the manual refresh button, or opening/
-   * revealing the tab. Publish-state changes (publish, unpublish, hide,
-   * republish) never call this: they go through {@link refreshList} instead,
-   * so those actions update silently with no skeleton flash.
+   * Fetch fresh counts when opening the tab, refreshing manually, or registering
+   * a page from its detail modal. Other publish-state changes use {@link refreshList}.
    */
   async refresh() {
     await this.render();
@@ -36395,7 +36418,13 @@ var ShareStatsView = class extends import_obsidian13.ItemView {
       (0, import_obsidian13.setTooltip)(item, t("stats.openDetail"));
       item.addEventListener(
         "click",
-        () => new StatsDetailModal(this.app, this.plugin.settings, row, countsAvailable && !row.untracked).open()
+        () => new StatsDetailModal(
+          this.app,
+          this.plugin.settings,
+          row,
+          countsAvailable && !row.untracked,
+          () => this.republishForAnalytics(row)
+        ).open()
       );
       const titleRow = item.createDiv({ cls: "opal-stats-itemtitle" });
       const nameEl = titleRow.createSpan({ cls: "opal-stats-notename", text: row.title });
@@ -36516,6 +36545,16 @@ var ShareStatsView = class extends import_obsidian13.ItemView {
       trigger.removeClass("is-loading");
     }
     await this.refreshList();
+  }
+  async republishForAnalytics(row) {
+    const file = this.app.vault.getFileByPath(row.filePath);
+    if (!file || !this.plugin.isPublished(file) || this.plugin.getShareLink(file) !== row.shareLink) {
+      new import_obsidian13.Notice(t("stats.pageChanged"));
+      return false;
+    }
+    const published = await this.plugin.republishFromUi(file);
+    if (published) void this.refresh();
+    return published;
   }
   /**
    * Republish a taken-down note in place, then sync silently — the button's
@@ -36963,11 +37002,13 @@ var ShareOnlinePlugin = class extends import_obsidian14.Plugin {
       }
       if (silent) new import_obsidian14.Notice(successText);
       else await this.sharePopover.showResult(this.statusBarEl, file, successText, { url, bodyHash: result.bodyHash });
+      return true;
     } catch (err2) {
       const msg = t("toast.publishFailed", { error: err2.message });
       if (silent) new import_obsidian14.Notice(msg);
       else this.sharePopover.showError(this.statusBarEl, msg);
       console.error(err2);
+      return false;
     }
   }
   async doUnpublish(file, subNotesToDelete, silent = false) {
@@ -37020,18 +37061,15 @@ var ShareOnlinePlugin = class extends import_obsidian14.Plugin {
     const existingUrl = this.getShareLink(file);
     const existingName = existingUrl ? extractNoteName(existingUrl) : void 0;
     const subNotes = (await this.collectSubNotes(file)).filter((sn) => this.isPublished(sn.file));
-    await this.doPublish(file, subNotes, existingName, successText, false, true, silent);
+    return this.doPublish(file, subNotes, existingName, successText, false, true, silent);
   }
   async updateFromUi(file) {
     await this.updateNote(file);
   }
-  /**
-   * Republish a previously taken-down note from the stats page's "unpublished"
-   * list: same underlying flow as {@link updateFromUi} (reuses the old
-   * `share_link` and current sub-note selection), just a different success label.
-   */
+  /** Update a live page or restore a taken-down page from the stats view. */
   async republishFromUi(file) {
-    await this.updateNote(file, t("toast.republishSuccess"), true);
+    const success = t(this.isPublished(file) ? "toast.updateSuccess" : "toast.republishSuccess");
+    return this.updateNote(file, success, true);
   }
   /**
    * Stop sharing a note straight from the stats page's "currently sharing"

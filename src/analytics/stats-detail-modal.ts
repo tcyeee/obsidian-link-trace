@@ -1,4 +1,4 @@
-import { renderPeriod, renderVisits } from "./native-stats";
+import { renderPeriod, renderRepublishPrompt, renderVisits } from "./native-stats";
 import { readDetail } from "./link-trace";
 import { Modal, setIcon } from "obsidian";
 import type { App } from "obsidian";
@@ -24,7 +24,8 @@ export class StatsDetailModal extends Modal {
 		app: App,
 		private settings: ShareOnlineSettings,
 		private row: StatsRow,
-		private countsAvailable: boolean
+		private countsAvailable: boolean,
+		private republish: () => Promise<boolean>,
 	) {
 		super(app);
 	}
@@ -53,7 +54,13 @@ export class StatsDetailModal extends Modal {
 		const data = await readDetail(this.app.secretStorage, this.row.shareLink);
 		if (!data) {
 			recent.empty();
-			recent.createDiv({ cls: "opal-detail-empty", text: t(data === undefined ? "stats.republish" : "stats.loadError") });
+			if (data === undefined) {
+				renderRepublishPrompt(recent, async () => {
+					if (await this.republish() && recent.isConnected) this.close();
+				});
+			} else {
+				recent.createDiv({ cls: "opal-detail-empty", text: t("stats.loadError") });
+			}
 			return;
 		}
 		numEl.setText(data.views.toLocaleString());

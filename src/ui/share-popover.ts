@@ -452,6 +452,11 @@ export class SharePopover {
 		if (!analytics && published) card.createDiv({ cls: "opal-share-popover-published", text: published });
 		const stats = analytics ? card.createDiv({ cls: "opal-trend" }) : null;
 
+		const update = () => {
+			this.close();
+			return this.plugin.updateFromUi(file);
+		};
+
 		// Stale hint + emphasized re-publish
 		if (stale) {
 			const hint = card.createDiv({ cls: "opal-share-popover-hint" });
@@ -460,10 +465,7 @@ export class SharePopover {
 				cls: "opal-share-popover-republish mod-cta",
 				text: t("popover.btn.update"),
 			});
-			updateBtn.addEventListener("click", () => {
-				this.close();
-				void this.plugin.updateFromUi(file);
-			});
+			updateBtn.addEventListener("click", update);
 		}
 
 		// Action row: compact icon buttons (re-publish lives in the hint when stale).
@@ -474,12 +476,8 @@ export class SharePopover {
 			this.close();
 			this.plugin.openShareLink(file);
 		});
-		if (!stale) {
-			this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), () => {
-				this.close();
-				void this.plugin.updateFromUi(file);
-			});
-		}
+		const updateIcon = stale || banner?.kind === "progress" ? null
+			: this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), update);
 		this.iconAction(left, "download", t("menu.exportLocal"), () => {
 			this.close();
 			void this.plugin.exportFromUi(file);
@@ -507,11 +505,12 @@ export class SharePopover {
 			mountShareStats(stats, right, published, this.statsCache.get(shareLink), async () => {
 				const data = await readDetail(this.plugin.app.secretStorage, shareLink);
 				if (this.el === card && stats.isConnected) {
+					if (data === undefined) updateIcon?.remove();
 					if (data) this.statsCache.set(shareLink, data);
 					else this.statsCache.delete(shareLink);
 				}
 				return data;
-			});
+			}, updateIcon ? update : undefined);
 		}
 	}
 
@@ -850,11 +849,12 @@ export class SharePopover {
 		tooltip: string,
 		onClick: () => void,
 		danger = false
-	): void {
+	): HTMLButtonElement {
 		const btn = parent.createEl("button", { cls: "clickable-icon opal-share-popover-action" });
 		if (danger) btn.addClass("opal-share-popover-action--danger");
 		setIcon(btn, icon);
 		setTooltip(btn, tooltip);
 		btn.addEventListener("click", onClick);
+		return btn;
 	}
 }
