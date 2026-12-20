@@ -34,7 +34,20 @@ export interface BlobStore {
 	publicUrl(key: string): string;
 }
 
-export function getStore(settings: ShareOnlineSettings): BlobStore {
+export interface LogObject {
+	key: string;
+	size: number;
+	etag: string;
+}
+
+export interface LogStore {
+	loggingXml(body?: string): Promise<string>;
+	bucketAccess(): Promise<{ owner: string; private: boolean }>;
+	listLogs(prefix: string, marker: string): Promise<{ files: LogObject[]; next?: string }>;
+	readLog(key: string): Promise<Buffer>;
+}
+
+export function getStore(settings: ShareOnlineSettings): BlobStore & LogStore {
 	return settings.storageProvider === "tencent"
 		? new TencentStore(settings)
 		: new AliyunStore(settings);

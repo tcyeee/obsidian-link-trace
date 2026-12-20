@@ -10,12 +10,12 @@ function toArrayBuffer(buf: Buffer): ArrayBuffer {
 }
 
 /** Minimal XML entity decode for keys/prefixes in list responses. */
-function decodeXml(s: string): string {
+export function decodeXml(s: string): string {
 	return s
 		.replace(/&lt;/g, "<")
 		.replace(/&gt;/g, ">")
 		.replace(/&quot;/g, '"')
-		.replace(/&#39;/g, "'")
+		.replace(/&(?:apos|#39);/g, "'")
 		.replace(/&amp;/g, "&");
 }
 
@@ -106,6 +106,66 @@ export class TencentStore implements BlobStore {
 		return res.status >= 200 && res.status < 300;
 	}
 
+	private async bucketRequest(query: Record<string, string>, body?: string): Promise<string> {
+		const method = body === undefined ? "GET" : "PUT";
+		const headers: Record<string, string> = { Authorization: this.auth(method, "/", query), Host: this.host };
+		if (body !== undefined) {
+			headers["Content-Type"] = "application/xml";
+			headers["Content-MD5"] = crypto.createHash("md5").update(body).digest("base64");
+		}
+		const res = await requestUrl({
+			url: `${this.apiBase}/?${this.queryString(query)}`, method, headers, body, throw: false,
+		});
+		if (res.status >= 300) throw new Error(`COS bucket request failed (${res.status})`);
+		return res.text;
+	}
+
+	loggingXml(body?: string) {
+		return this.bucketRequest({ logging: "" }, body);
+	}
+
+	async bucketAccess() {
+		const xml = await this.bucketRequest({ acl: "" });
+		const owner = xml.match(/<Owner>\s*<ID>([^<]+)<\/ID>/)?.[1];
+		const acl = xml.match(/<AccessControlList>([\s\S]*?)<\/AccessControlList>/)?.[1];
+		if (!owner || !acl) throw new Error("Invalid COS ACL");
+		const grants = Array.from(acl.matchAll(/<Grant>([\s\S]*?)<\/Grant>/g));
+		return { owner, private: grants.length > 0 && grants.every(([grant]) =>
+			!grant.includes("<URI>") && grant.match(/<ID>([^<]+)<\/ID>/)?.[1] === owner) };
+	}
+
+	async readLog(key: string) {
+		const res = await requestUrl({
+			url: `${this.apiBase}/${this.encodeKey(key)}`, method: "GET",
+			headers: { Authorization: this.auth("get", "/" + key, {}), Host: this.host }, throw: false,
+		});
+		if (res.status !== 200) throw new Error(`COS log download failed (${res.status})`);
+		return Buffer.from(res.arrayBuffer);
+	}
+
+	private async listPage(prefix: string, marker?: string, delimiter?: string) {
+		const query: Record<string, string> = { prefix, "max-keys": "1000" };
+		if (delimiter) query.delimiter = delimiter;
+		if (marker) query.marker = marker;
+		const xml = await this.bucketRequest(query);
+		const files = Array.from(xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g), ([entry]) => {
+			const key = entry.match(/<Key>([^<]+)<\/Key>/)?.[1];
+			if (!key) throw new Error("Missing COS key");
+			return { key: decodeXml(key), size: Number(entry.match(/<Size>(\d+)<\/Size>/)?.[1]),
+				etag: entry.match(/<ETag>([^<]+)<\/ETag>/)?.[1] ?? "" };
+		});
+		const prefixes = Array.from(xml.matchAll(/<CommonPrefixes>\s*<Prefix>([^<]*)<\/Prefix>/g), m => decodeXml(m[1]));
+		const truncated = /<IsTruncated>true<\/IsTruncated>/.test(xml);
+		const nm = xml.match(/<NextMarker>([^<]*)<\/NextMarker>/);
+		const next = truncated ? (nm ? decodeXml(nm[1]) : files[files.length - 1]?.key) : undefined;
+		if (truncated && (!next || next === marker)) throw new Error("Missing COS marker");
+		return { files, prefixes, next };
+	}
+
+	listLogs(prefix: string, marker: string) {
+		return this.listPage(prefix, marker);
+	}
+
 	async listObjects(
 		prefix: string,
 		delimiter?: string
@@ -114,24 +174,10 @@ export class TencentStore implements BlobStore {
 		const commonPrefixes: string[] = [];
 		let marker: string | undefined;
 		do {
-			const query: Record<string, string> = { prefix, "max-keys": "1000" };
-			if (delimiter) query.delimiter = delimiter;
-			if (marker) query.marker = marker;
-			const res = await requestUrl({
-				url: `${this.apiBase}/?${this.queryString(query)}`,
-				method: "GET",
-				headers: { Authorization: this.auth("get", "/", query), Host: this.host },
-				throw: false,
-			});
-			if (res.status >= 300) throw new Error(`COS 列举失败 (${res.status})`);
-			const xml = res.text;
-			for (const m of xml.matchAll(/<Contents>[\s\S]*?<Key>([^<]*)<\/Key>/g)) keys.push(decodeXml(m[1]));
-			for (const m of xml.matchAll(/<CommonPrefixes>\s*<Prefix>([^<]*)<\/Prefix>/g))
-				commonPrefixes.push(decodeXml(m[1]));
-			const truncated = /<IsTruncated>true<\/IsTruncated>/.test(xml);
-			const nm = xml.match(/<NextMarker>([^<]*)<\/NextMarker>/);
-			marker = truncated ? (nm ? decodeXml(nm[1]) : keys[keys.length - 1]) : undefined;
-			if (!truncated) break;
+			const page = await this.listPage(prefix, marker, delimiter);
+			for (const file of page.files) keys.push(file.key);
+			commonPrefixes.push(...page.prefixes);
+			marker = page.next;
 		} while (marker);
 		return { keys, commonPrefixes };
 	}

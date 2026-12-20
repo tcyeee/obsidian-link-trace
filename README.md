@@ -44,6 +44,18 @@ Turn on **Settings → Link Trace → Share Analytics → Enable visit statistic
 
 Views include refreshes and your own visits. Reading time pauses in the background or after 30 seconds of inactivity. Reaching the end means the bottom of the page appeared on screen. It cannot confirm that a particular person read your note.
 
+## Agent requests
+
+Open **Settings → Link Trace → Publish Route → Agent requests → Check and connect**. This optional feature works independently of browser analytics. Existing links work without republishing.
+
+- Connect existing log delivery or confirm setup with a separate private bucket in the same account and region. The plugin checks the bucket ACL. Verify that the bucket policy also blocks public access. COS bucket names include the APPID.
+- Publishing credentials need permission to inspect logging, read the destination ACL, list logs and download them. New delivery also requires reading the source ACL, configuring logging and authorizing delivery. See [OSS logging](https://help.aliyun.com/zh/oss/user-guide/logging) and [COS logging and CLS authorization](https://cloud.tencent.com/document/product/436/17054).
+- Open the share panel or Share Stats to sync. Page details show counts and the last request per recognized User-Agent. Counts cover successful GET requests (200) to page objects over seven UTC calendar days. Recognized clients include AI agents, crawlers and HTTP tools. Labels can be spoofed. Logs can lag, miss cache hits and overlap with browser views.
+
+Each sync downloads up to 64 new files and 32 MiB. Individual files are limited to 16 MiB before and after decompression. Refresh Share Stats to continue a partial import. Only summaries and a file index are cached locally. No logs go to Link Trace analytics.
+
+**Logging covers the entire publishing bucket.** Cloud logs can include IPs and query parameters. Storage, requests and traffic may incur charges. Disconnecting clears the local cache. Set retention and disable log delivery separately in the cloud console.
+
 ## Privacy
 
 When enabled, published pages send visits to the [Link Trace analytics service](https://github.com/tcyeee/obsidian-link-trace/blob/main/server/analytics/README.md) at `stats.viii.me`. A random ID in browser local storage estimates visitors separately per page for 30 days. The service keeps lifetime view counts and up to 30 days of visit details. It does not store raw IP addresses, page titles, note contents or full URLs.

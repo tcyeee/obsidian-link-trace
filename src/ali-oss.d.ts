@@ -7,7 +7,7 @@ declare module "ali-oss" {
   }
 
   interface OSSListResult {
-    objects?: { name: string }[];
+    objects?: { name: string; size: number; etag: string }[];
     prefixes?: string[];
     isTruncated?: boolean;
     nextMarker?: string;
@@ -41,6 +41,12 @@ declare module "ali-oss" {
     constructor(config: OSSConfig);
     list(params: OSSListParams, options?: object): Promise<OSSListResult>;
     put(key: string, data: Buffer, options?: OSSPutOptions): Promise<void>;
+    request(params: {
+      method: "GET" | "PUT"; bucket: string; subres: string; successStatuses: number[];
+      content?: string; mime?: string;
+    }): Promise<{ data: Buffer }>;
+    get(key: string): Promise<{ content: Buffer }>;
+    getBucketACL(name: string): Promise<{ acl: string; owner: { id: string } }>;
     head(key: string): Promise<OSSHeadResult>;
     delete(key: string): Promise<void>;
     deleteMulti(keys: string[], options?: OSSDeleteMultiOptions): Promise<void>;

@@ -1,3 +1,5 @@
+import { logSettings } from "./log-settings";
+import type { LogConfig } from "../analytics/log-config";
 import {
 	App,
 	PluginSettingTab,
@@ -9,6 +11,7 @@ import type ShareOnlinePlugin from "../../main";
 import { Language, t, setLanguage, formatPageCount } from "../core/i18n";
 
 export interface ShareOnlineSettings {
+	agentLogs?: LogConfig;
 	/** Export depth: 1 = main note only, 2 = + direct sub-pages, 3 = + one more level. */
 	exportLevel: number;
 	/** Strip the core "Unique note creator" timestamp prefix from the exported <title>. */
@@ -123,7 +126,7 @@ export class ShareOnlineSettingTab extends PluginSettingTab {
 			{
 				type: "group",
 				heading: t("settings.route.heading"),
-				items: this.routeItems(),
+				items: [...this.routeItems(), logSettings(this.plugin, () => this.update())],
 			},
 			{
 				type: "group",

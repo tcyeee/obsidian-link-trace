@@ -1,3 +1,5 @@
+import { mountLogStats } from "../ui/log-stats";
+import type { LogReport } from "./log-sync";
 import { renderPeriod, renderRepublishPrompt, renderVisits } from "./native-stats";
 import { readDetail } from "./link-trace";
 import { Modal, setIcon } from "obsidian";
@@ -26,6 +28,7 @@ export class StatsDetailModal extends Modal {
 		private row: StatsRow,
 		private countsAvailable: boolean,
 		private republish: () => Promise<boolean>,
+		private logs?: Promise<LogReport>,
 	) {
 		super(app);
 	}
@@ -46,8 +49,9 @@ export class StatsDetailModal extends Modal {
 		numEl.setText(this.countsAvailable ? this.row.views.toLocaleString() : t("stats.views.unknown"));
 		overview.createDiv({ cls: "opal-detail-bignum-label", text: t("stats.detail.totalViews") });
 
+		mountLogStats(body, this.logs, [this.row.shareLink], "detail");
 		if (!canReadAnalytics(this.settings)) {
-			body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
+			if (!this.logs) body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
 			return;
 		}
 		const recent = this.createSection(body, t("stats.recentWindow"));

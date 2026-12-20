@@ -1,0 +1,239 @@
+import { beforeEach, expect, it, vi } from "vitest";
+import type { App } from "obsidian";
+import { gzipSync } from "zlib";
+import { DEFAULT_SETTINGS, type ShareOnlineSettings } from "../ui/settings";
+import { getStore } from "../publish/storage";
+import { activeLogs, connectLogs, inspectLogs, logSource } from "./log-config";
+import { LogReader, requestsFor } from "./log-sync";
+
+const { request, acl, list, get, ossRequest } = vi.hoisted(() => ({
+	request: vi.fn(), acl: vi.fn(), list: vi.fn(), get: vi.fn(), ossRequest: vi.fn(),
+}));
+vi.mock("obsidian", async (original) => ({
+	...await original<typeof import("obsidian")>(), requestUrl: request,
+}));
+vi.mock("ali-oss", () => ({ default: class {
+	getBucketACL = acl;
+	list = list;
+	get = get;
+	request = ossRequest;
+} }));
+
+const empty = "<BucketLoggingStatus/>";
+const enabled = "<BucketLoggingStatus><LoggingEnabled><TargetBucket>my-logs</TargetBucket>" +
+	"<TargetPrefix>prefix/</TargetPrefix></LoggingEnabled></BucketLoggingStatus>";
+const access = "<Owner><ID>100</ID></Owner><AccessControlList><Grant><Grantee><ID>100</ID></Grantee>" +
+	"<Permission>FULL_CONTROL</Permission></Grant></AccessControlList>";
+const appMock = () => {
+	let cache: unknown;
+	return {
+		loadLocalStorage: () => cache,
+		saveLocalStorage: vi.fn((_key: string, value: unknown) => { cache = value; }),
+	} as unknown as App;
+};
+function fixture(cos = false) {
+	const s: ShareOnlineSettings = {
+		...DEFAULT_SETTINGS, storageProvider: cos ? "tencent" : "aliyun",
+		cosRegion: "ap-test", cosBucket: "site-123", cosSecretId: "id", cosSecretKey: "secret", cosDomain: "https://notes.test",
+		ossRegion: "oss-test", ossBucket: "site", ossAccessKeyId: "id", ossAccessKeySecret: "secret", ossDomain: "https://notes.test",
+	};
+	s.agentLogs = { source: logSource(s), bucket: "my-logs", prefix: "prefix/" };
+	return s;
+}
+
+beforeEach(() => {
+	vi.resetAllMocks();
+	acl.mockResolvedValue({ acl: "private", owner: { id: "123" } });
+	ossRequest.mockResolvedValue({ data: Buffer.from(enabled) });
+	list.mockResolvedValue({ objects: [] });
+});
+
+it("stays off by default and scopes opt-in to the publishing bucket and provider", () => {
+	const s = fixture();
+	s.ossBucket = "other";
+	expect(activeLogs(s)).toBeUndefined();
+	s.agentLogs = undefined;
+	expect(new LogReader(appMock(), () => s).read()).toBeUndefined();
+	expect(ossRequest).not.toHaveBeenCalled();
+});
+
+it("discovers existing logging, decodes prefixes, and connects without writing", async () => {
+	const s = fixture();
+	ossRequest.mockResolvedValue({ data: Buffer.from(enabled.replace("prefix/", "foo&amp;bar/")) });
+	const target = await inspectLogs(getStore(s));
+	expect(target).toEqual({ bucket: "my-logs", prefix: "foo&bar/" });
+	expect(await connectLogs(s, target, "my-logs")).toMatchObject(target);
+	expect(ossRequest.mock.calls.map(([p]) => p.method)).toEqual(["GET", "GET"]);
+});
+
+it("only enables OSS logging for a separate, verified private bucket after a second check", async () => {
+	const s = fixture();
+	ossRequest.mockResolvedValue({ data: Buffer.from('<?xml version="1.0"?>\n<BucketLoggingStatus></BucketLoggingStatus>') });
+	await expect(connectLogs(s, null, "site")).rejects.toThrow("logs.private");
+	acl.mockResolvedValueOnce({ acl: "public-read", owner: { id: "123" } });
+	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow("logs.private");
+	acl.mockResolvedValueOnce({ acl: "private", owner: { id: "456" } });
+	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow("logs.private");
+	expect(ossRequest).not.toHaveBeenCalled();
+	await connectLogs(s, null, "my-logs");
+	expect(ossRequest).toHaveBeenLastCalledWith(expect.objectContaining({
+		bucket: "site", method: "PUT", subres: "logging", content: enabled.replace("prefix/", "link-trace/site/"),
+	}));
+});
+
+it("fails closed for changed, denied and unrecognized logging settings", async () => {
+	const s = fixture();
+	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow("logs.changed");
+	ossRequest.mockRejectedValueOnce(new Error("AccessDenied"));
+	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow();
+	ossRequest.mockResolvedValueOnce({ data: Buffer.from("<BucketLoggingStatus><Unknown/></BucketLoggingStatus>") });
+	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow();
+	expect(ossRequest.mock.calls.every(([p]) => p.method === "GET")).toBe(true);
+});
+
+it("signs COS configuration calls, disallows public grants and sends Content-MD5", async () => {
+	const s = fixture(true);
+	const ok = (text: string) => ({ status: 200, text });
+	request.mockResolvedValueOnce(ok(access.replace("<ID>100</ID></Grantee>", "<URI>AllUsers</URI></Grantee>")));
+	await expect(connectLogs(s, null, "dest-123")).rejects.toThrow("logs.private");
+	request.mockResolvedValueOnce(ok(access)).mockResolvedValueOnce(ok(access))
+		.mockResolvedValueOnce(ok("<ListBucketResult/>")).mockResolvedValueOnce(ok(empty)).mockResolvedValueOnce(ok(""));
+	await connectLogs(s, null, "dest-123");
+	expect(request).toHaveBeenLastCalledWith(expect.objectContaining({
+		url: "https://site-123.cos.ap-test.myqcloud.com/?logging=", method: "PUT",
+		headers: expect.objectContaining({ Authorization: expect.stringContaining("q-url-param-list=logging"),
+			"Content-MD5": expect.any(String) }),
+		body: expect.stringContaining("<TargetBucket>dest-123</TargetBucket>"),
+	}));
+});
+
+it("downloads COS gzip once, merges concurrent reads, joins by URL and clears local state", async () => {
+	const s = fixture(true);
+	const app = appMock();
+	const reader = new LogReader(app, () => s);
+	const data = gzipSync(["1", "site-123", "ap-test", new Date().toISOString(), "notes.test", "GetObject",
+		"192.0.2.1", "-", "-", "0", "0", "/notes/abc", "GET", "ChatGPT-User", "200"].join("\t"));
+	const file = "prefix/2026/12/20/abc_12_0.gz";
+	request.mockImplementation(async ({ url }) => {
+		if (url.endsWith("?logging=")) return { status: 200, text: enabled };
+		if (url.includes("max-keys=")) return { status: 200,
+			text: `<ListBucketResult><Contents><Key>${file}</Key><ETag>abc</ETag><Size>119</Size></Contents></ListBucketResult>` };
+		expect(url).toBe("https://my-logs.cos.ap-test.myqcloud.com/" + file);
+		return { status: 200, arrayBuffer: data };
+	});
+	const first = reader.read();
+	expect(reader.read(true)).toBe(first);
+	const report = await first;
+	expect(report.status).toBe("ready");
+	expect(requestsFor(report, "https://notes.test/notes/abc#h")).toMatchObject({ total: 1, identified: 1 });
+	expect(requestsFor(report, "https://other.test/notes/abc")).toBeUndefined();
+	expect(requestsFor(report, "https://notes.test/notes/nothing")?.total).toBe(0);
+	expect((await reader.read(true)).pages.get("abc")?.total).toBe(1);
+	expect(request.mock.calls.filter(([p]) => p.url.endsWith(".gz"))).toHaveLength(1);
+	expect(JSON.stringify(app.loadLocalStorage(""))).not.toMatch(/192.0.2.1|secret/);
+	reader.reset(true);
+	expect(app.loadLocalStorage("")).toBeNull();
+});
+
+it("handles pagination, late arrivals, replacements, expired dates and failed file retries", async () => {
+	const s = fixture();
+	const reader = new LogReader(appMock(), () => s);
+	const day = new Date().toISOString().slice(0, 10);
+	const file = (suffix: string, etag = "abc") => ({
+		name: `prefix/site${day}-01-02-03-${suffix}`, size: 100, etag,
+	});
+	const content = (date: string) => Buffer.from(`1 - - [${date}] "GET /notes/abc HTTP/1.0" 200 11 0 "-" "curl/8" "site" "req" "true" "id" "GetObject" "site" "notes/abc" 11`);
+	const stamp = new Date().toUTCString().slice(5, 25).replace(/ /g, "/").replace(/\/(\d\d:)/, ":$1") + " +0000";
+	get.mockResolvedValue({ content: content(stamp) });
+	expect((await reader.read()).status).toBe("empty");
+	list.mockResolvedValueOnce({ objects: [file("b")], isTruncated: true, nextMarker: "mark" })
+		.mockResolvedValueOnce({ objects: [file("c")] });
+	get.mockRejectedValueOnce(new Error("temporary"));
+	expect((await reader.read(true)).status).toBe("partial");
+	expect(list).toHaveBeenLastCalledWith(expect.objectContaining({ marker: "mark" }), {});
+	list.mockResolvedValue({ objects: [file("a"), file("b"), file("c")] });
+	expect((await reader.read(true)).pages.get("abc")?.total).toBe(3);
+	expect(get).toHaveBeenCalledTimes(4);
+	list.mockResolvedValue({ objects: [file("a", "changed"), file("b"), file("c")] });
+	get.mockResolvedValueOnce({ content: content("01/Jan/2000:00:00:00 +0000") });
+	expect((await reader.read(true)).pages.get("abc")?.total).toBe(2);
+	ossRequest.mockResolvedValue({ data: Buffer.from(empty) });
+	expect((await reader.read(true)).status).toBe("changed");
+	list.mockRejectedValue(new Error("denied"));
+	ossRequest.mockResolvedValue({ data: Buffer.from(enabled) });
+	expect((await reader.read(true)).status).toBe("failed");
+});
+
+it("continues a bounded backfill on refresh, without downloading oversized files", async () => {
+	const reader = new LogReader(appMock(), () => fixture());
+	const objects = Array.from({ length: 65 }, (_, i) => ({
+		name: `prefix/site2026-12-20-00-00-00-${i}`, size: 10, etag: "test",
+	}));
+	list.mockResolvedValue({ objects });
+	get.mockResolvedValue({ content: Buffer.alloc(0) });
+	expect((await reader.read()).status).toBe("partial");
+	expect(get).toHaveBeenCalledTimes(64);
+	expect((await reader.read(true)).status).toBe("ready");
+	expect(get).toHaveBeenCalledTimes(65);
+	objects[0].size = 32 * 1024 * 1024;
+	expect((await reader.read(true)).status).toBe("partial");
+	expect(get).toHaveBeenCalledTimes(65);
+});
+
+it("cannot restore a cleared cache when an in-flight sync finishes after disconnect", async () => {
+	const app = appMock();
+	const s = fixture();
+	const reader = new LogReader(app, () => s);
+	list.mockResolvedValue({ objects: [{ name: "prefix/site2026-12-20-00-00-00-a", size: 10, etag: "test" }] });
+	get.mockImplementation(async () => {
+		s.agentLogs = undefined;
+		reader.reset(true);
+		return { content: Buffer.alloc(0) };
+	});
+	await reader.read();
+	expect(get).toHaveBeenCalledOnce();
+	expect(app.loadLocalStorage("")).toBeNull();
+	expect(reader.read()).toBeUndefined();
+});
+
+it("identifies each failed check without exposing SDK errors or changing existing delivery", async () => {
+	const s = fixture();
+	const existing = { bucket: "my-logs", prefix: "prefix/" };
+	const connect = () => connectLogs(s, existing, existing.bucket);
+	const secret = new Error("sensitive signed URL");
+	ossRequest.mockRejectedValueOnce(secret);
+	await expect(inspectLogs(getStore(s))).rejects.toMatchObject({ issue: "config", message: "logs.config" });
+	acl.mockRejectedValueOnce(secret);
+	await expect(connect()).rejects.toMatchObject({ issue: "acl" });
+	list.mockRejectedValueOnce(secret);
+	await expect(connect()).rejects.toMatchObject({ issue: "list" });
+	const log = { name: "prefix/site2026-12-20-00-00-00-a", size: 60, etag: "x" };
+	list.mockResolvedValue({ objects: [log, { ...log, name: "prefix/site-unrelated.txt" }] });
+	get.mockRejectedValueOnce(secret);
+	await expect(connect()).rejects.toMatchObject({ issue: "download", message: "logs.download" });
+	expect(get).toHaveBeenCalledWith(log.name);
+	get.mockResolvedValueOnce({ content: Buffer.from("not a log") });
+	await expect(connect()).rejects.toMatchObject({ issue: "format" });
+	log.size = 20 * 1024 * 1024;
+	await expect(connect()).rejects.toMatchObject({ issue: "size" });
+	await expect(connectLogs(s, existing, existing.bucket, false)).resolves.toMatchObject(existing);
+	expect(get).toHaveBeenCalledTimes(2);
+	expect(ossRequest.mock.calls.every(([p]) => p.method === "GET")).toBe(true);
+});
+
+it("exposes the latest read issue to settings without starting a sync, then clears it on recovery", async () => {
+	const s = fixture();
+	const reader = new LogReader(appMock(), () => s);
+	expect(reader.latest()).toBeUndefined();
+	expect(ossRequest).not.toHaveBeenCalled();
+	list.mockResolvedValueOnce({ objects: [{ name: "prefix/site2026-12-20-00-00-00-a", size: 10, etag: "x" }] });
+	get.mockRejectedValueOnce(new Error("forbidden"));
+	await reader.read();
+	expect(await reader.latest()).toMatchObject({ issue: "download", status: "failed" });
+	expect(list).toHaveBeenCalledTimes(1);
+	await reader.read(true);
+	expect((await reader.latest()).issue).toBeUndefined();
+	expect((await reader.latest()).status).toBe("empty");
+	s.ossBucket = "another";
+	expect(reader.latest()).toBeUndefined();
+});
