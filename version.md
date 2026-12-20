@@ -1,3 +1,8 @@
+# 0.2.2
+
+- Connect Aliyun OSS or Tencent COS access logs to see seven days of requests from recognized AI agents, crawlers and HTTP tools in the share panel and Share Stats. This optional feature processes logs locally and works independently of browser analytics.
+- The English and Chinese READMEs now illustrate offline ZIP export and explain when to share a short link.
+
 # 0.2.1
 
 - Fix exports that could use the wrong embedded Base when multiple folders contain a `.base` file with the same name. Linked note selection now uses the same Base as the exported page.
