@@ -12,7 +12,6 @@ describe("bucket log formats", () => {
 		const rows = parseLog(data, false, "site", "notes");
 		expect(rows).toMatchObject([
 			{ page: "abc", agent: "ChatGPT-User", count: 2, last: Date.parse("2021-01-03T06:59:49Z") },
-			{ page: "abc", agent: "", count: 1 },
 		]);
 		expect(JSON.stringify(rows)).not.toMatch(/192\.0|example|Mozilla|x=1/);
 	});
@@ -35,11 +34,12 @@ describe("bucket log formats", () => {
 		expect(() => parseLog(Buffer.from("invalid"), true, "site", "notes")).toThrow();
 		expect(() => parseLog(Buffer.from([31, 139]), true, "site", "notes")).toThrow();
 	});
-	it("distinguishes self-reported AI agents, crawlers and generic HTTP libraries", () => {
+	it("only counts self-reported AI agents and crawlers", () => {
 		expect(classifyAgent("Mozilla GPTBot/1.0")).toBe("GPTBot");
-		expect(classifyAgent("python-requests/2.0")).toBe("python-requests");
-		expect(classifyAgent("CURL/7")).toBe("curl");
-		expect(classifyAgent("notcurl/7")).toBe("");
+		expect(classifyAgent("python-requests/2.0")).toBe("");
+		expect(classifyAgent("CURL/7")).toBe("");
+		expect(classifyAgent("Googlebot/2.1")).toBe("Googlebot");
+		expect(classifyAgent("HeadlessChrome/137")).toBe("");
 		expect(classifyAgent("Mozilla/5.0 Chrome/137")).toBe("");
 	});
 });

@@ -216,12 +216,13 @@ describe("analytics publication boundaries", () => {
 		expect(plugin.settings).not.toHaveProperty("goatcounterEndpoint");
 	});
 
-	it("exposes only one analytics toggle and enables the built-in service without setup", async () => {
+	it("reveals optional Agent settings only after enabling built-in analytics", async () => {
 		const { plugin } = fixture();
 		Object.assign(plugin, { loadData: async () => null });
 		await plugin.loadSettings();
+		Object.assign(plugin, { logs: { reset: vi.fn() } });
 		const tab = new ShareOnlineSettingTab(plugin.app, plugin);
-		Object.assign(tab, { update: vi.fn() });
+		Object.assign(tab, { update: vi.fn(), containerEl: { querySelector: () => null } });
 		const groups = tab.getSettingDefinitions();
 		const group = groups[groups.length - 1];
 		if (!("type" in group) || group.type !== "group") throw new Error("Missing analytics group");
@@ -231,6 +232,7 @@ describe("analytics publication boundaries", () => {
 		let change: (enabled: boolean) => Promise<void>;
 		const toggle = {
 			setValue: vi.fn().mockReturnThis(),
+			setDisabled: vi.fn().mockReturnThis(),
 			onChange: (callback: typeof change) => { change = callback; },
 		};
 		const setting = { addToggle: (render: (control: typeof toggle) => void) => render(toggle) };
@@ -239,8 +241,41 @@ describe("analytics publication boundaries", () => {
 		expect(toggle.setValue).toHaveBeenCalledWith(false);
 		await change(true);
 		expect(plugin.settings.analyticsProvider).toBe("link-trace");
-		await change(false);
+		const enabled = tab.getSettingDefinitions();
+		expect(JSON.stringify(enabled.slice(0, -1))).not.toContain("Agent");
+		const stats = enabled[enabled.length - 1];
+		if (!("type" in stats) || stats.type !== "group") throw new Error("Missing analytics group");
+		expect(stats.items).toHaveLength(2);
+		const agent = stats.items[1];
+		if (!("render" in agent) || !agent.render) throw new Error("Missing Agent entry");
+		expect(agent.name).toBe("统计 Agent 访问");
+		const masterChange = change;
+		const before = request.mock.calls.length;
+		toggle.setValue.mockClear();
+		const extra = { setIcon: vi.fn().mockReturnThis(), setTooltip: vi.fn().mockReturnThis(), onClick: vi.fn() };
+		agent.render({
+			...setting, settingEl: { addClass: vi.fn() }, infoEl: { addEventListener: vi.fn() },
+			addExtraButton: (render: (control: typeof extra) => void) => render(extra),
+		} as unknown as Setting, {} as SettingGroup);
+		await change(true);
+		const page = tab.getSettingDefinitions();
+		expect(page).toMatchObject([{ type: "group", cls: "opal-log-page" }]);
+		expect(plugin.settings.agentLogs).toBeUndefined();
+		expect(plugin.persist).toHaveBeenCalledTimes(1);
+		expect(request.mock.calls).toHaveLength(before);
+		// Programmatic changes after onChange is installed can trigger a second callback.
+		expect(toggle.setValue).toHaveBeenCalledExactlyOnceWith(false);
+		const header = page[0];
+		if (!("type" in header) || header.type !== "group") throw new Error("Missing Agent settings");
+		const back = header.items[0];
+		if (!("render" in back) || !back.render) throw new Error("Missing back button");
+		const button = { setButtonText: vi.fn().mockReturnThis(), onClick: vi.fn(), buttonEl: { addClass: vi.fn() } };
+		back.render({ addButton: (render: (control: typeof button) => void) => render(button) } as unknown as Setting, {} as SettingGroup);
+		button.onClick.mock.calls[0][0]();
+		expect(tab.getSettingDefinitions()).toHaveLength(groups.length);
+		await masterChange(false);
 		expect(plugin.settings.analyticsProvider).toBe("off");
+		expect(JSON.stringify(tab.getSettingDefinitions())).not.toContain("Agent");
 		expect(plugin.persist).toHaveBeenCalledTimes(2);
 	});
 

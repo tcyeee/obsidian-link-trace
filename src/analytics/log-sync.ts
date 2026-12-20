@@ -4,7 +4,7 @@ import { getStore, type LogObject } from "../publish/storage";
 import {
 	activeLogs, inspectLogs, listLogPage, LogCheckError, logStore, logWindow, readLogFile, type LogConfig, type LogDiagnostic, type LogIssue,
 } from "./log-config";
-import { MAX_BYTES, PAGE_NAME, type LogCount } from "./access-log";
+import { classifyAgent, MAX_BYTES, PAGE_NAME, type LogCount } from "./access-log";
 
 const CACHE = "link-trace.access-logs.v1";
 const BATCH = 64;
@@ -16,8 +16,8 @@ interface Cache {
 }
 
 export interface PageRequests {
-	total: number;
-	identified: number;
+	count: number;
+	last: number;
 	agents: Map<string, { count: number; last: number }>;
 }
 
@@ -36,7 +36,7 @@ export function requestsFor(report: LogReport, link: string): PageRequests | und
 		if (!address.startsWith(report.base)) return;
 		const page = address.slice(report.base.length);
 		if (!PAGE_NAME.test(page)) return;
-		return report.pages.get(page) ?? (report.status === "ready" ? { total: 0, identified: 0, agents: new Map() } : undefined);
+		return report.pages.get(page) ?? (report.status === "ready" ? { count: 0, last: 0, agents: new Map() } : undefined);
 	} catch { return; }
 }
 
@@ -45,11 +45,12 @@ function summarize(files: Cache["files"], first: number, today: number): LogRepo
 	for (const rows of Object.values(files)) {
 		for (const row of rows) {
 			if (row.day < first || row.day > today) continue;
-			const page = pages.get(row.page) ?? { total: 0, identified: 0, agents: new Map() };
-			page.total += row.count;
+			// Older caches also contain browsers and generic HTTP clients.
+			if (!classifyAgent(row.agent)) continue;
+			const page = pages.get(row.page) ?? { count: 0, last: 0, agents: new Map() };
+			page.count += row.count;
+			page.last = Math.max(page.last, row.last);
 			pages.set(row.page, page);
-			if (!row.agent) continue;
-			page.identified += row.count;
 			const previous = page.agents.get(row.agent);
 			page.agents.set(row.agent, {
 				count: (previous?.count ?? 0) + row.count, last: Math.max(previous?.last ?? 0, row.last),

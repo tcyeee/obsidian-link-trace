@@ -33,7 +33,7 @@ const appMock = () => {
 };
 function fixture(cos = false) {
 	const s: ShareOnlineSettings = {
-		...DEFAULT_SETTINGS, storageProvider: cos ? "tencent" : "aliyun",
+		...DEFAULT_SETTINGS, analyticsProvider: "link-trace", storageProvider: cos ? "tencent" : "aliyun",
 		cosRegion: "ap-test", cosBucket: "site-123", cosSecretId: "id", cosSecretKey: "secret", cosDomain: "https://notes.test",
 		ossRegion: "oss-test", ossBucket: "site", ossAccessKeyId: "id", ossAccessKeySecret: "secret", ossDomain: "https://notes.test",
 	};
@@ -50,6 +50,12 @@ beforeEach(() => {
 
 it("stays off by default and scopes opt-in to the publishing bucket and provider", () => {
 	const s = fixture();
+	const reader = new LogReader(appMock(), () => s);
+	s.analyticsProvider = "off";
+	expect(reader.read()).toBeUndefined();
+	expect(s.agentLogs).toBeDefined();
+	s.analyticsProvider = "link-trace";
+	expect(activeLogs(s)).toBe(s.agentLogs);
 	s.ossBucket = "other";
 	expect(activeLogs(s)).toBeUndefined();
 	s.agentLogs = undefined;
@@ -163,14 +169,31 @@ it("downloads COS gzip once, merges concurrent reads, joins by URL and clears lo
 	expect(reader.read(true)).toBe(first);
 	const report = await first;
 	expect(report.status).toBe("ready");
-	expect(requestsFor(report, "https://notes.test/notes/abc#h")).toMatchObject({ total: 1, identified: 1 });
+	expect(requestsFor(report, "https://notes.test/notes/abc#h")).toMatchObject({ count: 1, last: expect.any(Number) });
 	expect(requestsFor(report, "https://other.test/notes/abc")).toBeUndefined();
-	expect(requestsFor(report, "https://notes.test/notes/nothing")?.total).toBe(0);
-	expect((await reader.read(true)).pages.get("abc")?.total).toBe(1);
+	expect(requestsFor(report, "https://notes.test/notes/nothing")?.count).toBe(0);
+	expect((await reader.read(true)).pages.get("abc")?.count).toBe(1);
 	expect(request.mock.calls.filter(([p]) => p.url.endsWith(".gz"))).toHaveLength(1);
 	expect(JSON.stringify(app.loadLocalStorage(""))).not.toMatch(/192.0.2.1|secret/);
 	reader.reset(true);
 	expect(app.loadLocalStorage("")).toBeNull();
+});
+
+it("ignores browsers and generic HTTP clients in cached summaries from older versions", async () => {
+	const app = appMock();
+	const reader = new LogReader(app, () => fixture());
+	list.mockResolvedValue({ objects: [{ name: "prefix/site2026-12-20-00-00-00-a", size: 10, etag: "test" }] });
+	get.mockResolvedValue({ content: Buffer.alloc(0) });
+	await reader.read();
+	const cache = app.loadLocalStorage("") as { files: Record<string, unknown[]> };
+	const now = Date.now();
+	const row = { page: "abc", day: Math.floor(now / 86400000), count: 1, last: now };
+	Object.values(cache.files)[0].push({ ...row, agent: "" }, { ...row, agent: "curl" },
+		{ ...row, agent: "GPTBot", last: now - 60000 }, { ...row, agent: "Claude-User", last: now - 30000 });
+	const page = (await reader.read(true)).pages.get("abc");
+	expect(page).toMatchObject({ count: 2, last: now - 30000 });
+	expect([...page.agents.keys()]).toEqual(["GPTBot", "Claude-User"]);
+	expect(get).toHaveBeenCalledOnce();
 });
 
 it("handles pagination, late arrivals, replacements, expired dates and failed file retries", async () => {
@@ -180,7 +203,7 @@ it("handles pagination, late arrivals, replacements, expired dates and failed fi
 	const file = (suffix: string, etag = "abc") => ({
 		name: `prefix/site${day}-01-02-03-${suffix}`, size: 100, etag,
 	});
-	const content = (date: string) => Buffer.from(`1 - - [${date}] "GET /notes/abc HTTP/1.0" 200 11 0 "-" "curl/8" "site" "req" "true" "id" "GetObject" "site" "notes/abc" 11`);
+	const content = (date: string) => Buffer.from(`1 - - [${date}] "GET /notes/abc HTTP/1.0" 200 11 0 "-" "GPTBot/1.0" "site" "req" "true" "id" "GetObject" "site" "notes/abc" 11`);
 	const stamp = new Date().toUTCString().slice(5, 25).replace(/ /g, "/").replace(/\/(\d\d:)/, ":$1") + " +0000";
 	get.mockResolvedValue({ content: content(stamp) });
 	expect((await reader.read()).status).toBe("empty");
@@ -190,11 +213,11 @@ it("handles pagination, late arrivals, replacements, expired dates and failed fi
 	expect((await reader.read(true)).status).toBe("partial");
 	expect(list).toHaveBeenLastCalledWith(expect.objectContaining({ marker: "mark" }), {});
 	list.mockResolvedValue({ objects: [file("a"), file("b"), file("c")] });
-	expect((await reader.read(true)).pages.get("abc")?.total).toBe(3);
+	expect((await reader.read(true)).pages.get("abc")?.count).toBe(3);
 	expect(get).toHaveBeenCalledTimes(4);
 	list.mockResolvedValue({ objects: [file("a", "changed"), file("b"), file("c")] });
 	get.mockResolvedValueOnce({ content: content("01/Jan/2000:00:00:00 +0000") });
-	expect((await reader.read(true)).pages.get("abc")?.total).toBe(2);
+	expect((await reader.read(true)).pages.get("abc")?.count).toBe(2);
 	ossRequest.mockResolvedValue({ data: Buffer.from(empty) });
 	expect((await reader.read(true)).status).toBe("changed");
 	list.mockRejectedValue(new Error("denied"));
@@ -312,7 +335,7 @@ it.each(["-a", ""])("verifies a sample with or without an OSS random suffix (%#)
 	const s = fixture();
 	const steps: string[] = [];
 	list.mockResolvedValue({ objects: [{ name: "prefix/site2026-12-20-00-00-00" + suffix, size: 100, etag: "x" }] });
-	get.mockResolvedValue({ content: Buffer.from('1 - - [03/Jan/2021:14:59:49 +0800] "GET /notes/abc HTTP/1.0" 200 11 0 "-" "curl/8" "site" "req" "true" "id" "GetObject" "site" "notes/abc" 11') });
+	get.mockResolvedValue({ content: Buffer.from('1 - - [03/Jan/2021:14:59:49 +0800] "GET /notes/abc HTTP/1.0" 200 11 0 "-" "GPTBot/1.0" "site" "req" "true" "id" "GetObject" "site" "notes/abc" 11') });
 	const result = await connectLogs(s, s.agentLogs, "my-logs", true, step => steps.push(step));
 	expect(result.sample).toBe("verified");
 	expect(steps).toEqual(["acl", "list", "config", "download"]);

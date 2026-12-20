@@ -453,8 +453,6 @@ export class SharePopover {
 
 		if (!analytics && published) card.createDiv({ cls: "opal-share-popover-published", text: published });
 		const stats = analytics ? card.createDiv({ cls: "opal-trend" }) : null;
-		const logs = this.plugin.logs.read();
-		mountLogStats(card, logs, [shareLink], "popover");
 
 		const update = () => {
 			this.close();
@@ -500,15 +498,13 @@ export class SharePopover {
 			this.close();
 			void this.plugin.activateStatsView();
 		});
-		if (stats || logs) {
+		if (stats) {
 			// Keep the footer anchored while the details animate or the viewport shrinks.
 			this.resize = new ResizeObserver(() => {
 				if (this.el === card && this.anchor) this.position(card, this.anchor);
 			});
 			this.resize.observe(card);
 			this.resize.observe(card.ownerDocument.documentElement);
-		}
-		if (stats) {
 			mountShareStats(stats, right, published, this.statsCache.get(shareLink), async () => {
 				const data = await readDetail(this.plugin.app.secretStorage, shareLink);
 				if (this.el === card && stats.isConnected) {
@@ -518,6 +514,7 @@ export class SharePopover {
 				}
 				return data;
 			}, updateIcon ? update : undefined);
+			mountLogStats(stats, this.plugin.logs.read(), [shareLink], "popover");
 		}
 	}
 

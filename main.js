@@ -32545,6 +32545,19 @@ function canReadAnalytics(s) {
 
 // src/core/i18n.ts
 var zh = {
+  "logs.window": "Agent \u8BBF\u95EE \xB7 \u8FD1 7 \u5929",
+  "logs.back": "\u8FD4\u56DE",
+  "logs.manage": "\u914D\u7F6E Agent \u8BBF\u95EE\u7EDF\u8BA1",
+  "logs.connection": "\u65E5\u5FD7\u8FDE\u63A5",
+  "logs.guide": "\u914D\u7F6E {provider} \u65E5\u5FD7\u8F6C\u5B58",
+  "logs.prepare": "\u51C6\u5907\u540C\u8D26\u53F7\u3001\u540C\u5730\u57DF\u7684\u72EC\u7ACB\u79C1\u6709\u6876\uFF0C\u786E\u4FDD\u6876\u7B56\u7565\u7981\u6B62\u516C\u5171\u8BFB\u53D6\u3002",
+  "logs.oss": "\u5728 OSS \u63A7\u5236\u53F0\u6253\u5F00\u53D1\u5E03\u6876 \u2192 \u65E5\u5FD7\u7BA1\u7406 \u2192 \u65E5\u5FD7\u8F6C\u5B58\uFF0C\u9009\u62E9\u79C1\u6709\u6876\u548C\u9ED8\u8BA4\u6388\u6743\uFF0C\u70B9\u51FB\u300C\u4E00\u952E\u6388\u6743\u300D\u3002",
+  "logs.finish": "\u70B9\u51FB\u300C\u68C0\u67E5\u5E76\u8FDE\u63A5\u300D\u3002\u5DF2\u6709\u89C4\u5219\u53EF\u76F4\u63A5\u8FDE\u63A5\uFF0C\u65B0\u5EFA\u89C4\u5219\u9700\u786E\u8BA4\u3002",
+  "logs.permissions": "\u67E5\u770B\u53D1\u5E03\u51ED\u8BC1\u6240\u9700\u6743\u9650",
+  "logs.permission.source": "\u53D1\u5E03\u6876",
+  "logs.permission.target": "\u65E5\u5FD7\u6876",
+  "logs.permission.create": "\u65B0\u5EFA\u89C4\u5219\u8FD8\u9700\u5728\u53D1\u5E03\u6876\u6388\u6743",
+  "stats.saveFailed": "\u65E0\u6CD5\u4FDD\u5B58\u7EDF\u8BA1\u8BBE\u7F6E\u3002",
   "logs.retry": "\u91CD\u65B0\u68C0\u67E5\u914D\u7F6E",
   "logs.skipSample": "\u8DF3\u8FC7\u672C\u6B21\u8BD5\u8BFB\u5E76\u8FDE\u63A5",
   "logs.help.title": "\u6392\u67E5\u5E2E\u52A9 \xB7 {reason}",
@@ -32574,8 +32587,8 @@ var zh = {
   "logs.help.check.files": "\u786E\u8BA4\u524D\u7F00\u53EA\u7528\u4E8E\u8BBF\u95EE\u65E5\u5FD7\u3002\u4E0B\u4E00\u6279\u65E5\u5FD7\u6295\u9012\u540E\uFF0C\u5237\u65B0\u5206\u4EAB\u7EDF\u8BA1\u9875\u3002",
   "logs.help.check.reconnect": "\u70B9\u51FB\u300C\u68C0\u67E5\u5E76\u8FDE\u63A5\u300D\uFF0C\u518D\u6B21\u786E\u8BA4\u8981\u8BFB\u53D6\u7684\u65E5\u5FD7\u76EE\u5F55\u3002",
   "logs.help.docs": "\u67E5\u770B {provider} \u65E5\u5FD7\u6587\u6863",
-  "logs.title": "Agent \u8BBF\u95EE\u7EDF\u8BA1",
-  "logs.source": "\u53D1\u5E03\u6876 {bucket} \xB7 \u5730\u57DF {region}",
+  "logs.title": "\u7EDF\u8BA1 Agent \u8BBF\u95EE",
+  "logs.source": "\u53D1\u5E03\u6876 {bucket} \xB7 {region}",
   "logs.problem.settings": "\u53D1\u5E03\u914D\u7F6E\u4E0D\u5B8C\u6574\u6216\u65E0\u6548",
   "logs.problem.response": "\u53D1\u5E03\u6876\u8FD4\u56DE\u7684\u65E5\u5FD7\u914D\u7F6E\u683C\u5F0F\u5F02\u5E38",
   "logs.problem.target": "\u65E5\u5FD7\u6876\u540D\u79F0\u65E0\u6548",
@@ -32605,40 +32618,40 @@ var zh = {
   "logs.step.download": "\u6B63\u5728\u4E0B\u8F7D\u5E76\u89E3\u6790\u4E00\u4EFD\u65E5\u5FD7",
   "logs.step.delivery": "\u6B63\u5728\u4E3A\u53D1\u5E03\u6876\u5F00\u542F\u8F6C\u5B58",
   "logs.result.verified": "\u5DF2\u8FDE\u63A5\uFF0C\u6210\u529F\u4E0B\u8F7D\u5E76\u89E3\u6790\u4E00\u4EFD\u65E5\u5FD7\u3002",
-  "logs.result.waiting": "\u5DF2\u8FDE\u63A5\u3002\u6682\u672A\u8BD5\u8BFB\u5230\u65E5\u5FD7\u6587\u4EF6\uFF0C\u5F85\u4E91\u7AEF\u6295\u9012\u540E\u8BF7\u5237\u65B0\u5206\u4EAB\u7EDF\u8BA1\u9875\u3002",
-  "logs.result.skipped": "\u5DF2\u8FDE\u63A5\uFF0C\u5DF2\u8DF3\u8FC7\u8BD5\u8BFB\u3002\u5C1A\u672A\u9A8C\u8BC1\u65E5\u5FD7\u80FD\u5426\u4E0B\u8F7D\u548C\u89E3\u6790\u3002",
+  "logs.result.waiting": "\u5DF2\u8FDE\u63A5\u3002\u7B49\u5F85\u65E5\u5FD7\u6295\u9012\u540E\u5237\u65B0\u7EDF\u8BA1\u9875\u3002",
+  "logs.result.skipped": "\u5DF2\u8FDE\u63A5\uFF0C\u5C1A\u672A\u9A8C\u8BC1\u65E5\u5FD7\u80FD\u5426\u8BFB\u53D6\u3002",
   "logs.copy": "\u590D\u5236\u8BCA\u65AD\u4FE1\u606F",
   "logs.copied": "\u5DF2\u590D\u5236",
   "logs.copyFailed": "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u62E9\u8BCA\u65AD\u4FE1\u606F",
-  "logs.existing": "\u5DF2\u8BFB\u53D6\u8F6C\u5B58\u89C4\u5219\uFF0C\u76EE\u6807\u4E3A {target}\u3002\u8FDE\u63A5\u65F6\u4F1A\u8BD5\u8BFB\u4E00\u4EFD\u53EF\u7528\u65E5\u5FD7\uFF0C\u4E0D\u4FEE\u6539\u8F6C\u5B58\u89C4\u5219\u3002",
-  "logs.new": "\u5DF2\u6210\u529F\u8BFB\u53D6\u53D1\u5E03\u6876\u914D\u7F6E\uFF0C\u672A\u68C0\u6D4B\u5230\u8F6C\u5B58\u76EE\u6807\u3002\u82E5\u5DF2\u914D\u7F6E\uFF0C\u8BF7\u6838\u5BF9\u4E0A\u65B9\u53D1\u5E03\u6876\u548C\u5730\u57DF\uFF0C\u5728\u8BE5\u6876\u7684\u300C\u65E5\u5FD7\u7BA1\u7406 \u2192 \u65E5\u5FD7\u8F6C\u5B58\u300D\u786E\u8BA4\u89C4\u5219\u5DF2\u4FDD\u5B58\uFF0C\u518D\u91CD\u65B0\u68C0\u67E5\u3002\u786E\u8BA4\u5F00\u542F\u4F1A\u5C06\u6574\u4E2A\u53D1\u5E03\u6876\u7684\u8BBF\u95EE\u65E5\u5FD7\u5199\u5165\u6307\u5B9A\u6876\u7684 link-trace \u76EE\u5F55\u3002",
+  "logs.existing": "\u5DF2\u6709\u8F6C\u5B58\u76EE\u6807 {target}\u3002\u8FDE\u63A5\u4EC5\u8BD5\u8BFB\u65E5\u5FD7\uFF0C\u4FDD\u7559\u539F\u89C4\u5219\u3002",
+  "logs.new": "\u672A\u68C0\u6D4B\u5230\u8F6C\u5B58\u89C4\u5219\u3002\u586B\u5165\u65E5\u5FD7\u6876\u540E\u786E\u8BA4\u5F00\u542F\uFF0C\u6216\u5728\u63A7\u5236\u53F0\u4FDD\u5B58\u89C4\u5219\u540E\u91CD\u65B0\u68C0\u67E5\u3002",
   "logs.target": "\u79C1\u6709\u65E5\u5FD7\u6876",
-  "logs.targetHint": "\u586B\u5199\u540C\u8D26\u53F7\u3001\u540C\u5730\u57DF\u7684\u72EC\u7ACB\u79C1\u6709\u6876\u540D\u79F0\u3002\u8BF7\u786E\u8BA4\u6876\u7B56\u7565\u672A\u5F00\u653E\u516C\u5171\u8BFB\u53D6\u3002",
-  "logs.cos": "COS \u6876\u540D\u9700\u542B APPID\u3002\u9996\u6B21\u4F7F\u7528\u65F6\uFF0C\u8BF7\u5728\u817E\u8BAF\u4E91\u63A7\u5236\u53F0\u6388\u6743 CLS \u5199\u5165\u65E5\u5FD7\u3002",
-  "logs.privacy": "\u4E91\u7AEF\u539F\u59CB\u65E5\u5FD7\u53EF\u80FD\u542B IP\u3001\u8BF7\u6C42\u8DEF\u5F84\u53CA\u67E5\u8BE2\u53C2\u6570\uFF0C\u5E76\u53EF\u80FD\u4EA7\u751F\u5B58\u50A8\u3001\u8BF7\u6C42\u53CA\u6D41\u91CF\u8D39\u7528\u3002\u63D2\u4EF6\u5728\u672C\u673A\u89E3\u6790\uFF0C\u7F13\u5B58\u7EDF\u8BA1\u6458\u8981\u3002\u65AD\u5F00\u8FDE\u63A5\u4EC5\u505C\u6B62\u672C\u673A\u540C\u6B65\u3002\u8BF7\u5728\u4E91\u63A7\u5236\u53F0\u7BA1\u7406\u65E5\u5FD7\u4FDD\u7559\u548C\u505C\u7528\u8F6C\u5B58\u3002",
+  "logs.targetHint": "\u4EC5\u586B\u6876\u540D\uFF0C\u4E0D\u542B\u8DEF\u5F84\u3002",
+  "logs.cos": "COS \u6876\u540D\u987B\u542B APPID\u3002\u5728\u817E\u8BAF\u4E91\u63A7\u5236\u53F0\u6388\u6743 CLS \u6295\u9012\u65E5\u5FD7\u3002",
+  "logs.privacy": "\u8F6C\u5B58\u8986\u76D6\u6574\u4E2A\u53D1\u5E03\u6876\uFF0C\u65E5\u5FD7\u53EF\u80FD\u542B IP \u548C\u67E5\u8BE2\u53C2\u6570\u5E76\u4EA7\u751F\u8D39\u7528\u3002\u63D2\u4EF6\u4EC5\u5728\u672C\u673A\u7F13\u5B58\u6458\u8981\u3002\u505C\u7528\u8F6C\u5B58\u8BF7\u5230\u4E91\u63A7\u5236\u53F0\u3002",
   "logs.connect": "\u8FDE\u63A5\u5DF2\u6709\u65E5\u5FD7",
   "logs.enable": "\u786E\u8BA4\u5F00\u542F\u65E5\u5FD7\u8F6C\u5B58",
   "logs.changed": "\u65E5\u5FD7\u914D\u7F6E\u5DF2\u53D8\u66F4\uFF0C\u8BF7\u5728\u8BBE\u7F6E\u91CC\u91CD\u65B0\u8FDE\u63A5\u3002",
-  "logs.connected": "\u5DF2\u8FDE\u63A5 {target}\u3002\u65AD\u5F00\u4F1A\u6E05\u9664\u672C\u673A\u6458\u8981\uFF0C\u4E91\u7AEF\u4ECD\u4F1A\u7EE7\u7EED\u8F6C\u5B58\u5E76\u53EF\u80FD\u4EA7\u751F\u8D39\u7528\u3002",
-  "logs.about": "\u4ECE OSS \u6216 COS \u8F6C\u5B58\u7684\u65E5\u5FD7\u8BC6\u522B\u81EA\u52A8\u5316\u8BF7\u6C42\u3002\u68C0\u67E5\u65F6\u4EC5\u8BFB\u53D6\u914D\u7F6E\uFF0C\u786E\u8BA4\u540E\u624D\u4F1A\u65B0\u5EFA\u8F6C\u5B58\u89C4\u5219\u3002",
+  "logs.connected": "\u5DF2\u8FDE\u63A5 {target}",
+  "logs.about": "\u53EF\u9009 \xB7 \u67E5\u770B AI Agent \u548C\u722C\u866B\u7684\u8BBF\u95EE\u6B21\u6570\u53CA\u6700\u540E\u8BBF\u95EE\u65F6\u95F4\u3002",
   "logs.setup": "\u68C0\u67E5\u5E76\u8FDE\u63A5",
-  "logs.configure": "\u8BF7\u5148\u914D\u7F6E\u53D1\u5E03\u8DEF\u7EBF\u548C\u5B58\u50A8\u6876\u51ED\u8BC1\u3002",
+  "logs.configure": "\u8BF7\u5148\u8FD4\u56DE\u914D\u7F6E\u53D1\u5E03\u8DEF\u7EBF\u548C\u5B58\u50A8\u6876\u51ED\u8BC1\u3002",
   "logs.disconnect": "\u65AD\u5F00\u8FDE\u63A5",
-  "logs.disconnected": "\u5DF2\u6E05\u9664\u672C\u673A\u6458\u8981\u3002\u4E91\u7AEF\u65E5\u5FD7\u8F6C\u5B58\u4ECD\u5728\u8FD0\u884C\uFF0C\u9700\u5728\u4E91\u63A7\u5236\u53F0\u505C\u7528\u3002",
+  "logs.disconnected": "\u5DF2\u65AD\u5F00\u5E76\u6E05\u9664\u672C\u673A\u6458\u8981\u3002\u8BF7\u5728\u4E91\u63A7\u5236\u53F0\u505C\u7528\u8F6C\u5B58\u3002",
   "logs.localFailed": "\u4E91\u7AEF\u65E5\u5FD7\u5DF2\u5F00\u542F\uFF0C\u4F46\u672C\u5730\u4FDD\u5B58\u5931\u8D25\u3002\u8BF7\u91CD\u65B0\u8FDE\u63A5\uFF0C\u6216\u5728\u4E91\u63A7\u5236\u53F0\u5173\u95ED\u8F6C\u5B58\u3002",
   "logs.saveFailed": "\u65E0\u6CD5\u4FDD\u5B58\u65E5\u5FD7\u8BBE\u7F6E\u3002",
   "logs.loading": "\u6B63\u5728\u540C\u6B65\u8BBF\u95EE\u65E5\u5FD7\u2026",
-  "logs.hint": "\u6700\u8FD1 7 \u4E2A UTC \u81EA\u7136\u65E5\u7684\u6E90\u7AD9\u9875\u9762\u8BF7\u6C42\uFF0C\u6309 User-Agent \u8BC6\u522B\u5DE5\u5177\u548C\u722C\u866B\u3002\u65E5\u5FD7\u6709\u5EF6\u8FDF\uFF0C\u7F13\u5B58\u547D\u4E2D\u53EF\u80FD\u9057\u6F0F\u3002\u4E0E\u6D4F\u89C8\u91CF\u6709\u91CD\u53E0\uFF0C\u8BF7\u52FF\u76F8\u52A0\u3002",
+  "logs.hint": "\u6309 User-Agent \u8BC6\u522B\uFF0C\u7EDF\u8BA1\u8FD1 7 \u4E2A UTC \u81EA\u7136\u65E5\u3002\u65E5\u5FD7\u6709\u5EF6\u8FDF\uFF0C\u7F13\u5B58\u547D\u4E2D\u53EF\u80FD\u6F0F\u8BA1\u3002",
   "logs.unmatched": "\u6B64\u94FE\u63A5\u4E0D\u5C5E\u4E8E\u5F53\u524D\u53D1\u5E03\u5730\u5740\u3002",
   "logs.empty": "\u7B49\u5F85\u4E91\u7AEF\u6295\u9012\u65E5\u5FD7\uFF0C\u7A0D\u540E\u8BF7\u5237\u65B0\u3002",
-  "logs.partial": "\u4EC5\u663E\u793A\u90E8\u5206\u65E5\u5FD7\u3002\u5237\u65B0\u4EE5\u7EE7\u7EED\u540C\u6B65\uFF0C\u5982\u4ECD\u6709\u7F3A\u5931\u8BF7\u68C0\u67E5\u65E5\u5FD7\u5927\u5C0F\u3001\u683C\u5F0F\u548C\u6743\u9650\u3002",
+  "logs.partial": "\u65E5\u5FD7\u672A\u540C\u6B65\u5B8C\uFF0C\u8BF7\u5237\u65B0\u6216\u68C0\u67E5\u6743\u9650\u3002",
   "logs.failed": "\u65E5\u5FD7\u540C\u6B65\u5931\u8D25\uFF0C\u8BF7\u68C0\u67E5\u8BBF\u95EE\u6743\u9650\u548C\u65E5\u5FD7\u683C\u5F0F\u3002",
-  "logs.summary": "\u8FD1 7 \u5929 \xB7 {total} \u6B21\u8BF7\u6C42 \xB7 \u5DF2\u8BC6\u522B\u81EA\u52A8\u5316 {count} \u6B21",
+  "logs.summary": "\u8BBF\u95EE {count} \u6B21 \xB7 \u6700\u540E\u8BBF\u95EE {time}",
   "settings.language": "\u8BED\u8A00 / Language",
   "settings.general.heading": "\u901A\u7528",
   "settings.analytics.heading": "\u5206\u4EAB\u7EDF\u8BA1",
   "settings.analytics.enabled": "\u542F\u7528\u8BBF\u95EE\u7EDF\u8BA1",
-  "settings.analytics.description": "\u7EDF\u8BA1\u6D4F\u89C8\u91CF\uFF0C\u7528\u6BCF\u9875\u72EC\u7ACB\u7684\u672C\u5730\u968F\u673A\u6807\u8BC6\u4F30\u7B97\u8BBF\u5BA2\uFF08\u6709\u6548\u671F 30 \u5929\uFF09\u3002\u4E3A\u4E86\u89E3\u9605\u8BFB\u60C5\u51B5\uFF0C\u4FDD\u7559\u8FD1 30 \u5929\u6BCF\u6B21\u8BBF\u95EE\u7684\u524D\u53F0\u6D3B\u8DC3\u65F6\u957F\u3001\u6700\u6DF1\u8FDB\u5EA6\u3001\u8BBE\u5907\u7C7B\u578B\u548C\u53EF\u7528\u7684\u7701\u7EA7\u5730\u533A\u3002\u5173\u95ED\u6B64\u5F00\u5173\u5E76\u91CD\u65B0\u53D1\u5E03\u53EF\u505C\u6B62\u91C7\u96C6\u3002\u672C\u5730 ZIP \u4E0D\u542B\u7EDF\u8BA1\u3002",
+  "settings.analytics.description": "\u7EDF\u8BA1\u6D4F\u89C8\u91CF\u3001\u8BBF\u5BA2\u548C\u9605\u8BFB\u60C5\u51B5\uFF0C\u65E0\u9700\u65E5\u5FD7\u8F6C\u5B58\u3002\u5F00\u5173\u53D8\u66F4\u540E\u8BF7\u91CD\u65B0\u53D1\u5E03\u65E7\u9875\u9762\u3002",
   "stats.migrationSaveFailed": "\u7EDF\u8BA1\u8BBE\u7F6E\u6682\u65F6\u65E0\u6CD5\u4FDD\u5B58\uFF0C\u4E0B\u6B21\u542F\u52A8\u65F6\u5C06\u91CD\u8BD5\u3002",
   "stats.migrated": "\u5DF2\u5207\u6362\u5230\u5185\u7F6E\u8BBF\u95EE\u7EDF\u8BA1\u3002\u8BF7\u91CD\u65B0\u53D1\u5E03\u65E7\u9875\u9762\u4EE5\u5F00\u59CB\u7EDF\u8BA1\uFF0C\u5386\u53F2\u6570\u636E\u4E0D\u4F1A\u8FC1\u79FB\u3002\u53EF\u5728 Link Trace \u8BBE\u7F6E\u4E2D\u5173\u95ED\u7EDF\u8BA1\u3002",
   "stats.customDisabled": "\u5DF2\u505C\u6B62\u652F\u6301\u81EA\u5B9A\u4E49\u7EDF\u8BA1\u670D\u52A1\u3002\u8BBF\u95EE\u7EDF\u8BA1\u5DF2\u5173\u95ED\uFF0C\u53EF\u5728 Link Trace \u8BBE\u7F6E\u4E2D\u542F\u7528\u5185\u7F6E\u7EDF\u8BA1\u5E76\u91CD\u65B0\u53D1\u5E03\u9875\u9762\u3002",
@@ -32648,14 +32661,14 @@ var zh = {
   "stats.noData": "\u90E8\u5206\u9875\u9762\u6682\u65E0\u7EDF\u8BA1\u3002\u65E7\u9875\u9762\u9700\u91CD\u65B0\u53D1\u5E03\uFF0C\u521A\u53D1\u5E03\u7684\u9875\u9762\u8BF7\u5237\u65B0\u3002",
   "settings.export.heading": "\u5BFC\u51FA\u8BBE\u7F6E",
   "settings.oss.hint": "\u4F7F\u7528\u63D0\u793A",
-  "settings.oss.callout.item1": "\u8BF7\u786E\u4FDD OSS Bucket \u6743\u9650\u4E3A\u300C\u516C\u5171\u8BFB\u300D",
-  "settings.oss.callout.item2": "OSS \u5FC5\u987B\u914D\u7F6E\u57DF\u540D\uFF0C\u5426\u5219\u94FE\u63A5\u6253\u5F00\u53EA\u4F1A\u89E6\u53D1\u4E0B\u8F7D",
+  "settings.oss.callout.item1": "\u53D1\u5E03\u6876\u9700\u516C\u5171\u8BFB\u3002",
+  "settings.oss.callout.item2": "\u7ED1\u5B9A\u81EA\u5B9A\u4E49\u57DF\u540D\uFF0C\u907F\u514D\u6253\u5F00\u94FE\u63A5\u65F6\u4E0B\u8F7D\u6587\u4EF6\u3002",
   "settings.exportLevel.name": "\u5BFC\u51FA\u5C42\u7EA7",
   "settings.exportLevel.option.1": "\u4E00\u7EA7\uFF08\u4EC5\u5F53\u524D\u7B14\u8BB0\uFF09",
   "settings.exportLevel.option.2": "\u4E8C\u7EA7\uFF08\u542B\u76F4\u63A5\u5B50\u9875\u9762\uFF09",
   "settings.exportLevel.option.3": "\u4E09\u7EA7\uFF08\u542B\u5B50\u9875\u9762\u7684\u5B50\u9875\u9762\uFF09",
-  "settings.stripUniquePrefix.name": "\u517C\u5BB9 Unique \u7B14\u8BB0\u524D\u7F00",
-  "settings.stripUniquePrefix.desc": "\u8BFB\u53D6\u6838\u5FC3\u63D2\u4EF6\u300C\u552F\u4E00\u7B14\u8BB0\u521B\u5EFA\u5668\u300D\u7684\u683C\u5F0F\uFF0C\u5BFC\u51FA\u65F6\u4ECE HTML \u6807\u9898\u4E2D\u53BB\u6389\u5BF9\u5E94\u7684\u65F6\u95F4\u6233\u524D\u7F00\uFF08\u5982 202606281230- \u6211\u7684\u7B14\u8BB0 \u2192 \u6211\u7684\u7B14\u8BB0\uFF09",
+  "settings.stripUniquePrefix.name": "\u79FB\u9664\u6807\u9898\u65F6\u95F4\u6233",
+  "settings.stripUniquePrefix.desc": "\u5BFC\u51FA\u65F6\u53BB\u6389\u300C\u552F\u4E00\u7B14\u8BB0\u521B\u5EFA\u5668\u300D\u6DFB\u52A0\u7684\u524D\u7F00\u3002",
   "settings.pageLinkLength.name": "\u9875\u9762\u540D\u79F0\u957F\u5EA6",
   "settings.ossRegion.name": "Region",
   "settings.ossBucket.name": "Bucket",
@@ -32667,8 +32680,8 @@ var zh = {
   "settings.route.heading": "\u53D1\u5E03\u8DEF\u7EBF\u914D\u7F6E",
   "settings.route.name": "\u53D1\u5E03\u8DEF\u7EBF",
   "settings.cos.hint": "\u4F7F\u7528\u63D0\u793A",
-  "settings.cos.callout.item1": "\u8BF7\u786E\u4FDD COS \u5B58\u50A8\u6876\u8BBF\u95EE\u6743\u9650\u4E3A\u300C\u516C\u6709\u8BFB\u79C1\u6709\u5199\u300D",
-  "settings.cos.callout.item2": "COS \u5FC5\u987B\u914D\u7F6E\u81EA\u5B9A\u4E49\u57DF\u540D\uFF0C\u5426\u5219\u94FE\u63A5\u6253\u5F00\u53EA\u4F1A\u89E6\u53D1\u4E0B\u8F7D",
+  "settings.cos.callout.item1": "\u53D1\u5E03\u6876\u9700\u516C\u6709\u8BFB\u3001\u79C1\u6709\u5199\u3002",
+  "settings.cos.callout.item2": "\u7ED1\u5B9A\u81EA\u5B9A\u4E49\u57DF\u540D\uFF0C\u907F\u514D\u6253\u5F00\u94FE\u63A5\u65F6\u4E0B\u8F7D\u6587\u4EF6\u3002",
   "settings.cosRegion.name": "Region",
   "settings.cosBucket.name": "Bucket",
   "settings.cosSecretId.name": "SecretId",
@@ -32821,6 +32834,19 @@ var zh = {
   "popover.stats.recentVisitsUnavailable": "\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u8BBF\u95EE\u8BB0\u5F55"
 };
 var en = {
+  "logs.window": "Agent visits \xB7 Last 7 days",
+  "logs.back": "Back",
+  "logs.manage": "Configure agent visits",
+  "logs.connection": "Log connection",
+  "logs.guide": "Set up {provider} log delivery",
+  "logs.prepare": "Use a separate private bucket in the same account and region. Block public reads in its policy.",
+  "logs.oss": "Open the publishing bucket in OSS \u2192 Log management \u2192 Logging. Select the private bucket and authorize the default role.",
+  "logs.finish": "Choose Check and connect. Use the existing rule or confirm a new one.",
+  "logs.permissions": "Show permissions for publishing credentials",
+  "logs.permission.source": "Publishing bucket",
+  "logs.permission.target": "Log bucket",
+  "logs.permission.create": "Additional access on the publishing bucket for new rules",
+  "stats.saveFailed": "Could not save analytics settings.",
   "logs.retry": "Recheck configuration",
   "logs.skipSample": "Skip sample and connect",
   "logs.help.title": "Troubleshooting \xB7 {reason}",
@@ -32850,8 +32876,8 @@ var en = {
   "logs.help.check.files": "Check that the prefix is dedicated to access logs. Refresh Share Stats after the next delivery.",
   "logs.help.check.reconnect": "Use Check and connect to confirm the current log location.",
   "logs.help.docs": "Open {provider} logging guide",
-  "logs.title": "Agent requests",
-  "logs.source": "Publishing bucket {bucket} \xB7 Region {region}",
+  "logs.title": "Track agent visits",
+  "logs.source": "Publishing bucket \xB7 {bucket} \xB7 {region}",
   "logs.problem.settings": "Incomplete or invalid publishing settings",
   "logs.problem.response": "Unexpected logging configuration response",
   "logs.problem.target": "Invalid log bucket name",
@@ -32881,40 +32907,40 @@ var en = {
   "logs.step.download": "Downloading and parsing a sample",
   "logs.step.delivery": "Enabling logging on the publishing bucket",
   "logs.result.verified": "Connected. Downloaded and parsed a sample log.",
-  "logs.result.waiting": "Connected. No log was tested yet. Refresh Share Stats after delivery.",
-  "logs.result.skipped": "Connected. Sample skipped. Download and parsing remain unverified.",
+  "logs.result.waiting": "Connected. Refresh stats after log delivery.",
+  "logs.result.skipped": "Connected. Log reads remain unverified.",
   "logs.copy": "Copy diagnostics",
   "logs.copied": "Copied",
   "logs.copyFailed": "Copy failed. Select the details manually.",
-  "logs.existing": "Log delivery is configured for {target}. Connecting tests one available log without changing delivery.",
-  "logs.new": "Configuration read successfully. No log destination was found. If already configured, verify the publishing bucket and region above, confirm the rule was saved on that bucket and recheck. Enabling logging stores requests for the entire bucket under link-trace in the destination bucket.",
+  "logs.existing": "Found {target}. Connecting tests a log and keeps the existing rule.",
+  "logs.new": "No rule found. Enter a destination bucket or save a rule in the console and recheck.",
   "logs.target": "Private log bucket",
-  "logs.targetHint": "Enter a separate private bucket in the same account and region. Check that its policy blocks public access.",
-  "logs.cos": "Include the APPID in the COS bucket name. Authorize CLS log delivery in the Tencent Cloud console before first use.",
-  "logs.privacy": "Cloud logs may include IPs, paths and query strings. Storage, requests and traffic may incur charges. Parsing and summary caching stay on this device. Disconnecting stops local sync only. Manage retention and disable delivery in the cloud console.",
+  "logs.targetHint": "Bucket name only, without a path.",
+  "logs.cos": "Include the APPID in the bucket name. Authorize CLS delivery in Tencent Cloud.",
+  "logs.privacy": "Logs cover the whole bucket, may include IPs and query strings, and can incur charges. Summaries stay local. Stop delivery in the cloud console.",
   "logs.connect": "Connect existing logs",
   "logs.enable": "Enable bucket logging",
   "logs.changed": "Logging configuration changed. Reconnect in settings.",
-  "logs.connected": "Connected to {target}. Disconnecting clears local summaries. Cloud logging and charges may continue.",
-  "logs.about": "Identify automated requests from OSS or COS access logs. The initial check only reads settings. Creating a rule requires confirmation.",
+  "logs.connected": "Connected to {target}",
+  "logs.about": "Optional \xB7 See how often AI agents and crawlers visit and when they last visited.",
   "logs.setup": "Check and connect",
-  "logs.configure": "Configure a publishing provider and bucket credentials first.",
+  "logs.configure": "Go back and configure a provider and bucket credentials first.",
   "logs.disconnect": "Disconnect",
-  "logs.disconnected": "Local summaries cleared. Disable cloud logging separately in the cloud console.",
+  "logs.disconnected": "Local cache cleared. Stop log delivery in the cloud console.",
   "logs.localFailed": "Cloud logging is enabled but local settings could not be saved. Reconnect or disable delivery in the cloud console.",
   "logs.saveFailed": "Could not save log settings.",
   "logs.loading": "Syncing access logs\u2026",
-  "logs.hint": "Origin page requests over 7 UTC dates. User-Agent labels are estimates. Logs can lag or miss cache hits. These requests may overlap with views.",
+  "logs.hint": "Based on User-Agent over seven UTC days. Delivery can lag and cache hits may be missed.",
   "logs.unmatched": "Link outside the current publishing location.",
   "logs.empty": "Waiting for cloud log delivery. Refresh later.",
-  "logs.partial": "Partial logs. Refresh to continue. If gaps persist, check file sizes, format and permissions.",
+  "logs.partial": "Partial logs. Refresh or check permissions.",
   "logs.failed": "Log sync failed. Check permissions and log format.",
-  "logs.summary": "7 days \xB7 {total} requests \xB7 {count} automated",
+  "logs.summary": "Visits \xB7 {count} \xB7 Last visit \xB7 {time}",
   "settings.language": "\u8BED\u8A00 / Language",
   "settings.general.heading": "General",
   "settings.analytics.heading": "Share Analytics",
   "settings.analytics.enabled": "Enable visit statistics",
-  "settings.analytics.description": "Count views and estimate visitors with a per-page local ID valid for 30 days. To assess engagement, keep up to 30 days of active reading time, maximum depth, device type and available province per visit. Turn off and republish to stop collection. Local ZIPs contain no tracker.",
+  "settings.analytics.description": "Track views, visitors and reading activity without bucket logs. Republish existing pages after changes.",
   "stats.migrationSaveFailed": "Could not save analytics settings. Link Trace will retry on startup.",
   "stats.migrated": "Switched to built-in analytics. Republish existing pages to start counting visits. History won\u2019t transfer. You can turn analytics off in Link Trace settings.",
   "stats.customDisabled": "Custom analytics is no longer supported. Analytics is off. To use built-in analytics, enable it in Link Trace settings and republish.",
@@ -32924,14 +32950,14 @@ var en = {
   "stats.noData": "Republish older pages to start counting visits. Refresh for newly published pages.",
   "settings.export.heading": "Export Settings",
   "settings.oss.hint": "Usage tips",
-  "settings.oss.callout.item1": 'Ensure your OSS Bucket ACL is set to "Public Read"',
-  "settings.oss.callout.item2": "OSS must have a custom domain configured; otherwise links will trigger a download instead of opening",
+  "settings.oss.callout.item1": "Allow public reads on the publishing bucket.",
+  "settings.oss.callout.item2": "Use a custom domain to open pages in the browser.",
   "settings.exportLevel.name": "Export depth",
   "settings.exportLevel.option.1": "Level 1 (this note only)",
   "settings.exportLevel.option.2": "Level 2 (+ direct sub-pages)",
   "settings.exportLevel.option.3": "Level 3 (+ sub-pages of sub-pages)",
-  "settings.stripUniquePrefix.name": "Unique-note prefix compatibility",
-  "settings.stripUniquePrefix.desc": 'Read the core "Unique note creator" format and strip its timestamp prefix from the exported HTML title (e.g. 202606281230-My Note \u2192 My Note)',
+  "settings.stripUniquePrefix.name": "Remove title timestamps",
+  "settings.stripUniquePrefix.desc": "Strip the Unique note creator prefix from exported titles.",
   "settings.pageLinkLength.name": "Page Name Length",
   "settings.ossRegion.name": "Region",
   "settings.ossBucket.name": "Bucket",
@@ -32943,8 +32969,8 @@ var en = {
   "settings.route.heading": "Publish Route",
   "settings.route.name": "Publish route",
   "settings.cos.hint": "Usage tips",
-  "settings.cos.callout.item1": 'Ensure your COS bucket permission is "Public Read / Private Write"',
-  "settings.cos.callout.item2": "COS must have a custom domain configured; otherwise links will trigger a download instead of opening",
+  "settings.cos.callout.item1": "Allow public reads and private writes on the publishing bucket.",
+  "settings.cos.callout.item2": "Use a custom domain to open pages in the browser.",
   "settings.cosRegion.name": "Region",
   "settings.cosBucket.name": "Bucket",
   "settings.cosSecretId.name": "SecretId",
@@ -34425,15 +34451,7 @@ var agents = [
   "Bytespider",
   "Googlebot",
   "bingbot",
-  "DuckDuckBot",
-  "curl",
-  "Wget",
-  "python-requests",
-  "python-httpx",
-  "Go-http-client",
-  "node-fetch",
-  "axios",
-  "HeadlessChrome"
+  "DuckDuckBot"
 ];
 var agentPattern = new RegExp("\\b(" + agents.join("|") + ")\\b", "i");
 function classifyAgent(ua) {
@@ -34486,6 +34504,7 @@ function parseLog(data, cos, bucket, prefix) {
     const page = path.slice(prefix.length + 1);
     if (!PAGE_NAME.test(page)) continue;
     const agent = classifyAgent(decode(row.ua));
+    if (!agent) continue;
     const day = Math.floor(row.at / DAY);
     const id = JSON.stringify([page, agent, day]);
     const count = (_a2 = counts.get(id)) != null ? _a2 : { page, agent, day, count: 0, last: 0 };
@@ -34537,7 +34556,7 @@ function logSource(s) {
 }
 function activeLogs(s) {
   var _a2;
-  return s.storageProvider !== "none" && ((_a2 = s.agentLogs) == null ? void 0 : _a2.source) === logSource(s) ? s.agentLogs : void 0;
+  return s.analyticsProvider === "link-trace" && s.storageProvider !== "none" && ((_a2 = s.agentLogs) == null ? void 0 : _a2.source) === logSource(s) ? s.agentLogs : void 0;
 }
 function validateLogBucket(s, bucket) {
   if (bucket && bucket === sourceBucket(s)) throw new LogCheckError("sameBucket");
@@ -34692,126 +34711,165 @@ function logGuide(root, cos) {
     attr: { target: "_blank", rel: "noopener noreferrer" }
   });
 }
-var LogSetup = class extends import_obsidian7.Modal {
-  constructor(plugin, update, report) {
-    super(plugin.app);
-    this.plugin = plugin;
-    this.update = update;
-    this.report = report;
-  }
-  onOpen() {
-    this.setTitle(t("logs.title"));
-    return this.check();
-  }
-  async check() {
-    var _a2;
-    const s = { ...this.plugin.settings };
-    const root = this.contentEl;
-    root.empty();
-    this.report();
-    const cos = s.storageProvider === "tencent";
-    const progress = (step) => t("logs.step." + step) + " \xB7 " + operations(cos)[step];
-    const retry = () => void this.check();
-    const help = (container, error) => {
-      const { issue, diagnostic: diagnostic2 } = error instanceof LogCheckError ? error : new LogCheckError("settings");
-      this.report(issue, diagnostic2);
-      showLogHelp(container, issue, cos, diagnostic2);
-      container.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
-    };
-    root.createEl("p", { text: t("logs.source", { bucket: sourceBucket(s) || "\u2014", region: (cos ? s.cosRegion : s.ossRegion) || "\u2014" }) });
-    const status = root.createEl("p", { text: progress("config"), attr: { role: "status" } });
-    try {
-      const source = getStore(s);
-      if (!source.isConfigured) throw new LogCheckError("settings");
-      const existing = await inspectLogs(source);
-      if (!root.isConnected) return;
-      if (existing) validateLogBucket(s, existing.bucket);
-      status.setText(existing ? t("logs.existing", { target: existing.bucket + "/" + existing.prefix }) : t("logs.new"));
-      let bucket = (_a2 = existing == null ? void 0 : existing.bucket) != null ? _a2 : "";
-      if (!existing) {
-        new import_obsidian7.Setting(root).setName(t("logs.target")).setDesc(t("logs.targetHint")).addText((input) => input.setPlaceholder(s.storageProvider === "tencent" ? "logs-1250000000" : "my-private-logs").onChange((value) => {
-          bucket = value.trim();
-        }));
-        root.createEl("p", { text: t(cos ? "logs.cos" : "logs.help.role") });
-        if (!cos) logGuide(root, false);
-      }
-      root.createEl("p", { text: t("logs.privacy") });
-      const error = root.createDiv({ attr: { role: "status" } });
-      if (!existing) error.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
-      let probe = true;
-      new import_obsidian7.Setting(root).addButton((button) => button.setButtonText(t(existing ? "logs.connect" : "logs.enable")).setCta().onClick(async () => {
-        button.setDisabled(true);
-        this.report();
-        error.empty();
-        try {
-          const { config, sample } = await connectLogs(s, existing, bucket, probe, (step) => error.setText(progress(step)));
-          if (logSource(this.plugin.settings) !== config.source) throw new LogCheckError("changed");
-          try {
-            await this.plugin.setAgentLogs(config);
-          } catch (e) {
-            error.setText(t("logs.localFailed"));
-            error.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
-            return;
-          }
-          new import_obsidian7.Notice(t("logs.result." + sample), 8e3);
-          this.update();
-          this.close();
-        } catch (e) {
-          const issue = e instanceof LogCheckError ? e.issue : "settings";
-          help(error, e);
-          if (existing && ["size", "format", "download"].includes(issue)) {
-            probe = false;
-            button.setButtonText(t("logs.skipSample"));
-          }
-          button.setDisabled(issue === "changed" || issue === "delivery");
-        }
+async function checkLogs(root, plugin, done) {
+  var _a2;
+  const s = { ...plugin.settings };
+  root.empty();
+  const cos = s.storageProvider === "tencent";
+  const progress = (step) => t("logs.step." + step) + " \xB7 " + operations(cos)[step];
+  const retry = () => void checkLogs(root, plugin, done);
+  const help = (container, error) => {
+    const { issue, diagnostic: diagnostic2 } = error instanceof LogCheckError ? error : new LogCheckError("settings");
+    showLogHelp(container, issue, cos, diagnostic2);
+    container.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
+  };
+  const status = root.createEl("p", { text: progress("config"), attr: { role: "status" } });
+  try {
+    const source = getStore(s);
+    if (!source.isConfigured) throw new LogCheckError("settings");
+    const existing = await inspectLogs(source);
+    if (!root.isConnected) return;
+    if (existing) validateLogBucket(s, existing.bucket);
+    status.setText(existing ? t("logs.existing", { target: existing.bucket + "/" + existing.prefix }) : t("logs.new"));
+    let bucket = (_a2 = existing == null ? void 0 : existing.bucket) != null ? _a2 : "";
+    if (!existing) {
+      new import_obsidian7.Setting(root).setName(t("logs.target")).setDesc(t("logs.targetHint")).addText((input) => input.setPlaceholder(s.storageProvider === "tencent" ? "logs-1250000000" : "my-private-logs").onChange((value) => {
+        bucket = value.trim();
       }));
-    } catch (error) {
-      status.empty();
-      help(root.createDiv(), error);
     }
-  }
-};
-function logSettings(plugin, update) {
-  const active = activeLogs(plugin.settings);
-  return {
-    name: t("logs.title"),
-    desc: active ? t("logs.connected", { target: active.bucket + "/" + active.prefix }) : t("logs.about"),
-    render: (setting) => {
-      var _a2;
-      const feedback = setting.infoEl.createDiv();
-      const report = (issue, details) => {
-        if (issue) showLogHelp(feedback, issue, plugin.settings.storageProvider === "tencent", details);
-        else feedback.empty();
-      };
-      let opened = false;
-      if (active) {
-        void ((_a2 = plugin.logs.latest()) == null ? void 0 : _a2.then((result) => {
-          if (!opened && feedback.isConnected && result.issue) report(result.issue, result.diagnostic);
-        }));
-      }
-      setting.addButton((btn) => btn.setButtonText(t("logs.setup")).onClick(() => {
-        const s = plugin.settings;
-        if (s.storageProvider === "none") {
-          new import_obsidian7.Notice(t("logs.configure"));
+    const error = root.createDiv({ attr: { role: "status" } });
+    if (!existing) error.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
+    let probe = true;
+    new import_obsidian7.Setting(root).addButton((button) => button.setButtonText(t(existing ? "logs.connect" : "logs.enable")).setCta().onClick(async () => {
+      button.setDisabled(true);
+      error.empty();
+      try {
+        const { config, sample } = await connectLogs(s, existing, bucket, probe, (step) => error.setText(progress(step)));
+        if (plugin.settings.analyticsProvider !== "link-trace" || logSource(plugin.settings) !== config.source) throw new LogCheckError("changed");
+        try {
+          await plugin.setAgentLogs(config);
+        } catch (e) {
+          error.setText(t("logs.localFailed"));
+          error.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
           return;
         }
-        opened = true;
-        new LogSetup(plugin, update, report).open();
+        new import_obsidian7.Notice(t("logs.result." + sample), 8e3);
+        if (root.isConnected) done();
+      } catch (e) {
+        const issue = e instanceof LogCheckError ? e.issue : "settings";
+        help(error, e);
+        if (existing && ["size", "format", "download"].includes(issue)) {
+          probe = false;
+          button.setButtonText(t("logs.skipSample"));
+        }
+        button.setDisabled(issue === "changed" || issue === "delivery");
+      }
+    }));
+  } catch (error) {
+    status.empty();
+    help(root.createDiv(), error);
+  }
+}
+async function disconnect(plugin, done) {
+  try {
+    await plugin.setAgentLogs(void 0);
+    new import_obsidian7.Notice(t("logs.disconnected"));
+    done == null ? void 0 : done();
+  } catch (e) {
+    new import_obsidian7.Notice(t("logs.saveFailed"));
+  }
+}
+function logSettings(plugin, navigate) {
+  const open = () => navigate(true);
+  return {
+    name: t("logs.title"),
+    desc: t("logs.about"),
+    render: (setting) => {
+      setting.settingEl.addClass("opal-log-entry");
+      setting.infoEl.addEventListener("click", open);
+      setting.addToggle((toggle) => toggle.setValue(!!activeLogs(plugin.settings)).onChange(async (enabled) => {
+        if (enabled || !activeLogs(plugin.settings)) return open();
+        toggle.setDisabled(true);
+        await disconnect(plugin);
+        navigate(false);
       }));
-      if (plugin.settings.agentLogs) {
-        setting.addButton((btn) => btn.setButtonText(t("logs.disconnect")).onClick(async () => {
-          try {
-            await plugin.setAgentLogs(void 0);
-            update();
-            new import_obsidian7.Notice(t("logs.disconnected"));
-          } catch (e) {
-            new import_obsidian7.Notice(t("logs.saveFailed"));
+      setting.addExtraButton((btn) => btn.setIcon("chevron-right").setTooltip(t("logs.manage")).onClick(open));
+    }
+  };
+}
+function logSettingsPage(plugin, back) {
+  const s = plugin.settings;
+  const cos = s.storageProvider === "tencent";
+  const active = activeLogs(s);
+  const provider = cos ? "COS" : "OSS";
+  const op = operations(cos);
+  const items = [{
+    name: t("logs.title"),
+    desc: s.storageProvider === "none" ? t("logs.configure") : t("logs.source", {
+      bucket: sourceBucket(s) || "\u2014",
+      region: (cos ? s.cosRegion : s.ossRegion) || "\u2014"
+    }),
+    render: (setting) => {
+      setting.addButton((btn) => {
+        btn.setButtonText(t("logs.back")).onClick(back);
+        btn.buttonEl.addClass("opal-log-back");
+      });
+    }
+  }];
+  if (s.storageProvider !== "none") {
+    items.push({
+      name: t("logs.guide", { provider }),
+      render: (setting) => {
+        const root = setting.settingEl;
+        root.empty();
+        root.addClass("opal-log-guide");
+        root.createEl("strong", { text: t("logs.guide", { provider }) });
+        const steps = root.createEl("ol");
+        steps.createEl("li", { text: t("logs.prepare") });
+        steps.createEl("li", { text: t(cos ? "logs.cos" : "logs.oss") });
+        steps.createEl("li", { text: t("logs.finish") });
+        const permissions = root.createEl("details");
+        permissions.createEl("summary", { text: t("logs.permissions") });
+        for (const [key, actions] of [
+          ["source", [op.config]],
+          ["target", [op.acl, op.list, op.download]],
+          ["create", [op.sourceAcl, op.delivery]]
+        ]) {
+          const row = permissions.createDiv();
+          row.createSpan({ text: t("logs.permission." + key) });
+          row.createEl("code", { text: actions.join(", ") });
+        }
+        logGuide(root, cos);
+        root.createEl("p", { text: t("logs.privacy") });
+      }
+    });
+  }
+  if (s.storageProvider !== "none" || s.agentLogs) items.push({
+    name: t("logs.connection"),
+    desc: active ? t("logs.connected", { target: active.bucket + "/" + active.prefix }) : s.agentLogs ? t("logs.changed") : void 0,
+    render: (setting) => {
+      var _a2;
+      const feedback = setting.settingEl.createDiv({ cls: "opal-log-feedback" });
+      setting.settingEl.addClass("opal-log-actions");
+      if (active) {
+        void ((_a2 = plugin.logs.latest()) == null ? void 0 : _a2.then((result) => {
+          if (feedback.isConnected && !feedback.childElementCount && result.issue) {
+            showLogHelp(feedback, result.issue, cos, result.diagnostic);
           }
         }));
       }
+      if (s.storageProvider !== "none") {
+        setting.addButton((btn) => btn.setButtonText(t("logs.setup")).onClick(() => {
+          btn.setDisabled(true);
+          void checkLogs(feedback, plugin, back);
+        }));
+      }
+      if (s.agentLogs) {
+        setting.addButton((btn) => btn.setButtonText(t("logs.disconnect")).onClick(() => disconnect(plugin, back)));
+      }
     }
-  };
+  });
+  return { type: "group", cls: "opal-log-page", items };
 }
 
 // src/ui/settings.ts
@@ -34839,6 +34897,7 @@ var DEFAULT_SETTINGS = {
 var ShareOnlineSettingTab = class extends import_obsidian8.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
+    this.editingLogs = false;
     this.plugin = plugin;
   }
   buildPreviewUrl() {
@@ -34875,7 +34934,22 @@ var ShareOnlineSettingTab = class extends import_obsidian8.PluginSettingTab {
     if (position === "first") setting.settingEl.addClass("opal-config-row-first");
     if (position === "last") setting.settingEl.addClass("opal-config-row-last");
   }
+  hide() {
+    this.editingLogs = false;
+    super.hide();
+  }
+  showLogSettings(open) {
+    this.editingLogs = open;
+    this.update();
+    const target = this.containerEl.querySelector(open ? ".opal-log-back" : ".opal-log-entry .checkbox-container");
+    target == null ? void 0 : target.focus();
+    target == null ? void 0 : target.scrollIntoView({ block: "nearest" });
+  }
   getSettingDefinitions() {
+    const analytics = this.plugin.settings.analyticsProvider === "link-trace";
+    if (analytics && this.editingLogs) {
+      return [logSettingsPage(this.plugin, () => this.showLogSettings(false))];
+    }
     return [
       {
         type: "group",
@@ -34890,7 +34964,7 @@ var ShareOnlineSettingTab = class extends import_obsidian8.PluginSettingTab {
       {
         type: "group",
         heading: t("settings.route.heading"),
-        items: [...this.routeItems(), logSettings(this.plugin, () => this.update())]
+        items: this.routeItems()
       },
       {
         type: "group",
@@ -34900,13 +34974,20 @@ var ShareOnlineSettingTab = class extends import_obsidian8.PluginSettingTab {
             name: t("settings.analytics.enabled"),
             desc: t("settings.analytics.description"),
             render: (setting) => {
-              setting.addToggle((toggle) => toggle.setValue(this.plugin.settings.analyticsProvider === "link-trace").onChange(async (enabled) => {
-                this.plugin.settings.analyticsProvider = enabled ? "link-trace" : "off";
-                await this.plugin.saveSettings();
+              setting.addToggle((toggle) => toggle.setValue(analytics).onChange(async (enabled) => {
+                var _a2;
+                toggle.setDisabled(true);
+                try {
+                  await this.plugin.setAnalyticsEnabled(enabled);
+                } catch (e) {
+                  new import_obsidian8.Notice(t("stats.saveFailed"));
+                }
                 this.update();
+                if (enabled) (_a2 = this.containerEl.querySelector(".opal-log-entry")) == null ? void 0 : _a2.scrollIntoView({ block: "nearest" });
               }));
             }
-          }
+          },
+          ...analytics ? [logSettings(this.plugin, (open) => this.showLogSettings(open))] : []
         ]
       }
     ];
@@ -35236,7 +35317,7 @@ function requestsFor(report, link) {
     if (!address.startsWith(report.base)) return;
     const page = address.slice(report.base.length);
     if (!PAGE_NAME.test(page)) return;
-    return (_a2 = report.pages.get(page)) != null ? _a2 : report.status === "ready" ? { total: 0, identified: 0, agents: /* @__PURE__ */ new Map() } : void 0;
+    return (_a2 = report.pages.get(page)) != null ? _a2 : report.status === "ready" ? { count: 0, last: 0, agents: /* @__PURE__ */ new Map() } : void 0;
   } catch (e) {
     return;
   }
@@ -35247,11 +35328,11 @@ function summarize(files, first, today) {
   for (const rows of Object.values(files)) {
     for (const row of rows) {
       if (row.day < first || row.day > today) continue;
-      const page = (_a2 = pages.get(row.page)) != null ? _a2 : { total: 0, identified: 0, agents: /* @__PURE__ */ new Map() };
-      page.total += row.count;
+      if (!classifyAgent(row.agent)) continue;
+      const page = (_a2 = pages.get(row.page)) != null ? _a2 : { count: 0, last: 0, agents: /* @__PURE__ */ new Map() };
+      page.count += row.count;
+      page.last = Math.max(page.last, row.last);
       pages.set(row.page, page);
-      if (!row.agent) continue;
-      page.identified += row.count;
       const previous = page.agents.get(row.agent);
       page.agents.set(row.agent, {
         count: ((_b2 = previous == null ? void 0 : previous.count) != null ? _b2 : 0) + row.count,
@@ -35589,30 +35670,27 @@ function mountLogStats(parent, snapshot, links, mode) {
   const panel = parent.createDiv({ cls: "opal-log-stats" });
   const line = panel.createDiv({ cls: "opal-log-summary" });
   (0, import_obsidian10.setIcon)(line.createSpan(), "bot");
-  const label = line.createSpan({ text: t("logs.loading") });
+  line.createEl("strong", { text: t("logs.window") });
   (0, import_obsidian10.setTooltip)(line, t("logs.hint"));
+  const label = panel.createDiv({ text: t("logs.loading"), attr: { role: "status" } });
   void snapshot.then((report) => {
     if (!panel.isConnected) return;
     const pages = [...new Set(links)].map((link) => requestsFor(report, link)).filter((page) => !!page);
     if (!pages.length) {
-      if (mode === "row") panel.remove();
-      else label.setText(t(report.status === "ready" ? "logs.unmatched" : "logs." + report.status));
+      label.setText(t(report.status === "ready" ? "logs.unmatched" : "logs." + report.status));
       return;
     }
-    const total = pages.reduce((n, p) => n + p.total, 0);
-    const identified = pages.reduce((n, p) => n + p.identified, 0);
-    label.setText(t("logs.summary", { total: total.toLocaleString(), count: identified.toLocaleString() }));
-    if (mode === "row") return;
+    const count = pages.reduce((n, page) => n + page.count, 0);
+    const last = pages.reduce((ms, page) => Math.max(ms, page.last), 0);
+    const stamp = (ms) => ms ? new Date(ms).toLocaleString(getLanguage()) : "\u2014";
+    label.setText(t("logs.summary", { count: count.toLocaleString(), time: stamp(last) }));
     if (report.status === "partial") panel.createDiv({ text: t("logs.partial") });
-    if (mode === "overview") return;
-    const agents2 = [...pages[0].agents].sort((a, b) => b[1].last - a[1].last);
-    for (const [name, info] of mode === "popover" ? agents2.slice(0, 1) : agents2) {
+    if (mode !== "detail") return;
+    for (const [name, info] of [...pages[0].agents].sort((a, b) => b[1].last - a[1].last)) {
       const entry = panel.createDiv({ cls: "opal-log-agent" });
       entry.createEl("strong", { text: name + " \xD7 " + info.count.toLocaleString() });
-      const last = new Date(info.last);
-      entry.createEl("time", { text: last.toLocaleString(getLanguage()), attr: { datetime: last.toISOString() } });
+      entry.createEl("time", { text: stamp(info.last), attr: { datetime: new Date(info.last).toISOString() } });
     }
-    if (mode === "detail") panel.createDiv({ text: t("logs.hint") });
   });
 }
 
@@ -36488,8 +36566,6 @@ var SharePopover = class {
     });
     if (!analytics && published) card.createDiv({ cls: "opal-share-popover-published", text: published });
     const stats = analytics ? card.createDiv({ cls: "opal-trend" }) : null;
-    const logs = this.plugin.logs.read();
-    mountLogStats(card, logs, [shareLink], "popover");
     const update = () => {
       this.close();
       return this.plugin.updateFromUi(file);
@@ -36527,14 +36603,12 @@ var SharePopover = class {
       this.close();
       void this.plugin.activateStatsView();
     });
-    if (stats || logs) {
+    if (stats) {
       this.resize = new ResizeObserver(() => {
         if (this.el === card && this.anchor) this.position(card, this.anchor);
       });
       this.resize.observe(card);
       this.resize.observe(card.ownerDocument.documentElement);
-    }
-    if (stats) {
       mountShareStats(stats, right, published, this.statsCache.get(shareLink), async () => {
         const data = await readDetail(this.plugin.app.secretStorage, shareLink);
         if (this.el === card && stats.isConnected) {
@@ -36544,6 +36618,7 @@ var SharePopover = class {
         }
         return data;
       }, updateIcon ? update : void 0);
+      mountLogStats(stats, this.plugin.logs.read(), [shareLink], "popover");
     }
   }
   renderUnpublished(card, file, banner) {
@@ -36864,12 +36939,13 @@ var StatsDetailModal = class extends import_obsidian14.Modal {
     const numEl = overview.createDiv({ cls: "opal-detail-bignum" });
     numEl.setText(this.countsAvailable ? this.row.views.toLocaleString() : t("stats.views.unknown"));
     overview.createDiv({ cls: "opal-detail-bignum-label", text: t("stats.detail.totalViews") });
-    mountLogStats(body, this.logs, [this.row.shareLink], "detail");
     if (!canReadAnalytics(this.settings)) {
-      if (!this.logs) body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
+      body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
       return;
     }
     const recent = this.createSection(body, t("stats.recentWindow"));
+    const period = body.createDiv();
+    mountLogStats(body, this.logs, [this.row.shareLink], "detail");
     const data = await readDetail(this.app.secretStorage, this.row.shareLink);
     if (!data) {
       recent.empty();
@@ -36884,9 +36960,9 @@ var StatsDetailModal = class extends import_obsidian14.Modal {
     }
     numEl.setText(data.views.toLocaleString());
     renderVisits(recent, data);
-    const controls = body.createDiv({ cls: "opal-stats-controls" });
+    const controls = period.createDiv({ cls: "opal-stats-controls" });
     controls.createSpan({ text: t("stats.range") });
-    const chart = body.createDiv({ attr: { "aria-live": "polite" } });
+    const chart = period.createDiv({ attr: { "aria-live": "polite" } });
     const buttons = /* @__PURE__ */ new Map();
     const select = (days) => {
       for (const [value, button] of buttons) {
@@ -36970,6 +37046,7 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
     super(leaf);
     this.plugin = plugin;
     this.loading = false;
+    this.refreshPending = false;
     /** UI-only: whether the "unpublished" section's list is expanded. Resets on reopen. */
     this.unpublishedExpanded = true;
     /**
@@ -37021,6 +37098,10 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
    * a page from its detail modal. Other publish-state changes use {@link refreshList}.
    */
   async refresh() {
+    if (this.loading) {
+      this.refreshPending = true;
+      return;
+    }
     await this.render();
   }
   /**
@@ -37092,6 +37173,10 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
       console.error(err2);
     } finally {
       this.loading = false;
+      if (this.refreshPending) {
+        this.refreshPending = false;
+        if (root.isConnected) void this.render();
+      }
     }
   }
   /**
@@ -37121,9 +37206,8 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
     const totalViews = countsAvailable && !rows.some((row) => row.untracked) ? rows.reduce((sum, r) => sum + r.views, 0) : null;
     this.renderCards(cardsEl, pages.length, totalViews);
     body.empty();
-    if (rows.length) mountLogStats(body, this.logs, rows.map((row) => row.shareLink), "overview");
     if (!configured) {
-      if (!this.logs) body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
+      body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
     } else if (!countsAvailable || rows.some((row) => row.untracked)) {
       body.createDiv({ cls: "opal-stats-notice", text: t(countsAvailable ? "stats.noData" : "stats.fetchFailed") });
     }
@@ -37144,6 +37228,7 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
     }
     const orphans = this.plugin.detectOrphans();
     if (orphans.length > 0) this.renderOrphanSection(body, orphans);
+    if (rows.length && this.logs) mountLogStats(body, this.logs, rows.map((row) => row.shareLink), "overview");
   }
   /**
    * The "orphaned pages" section: pages the plugin uploaded that the vault has
@@ -37349,7 +37434,6 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
       const dateEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
       (0, import_obsidian15.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
       dateEl.createSpan({ text: formatDate(row.publishedAt) });
-      mountLogStats(item, this.logs, [row.shareLink], "row");
       if (countsAvailable && !row.untracked && row.lastVisit !== void 0) {
         const time = visitLabel(row.views, row.lastVisit);
         const last = item.createDiv({
@@ -37594,6 +37678,18 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
       }
     }
   }
+  async setAnalyticsEnabled(enabled) {
+    const previous = this.settings.analyticsProvider;
+    this.settings.analyticsProvider = enabled ? "link-trace" : "off";
+    try {
+      await this.saveSettings();
+    } catch (error) {
+      this.settings.analyticsProvider = previous;
+      throw error;
+    }
+    this.logs.reset();
+    this.refreshAnalyticsViews();
+  }
   async setAgentLogs(config) {
     const previous = this.settings.agentLogs;
     this.settings.agentLogs = config;
@@ -37604,6 +37700,9 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
       throw error;
     }
     this.logs.reset(true);
+    this.refreshAnalyticsViews();
+  }
+  refreshAnalyticsViews() {
     this.sharePopover.close();
     for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_SHARE_STATS)) {
       if (leaf.view instanceof ShareStatsView) void leaf.view.refresh();

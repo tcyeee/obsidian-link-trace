@@ -159,6 +159,20 @@ export default class ShareOnlinePlugin extends Plugin {
 		}
 	}
 
+	async setAnalyticsEnabled(enabled: boolean) {
+		const previous = this.settings.analyticsProvider;
+		this.settings.analyticsProvider = enabled ? "link-trace" : "off";
+		try {
+			await this.saveSettings();
+		} catch (error) {
+			this.settings.analyticsProvider = previous;
+			throw error;
+		}
+		// Pausing analytics preserves the user's log connection and cloud delivery rule.
+		this.logs.reset();
+		this.refreshAnalyticsViews();
+	}
+
 	async setAgentLogs(config: LogConfig | undefined) {
 		const previous = this.settings.agentLogs;
 		this.settings.agentLogs = config;
@@ -169,6 +183,10 @@ export default class ShareOnlinePlugin extends Plugin {
 			throw error;
 		}
 		this.logs.reset(true);
+		this.refreshAnalyticsViews();
+	}
+
+	private refreshAnalyticsViews() {
 		this.sharePopover.close();
 		for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_SHARE_STATS)) {
 			if (leaf.view instanceof ShareStatsView) void leaf.view.refresh();

@@ -1473,6 +1473,59 @@ button.opal-stats-republish {
   text-align: right;
 }
 
+/* Optional Agent settings */
+.opal-log-entry .setting-item-info,
+.opal-log-guide summary {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opal-log-page {
+    animation: opal-log-enter 180ms ease-out;
+  }
+}
+@keyframes opal-log-enter {
+  from { opacity: 0; transform: translateX(var(--size-4-8)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.setting-item.opal-log-guide {
+  display: block;
+  font-size: var(--font-ui-small);
+  line-height: 1.6;
+}
+.opal-log-guide ol {
+  padding-inline-start: 1.5em;
+  margin-block: var(--size-4-2);
+}
+.opal-log-guide details {
+  margin-block: var(--size-4-2);
+}
+.opal-log-guide summary {
+  color: var(--text-accent);
+}
+.opal-log-guide code {
+  display: block;
+  user-select: text;
+  overflow-wrap: anywhere;
+  margin-bottom: var(--size-4-1);
+}
+.opal-log-guide p {
+  margin: var(--size-4-2) 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+.setting-item.opal-log-actions {
+  flex-wrap: wrap;
+}
+.opal-log-feedback {
+  flex: 1 0 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-ui-small);
+}
+.opal-log-feedback:empty {
+  display: none;
+}
+
 /* Local object-storage traffic remains separate from browser analytics. */
 .opal-log-stats {
   color: var(--text-muted);
@@ -1497,7 +1550,12 @@ button.opal-stats-republish {
   justify-content: space-between;
   flex-wrap: wrap;
 }
+.opal-log-summary strong,
 .opal-log-agent strong { color: var(--text-normal); }
+.opal-trend > .opal-log-stats {
+  border-top: 1px solid var(--background-modifier-border);
+  padding-block: var(--size-4-2);
+}
 .opal-detail-body > .opal-log-stats,
 .opal-stats-body > .opal-log-stats {
   padding: var(--size-4-3);
