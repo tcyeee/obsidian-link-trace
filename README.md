@@ -61,6 +61,10 @@ Open **Settings → Link Trace → Publish Route → Agent requests → Check an
 - Publishing credentials need permission to inspect logging, read the destination ACL, list logs and download them. New delivery also requires reading the source ACL, configuring logging and authorizing delivery. See [OSS logging](https://help.aliyun.com/zh/oss/user-guide/logging) and [COS logging and CLS authorization](https://cloud.tencent.com/document/product/436/17054).
 - Open the share panel or Share Stats to sync. Page details show counts and the last request per recognized User-Agent. Counts cover successful GET requests (200) to page objects over seven UTC calendar days. Recognized clients include AI agents, crawlers and HTTP tools. Labels can be spoofed. Logs can lag, miss cache hits and overlap with browser views.
 
+**First-time OSS setup** — Open the publishing bucket in the OSS console under **Log management → Logging**. Choose a separate private bucket and authorize the default logging role. New rules use `AliyunOSSLoggingDefaultRole`. The plugin cannot create the role. If you saved a rule in the console, recheck and connect to existing logs. SLS real-time queries are unnecessary.
+
+If a check fails, use **Copy diagnostics** for the step, operation and available HTTP status, error code, EC and RequestId. This excludes credentials, URLs and raw logs. If no sample was tested, refresh Share Stats after delivery to verify download and parsing.
+
 Each sync downloads up to 64 new files and 32 MiB. Individual files are limited to 16 MiB before and after decompression. Refresh Share Stats to continue a partial import. Only summaries and a file index are cached locally. No logs go to Link Trace analytics.
 
 **Logging covers the entire publishing bucket.** Cloud logs can include IPs and query parameters. Storage, requests and traffic may incur charges. Disconnecting clears the local cache. Set retention and disable log delivery separately in the cloud console.
