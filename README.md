@@ -53,6 +53,18 @@ Analytics is off by default on new installs. Turn on **Settings → Link Trace �
 - The service retains lifetime views and up to 30 UTC days of trends and visit details, including time, active duration, furthest progress, device type and province when available. The analytics app doesn’t store raw IP addresses, titles, note contents or full URLs. Network requests still transmit IP addresses and proxies may log them. Taking a page down leaves historical counts intact.
 - When you first publish with analytics on, Link Trace registers your vault. If registration fails, the page goes live without tracking. Re-publish later to retry. The vault’s analytics credential is stored in Obsidian SecretStorage and can’t be recovered if lost. GoatCounter history doesn’t transfer. [Data retention and upgrade guide](docs/publishing.md#what-analytics-stores)
 
+## Agent requests
+
+Open **Settings → Link Trace → Publish Route → Agent requests → Check and connect**. This optional feature works independently of browser analytics. Existing links work without republishing.
+
+- Connect existing log delivery or confirm setup with a separate private bucket in the same account and region. The plugin checks the bucket ACL. Verify that the bucket policy also blocks public access. COS bucket names include the APPID.
+- Publishing credentials need permission to inspect logging, read the destination ACL, list logs and download them. New delivery also requires reading the source ACL, configuring logging and authorizing delivery. See [OSS logging](https://help.aliyun.com/zh/oss/user-guide/logging) and [COS logging and CLS authorization](https://cloud.tencent.com/document/product/436/17054).
+- Open the share panel or Share Stats to sync. Page details show counts and the last request per recognized User-Agent. Counts cover successful GET requests (200) to page objects over seven UTC calendar days. Recognized clients include AI agents, crawlers and HTTP tools. Labels can be spoofed. Logs can lag, miss cache hits and overlap with browser views.
+
+Each sync downloads up to 64 new files and 32 MiB. Individual files are limited to 16 MiB before and after decompression. Refresh Share Stats to continue a partial import. Only summaries and a file index are cached locally. No logs go to Link Trace analytics.
+
+**Logging covers the entire publishing bucket.** Cloud logs can include IPs and query parameters. Storage, requests and traffic may incur charges. Disconnecting clears the local cache. Set retention and disable log delivery separately in the cloud console.
+
 ## Which formatting carries over?
 
 Readers can jump between headings, expand callouts, zoom into pictures and copy highlighted code. Link Trace supports [Image Cluster](https://github.com/tcyeee/obsidian-image-cluster) galleries and [Bases](https://help.obsidian.md/bases) tables and cards. Enable [Dataview](https://github.com/blacksmithgu/obsidian-dataview) to export static query results. Otherwise readers may see the query itself.

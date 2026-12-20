@@ -1472,3 +1472,52 @@ button.opal-stats-republish {
 .opal-visits-table :is(th, td):nth-last-child(-n+2) {
   text-align: right;
 }
+
+/* Local object-storage traffic remains separate from browser analytics. */
+.opal-log-stats {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.6;
+  margin-top: var(--size-4-2);
+  font-variant-numeric: tabular-nums;
+}
+.opal-log-summary,
+.opal-log-agent {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-2);
+}
+.opal-log-summary svg.svg-icon {
+  display: block;
+  color: var(--interactive-accent);
+  width: 16px;
+  height: 16px;
+}
+.opal-log-agent {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.opal-log-agent strong { color: var(--text-normal); }
+.opal-detail-body > .opal-log-stats,
+.opal-stats-body > .opal-log-stats {
+  padding: var(--size-4-3);
+  background: var(--background-secondary);
+  border-radius: var(--radius-m);
+}
+
+.opal-log-help {
+  margin-block: var(--size-4-3);
+  padding: var(--size-4-3);
+  border-inline-start: 3px solid var(--color-orange);
+  border-radius: var(--radius-s);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.opal-log-help ol {
+  margin-block: var(--size-4-2);
+  padding-inline-start: 1.5em;
+}
+.opal-log-help li + li { margin-top: var(--size-4-1); }

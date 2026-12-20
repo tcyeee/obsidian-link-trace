@@ -6,11 +6,13 @@ import type { BlobStore, PutOptions } from "../storage";
 export class AliyunStore implements BlobStore {
 	readonly prefix: string;
 	readonly isConfigured: boolean;
+	private readonly bucket: string;
 	private readonly origin: string;
 	private readonly client: OSS | null;
 
 	constructor(settings: ShareOnlineSettings) {
 		const { ossRegion, ossBucket, ossAccessKeyId, ossAccessKeySecret, ossPrefix, ossDomain } = settings;
+		this.bucket = ossBucket;
 		this.prefix = (ossPrefix || "notes").replace(/\/$/, "");
 		this.isConfigured = !!(ossRegion && ossBucket && ossAccessKeyId && ossAccessKeySecret);
 		this.origin = (ossDomain || `https://${ossBucket}.${ossRegion}.aliyuncs.com`).replace(/\/$/, "");
@@ -32,6 +34,31 @@ export class AliyunStore implements BlobStore {
 	private c(): OSS {
 		if (!this.client) throw new Error("OSS 未配置");
 		return this.client;
+	}
+
+	// The SDK's putBucketLogging always logs into the source bucket, and its
+	// getter drops TargetBucket. Use its signed request path for both instead.
+	async loggingXml(body?: string): Promise<string> {
+		const { data } = await this.c().request({
+			bucket: this.bucket, subres: "logging", successStatuses: [200],
+			...(body === undefined ? { method: "GET" } : { method: "PUT", content: body, mime: "application/xml" }),
+		});
+		return body === undefined ? data.toString("utf8") : "";
+	}
+
+	async bucketAccess() {
+		const { acl, owner } = await this.c().getBucketACL(this.bucket);
+		return { owner: owner.id, private: acl === "private" };
+	}
+
+	async listLogs(prefix: string, marker: string) {
+		const result = await this.c().list({ prefix, ...(marker ? { marker } : {}), "max-keys": 1000 }, {});
+		const files = (result.objects ?? []).map(({ name: key, size, etag }) => ({ key, size, etag }));
+		return { files, next: result.isTruncated ? result.nextMarker || files[files.length - 1]?.key : undefined };
+	}
+
+	async readLog(key: string) {
+		return (await this.c().get(key)).content;
 	}
 
 	async put(key: string, body: Buffer, opts: PutOptions): Promise<void> {

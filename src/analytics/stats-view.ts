@@ -1,3 +1,5 @@
+import { mountLogStats } from "../ui/log-stats";
+import type { LogReport } from "./log-sync";
 import { ItemView, Notice, WorkspaceLeaf, TFile, debounce, setIcon, setTooltip } from "obsidian";
 import type { App } from "obsidian";
 import type ShareOnlinePlugin from "../../main";
@@ -117,6 +119,7 @@ export class ShareStatsView extends ItemView {
 	private lastHitsMap: ReadonlyMap<string, PageSummary> = new Map();
 	private lastCountsAvailable = false;
 	private lastConfigured = false;
+	private logs?: Promise<LogReport>;
 
 	constructor(leaf: WorkspaceLeaf, private plugin: ShareOnlinePlugin) {
 		super(leaf);
@@ -222,6 +225,7 @@ export class ShareStatsView extends ItemView {
 		if (!cardsEl || !body) return;
 
 		this.renderSkeleton(body);
+		this.logs = this.plugin.logs.read(true);
 
 		try {
 			const titleFor = await makeUniquePrefixStripper(
@@ -290,9 +294,11 @@ export class ShareStatsView extends ItemView {
 
 		body.empty();
 
+		if (rows.length) mountLogStats(body, this.logs, rows.map(row => row.shareLink), "overview");
+
 		// A line explaining missing counts (unconfigured vs. fetch failure).
 		if (!configured) {
-			body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
+			if (!this.logs) body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
 		} else if (!countsAvailable || rows.some(row => row.untracked)) {
 			body.createDiv({ cls: "opal-stats-notice", text: t(countsAvailable ? "stats.noData" : "stats.fetchFailed") });
 		}
@@ -495,7 +501,7 @@ export class ShareStatsView extends ItemView {
 			item.addEventListener("click", () =>
 				new StatsDetailModal(
 					this.app, this.plugin.settings, row, countsAvailable && !row.untracked,
-					() => this.republishForAnalytics(row),
+					() => this.republishForAnalytics(row), this.logs,
 				).open()
 			);
 
@@ -556,6 +562,8 @@ export class ShareStatsView extends ItemView {
 			const dateEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
 			setIcon(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
 			dateEl.createSpan({ text: formatDate(row.publishedAt) });
+
+			mountLogStats(item, this.logs, [row.shareLink], "row");
 
 			if (countsAvailable && !row.untracked && row.lastVisit !== undefined) {
 				const time = visitLabel(row.views, row.lastVisit);

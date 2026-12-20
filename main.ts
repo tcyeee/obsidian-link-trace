@@ -1,8 +1,10 @@
 import { MarkdownView, Notice, Plugin, TFile, debounce, setIcon, setTooltip } from "obsidian";
-import { ShareOnlineSettings, DEFAULT_SETTINGS, ShareOnlineSettingTab } from "./src/ui/settings";
 import { exportToZip, prepareExport, generateUniqueName, collectSubNoteTree, flattenSubTree, rewriteInternalLinks, makeUniquePrefixStripper, type ExportResult } from "./src/publish/exporter";
 import { uploadPage, deletePage, listPublishedNames, ensureKatexAssets, katexBaseUrl, getStore } from "./src/publish/storage";
+import { ShareOnlineSettings, DEFAULT_SETTINGS, ShareOnlineSettingTab } from "./src/ui/settings";
 import { t, setLanguage } from "./src/core/i18n";
+import { LogReader } from "./src/analytics/log-sync";
+import type { LogConfig } from "./src/analytics/log-config";
 import { registerPage } from "./src/analytics/link-trace";
 import { noteHash, readNoteStyles } from "./src/render/note-styles";
 import { isPublishedFrontmatter, extractNoteName } from "./src/core/share-status";
@@ -23,12 +25,14 @@ import { ShareStatsView, VIEW_TYPE_SHARE_STATS } from "./src/analytics/stats-vie
 export default class ShareOnlinePlugin extends Plugin {
 	settings: ShareOnlineSettings;
 	sharePopover: SharePopover;
+	logs: LogReader;
 	/** Durable record of every page uploaded to OSS — see src/publish/ledger.ts. */
 	ledger: LedgerData = normalizeLedger(null);
 	private statusBarEl: HTMLElement;
 
 	async onload() {
 		await this.loadSettings();
+		this.logs = new LogReader(this.app, () => this.settings);
 		this.addSettingTab(new ShareOnlineSettingTab(this.app, this));
 		this.sharePopover = new SharePopover(this);
 
@@ -152,6 +156,22 @@ export default class ShareOnlinePlugin extends Plugin {
 				// A temporarily read-only vault must still start without legacy requests.
 				new Notice(t("stats.migrationSaveFailed"));
 			}
+		}
+	}
+
+	async setAgentLogs(config: LogConfig | undefined) {
+		const previous = this.settings.agentLogs;
+		this.settings.agentLogs = config;
+		try {
+			await this.saveSettings();
+		} catch (error) {
+			this.settings.agentLogs = previous;
+			throw error;
+		}
+		this.logs.reset(true);
+		this.sharePopover.close();
+		for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE_SHARE_STATS)) {
+			if (leaf.view instanceof ShareStatsView) void leaf.view.refresh();
 		}
 	}
 
@@ -688,6 +708,7 @@ export default class ShareOnlinePlugin extends Plugin {
 	}
 
 	onunload() {
+		this.logs?.reset();
 		this.sharePopover?.close();
 	}
 }
