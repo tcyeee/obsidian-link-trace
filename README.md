@@ -4,9 +4,9 @@ Has anyone opened the itinerary link in the group chat since you changed the mee
 
 Enable visit statistics to see the time and reading progress of the five latest visits to that link in Obsidian.
 
-![Illustrated timeline with sample data. The meeting time for Lighthouse walk changed at 16:00 on June 14. A computer visit followed at 16:08 and a phone visit at 16:42.](docs/images/visits-en.png)
+![The Alpine Loop camping itinerary and its share panel. The last visit was 3 minutes ago, with 128 views and 86 estimated visitors over 14 days.](docs/images/link-trace.png)
 
-*Sample data, local time. Link Trace recorded two visits after the 16:00 update. It can’t identify your friends or confirm they read the new time.*
+*Sample data for The Alpine Loop. The share panel shows the last visit, daily views and estimated visitors over 14 days.*
 
 **Obsidian 1.13.0+ · Desktop only** · [简体中文](README.zh.md)
 
@@ -37,7 +37,9 @@ Both views show **up to five latest visits from the past 30 days**. Changing the
 
 ![Illustrated share panel. Daily views for June 8–14 are 1, 0, 1, 2, 1, 4 and 3. That’s 12 views and 8 estimated visitors. Active time averages 42 seconds across 10 samples. Six of eight progress samples reached the end. The latest visit was on a phone at 16:42.](docs/images/report-en.png)
 
-*Expanded share panel with sample data and added bar values and column labels. At 16:45, compare the latest visits with the publication time at the bottom. The 16:42 and 16:08 visits came after the update. The 15:36 visit came before it.*
+*Expanded share panel for Lighthouse walk with sample data, added bar values and column labels. Visit times are local.*
+
+“Published 2026-06-14 16:00” at the bottom marks the latest update. By 16:45, the original link had recorded **two more visits, at 16:08 and 16:42**. The 15:36 visit and earlier days still appear in its history. Link Trace can’t identify your friends or confirm they read the new time.
 
 ## Should I send a reminder?
 
@@ -101,4 +103,4 @@ Readers can jump between headings, collapse callouts, zoom into pictures and cop
 
 Enable a snippet under **Appearance → CSS snippets** and add a note property such as `cssclasses: [report, wide]`. Both web pages and ZIPs expose matching rules and variables. Declarations containing `url()` are skipped. [Custom styles, link length and timestamp prefixes](docs/publishing.md#bring-your-own-styles)
 
-[Page and share panel](docs/images/link-trace.png) · [Publishing steps](docs/images/publish.png) (illustrations with sample data) · [MIT license](LICENSE) · © 2026 tcyeee
+[Publishing steps](docs/images/publish.png) (illustration with sample data) · [MIT license](LICENSE) · © 2026 tcyeee
