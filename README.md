@@ -73,6 +73,10 @@ Counts cover page GET requests that match the current publishing address and ret
 <details>
 <summary>Log permissions and partial imports</summary>
 
+**First-time OSS setup** — Open the publishing bucket in the OSS console under **Log management → Logging**. Choose a separate private bucket and authorize the default logging role. New rules use `AliyunOSSLoggingDefaultRole`. The plugin cannot create the role. If you saved a rule in the console, recheck and connect to existing logs. SLS real-time queries are unnecessary.
+
+If a check fails, use **Copy diagnostics** for the step, operation and available HTTP status, error code, EC and RequestId. This excludes credentials, URLs and raw logs. If no sample was tested, refresh Share Stats after delivery to verify download and parsing.
+
 Publishing credentials need permission to inspect logging, read the destination ACL, list logs and download them. New delivery to `link-trace/source-bucket/` also requires reading the source ACL, configuring logging and authorizing delivery. The plugin checks ACLs. Check the bucket policy separately for public access. [OSS logging](https://help.aliyun.com/zh/oss/user-guide/logging) · [COS logging and CLS authorization](https://cloud.tencent.com/document/product/436/17054)
 
 Each sync downloads up to 64 new files totaling at most 32 MiB. Each file must fit within 16 MiB both before and after decompression. Refresh Share Stats to continue a partial import. Check permissions, file sizes and formats if gaps persist.

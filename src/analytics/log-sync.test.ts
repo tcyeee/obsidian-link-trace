@@ -57,27 +57,64 @@ it("stays off by default and scopes opt-in to the publishing bucket and provider
 	expect(ossRequest).not.toHaveBeenCalled();
 });
 
+it.each([
+	'<?xml version="1.0" encoding="UTF-8"?>\n<BucketLoggingStatus>\n  <LoggingEnabled />\n</BucketLoggingStatus>\n',
+	'<BucketLoggingStatus xmlns="http://doc.oss-cn-hangzhou.aliyuncs.com"><LoggingEnabled/></BucketLoggingStatus>',
+	"<BucketLoggingStatus><LoggingEnabled>\n</LoggingEnabled></BucketLoggingStatus>",
+])("recognizes empty OSS LoggingEnabled without writing a rule (%#)", async xml => {
+	ossRequest.mockResolvedValueOnce({ data: Buffer.from(xml) });
+	await expect(inspectLogs(getStore(fixture()))).resolves.toBeNull();
+	expect(ossRequest).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ method: "GET", subres: "logging" }));
+});
+
+it.each([
+	"<LoggingEnabled /><Unknown/>",
+	"<LoggingEnabled><TargetPrefix>prefix/</TargetPrefix></LoggingEnabled>",
+	"<LoggingEnabled><TargetBucket/></LoggingEnabled>",
+	"<LoggingEnabled>",
+])("rejects incomplete logging responses before enabling delivery (%#)", async inner => {
+	ossRequest.mockResolvedValueOnce({ data: Buffer.from(`<BucketLoggingStatus>${inner}</BucketLoggingStatus>`) });
+	await expect(connectLogs(fixture(), null, "my-logs")).rejects.toThrow("logs.response");
+	expect(ossRequest).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ method: "GET" }));
+});
+
 it("discovers existing logging, decodes prefixes, and connects without writing", async () => {
 	const s = fixture();
-	ossRequest.mockResolvedValue({ data: Buffer.from(enabled.replace("prefix/", "foo&amp;bar/")) });
+	const custom = enabled.replace("prefix/", "foo&amp;bar/")
+		.replace("</LoggingEnabled>", "<LoggingRole>CustomRole</LoggingRole></LoggingEnabled>");
+	ossRequest.mockResolvedValue({ data: Buffer.from(custom) });
 	const target = await inspectLogs(getStore(s));
 	expect(target).toEqual({ bucket: "my-logs", prefix: "foo&bar/" });
-	expect(await connectLogs(s, target, "my-logs")).toMatchObject(target);
+	expect(await connectLogs(s, target, "my-logs")).toMatchObject({ config: target, sample: "waiting" });
 	expect(ossRequest.mock.calls.map(([p]) => p.method)).toEqual(["GET", "GET"]);
+});
+
+it("blocks same-bucket delivery before listing files and distinguishes malformed names", async () => {
+	const s = fixture();
+	const rule = { bucket: s.ossBucket, prefix: "private-directory/" };
+	await expect(connectLogs(s, rule, rule.bucket)).rejects.toThrow("logs.sameBucket");
+	await expect(connectLogs(s, null, "https://logs/")).rejects.toThrow("logs.target");
+	expect(acl).not.toHaveBeenCalled();
+	expect(list).not.toHaveBeenCalled();
+	expect(ossRequest).not.toHaveBeenCalled();
 });
 
 it("only enables OSS logging for a separate, verified private bucket after a second check", async () => {
 	const s = fixture();
 	ossRequest.mockResolvedValue({ data: Buffer.from('<?xml version="1.0"?>\n<BucketLoggingStatus></BucketLoggingStatus>') });
-	await expect(connectLogs(s, null, "site")).rejects.toThrow("logs.private");
+	await expect(connectLogs(s, null, "site")).rejects.toThrow("logs.sameBucket");
 	acl.mockResolvedValueOnce({ acl: "public-read", owner: { id: "123" } });
 	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow("logs.private");
 	acl.mockResolvedValueOnce({ acl: "private", owner: { id: "456" } });
-	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow("logs.private");
+	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow("logs.owner");
 	expect(ossRequest).not.toHaveBeenCalled();
-	await connectLogs(s, null, "my-logs");
+	const steps: string[] = [];
+	const result = await connectLogs(s, null, "my-logs", true, step => steps.push(step));
+	expect(result.sample).toBe("waiting");
+	expect(steps).toEqual(["acl", "sourceAcl", "list", "config", "delivery"]);
 	expect(ossRequest).toHaveBeenLastCalledWith(expect.objectContaining({
-		bucket: "site", method: "PUT", subres: "logging", content: enabled.replace("prefix/", "link-trace/site/"),
+		bucket: "site", method: "PUT", subres: "logging", content: enabled.replace("prefix/", "link-trace/site/")
+			.replace("</LoggingEnabled>", "<LoggingRole>AliyunOSSLoggingDefaultRole</LoggingRole></LoggingEnabled>"),
 	}));
 });
 
@@ -87,7 +124,7 @@ it("fails closed for changed, denied and unrecognized logging settings", async (
 	ossRequest.mockRejectedValueOnce(new Error("AccessDenied"));
 	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow();
 	ossRequest.mockResolvedValueOnce({ data: Buffer.from("<BucketLoggingStatus><Unknown/></BucketLoggingStatus>") });
-	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow();
+	await expect(connectLogs(s, null, "my-logs")).rejects.toThrow("logs.response");
 	expect(ossRequest.mock.calls.every(([p]) => p.method === "GET")).toBe(true);
 });
 
@@ -99,6 +136,7 @@ it("signs COS configuration calls, disallows public grants and sends Content-MD5
 	request.mockResolvedValueOnce(ok(access)).mockResolvedValueOnce(ok(access))
 		.mockResolvedValueOnce(ok("<ListBucketResult/>")).mockResolvedValueOnce(ok(empty)).mockResolvedValueOnce(ok(""));
 	await connectLogs(s, null, "dest-123");
+	expect(request.mock.lastCall?.[0].body).not.toContain("LoggingRole");
 	expect(request).toHaveBeenLastCalledWith(expect.objectContaining({
 		url: "https://site-123.cos.ap-test.myqcloud.com/?logging=", method: "PUT",
 		headers: expect.objectContaining({ Authorization: expect.stringContaining("q-url-param-list=logging"),
@@ -216,7 +254,7 @@ it("identifies each failed check without exposing SDK errors or changing existin
 	await expect(connect()).rejects.toMatchObject({ issue: "format" });
 	log.size = 20 * 1024 * 1024;
 	await expect(connect()).rejects.toMatchObject({ issue: "size" });
-	await expect(connectLogs(s, existing, existing.bucket, false)).resolves.toMatchObject(existing);
+	await expect(connectLogs(s, existing, existing.bucket, false)).resolves.toMatchObject({ config: existing, sample: "skipped" });
 	expect(get).toHaveBeenCalledTimes(2);
 	expect(ossRequest.mock.calls.every(([p]) => p.method === "GET")).toBe(true);
 });
@@ -227,13 +265,55 @@ it("exposes the latest read issue to settings without starting a sync, then clea
 	expect(reader.latest()).toBeUndefined();
 	expect(ossRequest).not.toHaveBeenCalled();
 	list.mockResolvedValueOnce({ objects: [{ name: "prefix/site2026-12-20-00-00-00-a", size: 10, etag: "x" }] });
-	get.mockRejectedValueOnce(new Error("forbidden"));
+	get.mockRejectedValueOnce({ status: 403, code: "AccessDenied", message: "secret" });
 	await reader.read();
-	expect(await reader.latest()).toMatchObject({ issue: "download", status: "failed" });
+	expect(await reader.latest()).toMatchObject({ issue: "download", status: "failed", diagnostic: { status: 403, code: "AccessDenied" } });
 	expect(list).toHaveBeenCalledTimes(1);
 	await reader.read(true);
 	expect((await reader.latest()).issue).toBeUndefined();
+	expect((await reader.latest()).diagnostic).toBeUndefined();
 	expect((await reader.latest()).status).toBe("empty");
 	s.ossBucket = "another";
 	expect(reader.latest()).toBeUndefined();
+});
+
+it("keeps only diagnostic identifiers from OSS failures, including timeouts without HTTP responses", async () => {
+	const source = getStore(fixture());
+	const fields = { status: 403, code: "AccessDenied", requestId: "5FF16B65F05BC932307A3C3C", ecCode: "0003-00000001" };
+	ossRequest.mockRejectedValueOnce(Object.assign(new Error("https://example.test/?Signature=private"), {
+		...fields, params: { headers: { Authorization: "secret" } }, hostId: "private-bucket",
+	}));
+	const failure = await inspectLogs(source).catch((e: unknown) => e);
+	expect(failure).toMatchObject({ issue: "config", diagnostic: fields });
+	expect(JSON.stringify(failure)).not.toMatch(/private|secret|Signature|Authorization/);
+	ossRequest.mockRejectedValueOnce({ name: "ResponseTimeoutError", status: -1, message: "secret" });
+	await expect(inspectLogs(source)).rejects.toMatchObject({ diagnostic: { code: "ResponseTimeoutError" } });
+	ossRequest.mockRejectedValueOnce({ code: "RequestError", message: "getaddrinfo ENOTFOUND private-bucket?Signature=secret" });
+	const network = await inspectLogs(source).catch((e: unknown) => e);
+	expect(network).toMatchObject({ diagnostic: { code: "ENOTFOUND" } });
+	expect(JSON.stringify(network)).not.toMatch(/secret|private-bucket/);
+	ossRequest.mockRejectedValueOnce({ code: "LTAI12345678", requestId: "signed?token=secret", ecCode: "secret", status: -2 });
+	const invalid = await inspectLogs(source).catch((e: unknown) => e);
+	expect(JSON.stringify(invalid)).not.toMatch(/LTAI|secret|status/);
+});
+
+it("distinguishes the publishing ACL from a failed write, and never retries a write automatically", async () => {
+	const s = fixture();
+	const denied = { status: 403, code: "AccessDenied" };
+	acl.mockResolvedValueOnce({ acl: "private", owner: { id: "123" } }).mockRejectedValueOnce(denied);
+	await expect(connectLogs(s, null, "my-logs")).rejects.toMatchObject({ issue: "sourceAcl", diagnostic: denied });
+	expect(ossRequest).not.toHaveBeenCalled();
+	ossRequest.mockResolvedValueOnce({ data: Buffer.from(empty) }).mockRejectedValueOnce(denied);
+	await expect(connectLogs(s, null, "my-logs")).rejects.toMatchObject({ issue: "delivery", diagnostic: denied });
+	expect(ossRequest.mock.calls.map(([p]) => p.method)).toEqual(["GET", "PUT"]);
+});
+
+it.each(["-a", ""])("verifies a sample with or without an OSS random suffix (%#)", async suffix => {
+	const s = fixture();
+	const steps: string[] = [];
+	list.mockResolvedValue({ objects: [{ name: "prefix/site2026-12-20-00-00-00" + suffix, size: 100, etag: "x" }] });
+	get.mockResolvedValue({ content: Buffer.from('1 - - [03/Jan/2021:14:59:49 +0800] "GET /notes/abc HTTP/1.0" 200 11 0 "-" "curl/8" "site" "req" "true" "id" "GetObject" "site" "notes/abc" 11') });
+	const result = await connectLogs(s, s.agentLogs, "my-logs", true, step => steps.push(step));
+	expect(result.sample).toBe("verified");
+	expect(steps).toEqual(["acl", "list", "config", "download"]);
 });
