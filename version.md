@@ -1,3 +1,10 @@
+# 0.2.3
+
+- **Upgrading with access logs connected?** Agent visits now require **Enable visit statistics** under **Share Analytics**. Turning visit statistics off pauses local log sync but keeps your connection and cloud delivery rule. Republish existing pages to add or remove the browser tracker.
+- See request counts and last visit times for recognized AI agents and crawlers over the last seven UTC calendar days. Reports now exclude generic HTTP clients such as curl and show a per-agent breakdown in page details.
+- Fix setup for Aliyun OSS buckets with empty logging rules and recognize log files without random suffixes. OSS and COS setup now shows which connection check failed and how to resolve it.
+- The English and Chinese READMEs now illustrate how to track shared links and interpret visit and agent reports.
+
 # 0.2.2
 
 - Connect Aliyun OSS or Tencent COS access logs to see seven days of requests from recognized AI agents, crawlers and HTTP tools in the share panel and Share Stats. This optional feature processes logs locally and works independently of browser analytics.
