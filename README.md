@@ -1,74 +1,104 @@
 # Link Trace
 
-Planning a sunset walk? Turn your Obsidian note into a web page. Send a **ZIP** for offline reading or share a **short link** you can update if plans change.
+Has anyone opened the itinerary link in the group chat since you changed the meeting time?
 
-![Example export of Lighthouse walk. The Markdown on the left becomes an offline page on the right, with the lighthouse picture, bold meeting times and a highlighted camera reminder.](docs/images/offline-en.png)
+Enable visit statistics to see the time and reading progress of the five latest visits to that link in Obsidian.
 
-*Fictional itinerary and exported page, side by side. Your friends don’t need Obsidian.*
+![Illustrated timeline with sample data. The meeting time for Lighthouse walk changed at 16:00 on June 14. A computer visit followed at 16:08 and a phone visit at 16:42.](docs/images/visits-en.png)
+
+*Sample data, local time. Link Trace recorded two visits after the 16:00 update. It can’t identify your friends or confirm they read the new time.*
 
 **Obsidian 1.13.0+ · Desktop only** · [简体中文](README.zh.md)
 
-## Install
+## How do I share a link that records visits?
 
-Open **Settings → Community plugins → Browse**, search for [Link Trace](https://obsidian.md/plugins?id=link-trace), then select **Install** and **Enable**. To switch from Chinese to English, go to **Settings → Link Trace → 语言 / Language**.
+1. **Install Link Trace.** Open **Settings → Community plugins → Browse**, search for [Link Trace](https://obsidian.md/plugins?id=link-trace), then install and enable it. Switch languages under **Settings → Link Trace → 语言 / Language**.
+2. **Set up hosting.** Under **Settings → Link Trace → Publish route**, choose Aliyun OSS or Tencent COS. Use a bucket with public reads and private writes. Enter the region, bucket name (including the APPID for COS), credentials and upload prefix. Set a custom domain and check the URL preview. The provider’s default domain may trigger a download. [Hosting guide](docs/publishing.md)
+3. **Turn on tracking before you publish.** Go to **Settings → Link Trace → Share Analytics → Enable visit statistics**. It’s off on new installs. The setting affects future uploads. **Re-publish existing pages** to add or remove the tracker.
+4. **Send the itinerary.** Open *Lighthouse walk*. Click the status bar’s **Share note** icon → **Publish Note**. Check the text, attachments and selected sub-pages (up to 50), then click **Confirm Publish**. When the icon turns green, paste the copied short link into the group chat. Friends can open it in a browser.
 
-Alternatively, download `main.js`, `manifest.json` and `styles.css` from the same [GitHub release](https://github.com/tcyeee/obsidian-link-trace/releases/latest). Put all three in `.obsidian/plugins/link-trace/` inside your vault, restart Obsidian and enable the plugin.
+**Anyone with the link can open the page.** Check pictures, embeds and query results for private information. Tell friends the page records visits. Keep the plugin’s `data.json` private because it holds your cloud credentials.
 
-## Try one note offline
+<details>
+<summary>Manual installation</summary>
 
-1. Open a Markdown note with a heading, a meeting time and a local picture.
-2. Choose **Export as ZIP** from the status bar’s **Share note** menu or the command palette.
-3. Unzip the archive. Open the top-level `.html` file in a browser (`ufl.html` above). Check the picture, then send the whole ZIP.
+Download `main.js`, `manifest.json` and `styles.css` from the same [GitHub release](https://github.com/tcyeee/obsidian-link-trace/releases/latest). Put all three in `.obsidian/plugins/link-trace/` inside your vault, restart Obsidian and enable the plugin.
 
-Link Trace generates a random filename. For a single note, you can rename the page to **`index.html`** before opening it. Leave the image folder in place with its original name. In multi-page exports, renaming files breaks links.
+</details>
 
-ZIPs are static copies. They require no hosting and contain no visit tracker. Remote images and math rendered with KaTeX from jsDelivr may need internet access.
+## Where do I check the link after an update?
 
-### Include the trail map
+At 16:00 on June 14, you change the meeting time to **17:30**. Click the share icon and choose **Re-publish**. Keep the same address so friends can use the original link and you can follow its history. You can also copy or open the link from the panel.
 
-By default, the ZIP contains just the current note and its assets. Add `[[Trail map]]` and set **Settings → Link Trace → Export depth** to **Level 2** so friends can click through to directly linked notes. Level 3 follows links one step further.
+- **Still in the note?** Click the share icon again for the last visit, daily views and estimated visitors over 14 days. Choose **See more** to switch between **7, 14 and 30 days**, refresh or check lifetime views.
+- **Looking for a link you shared earlier?** Click the bar chart in the left ribbon or share panel, or run **Open share stats page**. Sort by **Last visit** and find the title or short path. Click **empty space on the card** for page details (**7 or 30 days**). The title opens the original note. The short link opens the web page.
 
-**Check the ZIP before sending.** Linked notes are packed automatically at the chosen depth, including matches from embedded Bases. Check pictures, embeds and query results for private information.
+Both views show **up to five latest visits from the past 30 days**. Changing the range affects the trend and period metrics only. Visit times are local. When available, each record includes device type, province, active time and furthest progress.
 
-## Publish a link you can update
+![Illustrated share panel. Daily views for June 8–14 are 1, 0, 1, 2, 1, 4 and 3. That’s 12 views and 8 estimated visitors. Active time averages 42 seconds across 10 samples. Six of eight progress samples reached the end. The latest visit was on a phone at 16:42.](docs/images/report-en.png)
 
-1. In **Settings → Link Trace → Publish route**, choose Aliyun OSS or Tencent COS. Use a bucket with public reads and private writes. Enter the region, bucket, credentials and upload prefix. Set a custom domain and check the URL preview. The provider’s default domain may trigger a download. [Hosting setup](docs/publishing.md)
-2. Click the share icon → **Publish Note**. Check the attachments and selected sub-pages (up to 50), then click **Confirm Publish**. **Anyone with the link can open the page.** Link Trace copies the URL to your clipboard.
-3. The icon turns green. Use the panel to open or copy the link, **Re-publish** edits at the same URL or **Stop sharing** selected pages. Saved copies remain available.
+*Expanded share panel with sample data and added bar values and column labels. At 16:45, compare the latest visits with the publication time at the bottom. The 16:42 and 16:08 visits came after the update. The 15:36 visit came before it.*
 
-Keep the plugin’s `data.json` private. It holds your cloud credentials. Deleting a note or its share properties leaves the page online.
+## Should I send a reminder?
 
-## Did anyone open the link?
+- **Which day was busiest?** Hover over a bar to see its UTC date and view count. June 13 peaked at 4 views. The page had **12 views in 7 days** and **18 overall**. Publishing to the same address from the same vault keeps the count.
+- **Do 12 views mean 12 people?** Link Trace estimates **8 visitors** by counting distinct browser IDs for this page over the selected period. Repeat visits, refreshes, your own checks and bots that run scripts can all add views. Script blockers can hide visits.
+- **Did the meeting time come into view?** The furthest point visible during the 16:08 computer visit was **42%** down the page. The phone visit at 16:42 reached the end. The 10 visits with timing data averaged **42 seconds** of active time. Timing pauses in the background or after 30 seconds of inactivity. Of 8 visits with progress data, 6 reached the end (**75%**). Jumping to the bottom or fitting the whole note on one screen counts too.
 
-Analytics is off by default on new installs. Turn on **Settings → Link Trace → Share Analytics → Enable visit statistics**, then publish. **Re-publish existing pages** to add or remove the tracker after changing this setting.
+If the meeting time is buried at the end, move **Meet at Sail Pier at 17:30** to the top, re-publish and repeat the time in the chat. To know who’s coming, ask for replies.
 
-- Open the share panel for the last visit, daily views and estimated visitors over 14 days. Choose **See more** for 7, 14 or 30 days, average active reading time, the share of visits reaching the end and the five latest visits.
-- Click the bar chart in the ribbon or run **Open share stats page** to sort pages by last visit and find pages with no views. See the [page and share panel](docs/images/link-trace.png) and [publishing steps](docs/images/publish.png) with simulated statistics.
+### What about the trail map I shared separately?
 
-**These figures can’t identify a reader or prove they read the note.** Refreshes and your own visits count. Script blockers can hide visits. Timing pauses in the background or after 30 seconds of inactivity. Jumping to the end or fitting the whole note on one screen can count as reaching the end.
+**Share Stats** shows how many pages are live and their combined views. When counts are available, sort by **Most views** or **Last visit**, or filter by **No visits**. If *Trail map* appears there, check which link you sent before sharing it again. Filtering leaves the totals unchanged.
 
-### What gets recorded?
+**0** means a registered page has no recorded views. **—** means the figure is unavailable. Refresh a newly published page’s stats or re-publish an older page when prompted. A page can have lifetime views with no visits in the past 30 days.
 
-- Tracked pages report visits to the [Link Trace analytics service](server/analytics/README.md) at `stats.viii.me`. Each page uses a separate random ID in browser local storage for 30 days. Changing devices or clearing storage can double-count a visitor. People sharing a browser can count as one. Blocking local storage still allows views and reading activity to be recorded.
-- The service retains lifetime views and up to 30 UTC days of trends and visit details, including time, active duration, furthest progress, device type and province when available. The analytics app doesn’t store raw IP addresses, titles, note contents or full URLs. Network requests still transmit IP addresses and proxies may log them. Taking a page down leaves historical counts intact.
-- When you first publish with analytics on, Link Trace registers your vault. If registration fails, the page goes live without tracking. Re-publish later to retry. The vault’s analytics credential is stored in Obsidian SecretStorage and can’t be recovered if lost. GoatCounter history doesn’t transfer. [Data retention and upgrade guide](docs/publishing.md#what-analytics-stores)
+## Did a tool or crawler request the link?
 
-## Agent requests
+**Agent requests**, added in 0.2.2, uses OSS or COS access logs. It’s off by default and works independently of browser tracking. Existing links need no update. Only requests in delivered logs can appear.
 
-Open **Settings → Link Trace → Publish Route → Agent requests → Check and connect**. This optional feature works independently of browser analytics. Existing links work without republishing.
+![Sample request details for Lighthouse walk. Of 16 page requests in 7 days, 3 matched automated tools. Two matched ChatGPT-User, most recently June 14 at 16:25. One matched Googlebot on June 13 at 12:18.](docs/images/agents-en.png)
 
-- Connect existing log delivery or confirm setup with a separate private bucket in the same account and region. The plugin checks the bucket ACL. Verify that the bucket policy also blocks public access. COS bucket names include the APPID.
-- Publishing credentials need permission to inspect logging, read the destination ACL, list logs and download them. New delivery also requires reading the source ACL, configuring logging and authorizing delivery. See [OSS logging](https://help.aliyun.com/zh/oss/user-guide/logging) and [COS logging and CLS authorization](https://cloud.tencent.com/document/product/436/17054).
-- Open the share panel or Share Stats to sync. Page details show counts and the last request per recognized User-Agent. Counts cover successful GET requests (200) to page objects over seven UTC calendar days. Recognized clients include AI agents, crawlers and HTTP tools. Labels can be spoofed. Logs can lag, miss cache hits and overlap with browser views.
+*Same link, sample data. Three of 16 requests matched known tools. Any of the other 13 could also be automated. A browser visit can generate a request too, so **don’t add 16 requests to 12 views**.*
 
-Each sync downloads up to 64 new files and 32 MiB. Individual files are limited to 16 MiB before and after decompression. Refresh Share Stats to continue a partial import. Only summaries and a file index are cached locally. No logs go to Link Trace analytics.
+1. Go to **Settings → Link Trace → Publish Route → Agent requests → Check and connect**. Connect an existing private log bucket without changing delivery rules. For new delivery, use a separate private bucket in the same account and region, check its policy and confirm. For COS, authorize CLS delivery in the Tencent Cloud console first.
+2. Open the share panel or Share Stats to sync. The panel shows a summary and the most recently recognized tool. Share Stats shows combined and per-page counts. Click empty space on the itinerary card for each recognized tool’s count and last request time.
 
-**Logging covers the entire publishing bucket.** Cloud logs can include IPs and query parameters. Storage, requests and traffic may incur charges. Disconnecting clears the local cache. Set retention and disable log delivery separately in the cloud console.
+Counts cover page GET requests that match the current publishing address and returned 200 over the last **7 UTC calendar days**. Images, HEAD requests and failures are excluded. Delivery can lag and cache hits may bypass storage. User-Agent labels can be spoofed and can’t prove a model read the itinerary.
 
-## Which formatting carries over?
+**Logging covers the entire publishing bucket.** Logs can contain IPs, paths and query parameters. Storage, requests and traffic may incur charges. Link Trace processes logs locally, caches only summaries and a file index, and sends no logs to its analytics service. Disconnecting clears the local cache. Manage retention and stop delivery separately in the cloud console.
 
-Readers can jump between headings, expand callouts, zoom into pictures and copy highlighted code. Link Trace supports [Image Cluster](https://github.com/tcyeee/obsidian-image-cluster) galleries and [Bases](https://help.obsidian.md/bases) tables and cards. Enable [Dataview](https://github.com/blacksmithgu/obsidian-dataview) to export static query results. Otherwise readers may see the query itself.
+<details>
+<summary>Log permissions and partial imports</summary>
 
-For custom styles, enable a snippet under **Appearance → CSS snippets** and add a note property such as `cssclasses: [report, wide]`. Both ZIPs and online pages expose matching rules and variables. Declarations containing `url()` are skipped. [Custom styles, link length and timestamp prefixes](docs/publishing.md#bring-your-own-styles)
+Publishing credentials need permission to inspect logging, read the destination ACL, list logs and download them. New delivery to `link-trace/source-bucket/` also requires reading the source ACL, configuring logging and authorizing delivery. The plugin checks ACLs. Check the bucket policy separately for public access. [OSS logging](https://help.aliyun.com/zh/oss/user-guide/logging) · [COS logging and CLS authorization](https://cloud.tencent.com/document/product/436/17054)
 
-[MIT license](LICENSE) · © 2026 tcyeee
+Each sync downloads up to 64 new files totaling at most 32 MiB. Each file must fit within 16 MiB both before and after decompression. Refresh Share Stats to continue a partial import. Check permissions, file sizes and formats if gaps persist.
+
+</details>
+
+## What does browser tracking store?
+
+- **The browser** reports visits to the [Link Trace analytics service](server/analytics/README.md) at `stats.viii.me`. Each page uses a separate random ID in local storage, valid for 30 days. Switching devices or clearing storage can count someone twice. People sharing a browser may count as one. Blocking local storage still allows views and reading activity to be recorded.
+- **The service** keeps lifetime views, up to 30 UTC days of trends and reading data, and recent visit times. It doesn’t store raw IPs, full User-Agent strings, titles, note contents or full URLs. Network requests still transmit IPs and proxies may log them.
+- Link Trace **registers your vault** when you first publish with tracking on. If registration fails, affected pages go live without tracking. Re-publish later to retry. The vault credential lives in Obsidian SecretStorage and can’t be recovered if lost. Reading metrics require service support at publication and samples from the page. Missing data can’t be backfilled. GoatCounter history doesn’t transfer. [Upgrade and retention guide](docs/publishing.md#what-analytics-stores)
+
+**After the walk**, choose **Stop sharing** in the share panel and check which sub-pages to take down too. Deleting a note or its share properties leaves the page online. Taking it down leaves historical counts and saved copies intact.
+
+## No signal on the trail?
+
+![Offline export example. The Lighthouse walk Markdown note becomes a browser page with the lighthouse picture, bold meeting times and highlighted camera reminder.](docs/images/offline-en.png)
+
+Choose **Export as ZIP** from the status bar’s share menu or the command palette. Send the entire ZIP. Friends can extract it and open the top-level `.html` file (`ufl.html` above) in a browser. **ZIPs need no hosting, contain no visit tracker and won’t pick up later edits.** Remote images and KaTeX math loaded from jsDelivr may need internet access.
+
+To include `[[Trail map]]`, set **Settings → Link Trace → Export depth** to **Level 2** for directly linked notes. Level 1 exports only the current note by default. Level 3 follows links one step further. Check the extracted files before sending. ZIPs include linked notes automatically at the chosen depth, including matches from embedded Bases.
+
+Page filenames are random. For a single page, you can rename the file to `index.html`. Leave the image folder’s name and location intact. Keep all filenames in multi-page exports so links still work.
+
+### Which formatting carries over?
+
+Readers can jump between headings, collapse callouts, zoom into pictures and copy highlighted code. Link Trace supports [Image Cluster](https://github.com/tcyeee/obsidian-image-cluster) galleries and [Bases](https://help.obsidian.md/bases) tables and cards. Enable [Dataview](https://github.com/blacksmithgu/obsidian-dataview) to export static query results. Otherwise readers may see the query itself.
+
+Enable a snippet under **Appearance → CSS snippets** and add a note property such as `cssclasses: [report, wide]`. Both web pages and ZIPs expose matching rules and variables. Declarations containing `url()` are skipped. [Custom styles, link length and timestamp prefixes](docs/publishing.md#bring-your-own-styles)
+
+[Page and share panel](docs/images/link-trace.png) · [Publishing steps](docs/images/publish.png) (illustrations with sample data) · [MIT license](LICENSE) · © 2026 tcyeee
