@@ -49,12 +49,14 @@ export class StatsDetailModal extends Modal {
 		numEl.setText(this.countsAvailable ? this.row.views.toLocaleString() : t("stats.views.unknown"));
 		overview.createDiv({ cls: "opal-detail-bignum-label", text: t("stats.detail.totalViews") });
 
-		mountLogStats(body, this.logs, [this.row.shareLink], "detail");
 		if (!canReadAnalytics(this.settings)) {
-			if (!this.logs) body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
+			body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
 			return;
 		}
 		const recent = this.createSection(body, t("stats.recentWindow"));
+		// Reserve the basic metrics slot so Agent stats stay last even during loading or errors.
+		const period = body.createDiv();
+		mountLogStats(body, this.logs, [this.row.shareLink], "detail");
 		const data = await readDetail(this.app.secretStorage, this.row.shareLink);
 		if (!data) {
 			recent.empty();
@@ -69,9 +71,9 @@ export class StatsDetailModal extends Modal {
 		}
 		numEl.setText(data.views.toLocaleString());
 		renderVisits(recent, data);
-		const controls = body.createDiv({ cls: "opal-stats-controls" });
+		const controls = period.createDiv({ cls: "opal-stats-controls" });
 		controls.createSpan({ text: t("stats.range") });
-		const chart = body.createDiv({ attr: { "aria-live": "polite" } });
+		const chart = period.createDiv({ attr: { "aria-live": "polite" } });
 		const buttons = new Map<number, HTMLButtonElement>();
 		const select = (days: 7 | 30) => {
 			for (const [value, button] of buttons) {

@@ -98,6 +98,7 @@ const UNPUBLISHED_PAGE_SIZE = 20;
 
 export class ShareStatsView extends ItemView {
 	private loading = false;
+	private refreshPending = false;
 	/** UI-only: whether the "unpublished" section's list is expanded. Resets on reopen. */
 	private unpublishedExpanded = true;
 	/**
@@ -166,6 +167,10 @@ export class ShareStatsView extends ItemView {
 	 * a page from its detail modal. Other publish-state changes use {@link refreshList}.
 	 */
 	async refresh(): Promise<void> {
+		if (this.loading) {
+			this.refreshPending = true;
+			return;
+		}
 		await this.render();
 	}
 
@@ -251,6 +256,10 @@ export class ShareStatsView extends ItemView {
 			console.error(err);
 		} finally {
 			this.loading = false;
+			if (this.refreshPending) {
+				this.refreshPending = false;
+				if (root.isConnected) void this.render();
+			}
 		}
 	}
 
@@ -294,11 +303,9 @@ export class ShareStatsView extends ItemView {
 
 		body.empty();
 
-		if (rows.length) mountLogStats(body, this.logs, rows.map(row => row.shareLink), "overview");
-
 		// A line explaining missing counts (unconfigured vs. fetch failure).
 		if (!configured) {
-			if (!this.logs) body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
+			body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
 		} else if (!countsAvailable || rows.some(row => row.untracked)) {
 			body.createDiv({ cls: "opal-stats-notice", text: t(countsAvailable ? "stats.noData" : "stats.fetchFailed") });
 		}
@@ -324,6 +331,8 @@ export class ShareStatsView extends ItemView {
 		// "Ghost pages": live on OSS per the ledger, but the note no longer says so.
 		const orphans = this.plugin.detectOrphans();
 		if (orphans.length > 0) this.renderOrphanSection(body, orphans);
+
+		if (rows.length && this.logs) mountLogStats(body, this.logs, rows.map(row => row.shareLink), "overview");
 	}
 
 	/**
@@ -562,8 +571,6 @@ export class ShareStatsView extends ItemView {
 			const dateEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
 			setIcon(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
 			dateEl.createSpan({ text: formatDate(row.publishedAt) });
-
-			mountLogStats(item, this.logs, [row.shareLink], "row");
 
 			if (countsAvailable && !row.untracked && row.lastVisit !== undefined) {
 				const time = visitLabel(row.views, row.lastVisit);

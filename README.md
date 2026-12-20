@@ -14,7 +14,7 @@ Enable visit statistics to see the time and reading progress of the five latest 
 
 1. **Install Link Trace.** Open **Settings → Community plugins → Browse**, search for [Link Trace](https://obsidian.md/plugins?id=link-trace), then install and enable it. Switch languages under **Settings → Link Trace → 语言 / Language**.
 2. **Set up hosting.** Under **Settings → Link Trace → Publish route**, choose Aliyun OSS or Tencent COS. Use a bucket with public reads and private writes. Enter the region, bucket name (including the APPID for COS), credentials and upload prefix. Set a custom domain and check the URL preview. The provider’s default domain may trigger a download. [Hosting guide](docs/publishing.md)
-3. **Turn on tracking before you publish.** Go to **Settings → Link Trace → Share Analytics → Enable visit statistics**. It’s off on new installs. The setting affects future uploads. **Re-publish existing pages** to add or remove the tracker.
+3. **Turn on tracking before you publish.** Go to **Settings → Link Trace → Share Analytics → Enable visit statistics**. Basic analytics is off by default and requires no bucket logs. The setting affects future uploads. **Re-publish existing pages** to add or remove the tracker.
 4. **Send the itinerary.** Open *Lighthouse walk*. Click the status bar’s **Share note** icon → **Publish Note**. Check the text, attachments and selected sub-pages (up to 50), then click **Confirm Publish**. When the icon turns green, paste the copied short link into the group chat. Friends can open it in a browser.
 
 **Anyone with the link can open the page.** Check pictures, embeds and query results for private information. Tell friends the page records visits. Keep the plugin’s `data.json` private because it holds your cloud credentials.
@@ -55,20 +55,23 @@ If the meeting time is buried at the end, move **Meet at Sail Pier at 17:30** to
 
 **0** means a registered page has no recorded views. **—** means the figure is unavailable. Refresh a newly published page’s stats or re-publish an older page when prompted. A page can have lifetime views with no visits in the past 30 days.
 
-## Did a tool or crawler request the link?
+## Agent visits (optional)
 
-**Agent requests**, added in 0.2.2, uses OSS or COS access logs. It’s off by default and works independently of browser tracking. Existing links need no update. Only requests in delivered logs can appear.
+With visit statistics enabled, you can connect OSS or COS logs to see **agent visit counts and last visit times** at the bottom of each report. Adding this option requires no republishing.
 
-![Sample request details for Lighthouse walk. Of 16 page requests in 7 days, 3 matched automated tools. Two matched ChatGPT-User, most recently June 14 at 16:25. One matched Googlebot on June 13 at 12:18.](docs/images/agents-en.png)
+| Agent or crawler | Visits in 7 days | Last visit |
+| --- | ---: | --- |
+| ChatGPT-User | 2 | June 14, 16:25 |
+| Googlebot | 1 | June 13, 12:18 |
 
-*Same link, sample data. Three of 16 requests matched known tools. Any of the other 13 could also be automated. A browser visit can generate a request too, so **don’t add 16 requests to 12 views**.*
+*Sample data for Lighthouse walk. Agent visits can overlap with browser views, so keep the counts separate.*
 
-1. Go to **Settings → Link Trace → Publish Route → Agent requests → Check and connect**. Connect an existing private log bucket without changing delivery rules. For new delivery, use a separate private bucket in the same account and region, check its policy and confirm. For COS, authorize CLS delivery in the Tencent Cloud console first.
-2. Open the share panel or Share Stats to sync. The panel shows a summary and the most recently recognized tool. Share Stats shows combined and per-page counts. Click empty space on the itinerary card for each recognized tool’s count and last request time.
+1. Go to **Settings → Link Trace → Share Analytics → Track agent visits → Check and connect**. Connect an existing private log bucket without changing delivery rules. For new delivery, use a separate private bucket in the same account and region, check its policy and confirm. For COS, authorize CLS delivery in the Tencent Cloud console first.
+2. Open the share panel or Share Stats to sync. Click empty space on the itinerary card to see the breakdown by agent.
 
-Counts cover page GET requests that match the current publishing address and returned 200 over the last **7 UTC calendar days**. Images, HEAD requests and failures are excluded. Delivery can lag and cache hits may bypass storage. User-Agent labels can be spoofed and can’t prove a model read the itinerary.
+Counts cover page GET requests that match the current publishing address and returned 200 over the last **7 UTC calendar days**. Only recognized AI agents and crawlers count. Generic HTTP clients, images, HEAD requests and failures are excluded. Delivery can lag and cache hits may bypass storage. User-Agent labels can be spoofed and can’t prove a model read the itinerary.
 
-**Logging covers the entire publishing bucket.** Logs can contain IPs, paths and query parameters. Storage, requests and traffic may incur charges. Link Trace processes logs locally, caches only summaries and a file index, and sends no logs to its analytics service. Disconnecting clears the local cache. Manage retention and stop delivery separately in the cloud console.
+**Logging covers the entire publishing bucket.** Logs can contain IPs, paths and query parameters. Storage, requests and traffic may incur charges. Link Trace processes logs locally, caches only summaries and a file index, and sends no logs to its analytics service. Turning off visit statistics pauses local log sync and keeps the connection. Turning off agent visits disconnects and clears the local cache. Manage retention and stop delivery separately in the cloud console.
 
 <details>
 <summary>Log permissions and partial imports</summary>

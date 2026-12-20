@@ -4,8 +4,6 @@ const agents = [
 	"ChatGPT-User", "Claude-User", "Perplexity-User", "MistralAI-User",
 	"OAI-SearchBot", "Claude-SearchBot", "PerplexityBot", "GPTBot", "ClaudeBot",
 	"Applebot", "Bytespider", "Googlebot", "bingbot", "DuckDuckBot",
-	"curl", "Wget", "python-requests", "python-httpx", "Go-http-client", "node-fetch",
-	"axios", "HeadlessChrome",
 ];
 const agentPattern = new RegExp("\\b(" + agents.join("|") + ")\\b", "i");
 
@@ -16,7 +14,7 @@ export function classifyAgent(ua: string): string {
 
 export interface LogCount {
 	page: string;
-	agent: string; // Empty for ordinary browsers and unknown clients.
+	agent: string;
 	day: number;
 	count: number;
 	last: number;
@@ -75,6 +73,7 @@ export function parseLog(data: Buffer, cos: boolean, bucket: string, prefix: str
 		const page = path.slice(prefix.length + 1);
 		if (!PAGE_NAME.test(page)) continue;
 		const agent = classifyAgent(decode(row.ua));
+		if (!agent) continue;
 		const day = Math.floor(row.at / DAY);
 		const id = JSON.stringify([page, agent, day]);
 		const count = counts.get(id) ?? { page, agent, day, count: 0, last: 0 };

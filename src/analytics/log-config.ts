@@ -63,7 +63,8 @@ export function logSource(s: ShareOnlineSettings): string {
 }
 
 export function activeLogs(s: ShareOnlineSettings): LogConfig | undefined {
-	return s.storageProvider !== "none" && s.agentLogs?.source === logSource(s) ? s.agentLogs : undefined;
+	return s.analyticsProvider === "link-trace" && s.storageProvider !== "none"
+		&& s.agentLogs?.source === logSource(s) ? s.agentLogs : undefined;
 }
 
 export function validateLogBucket(s: ShareOnlineSettings, bucket: string) {

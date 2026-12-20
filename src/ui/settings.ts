@@ -1,7 +1,8 @@
-import { logSettings } from "./log-settings";
+import { logSettings, logSettingsPage } from "./log-settings";
 import type { LogConfig } from "../analytics/log-config";
 import {
 	App,
+	Notice,
 	PluginSettingTab,
 	Setting,
 	SettingDefinitionItem,
@@ -111,7 +112,26 @@ export class ShareOnlineSettingTab extends PluginSettingTab {
 		if (position === "last") setting.settingEl.addClass("opal-config-row-last");
 	}
 
+	private editingLogs = false;
+
+	hide(): void {
+		this.editingLogs = false;
+		super.hide();
+	}
+
+	private showLogSettings(open: boolean) {
+		this.editingLogs = open;
+		this.update();
+		const target = this.containerEl.querySelector<HTMLElement>(open ? ".opal-log-back" : ".opal-log-entry .checkbox-container");
+		target?.focus();
+		target?.scrollIntoView({ block: "nearest" });
+	}
+
 	getSettingDefinitions(): SettingDefinitionItem[] {
+		const analytics = this.plugin.settings.analyticsProvider === "link-trace";
+		if (analytics && this.editingLogs) {
+			return [logSettingsPage(this.plugin, () => this.showLogSettings(false))];
+		}
 		return [
 			{
 				type: "group",
@@ -126,7 +146,7 @@ export class ShareOnlineSettingTab extends PluginSettingTab {
 			{
 				type: "group",
 				heading: t("settings.route.heading"),
-				items: [...this.routeItems(), logSettings(this.plugin, () => this.update())],
+				items: this.routeItems(),
 			},
 			{
 				type: "group",
@@ -137,14 +157,20 @@ export class ShareOnlineSettingTab extends PluginSettingTab {
 						desc: t("settings.analytics.description"),
 						render: (setting: Setting) => {
 							setting.addToggle(toggle => toggle
-								.setValue(this.plugin.settings.analyticsProvider === "link-trace")
+								.setValue(analytics)
 								.onChange(async enabled => {
-									this.plugin.settings.analyticsProvider = enabled ? "link-trace" : "off";
-									await this.plugin.saveSettings();
+									toggle.setDisabled(true);
+									try {
+										await this.plugin.setAnalyticsEnabled(enabled);
+									} catch {
+										new Notice(t("stats.saveFailed"));
+									}
 									this.update();
+									if (enabled) this.containerEl.querySelector(".opal-log-entry")?.scrollIntoView({ block: "nearest" });
 								}));
 						},
 					},
+					...(analytics ? [logSettings(this.plugin, open => this.showLogSettings(open))] : []),
 				],
 			},
 		];
