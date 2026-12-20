@@ -2,7 +2,7 @@ import type { App } from "obsidian";
 import type { ShareOnlineSettings } from "../ui/settings";
 import { getStore, type LogObject } from "../publish/storage";
 import {
-	activeLogs, inspectLogs, listLogPage, LogCheckError, logStore, logWindow, readLogFile, type LogConfig, type LogIssue,
+	activeLogs, inspectLogs, listLogPage, LogCheckError, logStore, logWindow, readLogFile, type LogConfig, type LogDiagnostic, type LogIssue,
 } from "./log-config";
 import { MAX_BYTES, PAGE_NAME, type LogCount } from "./access-log";
 
@@ -23,6 +23,7 @@ export interface PageRequests {
 
 export interface LogReport {
 	issue?: LogIssue;
+	diagnostic?: LogDiagnostic;
 	status: "ready" | "empty" | "partial" | "failed" | "changed";
 	pages: Map<string, PageRequests>;
 	base: string;
@@ -84,6 +85,7 @@ async function syncLogs(app: App, s: ShareOnlineSettings, cfg: LogConfig,
 	const pending: { file: LogObject; key: string }[] = [];
 	let incomplete = false;
 	let issue: LogIssue | undefined;
+	let diagnostic: LogDiagnostic | undefined;
 	for (let i = 0; i < 10; i++) {
 		if (!current()) throw new Error("Cancelled");
 		const page = await listLogPage(target, prefix, marker);
@@ -113,6 +115,7 @@ async function syncLogs(app: App, s: ShareOnlineSettings, cfg: LogConfig,
 			downloadErrors = 0;
 		} catch (error) {
 			issue = error instanceof LogCheckError ? error.issue : "download";
+			diagnostic = error instanceof LogCheckError ? error.diagnostic : undefined;
 			if (issue === "download") downloadErrors++;
 		}
 	}
@@ -120,7 +123,7 @@ async function syncLogs(app: App, s: ShareOnlineSettings, cfg: LogConfig,
 	const pages = summarize(files, first, today);
 	const any = Object.keys(files).length > 0;
 	try { app.saveLocalStorage(CACHE, { scope: id, files }); } catch { incomplete = true; }
-	return { base, pages, issue, status: incomplete || issue ? (any ? "partial" : "failed") : any ? "ready" : "empty" };
+	return { base, pages, issue, diagnostic, status: incomplete || issue ? (any ? "partial" : "failed") : any ? "ready" : "empty" };
 }
 
 // One shared snapshot per vault. Opening a popover during a refresh reuses the same downloads.
@@ -154,7 +157,8 @@ export class LogReader {
 		const result = syncLogs(this.app, s, cfg, current)
 			.catch((error: unknown): LogReport => ({
 				status: "failed", base: "", pages: new Map(),
-				issue: error instanceof LogCheckError ? error.issue : "config",
+				issue: error instanceof LogCheckError ? error.issue : "settings",
+				diagnostic: error instanceof LogCheckError ? error.diagnostic : undefined,
 			}))
 			.finally(() => { if (this.last?.result === result) this.last.busy = false; });
 		this.last = { id, started: Date.now(), result, busy: true };

@@ -32550,35 +32550,68 @@ var zh = {
   "logs.help.title": "\u6392\u67E5\u5E2E\u52A9 \xB7 {reason}",
   "logs.problem.config": "\u65E0\u6CD5\u8BFB\u53D6\u53D1\u5E03\u6876\u65E5\u5FD7\u914D\u7F6E",
   "logs.problem.private": "\u65E5\u5FD7\u6876\u672A\u901A\u8FC7\u79C1\u6709\u8BBF\u95EE\u68C0\u67E5",
-  "logs.problem.acl": "\u65E0\u6CD5\u8BFB\u53D6\u6876\u8BBF\u95EE\u63A7\u5236\u5217\u8868",
-  "logs.problem.list": "\u65E0\u6CD5\u5217\u51FA\u65E5\u5FD7\u6587\u4EF6",
+  "logs.problem.acl": "\u65E0\u6CD5\u8BFB\u53D6\u65E5\u5FD7\u6876 ACL",
+  "logs.problem.list": "\u65E0\u6CD5\u5217\u4E3E\u65E5\u5FD7\u6876\u4E2D\u7684\u6587\u4EF6",
   "logs.problem.download": "\u80FD\u5217\u51FA\u65E5\u5FD7\uFF0C\u4F46\u65E0\u6CD5\u4E0B\u8F7D",
   "logs.problem.format": "\u65E0\u6CD5\u89E3\u6790\u65E5\u5FD7\u5185\u5BB9",
   "logs.problem.size": "\u65E5\u5FD7\u6587\u4EF6\u8FC7\u5927",
-  "logs.problem.delivery": "\u672A\u80FD\u786E\u8BA4\u65E5\u5FD7\u8F6C\u5B58\u5DF2\u5F00\u542F",
+  "logs.problem.delivery": "\u65E0\u6CD5\u786E\u8BA4\u53D1\u5E03\u6876\u5DF2\u5F00\u542F\u65E5\u5FD7\u8F6C\u5B58",
   "logs.problem.changed": "\u4E91\u7AEF\u65E5\u5FD7\u914D\u7F6E\u5DF2\u53D8\u5316",
-  "logs.help.config.oss": "\u5728\u963F\u91CC\u4E91 RAM \u4E2D\u68C0\u67E5\u5F53\u524D\u51ED\u8BC1\u5BF9\u53D1\u5E03\u6876\u7684 oss:GetBucketLogging \u6743\u9650\u3002",
+  "logs.help.config.oss": "\u8BF7\u6838\u5BF9\u53D1\u5E03\u6876\u540D\u79F0\u53CA\u8BFB\u53D6\u8F6C\u5B58\u914D\u7F6E\u7684\u6743\u9650\u3002\u672A\u5F00\u542F\u8F6C\u5B58\u4E5F\u5E94\u80FD\u8BFB\u53D6\u7A7A\u914D\u7F6E\uFF0C\u65E0\u9700\u5F00\u901A SLS\u3002",
   "logs.help.config.cos": "\u8BF7\u5B58\u50A8\u6876\u6240\u6709\u8005\u786E\u8BA4\u5F53\u524D\u51ED\u8BC1\u80FD\u5BF9\u53D1\u5E03\u6876\u8C03\u7528 GET Bucket logging\u3002",
   "logs.help.private": "\u68C0\u67E5\u6876\u540D\uFF0C\u786E\u4FDD\u65E5\u5FD7\u6876\u548C\u516C\u5F00\u53D1\u5E03\u6876\u5206\u5F00\uFF0C\u65E5\u5FD7\u6876 ACL \u4E3A\u79C1\u6709\u3002",
-  "logs.help.acl": "\u786E\u8BA4\u5F53\u524D\u51ED\u8BC1\u53EF\u5BF9\u65E5\u5FD7\u6876\u8C03\u7528 {permission}\u3002\u65B0\u5F00\u8F6C\u5B58\u65F6\u4E5F\u8981\u68C0\u67E5\u53D1\u5E03\u6876\u3002",
-  "logs.help.list": "\u68C0\u67E5\u65E5\u5FD7\u6876\u7684 {permission} \u6743\u9650\uFF0C\u786E\u8BA4\u5141\u8BB8\u5217\u4E3E\u4E91\u7AEF\u914D\u7F6E\u7684\u65E5\u5FD7\u524D\u7F00\u3002",
-  "logs.help.download": "\u786E\u8BA4\u65E5\u5FD7\u6587\u4EF6\u4ECD\u5B58\u5728\uFF0C\u5E76\u68C0\u67E5\u5F53\u524D\u51ED\u8BC1\u5BF9\u8BE5\u76EE\u5F55\u4E0B\u6587\u4EF6\u7684 {permission} \u6743\u9650\u3002",
+  "logs.help.acl": "\u68C0\u67E5\u53D1\u5E03\u51ED\u8BC1\u5BF9\u5E94\u7684\u8EAB\u4EFD\u80FD\u5426\u8BFB\u53D6\u65E5\u5FD7\u6876\u7684\u8BBF\u95EE\u63A7\u5236\u5217\u8868\u3002",
+  "logs.help.list": "\u786E\u8BA4\u5F53\u524D\u51ED\u8BC1\u53EF\u4EE5\u5217\u4E3E\u65E5\u5FD7\u6876\u4E2D\u8F6C\u5B58\u524D\u7F00\u4E0B\u7684\u6587\u4EF6\u3002",
+  "logs.help.download": "\u68C0\u67E5\u65E5\u5FD7\u6587\u4EF6\u662F\u5426\u4ECD\u5B58\u5728\uFF0C\u786E\u8BA4\u5F53\u524D\u51ED\u8BC1\u53EF\u8BFB\u53D6\u8BE5\u524D\u7F00\u4E0B\u7684\u6587\u4EF6\u3002",
   "logs.help.format": "\u68C0\u67E5\u8F6C\u5B58\u76EE\u5F55\u4E2D\u7684\u539F\u59CB\u65E5\u5FD7\u80FD\u5426\u6B63\u5E38\u6253\u5F00\u3002OSS \u4F7F\u7528\u6587\u672C\u65E5\u5FD7\uFF0CCOS \u4F7F\u7528 gzip \u538B\u7F29\u7684\u5236\u8868\u7B26\u5206\u9694\u65E5\u5FD7\u3002",
   "logs.help.size": "\u5355\u4E2A\u65E5\u5FD7\u6587\u4EF6\u5728\u4E0B\u8F7D\u548C\u89E3\u538B\u540E\u5747\u4E0D\u80FD\u8D85\u8FC7 16 MiB\u3002\u8BF7\u68C0\u67E5\u6587\u4EF6\u5927\u5C0F\u3002",
-  "logs.help.delivery.oss": "\u68C0\u67E5\u53D1\u5E03\u6876\u7684 oss:PutBucketLogging \u548C\u76EE\u6807\u6876\u7684 oss:PutObject \u6743\u9650\u3002",
+  "logs.help.delivery.oss": "\u5148\u6838\u5BF9\u53D1\u5E03\u6876\u7684\u8F6C\u5B58\u72B6\u6001\u3002\u65B0\u5EFA\u89C4\u5219\u9700\u6709\u53D1\u5E03\u6876\u7684 oss:PutBucketLogging \u548C\u65E5\u5FD7\u6876\u7684 oss:PutObject \u6743\u9650\u3002",
   "logs.help.delivery.cos": "\u8BF7\u6876\u6240\u6709\u8005\u68C0\u67E5\u65E5\u5FD7\u8F6C\u5B58\u914D\u7F6E\u5E76\u786E\u8BA4\u5DF2\u5728\u817E\u8BAF\u4E91\u63A7\u5236\u53F0\u6388\u6743 CLS \u5199\u5165\u65E5\u5FD7\u3002",
   "logs.help.changed": "\u5728\u53D1\u5E03\u6876\u7684\u65E5\u5FD7\u7BA1\u7406\u4E2D\u6838\u5BF9\u8F6C\u5B58\u5F00\u5173\u3001\u76EE\u6807\u6876\u548C\u76EE\u5F55\u524D\u7F00\u3002",
-  "logs.help.check.oss": "\u6838\u5BF9\u6876\u540D\u3001\u5730\u57DF\u548C AccessKey\uFF0C\u786E\u8BA4\u7F51\u7EDC\u53EF\u4EE5\u8BBF\u95EE OSS\uFF0C\u518D\u91CD\u8BD5\u3002",
+  "logs.help.check.oss": "\u6838\u5BF9 Region\uFF08\u4F8B\u5982 oss-cn-hangzhou\uFF09\u3001AccessKey \u548C OSS \u7F51\u7EDC\u8FDE\u63A5\u3002",
   "logs.help.check.cos": "\u6838\u5BF9\u5730\u57DF\u3001SecretId \u548C SecretKey\uFF0C\u786E\u8BA4\u6876\u540D\u5305\u542B APPID\uFF0C\u7F51\u7EDC\u53EF\u4EE5\u8BBF\u95EE COS\u3002",
   "logs.help.check.target": "\u786E\u8BA4\u4E24\u6876\u5C5E\u4E8E\u540C\u4E00\u8D26\u53F7\u3001\u540C\u4E00\u5730\u57DF\u3002\u8BF7\u52FF\u5C06\u65E5\u5FD7\u6876\u8BBE\u4E3A\u516C\u5171\u8BFB\u3002",
   "logs.help.check.files": "\u786E\u8BA4\u524D\u7F00\u53EA\u7528\u4E8E\u8BBF\u95EE\u65E5\u5FD7\u3002\u4E0B\u4E00\u6279\u65E5\u5FD7\u6295\u9012\u540E\uFF0C\u5237\u65B0\u5206\u4EAB\u7EDF\u8BA1\u9875\u3002",
   "logs.help.check.reconnect": "\u70B9\u51FB\u300C\u68C0\u67E5\u5E76\u8FDE\u63A5\u300D\uFF0C\u518D\u6B21\u786E\u8BA4\u8981\u8BFB\u53D6\u7684\u65E5\u5FD7\u76EE\u5F55\u3002",
   "logs.help.docs": "\u67E5\u770B {provider} \u65E5\u5FD7\u6587\u6863",
   "logs.title": "Agent \u8BBF\u95EE\u7EDF\u8BA1",
-  "logs.source": "\u53D1\u5E03\u6876\u4E3A {bucket}\u3002",
-  "logs.checking": "\u6B63\u5728\u68C0\u67E5\u5B58\u50A8\u6876\u914D\u7F6E\u2026",
-  "logs.existing": "\u5DF2\u68C0\u6D4B\u5230\u65E5\u5FD7\u8F6C\u5B58\u81F3 {target}\u3002\u8FDE\u63A5\u65F6\u4F1A\u8BD5\u8BFB\u4E00\u4EFD\u53EF\u7528\u65E5\u5FD7\uFF0C\u4E0D\u4FEE\u6539\u8F6C\u5B58\u89C4\u5219\u3002",
-  "logs.new": "\u5C1A\u672A\u5F00\u542F\u65E5\u5FD7\u8F6C\u5B58\u3002\u786E\u8BA4\u540E\uFF0C\u63D2\u4EF6\u5C06\u4E3A\u6574\u4E2A\u53D1\u5E03\u6876\u5F00\u542F\u8BBF\u95EE\u65E5\u5FD7\uFF0C\u4FDD\u5B58\u81F3\u6307\u5B9A\u6876\u7684 link-trace \u76EE\u5F55\u3002",
+  "logs.source": "\u53D1\u5E03\u6876 {bucket} \xB7 \u5730\u57DF {region}",
+  "logs.problem.settings": "\u53D1\u5E03\u914D\u7F6E\u4E0D\u5B8C\u6574\u6216\u65E0\u6548",
+  "logs.problem.response": "\u53D1\u5E03\u6876\u8FD4\u56DE\u7684\u65E5\u5FD7\u914D\u7F6E\u683C\u5F0F\u5F02\u5E38",
+  "logs.problem.target": "\u65E5\u5FD7\u6876\u540D\u79F0\u65E0\u6548",
+  "logs.problem.sameBucket": "\u65E5\u5FD7\u8F6C\u5B58\u76EE\u6807\u4E0E\u53D1\u5E03\u6876\u76F8\u540C",
+  "logs.help.sameBucket": "\u65E5\u5FD7\u53EF\u80FD\u5305\u542B\u8BBF\u5BA2 IP \u548C\u8BF7\u6C42\u53C2\u6570\u3002\u8BF7\u5728\u53D1\u5E03\u6876\u7684\u65E5\u5FD7\u8F6C\u5B58\u8BBE\u7F6E\u4E2D\u5C06\u76EE\u6807\u6539\u4E3A\u53E6\u4E00\u4E2A\u79C1\u6709\u6876\uFF0C\u4FDD\u5B58\u540E\u70B9\u51FB\u300C\u91CD\u65B0\u68C0\u67E5\u914D\u7F6E\u300D\u3002\u53EA\u6539\u76EE\u5F55\u524D\u7F00\u4ECD\u4F1A\u5199\u5165\u540C\u4E00\u4E2A\u6876\u3002",
+  "logs.problem.owner": "\u4E24\u4E2A\u6876\u7684\u6240\u6709\u8005\u4E0D\u540C",
+  "logs.problem.sourceAcl": "\u65E0\u6CD5\u8BFB\u53D6\u53D1\u5E03\u6876 ACL",
+  "logs.help.settings": "\u8BF7\u5148\u8865\u5168\u53D1\u5E03\u8DEF\u7EBF\u4E2D\u7684\u5730\u57DF\u3001\u6876\u540D\u548C\u8BBF\u95EE\u51ED\u8BC1\u3002\u6876\u540D\u53EA\u586B\u540D\u79F0\uFF0C\u4E0D\u542B\u57DF\u540D\u6216\u8DEF\u5F84\u3002",
+  "logs.help.response": "\u5DF2\u6536\u5230\u54CD\u5E94\uFF0C\u4F46\u65E0\u6CD5\u8BC6\u522B BucketLoggingStatus\u3002\u8BF7\u6838\u5BF9\u5730\u57DF\u548C\u7F51\u7EDC\u4EE3\u7406\u3002\u63D2\u4EF6\u672A\u6539\u52A8\u8F6C\u5B58\u89C4\u5219\u3002",
+  "logs.help.target": "\u8BF7\u53EA\u586B\u72EC\u7ACB\u79C1\u6709\u65E5\u5FD7\u6876\u7684\u540D\u79F0\uFF0C\u4E0D\u542B\u57DF\u540D\u6216\u76EE\u5F55\u3002\u5DF2\u6709\u89C4\u5219\u8BF7\u5728\u53D1\u5E03\u6876\u7684\u65E5\u5FD7\u8F6C\u5B58\u8BBE\u7F6E\u4E2D\u6838\u5BF9\u3002",
+  "logs.help.owner": "\u8BF7\u4F7F\u7528\u4E0E\u53D1\u5E03\u6876\u540C\u4E00\u8D26\u53F7\u4E0B\u7684\u65E5\u5FD7\u6876\u3002",
+  "logs.help.sourceAcl": "\u65B0\u5EFA\u8F6C\u5B58\u89C4\u5219\u9700\u8981\u8BFB\u53D6\u53D1\u5E03\u6876\u7684\u8BBF\u95EE\u63A7\u5236\u5217\u8868\u4EE5\u6838\u5BF9\u6876\u6240\u6709\u8005\u3002",
+  "logs.help.role": "\u63D2\u4EF6\u65B0\u5EFA\u89C4\u5219\u4F7F\u7528 AliyunOSSLoggingDefaultRole\u3002\u9996\u6B21\u4F7F\u7528\u8BF7\u5728 OSS \u63A7\u5236\u53F0 \u2192 \u53D1\u5E03\u6876 \u2192 \u65E5\u5FD7\u7BA1\u7406 \u2192 \u65E5\u5FD7\u8F6C\u5B58\uFF0C\u9009\u62E9\u72EC\u7ACB\u79C1\u6709\u6876\u548C\u300C\u9ED8\u8BA4\u65E5\u5FD7\u8F6C\u5B58\u6388\u6743\u300D\uFF0C\u70B9\u51FB\u300C\u4E00\u952E\u6388\u6743\u300D\u3002\u82E5\u5DF2\u5728\u63A7\u5236\u53F0\u4FDD\u5B58\u89C4\u5219\uFF0C\u8BF7\u91CD\u65B0\u68C0\u67E5\u914D\u7F6E\u5E76\u8FDE\u63A5\u5DF2\u6709\u65E5\u5FD7\u3002",
+  "logs.help.cause.signature": "OSS \u7B7E\u540D\u4E0D\u5339\u914D\u3002\u8BF7\u6838\u5BF9\u5BC6\u94A5 ID \u548C\u5BC6\u94A5\u662F\u5426\u914D\u5BF9\u3001\u5730\u57DF\u662F\u5426\u4E0E\u6876\u4E00\u81F4\uFF0C\u4EE5\u53CA\u4EE3\u7406\u662F\u5426\u6539\u5199\u4E86\u8BF7\u6C42\u3002",
+  "logs.help.cause.key": "\u8BF7\u5728 RAM \u4E2D\u786E\u8BA4 AccessKey ID \u6B63\u786E\u4E14\u5DF2\u542F\u7528\u3002",
+  "logs.help.cause.clock": "\u672C\u673A\u65F6\u95F4\u4E0E OSS \u76F8\u5DEE\u8FC7\u5927\u3002\u8BF7\u540C\u6B65\u7CFB\u7EDF\u65F6\u95F4\u540E\u91CD\u8BD5\u3002",
+  "logs.help.cause.bucket": "\u627E\u4E0D\u5230\u8BE5\u6876\u3002\u8BF7\u6838\u5BF9\u6876\u540D\u53CA\u5730\u57DF\uFF0C\u786E\u8BA4\u6876\u5DF2\u521B\u5EFA\u3002",
+  "logs.help.cause.region": "\u8BF7\u6838\u5BF9\u6876\u6240\u5728\u5730\u57DF\u3002Region \u586B\u5199\u7C7B\u4F3C oss-cn-hangzhou \u7684\u503C\uFF0C\u4E0D\u542B\u57DF\u540D\u3002",
+  "logs.help.cause.file": "\u65E5\u5FD7\u6587\u4EF6\u5DF2\u4E0D\u5B58\u5728\uFF0C\u53EF\u80FD\u5DF2\u8FC7\u671F\u3002\u8BF7\u91CD\u65B0\u5217\u4E3E\u5E76\u8BD5\u8BFB\u3002",
+  "logs.help.cause.network": "\u7F51\u7EDC\u8FDE\u63A5\u5931\u8D25\u3002\u8BF7\u6838\u5BF9\u5730\u57DF\u3001DNS\u3001\u4EE3\u7406\u548C\u7F51\u7EDC\u8FDE\u63A5\uFF0C\u518D\u91CD\u8BD5\u3002",
+  "logs.help.cause.denied": "OSS \u62D2\u7EDD\u4E86\u8BF7\u6C42\u3002\u8BF7\u6838\u5BF9 AccessKey \u6240\u5C5E\u8EAB\u4EFD\u53CA\u6876\u7B56\u7565\u4E2D\u7684\u62D2\u7EDD\u6761\u4EF6\u3002\u53EF\u7528 RequestId \u5728 RAM \u2192 \u6743\u9650\u7BA1\u7406 \u2192 \u6743\u9650\u8BCA\u65AD\u4E2D\u6392\u67E5\u3002",
+  "logs.help.cause.service": "OSS \u670D\u52A1\u6682\u65F6\u5F02\u5E38\u3002\u8BF7\u7A0D\u540E\u91CD\u8BD5\uFF0C\u82E5\u6301\u7EED\u5931\u8D25\u8BF7\u4FDD\u7559 RequestId\u3002",
+  "logs.step.config": "\u6B63\u5728\u8BFB\u53D6\u53D1\u5E03\u6876\u65E5\u5FD7\u914D\u7F6E",
+  "logs.step.sourceAcl": "\u6B63\u5728\u6838\u5BF9\u53D1\u5E03\u6876\u6240\u6709\u8005",
+  "logs.step.acl": "\u6B63\u5728\u68C0\u67E5\u65E5\u5FD7\u6876\u662F\u5426\u79C1\u6709",
+  "logs.step.list": "\u6B63\u5728\u5217\u4E3E\u65E5\u5FD7\u6587\u4EF6",
+  "logs.step.download": "\u6B63\u5728\u4E0B\u8F7D\u5E76\u89E3\u6790\u4E00\u4EFD\u65E5\u5FD7",
+  "logs.step.delivery": "\u6B63\u5728\u4E3A\u53D1\u5E03\u6876\u5F00\u542F\u8F6C\u5B58",
+  "logs.result.verified": "\u5DF2\u8FDE\u63A5\uFF0C\u6210\u529F\u4E0B\u8F7D\u5E76\u89E3\u6790\u4E00\u4EFD\u65E5\u5FD7\u3002",
+  "logs.result.waiting": "\u5DF2\u8FDE\u63A5\u3002\u6682\u672A\u8BD5\u8BFB\u5230\u65E5\u5FD7\u6587\u4EF6\uFF0C\u5F85\u4E91\u7AEF\u6295\u9012\u540E\u8BF7\u5237\u65B0\u5206\u4EAB\u7EDF\u8BA1\u9875\u3002",
+  "logs.result.skipped": "\u5DF2\u8FDE\u63A5\uFF0C\u5DF2\u8DF3\u8FC7\u8BD5\u8BFB\u3002\u5C1A\u672A\u9A8C\u8BC1\u65E5\u5FD7\u80FD\u5426\u4E0B\u8F7D\u548C\u89E3\u6790\u3002",
+  "logs.copy": "\u590D\u5236\u8BCA\u65AD\u4FE1\u606F",
+  "logs.copied": "\u5DF2\u590D\u5236",
+  "logs.copyFailed": "\u590D\u5236\u5931\u8D25\uFF0C\u8BF7\u624B\u52A8\u9009\u62E9\u8BCA\u65AD\u4FE1\u606F",
+  "logs.existing": "\u5DF2\u8BFB\u53D6\u8F6C\u5B58\u89C4\u5219\uFF0C\u76EE\u6807\u4E3A {target}\u3002\u8FDE\u63A5\u65F6\u4F1A\u8BD5\u8BFB\u4E00\u4EFD\u53EF\u7528\u65E5\u5FD7\uFF0C\u4E0D\u4FEE\u6539\u8F6C\u5B58\u89C4\u5219\u3002",
+  "logs.new": "\u5DF2\u6210\u529F\u8BFB\u53D6\u53D1\u5E03\u6876\u914D\u7F6E\uFF0C\u672A\u68C0\u6D4B\u5230\u8F6C\u5B58\u76EE\u6807\u3002\u82E5\u5DF2\u914D\u7F6E\uFF0C\u8BF7\u6838\u5BF9\u4E0A\u65B9\u53D1\u5E03\u6876\u548C\u5730\u57DF\uFF0C\u5728\u8BE5\u6876\u7684\u300C\u65E5\u5FD7\u7BA1\u7406 \u2192 \u65E5\u5FD7\u8F6C\u5B58\u300D\u786E\u8BA4\u89C4\u5219\u5DF2\u4FDD\u5B58\uFF0C\u518D\u91CD\u65B0\u68C0\u67E5\u3002\u786E\u8BA4\u5F00\u542F\u4F1A\u5C06\u6574\u4E2A\u53D1\u5E03\u6876\u7684\u8BBF\u95EE\u65E5\u5FD7\u5199\u5165\u6307\u5B9A\u6876\u7684 link-trace \u76EE\u5F55\u3002",
   "logs.target": "\u79C1\u6709\u65E5\u5FD7\u6876",
   "logs.targetHint": "\u586B\u5199\u540C\u8D26\u53F7\u3001\u540C\u5730\u57DF\u7684\u72EC\u7ACB\u79C1\u6709\u6876\u540D\u79F0\u3002\u8BF7\u786E\u8BA4\u6876\u7B56\u7565\u672A\u5F00\u653E\u516C\u5171\u8BFB\u53D6\u3002",
   "logs.cos": "COS \u6876\u540D\u9700\u542B APPID\u3002\u9996\u6B21\u4F7F\u7528\u65F6\uFF0C\u8BF7\u5728\u817E\u8BAF\u4E91\u63A7\u5236\u53F0\u6388\u6743 CLS \u5199\u5165\u65E5\u5FD7\u3002",
@@ -32587,7 +32620,7 @@ var zh = {
   "logs.enable": "\u786E\u8BA4\u5F00\u542F\u65E5\u5FD7\u8F6C\u5B58",
   "logs.changed": "\u65E5\u5FD7\u914D\u7F6E\u5DF2\u53D8\u66F4\uFF0C\u8BF7\u5728\u8BBE\u7F6E\u91CC\u91CD\u65B0\u8FDE\u63A5\u3002",
   "logs.connected": "\u5DF2\u8FDE\u63A5 {target}\u3002\u65AD\u5F00\u4F1A\u6E05\u9664\u672C\u673A\u6458\u8981\uFF0C\u4E91\u7AEF\u4ECD\u4F1A\u7EE7\u7EED\u8F6C\u5B58\u5E76\u53EF\u80FD\u4EA7\u751F\u8D39\u7528\u3002",
-  "logs.about": "\u4ECE OSS \u6216 COS \u65E5\u5FD7\u8BC6\u522B\u81EA\u52A8\u5316\u8BF7\u6C42\u3002\u72EC\u7ACB\u4E8E\u7F51\u9875\u7EDF\u8BA1\uFF0C\u65E0\u9700\u91CD\u65B0\u53D1\u5E03\u3002",
+  "logs.about": "\u4ECE OSS \u6216 COS \u8F6C\u5B58\u7684\u65E5\u5FD7\u8BC6\u522B\u81EA\u52A8\u5316\u8BF7\u6C42\u3002\u68C0\u67E5\u65F6\u4EC5\u8BFB\u53D6\u914D\u7F6E\uFF0C\u786E\u8BA4\u540E\u624D\u4F1A\u65B0\u5EFA\u8F6C\u5B58\u89C4\u5219\u3002",
   "logs.setup": "\u68C0\u67E5\u5E76\u8FDE\u63A5",
   "logs.configure": "\u8BF7\u5148\u914D\u7F6E\u53D1\u5E03\u8DEF\u7EBF\u548C\u5B58\u50A8\u6876\u51ED\u8BC1\u3002",
   "logs.disconnect": "\u65AD\u5F00\u8FDE\u63A5",
@@ -32793,35 +32826,68 @@ var en = {
   "logs.help.title": "Troubleshooting \xB7 {reason}",
   "logs.problem.config": "Cannot read logging configuration",
   "logs.problem.private": "Private bucket check failed",
-  "logs.problem.acl": "Cannot read bucket ACL",
-  "logs.problem.list": "Cannot list log files",
+  "logs.problem.acl": "Cannot read the log bucket ACL",
+  "logs.problem.list": "Cannot list files in the log bucket",
   "logs.problem.download": "Can list logs but cannot download them",
   "logs.problem.format": "Cannot parse log contents",
   "logs.problem.size": "Log file too large",
-  "logs.problem.delivery": "Cannot confirm log delivery was enabled",
+  "logs.problem.delivery": "Cannot confirm logging on the publishing bucket",
   "logs.problem.changed": "Cloud logging settings changed",
-  "logs.help.config.oss": "In Alibaba Cloud RAM, verify oss:GetBucketLogging for the publishing bucket.",
+  "logs.help.config.oss": "Check the publishing bucket name and permission to read its logging configuration. An empty configuration is valid. SLS is not required.",
   "logs.help.config.cos": "Ask the bucket owner to verify that the credentials can call GET Bucket logging on the publishing bucket.",
   "logs.help.private": "Check the bucket name. Use a separate log bucket with a private ACL.",
-  "logs.help.acl": "Check {permission} on the log bucket and, for new delivery, on the publishing bucket too.",
-  "logs.help.list": "Verify {permission} on the log bucket and make sure the delivery prefix can be listed.",
-  "logs.help.download": "Check that the file still exists and that {permission} covers objects under the log prefix.",
+  "logs.help.acl": "Check that the publishing credentials can read the log bucket ACL.",
+  "logs.help.list": "Verify that the credentials can list files under the delivery prefix in the log bucket.",
+  "logs.help.download": "Verify the log file still exists and that the credentials can read files under the delivery prefix.",
   "logs.help.format": "Open a delivered log. OSS uses plain text. COS uses gzip-compressed, tab-separated records.",
   "logs.help.size": "Check the file size. Each file must fit within 16 MiB both on download and after decompression.",
-  "logs.help.delivery.oss": "Check oss:PutBucketLogging on the publishing bucket and oss:PutObject on the destination.",
+  "logs.help.delivery.oss": "Check the current rule before retrying. Setup requires oss:PutBucketLogging on the publishing bucket and oss:PutObject on the log bucket.",
   "logs.help.delivery.cos": "Ask the bucket owner to check log delivery and authorize CLS to write logs in the Tencent Cloud console.",
   "logs.help.changed": "Check delivery status, destination bucket and prefix on the publishing bucket.",
-  "logs.help.check.oss": "Verify the bucket name, region, AccessKey and connectivity to OSS before retrying.",
+  "logs.help.check.oss": "Check the region (e.g. oss-cn-hangzhou), AccessKey and connectivity to OSS.",
   "logs.help.check.cos": "Verify region, SecretId, SecretKey and connectivity to COS. Include the APPID in the bucket name.",
   "logs.help.check.target": "Use the same account and region for both buckets. Keep logs private.",
   "logs.help.check.files": "Check that the prefix is dedicated to access logs. Refresh Share Stats after the next delivery.",
   "logs.help.check.reconnect": "Use Check and connect to confirm the current log location.",
   "logs.help.docs": "Open {provider} logging guide",
   "logs.title": "Agent requests",
-  "logs.source": "Publishing bucket is {bucket}.",
-  "logs.checking": "Checking bucket configuration\u2026",
-  "logs.existing": "Logs are already delivered to {target}. Connecting tests one available log without changing delivery.",
-  "logs.new": "Logging is off. Enabling it records requests across the entire publishing bucket under link-trace in the destination bucket.",
+  "logs.source": "Publishing bucket {bucket} \xB7 Region {region}",
+  "logs.problem.settings": "Incomplete or invalid publishing settings",
+  "logs.problem.response": "Unexpected logging configuration response",
+  "logs.problem.target": "Invalid log bucket name",
+  "logs.problem.sameBucket": "Log destination is the publishing bucket",
+  "logs.help.sameBucket": "Logs can contain visitor IPs and query parameters. Change the destination on the publishing bucket to a separate private bucket, save and recheck. Changing the prefix alone leaves logs in the same bucket.",
+  "logs.problem.owner": "The buckets have different owners",
+  "logs.problem.sourceAcl": "Cannot read the publishing bucket ACL",
+  "logs.help.settings": "Check the publishing region, bucket name and credentials. Enter only the bucket name without a domain or path.",
+  "logs.help.response": "The response did not contain a recognized BucketLoggingStatus. Check the endpoint region and network proxy. No rule was changed.",
+  "logs.help.target": "Enter the name of a separate private bucket without a domain or path. For existing rules, check the destination on the publishing bucket.",
+  "logs.help.owner": "Choose a log bucket owned by the publishing account.",
+  "logs.help.sourceAcl": "Creating a rule requires reading the publishing bucket ACL to compare owners.",
+  "logs.help.role": "New rules use AliyunOSSLoggingDefaultRole. For first use, open the publishing bucket in OSS \u2192 Log management \u2192 Logging, select a separate private bucket and authorize the default logging role. If you save a rule there, recheck and connect to existing logs.",
+  "logs.help.cause.signature": "OSS rejected the signature. Check the key pair, bucket region and any proxy that rewrites requests.",
+  "logs.help.cause.key": "Verify that the AccessKey ID is correct and enabled in RAM.",
+  "logs.help.cause.clock": "Synchronize your system clock with network time and retry.",
+  "logs.help.cause.bucket": "Bucket not found. Verify the name and region and confirm the bucket exists.",
+  "logs.help.cause.region": "Verify the bucket region. Use a region such as oss-cn-hangzhou without a domain.",
+  "logs.help.cause.file": "The log may have expired. Recheck to list files and try another sample.",
+  "logs.help.cause.network": "The network request failed. Check the region, DNS, proxy and connection before retrying.",
+  "logs.help.cause.denied": "OSS denied the request. Check the AccessKey identity and bucket policy for explicit denies. Use the RequestId in RAM permission diagnostics if available.",
+  "logs.help.cause.service": "OSS returned a server error. Retry later and keep the RequestId if it persists.",
+  "logs.step.config": "Reading publishing bucket logging settings",
+  "logs.step.sourceAcl": "Checking the publishing bucket owner",
+  "logs.step.acl": "Checking log bucket privacy",
+  "logs.step.list": "Listing log files",
+  "logs.step.download": "Downloading and parsing a sample",
+  "logs.step.delivery": "Enabling logging on the publishing bucket",
+  "logs.result.verified": "Connected. Downloaded and parsed a sample log.",
+  "logs.result.waiting": "Connected. No log was tested yet. Refresh Share Stats after delivery.",
+  "logs.result.skipped": "Connected. Sample skipped. Download and parsing remain unverified.",
+  "logs.copy": "Copy diagnostics",
+  "logs.copied": "Copied",
+  "logs.copyFailed": "Copy failed. Select the details manually.",
+  "logs.existing": "Log delivery is configured for {target}. Connecting tests one available log without changing delivery.",
+  "logs.new": "Configuration read successfully. No log destination was found. If already configured, verify the publishing bucket and region above, confirm the rule was saved on that bucket and recheck. Enabling logging stores requests for the entire bucket under link-trace in the destination bucket.",
   "logs.target": "Private log bucket",
   "logs.targetHint": "Enter a separate private bucket in the same account and region. Check that its policy blocks public access.",
   "logs.cos": "Include the APPID in the COS bucket name. Authorize CLS log delivery in the Tencent Cloud console before first use.",
@@ -32830,7 +32896,7 @@ var en = {
   "logs.enable": "Enable bucket logging",
   "logs.changed": "Logging configuration changed. Reconnect in settings.",
   "logs.connected": "Connected to {target}. Disconnecting clears local summaries. Cloud logging and charges may continue.",
-  "logs.about": "Identify automated requests from OSS or COS logs, independently of browser analytics. No republishing required.",
+  "logs.about": "Identify automated requests from OSS or COS access logs. The initial check only reads settings. Creating a rule requires confirmation.",
   "logs.setup": "Check and connect",
   "logs.configure": "Configure a publishing provider and bucket credentials first.",
   "logs.disconnect": "Disconnect",
@@ -34432,17 +34498,34 @@ function parseLog(data, cos, bucket, prefix) {
 }
 
 // src/analytics/log-config.ts
+function diagnostic(error) {
+  var _a2;
+  if (!error || typeof error !== "object") return {};
+  const { status, code, name, requestId, ecCode, message } = error;
+  const result = {};
+  if (typeof status === "number" && Number.isInteger(status) && status >= 100 && status <= 599) result.status = status;
+  if (typeof code === "string" && /^(?!LTAI|STS)[A-Za-z][A-Za-z0-9_]{1,63}$/.test(code)) result.code = code;
+  else if (typeof name === "string" && /^(ResponseTimeout|ConnectionTimeout|RequestTimeout|Timeout|Network)Error$/.test(name)) result.code = name;
+  if (typeof message === "string" && (!result.code || result.code === "RequestError" || result.code === "ResponseError")) {
+    const errno = (_a2 = message.match(/\b(ENOTFOUND|ETIMEDOUT|EAI_AGAIN|ECONNRESET|ECONNREFUSED|EHOSTUNREACH|ENETUNREACH|CERT_HAS_EXPIRED)\b/)) == null ? void 0 : _a2[1];
+    if (errno) result.code = errno;
+  }
+  if (typeof requestId === "string" && /^[a-fA-F0-9-]{8,64}$/.test(requestId)) result.requestId = requestId;
+  if (typeof ecCode === "string" && /^\d{4}-[\dA-Fa-f]{8}$/.test(ecCode)) result.ecCode = ecCode;
+  return result;
+}
 var LogCheckError = class extends Error {
-  constructor(issue) {
+  constructor(issue, diagnostic2) {
     super("logs." + issue);
     this.issue = issue;
+    this.diagnostic = diagnostic2;
   }
 };
 async function check(issue, action) {
   try {
     return await action();
-  } catch (e) {
-    throw new LogCheckError(issue);
+  } catch (error) {
+    throw new LogCheckError(issue, diagnostic(error));
   }
 }
 function sourceBucket(s) {
@@ -34456,20 +34539,27 @@ function activeLogs(s) {
   var _a2;
   return s.storageProvider !== "none" && ((_a2 = s.agentLogs) == null ? void 0 : _a2.source) === logSource(s) ? s.agentLogs : void 0;
 }
-function logStore(s, bucket) {
-  if (!/^[a-z0-9][a-z0-9-]{1,80}[a-z0-9]$/.test(bucket) || bucket === sourceBucket(s)) {
-    throw new LogCheckError("private");
+function validateLogBucket(s, bucket) {
+  if (bucket && bucket === sourceBucket(s)) throw new LogCheckError("sameBucket");
+  if (!/^[a-z0-9][a-z0-9-]{1,80}[a-z0-9]$/.test(bucket) || s.storageProvider === "aliyun" && bucket.length > 63) {
+    throw new LogCheckError("target");
   }
+}
+function logStore(s, bucket) {
+  validateLogBucket(s, bucket);
   return getStore({ ...s, ossBucket: bucket, cosBucket: bucket });
 }
 async function inspectLogs(source) {
-  var _a2, _b2, _c, _d;
+  var _a2, _b2, _c, _d, _e, _f;
   const xml = (await check("config", () => source.loggingXml())).trim().replace(/^<\?xml[^>]*>\s*/, "");
-  if (/^<BucketLoggingStatus(?:\s+xmlns="[^"]*")?\s*(?:\/>|>\s*<\/BucketLoggingStatus>)$/.test(xml)) return null;
-  const enabled = (_a2 = xml.match(/<LoggingEnabled>([\s\S]*?)<\/LoggingEnabled>/)) == null ? void 0 : _a2[1];
-  const bucket = (_b2 = enabled == null ? void 0 : enabled.match(/<TargetBucket>([^<]+)<\/TargetBucket>/)) == null ? void 0 : _b2[1];
-  if (!bucket) throw new LogCheckError("config");
-  const prefix = decodeXml((_d = (_c = enabled.match(/<TargetPrefix>([^<]*)<\/TargetPrefix>/)) == null ? void 0 : _c[1]) != null ? _d : "");
+  const root = xml.match(/^<BucketLoggingStatus(?:\s+xmlns="[^"]*")?\s*(?:\/>|>([\s\S]*)<\/BucketLoggingStatus>)$/);
+  if (!root) throw new LogCheckError("response");
+  const body = (_b2 = (_a2 = root[1]) == null ? void 0 : _a2.trim()) != null ? _b2 : "";
+  if (!body || /^<LoggingEnabled\s*(?:\/>|>\s*<\/LoggingEnabled>)$/.test(body)) return null;
+  const enabled = (_c = body.match(/^<LoggingEnabled>([\s\S]*?)<\/LoggingEnabled>$/)) == null ? void 0 : _c[1];
+  const bucket = (_d = enabled == null ? void 0 : enabled.match(/<TargetBucket>([^<]+)<\/TargetBucket>/)) == null ? void 0 : _d[1];
+  if (!bucket) throw new LogCheckError("response");
+  const prefix = decodeXml((_f = (_e = enabled.match(/<TargetPrefix>([^<]*)<\/TargetPrefix>/)) == null ? void 0 : _e[1]) != null ? _f : "");
   return { bucket, prefix };
 }
 function logWindow(s, target) {
@@ -34479,7 +34569,7 @@ function logWindow(s, target) {
   const prefix = target.prefix + (cos ? "" : sourceBucket(s));
   const start = new Date((first - 1) * DAY).toISOString().slice(0, 10);
   const marker = prefix + (cos ? start.replace(/-/g, "/") : start);
-  const pattern = cos ? /^\d{4}\/\d\d\/\d\d\/[^/]+\.gz$/ : /^\d{4}-\d\d-\d\d-\d\d-\d\d-\d\d-[^/]+$/;
+  const pattern = cos ? /^\d{4}\/\d\d\/\d\d\/[^/]+\.gz$/ : /^\d{4}(?:-\d\d){5}(?:-[^/]+)?$/;
   const matches = (file) => file.key.startsWith(prefix) && pattern.test(file.key.slice(prefix.length));
   return { today, first, prefix, marker, matches };
 }
@@ -34496,50 +34586,108 @@ async function readLogFile(store, file, s, pagePrefix) {
     throw new LogCheckError(tooLarge ? "size" : "format");
   }
 }
-async function connectLogs(s, existing, bucket, probe = true) {
+async function connectLogs(s, existing, bucket, probe = true, progress) {
   var _a2;
   const source = getStore(s);
   const target = logStore(s, bucket);
   const prefix = (_a2 = existing == null ? void 0 : existing.prefix) != null ? _a2 : `link-trace/${sourceBucket(s)}/`;
+  progress == null ? void 0 : progress("acl");
   const access = await check("acl", () => target.bucketAccess());
   if (!access.private || !access.owner) throw new LogCheckError("private");
-  if (!existing && (await check("acl", () => source.bucketAccess())).owner !== access.owner) throw new LogCheckError("private");
+  if (!existing) {
+    progress == null ? void 0 : progress("sourceAcl");
+    if ((await check("sourceAcl", () => source.bucketAccess())).owner !== access.owner) throw new LogCheckError("owner");
+  }
   const location = logWindow(s, { bucket, prefix });
+  progress == null ? void 0 : progress("list");
   const page = await listLogPage(target, location.prefix, location.marker);
+  progress == null ? void 0 : progress("config");
   const current = await inspectLogs(source);
   if ((current == null ? void 0 : current.bucket) !== (existing == null ? void 0 : existing.bucket) || (current == null ? void 0 : current.prefix) !== (existing == null ? void 0 : existing.prefix) || existing && bucket !== existing.bucket) {
     throw new LogCheckError("changed");
   }
-  if (existing && probe) {
-    const sample = page.files.slice().reverse().find(location.matches);
-    if (sample) await readLogFile(target, sample, s, source.prefix);
+  const sample = existing && probe && page.files.slice().reverse().find(location.matches);
+  if (sample) {
+    progress == null ? void 0 : progress("download");
+    await readLogFile(target, sample, s, source.prefix);
   }
   if (!existing) {
-    if (!/^[a-z0-9-]+$/.test(sourceBucket(s))) throw new LogCheckError("config");
-    await check("delivery", () => source.loggingXml(`<BucketLoggingStatus><LoggingEnabled><TargetBucket>${bucket}</TargetBucket><TargetPrefix>${prefix}</TargetPrefix></LoggingEnabled></BucketLoggingStatus>`));
+    if (!/^[a-z0-9-]+$/.test(sourceBucket(s))) throw new LogCheckError("settings");
+    const role = s.storageProvider === "aliyun" ? "<LoggingRole>AliyunOSSLoggingDefaultRole</LoggingRole>" : "";
+    progress == null ? void 0 : progress("delivery");
+    await check("delivery", () => source.loggingXml(`<BucketLoggingStatus><LoggingEnabled><TargetBucket>${bucket}</TargetBucket><TargetPrefix>${prefix}</TargetPrefix>${role}</LoggingEnabled></BucketLoggingStatus>`));
   }
-  return { source: logSource(s), bucket, prefix };
+  return { config: { source: logSource(s), bucket, prefix }, sample: sample ? "verified" : probe ? "waiting" : "skipped" };
 }
 
 // src/ui/log-settings.ts
-function showLogHelp(root, issue, cos) {
+function operations(cos) {
+  return {
+    config: cos ? "GET Bucket logging" : "oss:GetBucketLogging",
+    sourceAcl: cos ? "cos:GetBucketACL" : "oss:GetBucketAcl",
+    acl: cos ? "cos:GetBucketACL" : "oss:GetBucketAcl",
+    list: cos ? "cos:GetBucket" : "oss:ListObjects",
+    download: cos ? "cos:GetObject" : "oss:GetObject",
+    delivery: cos ? "PUT Bucket logging" : "oss:PutBucketLogging"
+  };
+}
+function causeHint({ code = "", status }) {
+  if (code === "SignatureDoesNotMatch") return "signature";
+  if (code === "InvalidAccessKeyId" || code === "AccessKeyDisabled") return "key";
+  if (code === "RequestTimeTooSkewed") return "clock";
+  if (code === "NoSuchBucket") return "bucket";
+  if (code === "PermanentRedirect" || code === "AuthorizationHeaderMalformed" || status === 301) return "region";
+  if (code === "NoSuchKey") return "file";
+  if (/Timeout|^E(CONN|TIMEDOUT|NOTFOUND|AI_AGAIN|HOST|NET)|DNS|Network|CERT|TLS|^(Request|Response)Error$/i.test(code)) return "network";
+  if (code === "AccessDenied" || code === "AccessForbidden") return "denied";
+  if (status && status >= 500) return "service";
+  return void 0;
+}
+function logDiagnosticLines(issue, cos, details = {}) {
+  const action = operations(cos);
+  return [
+    action[issue === "response" ? "config" : issue],
+    details.status && "HTTP " + details.status,
+    details.code && "Code " + details.code,
+    details.ecCode && "EC " + details.ecCode,
+    details.requestId && "RequestId " + details.requestId
+  ].filter(Boolean).join("\n");
+}
+function showLogHelp(root, issue, cos, details) {
   root.empty();
   const panel = root.createDiv({ cls: "opal-log-help", attr: { role: "alert" } });
   panel.createEl("strong", { text: t("logs.help.title", { reason: t("logs.problem." + issue) }) });
+  const lines = logDiagnosticLines(issue, cos, details);
+  if (lines) panel.createEl("code", { cls: "opal-log-diagnostic", text: lines });
+  const copy = panel.createEl("button", { text: t("logs.copy") });
+  const text = [(cos ? "COS" : "OSS") + " \xB7 " + t("logs.problem." + issue), lines].filter(Boolean).join("\n");
+  copy.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      copy.setText(t("logs.copied"));
+    } catch (e) {
+      copy.setText(t("logs.copyFailed"));
+    }
+  });
   const steps = panel.createEl("ol");
   const provider = cos ? "cos" : "oss";
-  const action = {
-    acl: cos ? "cos:GetBucketACL" : "oss:GetBucketAcl",
-    list: cos ? "cos:GetBucket" : "oss:ListObjects",
-    download: cos ? "cos:GetObject" : "oss:GetObject"
-  };
-  const permission = issue === "acl" || issue === "list" || issue === "download" ? action[issue] : "";
-  const specific = issue === "config" || issue === "delivery" ? "." + provider : "";
-  steps.createEl("li", { text: t("logs.help." + issue + specific, { permission }) });
-  const followUp = issue === "format" || issue === "size" ? "files" : issue === "private" || issue === "acl" || issue === "delivery" ? "target" : issue === "changed" ? "reconnect" : provider;
-  steps.createEl("li", { text: t("logs.help.check." + followUp) });
-  panel.createEl("a", {
-    text: t("logs.help.docs", { provider: provider.toUpperCase() }),
+  const hint = !cos && details ? causeHint(details) : void 0;
+  const step = (key) => steps.createEl("li", { text: t("logs.help." + key) });
+  if (hint) step("cause." + hint);
+  if (!hint || hint === "denied") {
+    const specific = issue === "config" || issue === "delivery" ? "." + provider : "";
+    step(issue + specific);
+    if (!cos && issue === "delivery") step("role");
+    else if (issue === "format" || issue === "size") step("check.files");
+    else if (issue === "changed") step("check.reconnect");
+    else if (issue === "sameBucket" || issue === "private" || issue === "owner" || issue === "acl" || issue === "delivery") step("check.target");
+    else if (!hint && ["settings", "config", "list", "download"].includes(issue)) step("check." + provider);
+  }
+  logGuide(panel, cos);
+}
+function logGuide(root, cos) {
+  root.createEl("a", {
+    text: t("logs.help.docs", { provider: cos ? "COS" : "OSS" }),
     href: cos ? "https://cloud.tencent.com/document/product/436/37414" : "https://help.aliyun.com/zh/oss/user-guide/logging",
     attr: { target: "_blank", rel: "noopener noreferrer" }
   });
@@ -34561,50 +34709,56 @@ var LogSetup = class extends import_obsidian7.Modal {
     const root = this.contentEl;
     root.empty();
     this.report();
-    const help = (container, issue) => {
-      this.report(issue);
-      showLogHelp(container, issue, s.storageProvider === "tencent");
-      container.createEl("button", { text: t("logs.retry") }).addEventListener("click", () => void this.check());
+    const cos = s.storageProvider === "tencent";
+    const progress = (step) => t("logs.step." + step) + " \xB7 " + operations(cos)[step];
+    const retry = () => void this.check();
+    const help = (container, error) => {
+      const { issue, diagnostic: diagnostic2 } = error instanceof LogCheckError ? error : new LogCheckError("settings");
+      this.report(issue, diagnostic2);
+      showLogHelp(container, issue, cos, diagnostic2);
+      container.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
     };
-    root.createEl("p", { text: t("logs.source", { bucket: sourceBucket(s) }) });
-    const status = root.createEl("p", { text: t("logs.checking"), attr: { role: "status" } });
+    root.createEl("p", { text: t("logs.source", { bucket: sourceBucket(s) || "\u2014", region: (cos ? s.cosRegion : s.ossRegion) || "\u2014" }) });
+    const status = root.createEl("p", { text: progress("config"), attr: { role: "status" } });
     try {
       const source = getStore(s);
-      if (!source.isConfigured) {
-        status.empty();
-        help(root.createDiv(), "config");
-        return;
-      }
+      if (!source.isConfigured) throw new LogCheckError("settings");
       const existing = await inspectLogs(source);
       if (!root.isConnected) return;
+      if (existing) validateLogBucket(s, existing.bucket);
       status.setText(existing ? t("logs.existing", { target: existing.bucket + "/" + existing.prefix }) : t("logs.new"));
       let bucket = (_a2 = existing == null ? void 0 : existing.bucket) != null ? _a2 : "";
       if (!existing) {
         new import_obsidian7.Setting(root).setName(t("logs.target")).setDesc(t("logs.targetHint")).addText((input) => input.setPlaceholder(s.storageProvider === "tencent" ? "logs-1250000000" : "my-private-logs").onChange((value) => {
           bucket = value.trim();
         }));
-        if (s.storageProvider === "tencent") root.createEl("p", { text: t("logs.cos") });
+        root.createEl("p", { text: t(cos ? "logs.cos" : "logs.help.role") });
+        if (!cos) logGuide(root, false);
       }
       root.createEl("p", { text: t("logs.privacy") });
-      const error = root.createDiv();
+      const error = root.createDiv({ attr: { role: "status" } });
+      if (!existing) error.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
       let probe = true;
       new import_obsidian7.Setting(root).addButton((button) => button.setButtonText(t(existing ? "logs.connect" : "logs.enable")).setCta().onClick(async () => {
         button.setDisabled(true);
-        error.setText(t("logs.checking"));
+        this.report();
+        error.empty();
         try {
-          const config = await connectLogs(s, existing, bucket, probe);
+          const { config, sample } = await connectLogs(s, existing, bucket, probe, (step) => error.setText(progress(step)));
           if (logSource(this.plugin.settings) !== config.source) throw new LogCheckError("changed");
           try {
             await this.plugin.setAgentLogs(config);
           } catch (e) {
             error.setText(t("logs.localFailed"));
+            error.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
             return;
           }
+          new import_obsidian7.Notice(t("logs.result." + sample), 8e3);
           this.update();
           this.close();
         } catch (e) {
-          const issue = e instanceof LogCheckError ? e.issue : "config";
-          help(error, issue);
+          const issue = e instanceof LogCheckError ? e.issue : "settings";
+          help(error, e);
           if (existing && ["size", "format", "download"].includes(issue)) {
             probe = false;
             button.setButtonText(t("logs.skipSample"));
@@ -34612,9 +34766,9 @@ var LogSetup = class extends import_obsidian7.Modal {
           button.setDisabled(issue === "changed" || issue === "delivery");
         }
       }));
-    } catch (e) {
+    } catch (error) {
       status.empty();
-      help(root.createDiv(), "config");
+      help(root.createDiv(), error);
     }
   }
 };
@@ -34626,14 +34780,14 @@ function logSettings(plugin, update) {
     render: (setting) => {
       var _a2;
       const feedback = setting.infoEl.createDiv();
-      const report = (issue) => {
-        if (issue) showLogHelp(feedback, issue, plugin.settings.storageProvider === "tencent");
+      const report = (issue, details) => {
+        if (issue) showLogHelp(feedback, issue, plugin.settings.storageProvider === "tencent", details);
         else feedback.empty();
       };
       let opened = false;
       if (active) {
         void ((_a2 = plugin.logs.latest()) == null ? void 0 : _a2.then((result) => {
-          if (!opened && feedback.isConnected && result.issue) report(result.issue);
+          if (!opened && feedback.isConnected && result.issue) report(result.issue, result.diagnostic);
         }));
       }
       setting.addButton((btn) => btn.setButtonText(t("logs.setup")).onClick(() => {
@@ -35128,6 +35282,7 @@ async function syncLogs(app, s, cfg, current) {
   const pending2 = [];
   let incomplete = false;
   let issue;
+  let diagnostic2;
   for (let i2 = 0; i2 < 10; i2++) {
     if (!current()) throw new Error("Cancelled");
     const page = await listLogPage(target, prefix, marker);
@@ -35160,6 +35315,7 @@ async function syncLogs(app, s, cfg, current) {
       downloadErrors = 0;
     } catch (error) {
       issue = error instanceof LogCheckError ? error.issue : "download";
+      diagnostic2 = error instanceof LogCheckError ? error.diagnostic : void 0;
       if (issue === "download") downloadErrors++;
     }
   }
@@ -35171,7 +35327,7 @@ async function syncLogs(app, s, cfg, current) {
   } catch (e) {
     incomplete = true;
   }
-  return { base, pages, issue, status: incomplete || issue ? any ? "partial" : "failed" : any ? "ready" : "empty" };
+  return { base, pages, issue, diagnostic: diagnostic2, status: incomplete || issue ? any ? "partial" : "failed" : any ? "ready" : "empty" };
 }
 var LogReader = class {
   constructor(app, settings) {
@@ -35203,7 +35359,8 @@ var LogReader = class {
       status: "failed",
       base: "",
       pages: /* @__PURE__ */ new Map(),
-      issue: error instanceof LogCheckError ? error.issue : "config"
+      issue: error instanceof LogCheckError ? error.issue : "settings",
+      diagnostic: error instanceof LogCheckError ? error.diagnostic : void 0
     })).finally(() => {
       var _a2;
       if (((_a2 = this.last) == null ? void 0 : _a2.result) === result) this.last.busy = false;
