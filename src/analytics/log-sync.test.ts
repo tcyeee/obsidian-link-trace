@@ -196,6 +196,27 @@ it("ignores browsers and generic HTTP clients in cached summaries from older ver
 	expect(get).toHaveBeenCalledOnce();
 });
 
+it("refetches only corrupt cache entries and merges valid counts by agent and latest visit", async () => {
+	const app = appMock();
+	const s = fixture();
+	const reader = new LogReader(app, () => s);
+	const objects = ["a", "b"].map(suffix => ({ name: "prefix/site2026-12-20-00-00-00-" + suffix, size: 10, etag: "x" }));
+	list.mockResolvedValue({ objects });
+	const key = (i: number) => JSON.stringify([objects[i].name, "x", 10]);
+	const last = Date.now();
+	const row = { page: "abc", agent: "GPTBot", day: Math.floor(last / 86400000), count: 2, last };
+	const { source, bucket, prefix } = s.agentLogs;
+	app.saveLocalStorage("", {
+		scope: JSON.stringify([source, bucket, prefix, [s.ossPrefix, s.ossDomain]]),
+		files: { [key(0)]: [row, { ...row, count: 1, last: last - 1000 }], [key(1)]: [{ ...row, count: "2" }] },
+	});
+	get.mockResolvedValue({ content: Buffer.alloc(0) });
+	const page = (await reader.read()).pages.get("abc");
+	expect(get).toHaveBeenCalledExactlyOnceWith(objects[1].name);
+	expect(page).toMatchObject({ count: 3, last });
+	expect(page.agents.get("GPTBot")).toEqual({ count: 3, last });
+});
+
 it("handles pagination, late arrivals, replacements, expired dates and failed file retries", async () => {
 	const s = fixture();
 	const reader = new LogReader(appMock(), () => s);

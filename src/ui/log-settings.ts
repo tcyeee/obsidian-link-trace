@@ -52,12 +52,13 @@ export function showLogHelp(root: HTMLElement, issue: LogIssue, cos: boolean, de
 	if (lines) panel.createEl("code", { cls: "opal-log-diagnostic", text: lines });
 	const copy = panel.createEl("button", { text: t("logs.copy") });
 	const text = [(cos ? "COS" : "OSS") + " · " + t("logs.problem." + issue), lines].filter(Boolean).join("\n");
-	copy.addEventListener("click", async () => {
+	const copyDiagnostics = async () => {
 		try {
 			await navigator.clipboard.writeText(text);
 			copy.setText(t("logs.copied"));
 		} catch { copy.setText(t("logs.copyFailed")); }
-	});
+	};
+	copy.addEventListener("click", () => { void copyDiagnostics(); });
 	const steps = panel.createEl("ol");
 	const provider = cos ? "cos" : "oss";
 	const hint = !cos && details ? causeHint(details) : undefined;

@@ -332,7 +332,7 @@ export class ShareStatsView extends ItemView {
 		const orphans = this.plugin.detectOrphans();
 		if (orphans.length > 0) this.renderOrphanSection(body, orphans);
 
-		if (rows.length && this.logs) mountLogStats(body, this.logs, rows.map(row => row.shareLink), "overview");
+		if (rows.length && this.logs !== undefined) mountLogStats(body, this.logs, rows.map(row => row.shareLink), "overview");
 	}
 
 	/**
