@@ -4,7 +4,7 @@ import { getLanguage, t } from "../core/i18n";
 
 export function mountLogStats(parent: HTMLElement, snapshot: Promise<LogReport> | undefined,
 	links: string[], mode: "overview" | "popover" | "detail") {
-	if (!snapshot) return;
+	if (snapshot === undefined) return;
 	const panel = parent.createDiv({ cls: "opal-log-stats" });
 	const line = panel.createDiv({ cls: "opal-log-summary" });
 	setIcon(line.createSpan(), "bot");

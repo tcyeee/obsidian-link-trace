@@ -5,11 +5,12 @@ import { showLogHelp } from "./log-settings";
 
 afterEach(() => { setLanguage("zh"); vi.unstubAllGlobals(); });
 
-function help(issue: LogIssue, cos: boolean, details?: LogDiagnostic, onCopy?: (action: () => Promise<void>) => void) {
+function help(issue: LogIssue, cos: boolean, details?: LogDiagnostic, onCopy?: (action: () => void) => void,
+	onFeedback?: (text: string) => void) {
 	const content: string[] = [];
 	const element = {
-		addEventListener(_event: string, action: () => Promise<void>) { onCopy?.(action); },
-		setText() {},
+		addEventListener(_event: string, action: () => void) { onCopy?.(action); },
+		setText(text: string) { onFeedback?.(text); },
 		empty() { content.length = 0; },
 		createDiv() { return element; },
 		createEl(_tag: string, options?: { text?: string; href?: string }) {
@@ -67,9 +68,17 @@ it("separates OSS setup authorization from reads, signing errors and transport f
 it("copies only the failed step, operation and diagnostic identifiers on demand", async () => {
 	const writeText = vi.fn().mockResolvedValue(undefined);
 	vi.stubGlobal("navigator", { clipboard: { writeText } });
-	let click: () => Promise<void>;
-	help("sourceAcl", false, { status: 403, code: "AccessDenied" }, handler => { click = handler; });
+	const feedback = vi.fn();
+	let click: () => void;
+	help("sourceAcl", false, { status: 403, code: "AccessDenied" }, handler => { click = handler; }, feedback);
 	expect(writeText).not.toHaveBeenCalled();
-	await click();
+	expect(click()).toBeUndefined();
+	await Promise.resolve();
 	expect(writeText).toHaveBeenCalledExactlyOnceWith("OSS · 无法读取发布桶 ACL\noss:GetBucketAcl\nHTTP 403\nCode AccessDenied");
+	expect(feedback).toHaveBeenLastCalledWith("已复制");
+
+	writeText.mockRejectedValueOnce(new Error("denied"));
+	expect(click()).toBeUndefined();
+	await Promise.resolve();
+	expect(feedback).toHaveBeenLastCalledWith("复制失败，请手动选择诊断信息");
 });

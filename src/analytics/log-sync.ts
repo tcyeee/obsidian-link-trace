@@ -10,15 +10,26 @@ const CACHE = "link-trace.access-logs.v1";
 const BATCH = 64;
 const DOWNLOAD_LIMIT = 32 * 1024 * 1024;
 
-interface Cache {
-	scope: string;
-	files: Record<string, LogCount[]>;
+function isRecord(value: unknown): value is Record<string, unknown> {
+	return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function isLogCount(row: unknown): row is LogCount {
+	return isRecord(row) && typeof row.page === "string" && PAGE_NAME.test(row.page)
+		&& typeof row.agent === "string"
+		&& typeof row.day === "number" && Number.isSafeInteger(row.day)
+		&& typeof row.count === "number" && Number.isSafeInteger(row.count) && row.count > 0
+		&& typeof row.last === "number" && Number.isFinite(new Date(row.last).getTime());
 }
 
 export interface PageRequests {
 	count: number;
 	last: number;
 	agents: Map<string, { count: number; last: number }>;
+}
+
+function emptyPage(): PageRequests {
+	return { count: 0, last: 0, agents: new Map() };
 }
 
 export interface LogReport {
@@ -36,18 +47,18 @@ export function requestsFor(report: LogReport, link: string): PageRequests | und
 		if (!address.startsWith(report.base)) return;
 		const page = address.slice(report.base.length);
 		if (!PAGE_NAME.test(page)) return;
-		return report.pages.get(page) ?? (report.status === "ready" ? { count: 0, last: 0, agents: new Map() } : undefined);
+		return report.pages.get(page) ?? (report.status === "ready" ? emptyPage() : undefined);
 	} catch { return; }
 }
 
-function summarize(files: Cache["files"], first: number, today: number): LogReport["pages"] {
+function summarize(files: Record<string, LogCount[]>, first: number, today: number): LogReport["pages"] {
 	const pages: LogReport["pages"] = new Map();
 	for (const rows of Object.values(files)) {
 		for (const row of rows) {
 			if (row.day < first || row.day > today) continue;
 			// Older caches also contain browsers and generic HTTP clients.
 			if (!classifyAgent(row.agent)) continue;
-			const page = pages.get(row.page) ?? { count: 0, last: 0, agents: new Map() };
+			const page = pages.get(row.page) ?? emptyPage();
 			page.count += row.count;
 			page.last = Math.max(page.last, row.last);
 			pages.set(row.page, page);
@@ -75,10 +86,10 @@ async function syncLogs(app: App, s: ShareOnlineSettings, cfg: LogConfig,
 	const base = new URL(source.publicUrl(source.prefix + "/")).href;
 	const { today, first, prefix, marker: start, matches } = logWindow(s, cfg);
 	let marker = start;
-	const cached = app.loadLocalStorage(CACHE) as Cache | null;
+	const cached: unknown = app.loadLocalStorage(CACHE);
 	const id = scope(s);
-	const previous = cached?.scope === id ? cached?.files : undefined;
-	const files: Cache["files"] = {};
+	const previous = isRecord(cached) && cached.scope === id && isRecord(cached.files) ? cached.files : undefined;
+	const files: Record<string, LogCount[]> = {};
 	const config = await inspectLogs(source);
 	if (!config || config.bucket !== cfg.bucket || config.prefix !== cfg.prefix) {
 		return { status: "changed", issue: "changed", base, pages: new Map() };
@@ -93,7 +104,9 @@ async function syncLogs(app: App, s: ShareOnlineSettings, cfg: LogConfig,
 		for (const file of page.files) {
 			if (!matches(file)) continue;
 			const key = JSON.stringify([file.key, file.etag, file.size]);
-			if (Array.isArray(previous?.[key])) files[key] = previous[key];
+			// Treat a corrupt entry as a cache miss, keeping other files and download limits intact.
+			const rows = previous?.[key];
+			if (Array.isArray(rows) && rows.every(isLogCount)) files[key] = rows;
 			else if (!Number.isFinite(file.size) || file.size > MAX_BYTES) issue = "size";
 			else pending.push({ file, key });
 		}

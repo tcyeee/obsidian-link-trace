@@ -12473,11 +12473,31 @@ var require_array = __commonJS({
   }
 });
 
+// src/stubs/no-filesystem.js
+var require_no_filesystem = __commonJS({
+  "src/stubs/no-filesystem.js"(exports2, module2) {
+    "use strict";
+    function unsupported() {
+      throw new Error("Local file access is unavailable in the OSS client");
+    }
+    module2.exports = Object.freeze({
+      ReadStream: unsupported,
+      WriteStream: unsupported,
+      createReadStream: unsupported,
+      createWriteStream: unsupported,
+      statSync: unsupported,
+      stat: unsupported,
+      exists: unsupported,
+      unlink: unsupported
+    });
+  }
+});
+
 // node_modules/.pnpm/mkdirp@0.5.6/node_modules/mkdirp/index.js
 var require_mkdirp = __commonJS({
   "node_modules/.pnpm/mkdirp@0.5.6/node_modules/mkdirp/index.js"(exports2, module2) {
     var path = require("path");
-    var fs = require("fs");
+    var fs = require_no_filesystem();
     var _0777 = parseInt("0777", 8);
     module2.exports = mkdirP.mkdirp = mkdirP.mkdirP = mkdirP;
     function mkdirP(p, opts, f, made) {
@@ -12772,9 +12792,9 @@ var require_fs = __commonJS({
     var Promise2 = require_any_promise();
     var fs;
     try {
-      fs = require("graceful-fs");
+      fs = require_no_filesystem();
     } catch (err2) {
-      fs = require("fs");
+      fs = require_no_filesystem();
     }
     var api2 = [
       "appendFile",
@@ -16685,7 +16705,7 @@ var require_pump = __commonJS({
     var eos = require_end_of_stream();
     var fs;
     try {
-      fs = require("fs");
+      fs = require_no_filesystem();
     } catch (e) {
     }
     var noop = function() {
@@ -16929,7 +16949,7 @@ var require_destroy = __commonJS({
   "node_modules/.pnpm/destroy@1.2.0/node_modules/destroy/index.js"(exports2, module2) {
     "use strict";
     var EventEmitter = require("events").EventEmitter;
-    var ReadStream = require("fs").ReadStream;
+    var ReadStream = require_no_filesystem().ReadStream;
     var Stream = require("stream");
     var Zlib = require("zlib");
     module2.exports = destroy;
@@ -17070,7 +17090,7 @@ var require_formstream = __commonJS({
     var util = require("util");
     var mime = require_mime();
     var path = require("path");
-    var fs = require("fs");
+    var fs = require_no_filesystem();
     var destroy = require_destroy();
     var hex = require_lib3();
     var PADDING = "--";
@@ -25205,7 +25225,7 @@ var require_delete = __commonJS({
 // node_modules/.pnpm/ali-oss@6.23.0/node_modules/ali-oss/lib/common/object/get.js
 var require_get2 = __commonJS({
   "node_modules/.pnpm/ali-oss@6.23.0/node_modules/ali-oss/lib/common/object/get.js"(exports2) {
-    var fs = require("fs");
+    var fs = require_no_filesystem();
     var is = require_is_type_of();
     var { isObject } = require_isObject();
     var proto = exports2;
@@ -25622,7 +25642,7 @@ var require_isBuffer = __commonJS({
 var require_object3 = __commonJS({
   "node_modules/.pnpm/ali-oss@6.23.0/node_modules/ali-oss/lib/object.js"(exports2) {
     var debug = require_src()("ali-oss:object");
-    var fs = require("fs");
+    var fs = require_no_filesystem();
     var is = require_is_type_of();
     var copy = require_copy_to();
     var path = require("path");
@@ -27723,7 +27743,7 @@ var require_isFile = __commonJS({
 // node_modules/.pnpm/ali-oss@6.23.0/node_modules/ali-oss/lib/managed-upload.js
 var require_managed_upload = __commonJS({
   "node_modules/.pnpm/ali-oss@6.23.0/node_modules/ali-oss/lib/managed-upload.js"(exports2) {
-    var fs = require("fs");
+    var fs = require_no_filesystem();
     var is = require_is_type_of();
     var util = require("util");
     var path = require("path");
@@ -34680,13 +34700,16 @@ function showLogHelp(root, issue, cos, details) {
   if (lines) panel.createEl("code", { cls: "opal-log-diagnostic", text: lines });
   const copy = panel.createEl("button", { text: t("logs.copy") });
   const text = [(cos ? "COS" : "OSS") + " \xB7 " + t("logs.problem." + issue), lines].filter(Boolean).join("\n");
-  copy.addEventListener("click", async () => {
+  const copyDiagnostics = async () => {
     try {
       await navigator.clipboard.writeText(text);
       copy.setText(t("logs.copied"));
     } catch (e) {
       copy.setText(t("logs.copyFailed"));
     }
+  };
+  copy.addEventListener("click", () => {
+    void copyDiagnostics();
   });
   const steps = panel.createEl("ol");
   const provider = cos ? "cos" : "oss";
@@ -35309,6 +35332,15 @@ var ShareOnlineSettingTab = class extends import_obsidian8.PluginSettingTab {
 var CACHE = "link-trace.access-logs.v1";
 var BATCH = 64;
 var DOWNLOAD_LIMIT = 32 * 1024 * 1024;
+function isRecord(value) {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+function isLogCount(row) {
+  return isRecord(row) && typeof row.page === "string" && PAGE_NAME.test(row.page) && typeof row.agent === "string" && typeof row.day === "number" && Number.isSafeInteger(row.day) && typeof row.count === "number" && Number.isSafeInteger(row.count) && row.count > 0 && typeof row.last === "number" && Number.isFinite(new Date(row.last).getTime());
+}
+function emptyPage() {
+  return { count: 0, last: 0, agents: /* @__PURE__ */ new Map() };
+}
 function requestsFor(report, link) {
   var _a2;
   try {
@@ -35317,7 +35349,7 @@ function requestsFor(report, link) {
     if (!address.startsWith(report.base)) return;
     const page = address.slice(report.base.length);
     if (!PAGE_NAME.test(page)) return;
-    return (_a2 = report.pages.get(page)) != null ? _a2 : report.status === "ready" ? { count: 0, last: 0, agents: /* @__PURE__ */ new Map() } : void 0;
+    return (_a2 = report.pages.get(page)) != null ? _a2 : report.status === "ready" ? emptyPage() : void 0;
   } catch (e) {
     return;
   }
@@ -35329,7 +35361,7 @@ function summarize(files, first, today) {
     for (const row of rows) {
       if (row.day < first || row.day > today) continue;
       if (!classifyAgent(row.agent)) continue;
-      const page = (_a2 = pages.get(row.page)) != null ? _a2 : { count: 0, last: 0, agents: /* @__PURE__ */ new Map() };
+      const page = (_a2 = pages.get(row.page)) != null ? _a2 : emptyPage();
       page.count += row.count;
       page.last = Math.max(page.last, row.last);
       pages.set(row.page, page);
@@ -35354,7 +35386,7 @@ async function syncLogs(app, s, cfg, current) {
   let marker = start;
   const cached = app.loadLocalStorage(CACHE);
   const id = scope(s);
-  const previous = (cached == null ? void 0 : cached.scope) === id ? cached == null ? void 0 : cached.files : void 0;
+  const previous = isRecord(cached) && cached.scope === id && isRecord(cached.files) ? cached.files : void 0;
   const files = {};
   const config = await inspectLogs(source);
   if (!config || config.bucket !== cfg.bucket || config.prefix !== cfg.prefix) {
@@ -35370,7 +35402,8 @@ async function syncLogs(app, s, cfg, current) {
     for (const file of page.files) {
       if (!matches(file)) continue;
       const key = JSON.stringify([file.key, file.etag, file.size]);
-      if (Array.isArray(previous == null ? void 0 : previous[key])) files[key] = previous[key];
+      const rows = previous == null ? void 0 : previous[key];
+      if (Array.isArray(rows) && rows.every(isLogCount)) files[key] = rows;
       else if (!Number.isFinite(file.size) || file.size > MAX_BYTES) issue = "size";
       else pending2.push({ file, key });
     }
@@ -35666,7 +35699,7 @@ function findOrphans(ledger, getFrontmatter, noteExists) {
 // src/ui/log-stats.ts
 var import_obsidian10 = require("obsidian");
 function mountLogStats(parent, snapshot, links, mode) {
-  if (!snapshot) return;
+  if (snapshot === void 0) return;
   const panel = parent.createDiv({ cls: "opal-log-stats" });
   const line = panel.createDiv({ cls: "opal-log-summary" });
   (0, import_obsidian10.setIcon)(line.createSpan(), "bot");
@@ -37228,7 +37261,7 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
     }
     const orphans = this.plugin.detectOrphans();
     if (orphans.length > 0) this.renderOrphanSection(body, orphans);
-    if (rows.length && this.logs) mountLogStats(body, this.logs, rows.map((row) => row.shareLink), "overview");
+    if (rows.length && this.logs !== void 0) mountLogStats(body, this.logs, rows.map((row) => row.shareLink), "overview");
   }
   /**
    * The "orphaned pages" section: pages the plugin uploaded that the vault has
