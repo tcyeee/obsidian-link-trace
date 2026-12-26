@@ -383,6 +383,8 @@ struct Point {
 #[derive(Serialize, sqlx::FromRow)]
 #[serde(rename_all = "camelCase")]
 struct Visit {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    visitor_key: Option<String>,
     device: Option<String>,
     region: Option<String>,
     ip: Option<String>,
@@ -435,7 +437,7 @@ async fn detail(
     .await
     .map_err(db_error)?;
     let visits = sqlx::query_as::<_, Visit>(
-        "SELECT device, region, host(ip) AS ip, active_ms, progress, one_screen
+        "SELECT device, region, host(ip) AS ip, encode(visitor_hash, 'hex') AS visitor_key, active_ms, progress, one_screen
          FROM generate_series(0, $3::int - 1) AS i
          LEFT JOIN readings ON page_id = $1 AND view_no = $2::bigint - i ORDER BY i",
     )
@@ -511,7 +513,7 @@ async fn history(
         return Err(StatusCode::BAD_REQUEST);
     }
     let mut rows = sqlx::query_as::<_, HistoryEntry>(
-        "SELECT view_no, opened_at, device, region, host(ip) AS ip, active_ms, progress, one_screen
+        "SELECT view_no, opened_at, device, region, host(ip) AS ip, encode(visitor_hash, 'hex') AS visitor_key, active_ms, progress, one_screen
          FROM readings JOIN pages ON pages.id = readings.page_id
          WHERE page_id = $1 AND vault_id = $2 AND view_no < $3 AND opened_at IS NOT NULL
             AND day >= (now() AT TIME ZONE 'UTC')::date - 89

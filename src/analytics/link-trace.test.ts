@@ -54,10 +54,10 @@ describe("Link Trace analytics", () => {
 		expect(tag).toContain("visibilitychange");
 		expect(tag).not.toContain(token);
 		const detail = { views: 1, daily: [], recent: ["2026-12-17T08:00:00Z"], readingSince: "2026-12-17",
-			visits: [{ device: "tablet", activeMs: -5, progress: 150, oneScreen: true }] };
+			visits: [{ device: "tablet", visitorKey: "invalid", activeMs: -5, progress: 150, oneScreen: true }] };
 		request.mockResolvedValueOnce({ status: 200, json: detail });
 		expect((await readDetail(storage, link))?.visits?.[0]).toMatchObject({
-			device: "tablet", activeMs: null, progress: null, oneScreen: false,
+			device: "tablet", visitorKey: undefined, activeMs: null, progress: null, oneScreen: false,
 		});
 		request.mockResolvedValueOnce({ status: 200, json: { ...detail, visits: [] } });
 		expect((await readDetail(storage, link))?.visits).toBeUndefined();
@@ -78,14 +78,15 @@ describe("Link Trace analytics", () => {
 		const storage = secrets();
 		await registerPage(storage, link);
 		const openedAt = "2026-12-17T08:00:00Z";
-		const row = { openedAt, viewNo: 4, ip: "2001:db8::1", region: "SH", device: "phone" };
+		const visitorKey = "a1".repeat(32);
+		const row = { openedAt, viewNo: 4, visitorKey, ip: "2001:db8::1", region: "SH", device: "phone" };
 		request.mockResolvedValueOnce({ status: 200, json: {
-			views: 5, daily: [], recent: [openedAt], visits: [{ ip: "192.0.2.3" }], olderBefore: 5,
+			views: 5, daily: [], recent: [openedAt], visits: [{ ip: "192.0.2.3", visitorKey }], olderBefore: 5,
 		} });
-		expect(await readDetail(storage, link)).toMatchObject({ visits: [{ ip: "192.0.2.3" }], olderBefore: 5 });
+		expect(await readDetail(storage, link)).toMatchObject({ visits: [{ ip: "192.0.2.3", visitorKey }], olderBefore: 5 });
 		request.mockResolvedValueOnce({ status: 200, json: { entries: [row], olderBefore: 4 } });
 		expect(await readOlderVisits(storage, link, 5)).toMatchObject({
-			entries: [{ visit: { ip: row.ip, region: row.region }, date: new Date(openedAt) }], olderBefore: 4,
+			entries: [{ visit: { ip: row.ip, region: row.region, visitorKey }, date: new Date(openedAt) }], olderBefore: 4,
 		});
 		expect(request.mock.calls[request.mock.calls.length - 1][0].headers.Authorization).toBe("Bearer " + token);
 		request.mockResolvedValueOnce({ status: 200, json: { entries: [row, row] } });

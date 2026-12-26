@@ -1,16 +1,14 @@
 import { setIcon, setTooltip } from "obsidian";
 import { getLanguage, t } from "../core/i18n";
 import type { LinkTraceDetail, StatsDays } from "../analytics/link-trace";
-import { periodStats, renderRepublishPrompt, visitFields, visitLabel } from "../analytics/native-stats";
+import { periodStats, renderRepublishPrompt, visitLabel } from "../analytics/native-stats";
+import { VisitHistory, type LoadHistory } from "../analytics/visitor-groups";
+import { compactDuration, renderToday, renderGroups, renderRecords } from "./share-visitors";
+
+export { compactDuration };
 
 const ranges: StatsDays[] = [7, 14, 30];
 type Period = NonNullable<ReturnType<typeof periodStats>>;
-
-export function compactDuration(ms?: number | null): string {
-	if (ms == null) return t("stats.views.unknown");
-	const seconds = Math.round(ms / 1000);
-	return seconds < 60 ? `${seconds}″` : `${Math.floor(seconds / 60)}′${String(seconds % 60).padStart(2, "0")}″`;
-}
 
 function countUp(node: HTMLElement, value: number | null, previous?: number | null) {
 	if (value == null) {
@@ -81,118 +79,63 @@ function renderChart(parent: HTMLElement, period: Period) {
 	});
 }
 
-function renderNumbers(parent: HTMLElement, period: Period, previous: Period | null) {
+function renderMetrics(parent: HTMLElement, period: Period, data: LinkTraceDetail) {
 	const numbers = parent.createDiv({ cls: "opal-trend-numbers" });
-	for (const [key, icon, metric] of [
-		["stats.periodViews", "eye", "views"], ["stats.visitors", "users", "visitors"],
-	] as const) {
+	function metric(icon: string, key: string, value: string, note?: string) {
 		const item = numbers.createDiv();
-		const value = item.createEl("strong");
-		countUp(value, period[metric], previous?.[metric]);
 		const label = item.createSpan();
 		setIcon(label.createSpan(), icon);
 		label.createSpan({ text: t(key) });
+		item.createEl("strong", { text: value });
+		if (note) item.createEl("small", { text: note });
 	}
-	if (period.visitors == null) {
-		parent.createDiv({ cls: "opal-period-note", text: t("stats.uvUnavailable") });
-	} else if (period.measured < period.views) {
-		parent.createDiv({ cls: "opal-period-note", text: t("popover.stats.measured", { n: period.measured.toLocaleString() }) });
+	const { views, visitors, measured, reading: r, daily } = period;
+	metric("eye", "stats.periodViews", views.toLocaleString());
+	metric("users", "stats.visitors", visitors?.toLocaleString() ?? "—",
+		t("popover.stats.measured", { n: measured.toLocaleString() }));
+	if (data.readingSince !== undefined) {
+		metric("book-open", "stats.endRate", r?.endRate == null ? "—" : Math.round(r.endRate * 100) + "%",
+			r?.progressSamples ? r.reachedEnd + " / " + r.progressSamples : "");
+		metric("clock", "popover.stats.average", compactDuration(r?.averageMs),
+			r?.durationSamples ? t("popover.stats.samples", { n: String(r.durationSamples) }) : "");
+		if (data.readingSince) setTooltip(numbers, t("stats.readingSince", { day: data.readingSince }));
+		if (r?.short) parent.createDiv({ cls: "opal-period-note", text: t("stats.shortSamples", { n: String(r.short) }) });
+		if (views && (!r?.durationSamples || !r?.progressSamples)) parent.createDiv({ cls: "opal-period-note", text: t("stats.readingUnavailable") });
 	}
+	if (visitors == null) parent.createDiv({ cls: "opal-period-note", text: t("stats.uvUnavailable") });
+	renderChart(parent, period);
+	const dates = parent.createDiv({ cls: "opal-trend-dates" });
+	dates.createSpan({ text: daily[0].day.slice(5) });
+	dates.createSpan({ text: t("popover.stats.daily") + " · UTC" });
+	dates.createSpan({ text: daily[daily.length - 1].day.slice(5) });
 }
 
-function renderReading(parent: HTMLElement, data: LinkTraceDetail, period: Period) {
-	if (data.readingSince === undefined) return;
-	const r = period.reading;
-	const row = parent.createDiv({ cls: "opal-trend-reading" });
-	const rate = row.createDiv({ cls: "opal-trend-rate" });
-	const meter = rate.createDiv({ cls: "opal-trend-ring" });
-	if (r?.endRate != null) {
-		const svg = meter.createSvg("svg", { attr: { viewBox: "0 0 50 50", "aria-hidden": "true" } });
-		const circle = { cx: 25, cy: 25, r: 21, pathLength: 100 };
-		svg.createSvg("circle", { attr: circle });
-		svg.createSvg("circle", { cls: "opal-trend-arc", attr: {
-			...circle, "stroke-dasharray": 100, "stroke-dashoffset": 100 * (1 - r.endRate),
-		} });
-	}
-	meter.createEl("strong", { text: r?.endRate == null ? "—" : r.endRate.toLocaleString(getLanguage(), { style: "percent" }) });
-	const end = rate.createDiv();
-	end.createDiv({ text: t("stats.endRate") });
-	if (r?.progressSamples) end.createEl("small", { text: `${r.reachedEnd} / ${r.progressSamples}` });
-	const average = row.createDiv();
-	average.createEl("strong", { text: compactDuration(r?.averageMs) });
-	average.createSpan({ text: t("popover.stats.average") });
-	if (r?.durationSamples) average.createEl("small", { text: t("popover.stats.samples", { n: String(r.durationSamples) }) });
-	if (data.readingSince) setTooltip(row, t("stats.readingSince", { day: data.readingSince }));
-	if (r?.short) parent.createDiv({ cls: "opal-period-note", text: t("stats.shortSamples", { n: String(r.short) }) });
-	if (period.views && (!r?.durationSamples || !r?.progressSamples)) {
-		parent.createDiv({ cls: "opal-period-note", text: t("stats.readingUnavailable") });
-	}
-}
-
-function renderRecent(parent: HTMLElement, data: LinkTraceDetail) {
-	if (!data.recent.length) return;
-	const heading = parent.createDiv({ cls: "opal-trend-heading" });
-	heading.createEl("strong", { text: t("popover.stats.recent", { n: String(data.recent.length), days: String(data.daily.length) }) });
-	heading.createEl("small", { text: t("popover.stats.local") });
-	const format = new Intl.DateTimeFormat(getLanguage(), {
-		month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
-	});
-	for (const [i, date] of data.recent.entries()) {
-		const visit = data.visits?.[i];
-		const [region, device, duration, progress] = visitFields(visit);
-		const row = parent.createDiv({ cls: "opal-trend-entry" });
-		row.setCssProps({ "--opal-delay": i * 55 + "ms" });
-		const stamp = { text: format.format(date), attr: { datetime: date.toISOString() } };
-		if (data.readingSince === undefined) {
-			row.createEl("time", stamp);
-			continue;
-		}
-		const description = [date.toLocaleString(getLanguage()), visit?.ip, region, device, duration, progress].filter(Boolean).join(" · ");
-		setTooltip(row, description);
-		const icon = visit?.device === "desktop" ? "monitor" : visit?.device === "phone" ? "smartphone"
-			: visit?.device === "tablet" ? "tablet" : "help-circle";
-		setIcon(row.createSpan({ attr: { "aria-label": device } }), icon);
-		const place = row.createDiv({ text: region });
-		place.createEl("time", stamp);
-		row.createSpan({ text: compactDuration(visit?.activeMs) });
-		const track = row.createDiv({ cls: "opal-trend-track" });
-		if (visit?.progress != null) {
-			track.setCssProps({ "--opal-progress": visit.progress + "%" });
-			track.createSpan();
-		} else track.addClass("is-missing");
-		row.createSpan({ text: visit?.progress == null ? "—" : visit.progress + "%" });
-		if (visit?.ip) row.createDiv({ cls: "opal-visit-ip", text: visit.ip });
-		if (visit?.oneScreen) row.createEl("small", { text: t("stats.oneScreen") });
-	}
-}
-
-/** Keep the period controls and the footer mounted through refreshes and range changes. */
 export function mountShareStats(
-	root: HTMLElement, actions: HTMLElement, published: string, cached: LinkTraceDetail | undefined,
-	load: () => Promise<LinkTraceDetail | undefined | null>,
-	republish?: () => Promise<void>,
-): void {
+	root: HTMLElement, actions: HTMLElement, refresh: HTMLButtonElement, published: string,
+	cached: LinkTraceDetail | undefined, load: () => Promise<LinkTraceDetail | undefined | null>,
+	loadOlder: LoadHistory, republish?: () => Promise<void>,
+): HTMLElement {
 	let data: LinkTraceDetail | undefined | null = cached;
+	let history: VisitHistory;
+	let todayList: HTMLElement;
 	let days: StatsDays = 14;
-	let expanded = false;
-	let previous: Period | null = null;
-	const header = root.createDiv({ cls: "opal-trend-header" });
-	const last = header.createDiv();
-	setIcon(last.createSpan(), "history");
-	const time = last.createSpan({ text: "…" });
-	header.createSpan({ text: t("stats.period", { days: "14" }) });
-	const tabs = header.createDiv({ cls: "opal-trend-tabs" });
+	let expanded = false, recordsOpen = false, byTime = false;
+	let loading = false, failed = false;
 	const summary = root.createDiv();
+	const todayStatus = root.createDiv({ attr: { role: "status" } });
 	const drawer = root.createDiv({ cls: "opal-trend-drawer" });
 	const extra = drawer.createDiv();
+	const header = extra.createDiv({ cls: "opal-trend-heading" });
+	header.createEl("strong", { text: t("stats.title") });
+	const tabs = header.createDiv({ cls: "opal-trend-tabs" });
 	const metrics = extra.createDiv();
-	const records = extra.createDiv();
+	const status = extra.createDiv({ attr: { role: "status" } });
+	const groups = extra.createDiv({ cls: "opal-visitor-groups" });
+	const records = extra.createDiv({ cls: "opal-records" });
+	const agents = extra.createDiv();
 	const total = extra.createDiv({ cls: "opal-trend-total" });
 	const views = total.createSpan();
 	total.createEl("small", { text: published.slice(0, -3), attr: { title: published } });
-	const refresh = total.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("stats.refresh") } });
-	setIcon(refresh, "refresh-cw");
-	setTooltip(refresh, t("stats.refresh"));
 	const more = actions.createEl("button", { cls: "clickable-icon opal-trend-more" });
 	const label = more.createSpan();
 	setIcon(more.createSpan(), "chevron-down");
@@ -201,71 +144,142 @@ export function mountShareStats(
 		button.addEventListener("click", () => {
 			if (n === days) return;
 			days = n;
+			recordsOpen = false;
 			paintPeriod();
 		});
 		return button;
 	});
 
-	function paintPeriod() {
+	function paintToday() {
 		summary.empty();
-		metrics.empty();
-		buttons.forEach((button, i) => button.setAttr("aria-pressed", String(days === ranges[i])));
-		tabs.setCssProps({ "--opal-index": String(ranges.indexOf(days)) });
-		const period = data && periodStats(data, days);
-		if (!period) {
+		const week = periodStats(data, 7);
+		if (!week) {
 			summary.createDiv({ cls: "opal-period-note", text: t("stats.periodUnavailable") });
 			return;
 		}
-		renderChart(summary, period);
-		renderNumbers(summary, period, previous);
-		previous = period;
-		const dates = metrics.createDiv({ cls: "opal-trend-dates" });
-		dates.createSpan({ text: period.daily[0].day.slice(5) });
-		dates.createSpan({ text: t("popover.stats.daily") + " · UTC" });
-		dates.createSpan({ text: period.daily[days - 1].day.slice(5) });
-		renderReading(metrics, data, period);
+		const today = summary.createDiv({ cls: "opal-today" });
+		const left = today.createDiv({ cls: "opal-today-count" });
+		left.createDiv({ text: t("popover.stats.today") });
+		const count = week.daily[6].count;
+		countUp(left.createEl("strong"), count);
+		left.createEl("small", { text: t("popover.stats.yesterday", { n: String(week.daily[5].count) }) });
+		renderChart(left, week);
+		const dates = left.createDiv({ cls: "opal-trend-dates" });
+		dates.createSpan({ text: week.daily[0].day.slice(5) });
+		dates.createSpan({ text: "UTC", attr: { title: t("popover.stats.timeZone") } });
+		dates.createSpan({ text: week.daily[6].day.slice(5) });
+		todayList = today.createDiv({ cls: "opal-today-list" });
+	}
+
+	function paintTodayList() {
+		if (!todayList) return;
+		const count = data.daily[data.daily.length - 1].count;
+		const entries = history.window(1);
+		renderToday(todayList, entries, count, visitLabel(data.views, data.recent[0] ?? null));
+		if (entries.length < count && count) {
+			todayList.createDiv({ cls: "opal-period-note", text: t("popover.stats.partial", { n: String(entries.length), total: String(count) }) });
+		}
+	}
+
+	function paintGroups() {
+		renderGroups(groups, history.window(days), byTime, recent => {
+			byTime = recent;
+			paintGroups();
+		});
+	}
+
+	function paintHistory() {
+		status.empty();
+		todayStatus.empty();
+		const morePages = history.hasMore(expanded ? days : 1);
+		const note = expanded ? status : todayStatus;
+		if (morePages) {
+			if (loading) note.createDiv({ cls: "opal-period-note", text: t("popover.stats.loading") });
+			else {
+				const retry = note.createEl("button", { cls: "clickable-icon opal-load-history", text: t(failed ? "stats.olderRetry" : "stats.older") });
+				retry.addEventListener("click", () => void fetchHistory());
+			}
+		}
+		if (!expanded) return;
+		const entries = history.window(days);
+		const period = periodStats(data, days);
+		if (!morePages && period && entries.length < period.views) {
+			status.createDiv({ cls: "opal-period-note", text: t("popover.stats.partial", {
+				n: String(entries.length), total: String(period.views),
+			}) });
+		}
+		paintGroups();
+		renderRecords(records, entries, recordsOpen, open => { recordsOpen = open; });
+	}
+
+	// Stop at the visible window. Cap automatic work on high-traffic pages; the next
+	// batch remains available via the same cursor. Ignore stale responses after refresh.
+	async function fetchHistory() {
+		if (loading) return;
+		const snapshot = history;
+		loading = true;
+		failed = false;
+		paintHistory();
+		try {
+			for (let i = 0; i < 10 && snapshot.hasMore(expanded ? days : 1); i++) {
+				await snapshot.next(loadOlder);
+				if (history !== snapshot || !root.isConnected) return;
+			}
+		} catch {
+			if (snapshot === history) failed = true;
+		} finally {
+			if (snapshot === history && root.isConnected) {
+				loading = false;
+				paintTodayList();
+				paintHistory();
+			}
+		}
+	}
+
+	function paintPeriod() {
+		buttons.forEach((b, i) => b.setAttr("aria-pressed", String(ranges[i] === days)));
+		metrics.empty();
+		const period = periodStats(data, days);
+		if (period) renderMetrics(metrics, period, data);
+		else metrics.createDiv({ cls: "opal-period-note", text: t("stats.periodUnavailable") });
+		if (!loading && history.hasMore(expanded ? days : 1)) void fetchHistory();
+		else paintHistory();
 	}
 
 	function setExpanded(open: boolean) {
 		expanded = open;
-		root.toggleClass("is-expanded", open);
-		drawer.inert = tabs.inert = !open;
+		recordsOpen = false;
 		more.setAttr("aria-expanded", String(open));
 		label.setText(t(open ? "popover.stats.collapse" : "popover.stats.more"));
-		if (!open) {
+		root.toggleClass("is-expanded", open);
+		drawer.inert = !open;
+		if (open) paintPeriod();
+		else {
+			if (history) paintHistory();
 			root.scrollTop = 0;
-			if (days !== 14) {
-				days = 14;
-				paintPeriod();
-			}
+			records.empty();
+			groups.empty();
 		}
 	}
 
 	function paint() {
 		more.hidden = !data;
-		header.hidden = !data;
-		summary.toggleClass("opal-trend-error", data === null);
+		summary.empty();
+		todayList = undefined;
+		todayStatus.empty();
+		loading = failed = recordsOpen = false;
+		history = data ? new VisitHistory(data) : undefined;
 		if (!data) {
 			setExpanded(false);
-			previous = null;
-			summary.empty();
-			if (data === undefined) {
-				renderRepublishPrompt(summary, republish);
-			} else {
-				summary.createSpan({ text: t("stats.loadError") });
-				summary.appendChild(refresh);
-			}
+			if (data === undefined) renderRepublishPrompt(summary, republish);
+			else summary.createDiv({ cls: "opal-period-note", text: t("stats.loadError") });
 			return;
 		}
-		total.appendChild(refresh);
-		const latest = visitLabel(data.views, data.recent[0] ?? null);
-		time.setText(latest);
-		last.setAttr("aria-label", data.recent.length ? t("stats.lastVisit", { time: latest }) : latest);
-		last.title = data.recent.length ? t("stats.lastVisit", { time: data.recent[0].toLocaleString(getLanguage()) }) : latest;
 		views.setText(t("stats.detail.totalViews") + " · " + data.views.toLocaleString());
-		paintPeriod();
-		records.empty();
-		renderRecent(records, data);
+		paintToday();
+		paintTodayList();
+		if (expanded) paintPeriod();
+		else if (history.hasMore(1)) void fetchHistory();
 	}
 
 	async function reload() {
@@ -274,7 +288,6 @@ export function mountShareStats(
 		const next = await load();
 		if (!root.isConnected) return;
 		refresh.disabled = false;
-		// Do not replay the entrance or interrupt keyboard/hover inspection on a cache hit.
 		if (data && next && JSON.stringify(data) === JSON.stringify(next)) return;
 		data = next;
 		paint();
@@ -284,5 +297,7 @@ export function mountShareStats(
 	setExpanded(false);
 	more.hidden = !data;
 	if (data) paint();
+	else summary.createDiv({ cls: "opal-period-note", text: t("popover.stats.loading") });
 	void reload();
+	return agents;
 }

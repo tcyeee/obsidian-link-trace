@@ -1,6 +1,6 @@
 import { mountLogStats } from "./log-stats";
 import { mountShareStats } from "./share-stats";
-import { readDetail, type LinkTraceDetail } from "../analytics/link-trace";
+import { readDetail, readOlderVisits, type LinkTraceDetail } from "../analytics/link-trace";
 import { onRepublishClick } from "../analytics/native-stats";
 import { Notice, TFile, setIcon, setTooltip } from "obsidian";
 import type ShareOnlinePlugin from "../../main";
@@ -413,7 +413,7 @@ export class SharePopover {
 		const status = t(stale ? "popover.badge.stale" : "popover.badge.fresh");
 		const header = card.createDiv({ cls: "opal-share-popover-header" });
 		const icon = header.createDiv({ cls: "opal-share-popover-icon" });
-		setIcon(icon, "globe");
+		setIcon(icon, analytics ? "file-text" : "globe");
 		if (analytics) {
 			card.addClass("opal-share-popover--native");
 			setTooltip(icon, [t("popover.title"), status, published].filter(Boolean).join(" · "));
@@ -422,7 +422,9 @@ export class SharePopover {
 			headText.createDiv({ cls: "opal-share-popover-title", text: t("popover.title") });
 			header.createSpan({ cls: "opal-share-popover-badge", text: status });
 		}
-		const urlRow = analytics ? header : card.createDiv({ cls: "opal-share-popover-urlrow" });
+		const identity = analytics ? header.createDiv({ cls: "opal-share-popover-headtext" }) : card;
+		if (analytics) identity.createDiv({ cls: "opal-share-popover-title", text: file.basename });
+		const urlRow = identity.createDiv({ cls: "opal-share-popover-urlrow" });
 		const link = urlRow.createEl("a", {
 			cls: "opal-share-popover-url",
 			text: analytics ? shareLink.replace(/^https?:\/\//, "") : shareLink,
@@ -471,10 +473,10 @@ export class SharePopover {
 			updateBtn.addEventListener("click", onUpdateClick);
 		}
 
-		// Action row: compact icon buttons (re-publish lives in the hint when stale).
-		// Leave room on the right for the statistics drawer toggle when enabled.
+		// Keep statistics controls reachable while scrolling; move share actions into the header menu.
 		const actions = card.createDiv({ cls: "opal-share-popover-actions" });
-		const left = actions.createDiv({ cls: "opal-share-popover-actions-left" });
+		const left = analytics ? header.createDiv({ cls: "opal-share-menu" }) :
+			actions.createDiv({ cls: "opal-share-popover-actions-left" });
 		this.iconAction(left, "external-link", t("menu.openLink"), () => {
 			this.close();
 			this.plugin.openShareLink(file);
@@ -505,7 +507,22 @@ export class SharePopover {
 			});
 			this.resize.observe(card);
 			this.resize.observe(card.ownerDocument.documentElement);
-			mountShareStats(stats, right, published, this.statsCache.get(shareLink), async () => {
+			const refresh = header.createEl("button", { cls: "clickable-icon opal-share-refresh", attr: { "aria-label": t("stats.refresh") } });
+			setIcon(refresh, "refresh-cw");
+			setTooltip(refresh, t("stats.refresh"));
+			left.hidden = true;
+			const toggle = this.iconAction(header, "ellipsis", t("popover.stats.moreHint"), () => {
+				left.hidden = !left.hidden;
+				toggle.setAttr("aria-expanded", String(!left.hidden));
+			});
+			toggle.setAttr("aria-expanded", "false");
+			header.appendChild(left);
+			header.addEventListener("focusout", event => {
+				if (event.relatedTarget === toggle || left.contains(event.relatedTarget as Node)) return;
+				left.hidden = true;
+				toggle.setAttr("aria-expanded", "false");
+			});
+			const agents = mountShareStats(stats, right, refresh, published, this.statsCache.get(shareLink), async () => {
 				const data = await readDetail(this.plugin.app.secretStorage, shareLink);
 				if (this.el === card && stats.isConnected) {
 					if (data === undefined) updateIcon?.remove();
@@ -513,8 +530,8 @@ export class SharePopover {
 					else this.statsCache.delete(shareLink);
 				}
 				return data;
-			}, updateIcon ? update : undefined);
-			mountLogStats(stats, this.plugin.logs.read(), [shareLink], "popover");
+			}, before => readOlderVisits(this.plugin.app.secretStorage, shareLink, before), updateIcon ? update : undefined);
+			mountLogStats(agents, this.plugin.logs.read(), [shareLink], "popover");
 		}
 	}
 
@@ -857,7 +874,9 @@ export class SharePopover {
 		const btn = parent.createEl("button", { cls: "clickable-icon opal-share-popover-action" });
 		if (danger) btn.addClass("opal-share-popover-action--danger");
 		setIcon(btn, icon);
-		setTooltip(btn, tooltip);
+		btn.setAttr("aria-label", tooltip);
+		if (parent.hasClass("opal-share-menu")) btn.createSpan({ text: tooltip });
+		else setTooltip(btn, tooltip);
 		btn.addEventListener("click", onClick);
 		return btn;
 	}

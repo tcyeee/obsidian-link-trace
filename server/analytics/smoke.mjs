@@ -153,6 +153,12 @@ assert.equal((await last()).region, process.env.TRUST_REGION_HEADER === "1" ? "G
 for (let i = 1; i <= 30; ++i) await detailedHit("192.0.2." + i);
 const snapshot = await request(stats, 200, "GET", token);
 assert.equal(snapshot.visits[0].ip, trusted ? "192.0.2.30" : null);
+if (trusted) {
+    assert.match(snapshot.visits[0].visitorKey, /^[a-f0-9]{64}$/);
+    assert.ok(snapshot.visits.every(v => v.visitorKey === snapshot.visits[0].visitorKey));
+} else {
+    assert.equal(snapshot.visits[0].visitorKey, undefined);
+}
 assert.equal(snapshot.olderBefore, trusted ? snapshot.views - 4 : null);
 const older = stats + "/visits?before=";
 await request(older + "0", 400, "GET", token);
@@ -162,6 +168,7 @@ await detailedHit("192.0.2.31"); // Newer visits must not shift pagination.
 const first = await request(older + (snapshot.views - 4), 200, "GET", token);
 assert.equal(first.entries.length, trusted ? 25 : 0);
 if (trusted) {
+    assert.ok(first.entries.every(v => v.visitorKey === snapshot.visits[0].visitorKey));
     assert.equal(first.entries[0].ip, "192.0.2.25");
     assert.equal(first.entries[24].ip, "192.0.2.1");
     assert.ok(first.entries.every(v => Number.isFinite(Date.parse(v.openedAt))));
