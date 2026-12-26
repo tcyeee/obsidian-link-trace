@@ -235,6 +235,10 @@ const zh: Translations = {
 	"orphan.recover.done": "已恢复发布属性",
 	"orphan.recover.missing": "笔记不存在，无法恢复；可改用「下架」",
 	"orphan.takedown.done": "页面已下架",
+	"orphan.deleted": "笔记已删除，仍有 {count} 个关联分享页面在线。可在「异常页面」中下架。",
+	"orphan.writeFailed": "网页已上线，但未能写入笔记属性。请在「分享统计 → 异常页面」中处理。{url}",
+	"orphan.routeChanged": "当前存储配置与分享链接不匹配，请切换回发布时的配置后重试。",
+	"orphan.assetsRemain": "部分云端文件未删除，请重试。",
 
 	"toast.uploading": "上传中...",
 	"toast.progress.rendering": "正在渲染页面...",
@@ -540,6 +544,10 @@ const en: Translations = {
 	"orphan.recover.done": "Publish properties restored",
 	"orphan.recover.missing": "Note not found — use \"Take down\" instead",
 	"orphan.takedown.done": "Page taken down",
+	"orphan.deleted": "Notes deleted. Shared pages still online ({count}). Take them down under Orphaned pages.",
+	"orphan.writeFailed": "The page is online, but the note properties could not be saved. Check Share stats → Orphaned pages. {url}",
+	"orphan.routeChanged": "The share link does not match the current storage settings. Restore the original settings and try again.",
+	"orphan.assetsRemain": "Some files are still online. Try again.",
 
 	"toast.uploading": "Uploading...",
 	"toast.progress.rendering": "Rendering page...",
