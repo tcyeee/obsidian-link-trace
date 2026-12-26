@@ -60,8 +60,9 @@ async function api(storage: SecretStorage, path: string, method: string, token?:
 	}
 	// Both hosts enforce the same permissions, quotas and page registrations.
 	if (method === "PUT" && response.status === 204) {
-		return Object.entries(response.headers ?? {}).some(([name, value]) =>
-			name.toLowerCase() === "x-link-trace-reading" && value === "1");
+		const supports = (key: string) => Object.entries(response.headers ?? {}).some(([name, value]) =>
+			name.toLowerCase() === key && value === "1");
+		return { reading: supports("x-link-trace-reading"), details: supports("x-link-trace-details") };
 	}
 	if (method === "GET" && path.startsWith("stats/") && response.status === 404) return undefined;
 	if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
@@ -94,15 +95,20 @@ async function enroll(storage: SecretStorage): Promise<string> {
 	}
 }
 
-export async function registerPage(storage: SecretStorage, link: string): Promise<AnalyticsInjectConfig> {
+export async function registerPage(storage: SecretStorage, link: string, details = false): Promise<AnalyticsInjectConfig> {
 	const token = await enroll(storage);
 	const id = pageId(token, link);
-	const reading = await api(storage, "pages/" + id, "PUT", token);
+	const support = await api(storage, "pages/" + id + (details ? "?details=true" : ""), "PUT", token) as {
+		reading: boolean; details: boolean;
+	};
 	const path = "/v1/collect/" + id;
-	return { collectUrl: ORIGIN + path, fallbackUrl: FALLBACK && FALLBACK + path, reading: reading === true };
+	return {
+		collectUrl: ORIGIN + path, fallbackUrl: FALLBACK && FALLBACK + path, reading: support.reading,
+		details: details && support.reading && support.details,
+	};
 }
 
-export type StatsDays = 7 | 14 | 30;
+export type StatsDays = 7 | 14 | 30 | 90;
 
 export interface ReadingTotals {
 	activeMs: number;
@@ -115,6 +121,7 @@ export interface ReadingTotals {
 export interface Visit {
 	device: string | null;
 	region: string | null;
+	ip?: string | null;
 	activeMs: number | null;
 	progress: number | null;
 	oneScreen: boolean | null;
@@ -125,12 +132,45 @@ export interface LinkTraceDetail {
 	visits?: Visit[];
 	views: number;
 	daily: (DailyPoint & { measured?: number } & Partial<ReadingTotals>)[];
-	visitors?: Record<StatsDays, number>;
+	visitors?: Partial<Record<StatsDays, number>>;
+	olderBefore?: number;
 	recent: Date[];
 }
 
 function isCount(n: unknown): n is number {
 	return typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+}
+
+function parseVisit(v: Visit): Visit {
+	return {
+		activeMs: isCount(v?.activeMs) && v.activeMs <= 86400000 ? v.activeMs : null,
+		progress: isCount(v?.progress) && v.progress <= 100 ? v.progress : null,
+		oneScreen: v?.oneScreen === true && v.progress === 100,
+		device: typeof v?.device === "string" ? v.device : null,
+		region: typeof v?.region === "string" ? v.region : null,
+		ip: typeof v?.ip === "string" && /^[a-fA-F0-9:.]{2,45}$/.test(v.ip) ? v.ip : null,
+	};
+}
+
+export async function readOlderVisits(storage: SecretStorage, link: string, before: number) {
+	const token = credential(storage);
+	if (!token || !isCount(before) || !before) throw new Error("Invalid visit cursor");
+	const path = "stats/" + pageId(token, link) + "/visits?before=" + before;
+	const data = await api(storage, path, "GET", token) as {
+		entries: (Visit & { openedAt: string; viewNo: number })[];
+		olderBefore: number | null;
+	};
+	if (!Array.isArray(data?.entries) || data.entries.length > 25) throw new Error("Invalid visits");
+	let cursor = before;
+	const entries = data.entries.map(row => {
+		const date = new Date(row?.openedAt);
+		if (typeof row?.openedAt !== "string" || !Number.isFinite(date.getTime()) ||
+			!isCount(row.viewNo) || !row.viewNo || row.viewNo >= cursor) throw new Error("Invalid visit");
+		cursor = row.viewNo;
+		return { date, visit: parseVisit(row) };
+	});
+	if (data.olderBefore != null && (cursor === before || data.olderBefore !== cursor)) throw new Error("Invalid cursor");
+	return { entries, olderBefore: data.olderBefore };
 }
 
 /** Unregistered pages return undefined. Reserve null for actual read failures. */
@@ -149,14 +189,9 @@ export async function readDetail(storage: SecretStorage, link: string): Promise<
 			&& /^\d{4}-\d{2}-\d{2}$/.test(data.readingSince)) ? data.readingSince : undefined;
 		// Never shift samples onto other timestamps if the two arrays don't match.
 		const visits = Array.isArray(data.visits) && data.visits.length === data.recent.length
-			? data.visits.slice(0, 5).map(v => ({
-				activeMs: isCount(v?.activeMs) && v.activeMs <= 86400000 ? v.activeMs : null,
-				progress: isCount(v?.progress) && v.progress <= 100 ? v.progress : null,
-				oneScreen: v?.oneScreen === true && v.progress === 100,
-				device: typeof v?.device === "string" ? v.device : null,
-				region: typeof v?.region === "string" ? v.region : null,
-			})) : undefined;
-		return { views: data.views, daily: data.daily, recent, visitors: data.visitors, readingSince, visits };
+			? data.visits.slice(0, 5).map(parseVisit) : undefined;
+		const olderBefore = visits && isCount(data.olderBefore) && data.olderBefore > 0 ? data.olderBefore : undefined;
+		return { views: data.views, daily: data.daily, recent, visitors: data.visitors, readingSince, visits, olderBefore };
 	} catch {
 		return null;
 	}

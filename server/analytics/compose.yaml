@@ -16,8 +16,12 @@ services:
   analytics:
     build: .
     environment:
+      GEOIP_CITY_DB: ${GEOIP_CITY_DB:-}
+      TRUST_IP_HEADER: ${TRUST_IP_HEADER:-0}
       TRUST_REGION_HEADER: ${TRUST_REGION_HEADER:-0}
       DATABASE_URL: postgres://analytics:${POSTGRES_PASSWORD}@db:5432/analytics
+    volumes:
+      - ./geoip:/app/geoip:ro
     ports:
       - "127.0.0.1:8788:8788"
     depends_on:

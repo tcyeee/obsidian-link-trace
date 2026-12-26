@@ -531,12 +531,19 @@ export default class ShareOnlinePlugin extends Plugin {
 			// Do not block publication or silently fall back to a different provider
 			// if registration fails. Avoid retrying once per sub-page during an outage.
 			let unavailable = false;
+			let warnedDetails = false;
 			const analyticsFor = async (name: string) => {
 				if (this.settings.analyticsProvider !== "link-trace" || unavailable) return undefined;
 				try {
 					const store = getStore(this.settings);
 					const link = store.publicUrl(`${store.prefix}/${name}`);
-					return await registerPage(this.app.secretStorage, link);
+					const details = this.settings.visitDetails === true;
+					const config = await registerPage(this.app.secretStorage, link, details);
+					if (details && !config.details && !warnedDetails) {
+						warnedDetails = true;
+						new Notice(t("stats.detailsUnavailable"));
+					}
+					return config;
 				} catch {
 					unavailable = true;
 					new Notice(t("stats.registrationFailed"));

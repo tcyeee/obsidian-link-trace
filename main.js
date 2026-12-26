@@ -31403,6 +31403,17 @@ body {
   .toc-backdrop.is-visible { display: block; }
 }
 
+.link-trace-notice {
+  max-width: 684px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  color: #525b63;
+  background: #f5f7f8;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 /* \u2500\u2500 Content container \u2500\u2500 */
 .markdown-preview-view {
   width: 100%;
@@ -32422,10 +32433,14 @@ async function renderNote(app, file, rawContent) {
 }
 
 // src/analytics/reading-tracker.ts
-function trackReading(collect, visitor, randomId, post) {
+function trackReading(collect, visitor, randomId, post, details = false) {
   const doc = window.document;
   const visit = randomId();
-  const opened = post(collect, JSON.stringify({ visit, visitor: visitor || void 0 })).catch(() => null);
+  const opened = post(collect, JSON.stringify({
+    visit,
+    visitor: visitor || void 0,
+    details: details ? { width: window.innerWidth, height: window.innerHeight, utcOffset: -(/* @__PURE__ */ new Date()).getTimezoneOffset() } : void 0
+  })).catch(() => null);
   const endpoint = collect.replace("/collect/", "/reading/");
   const idleMs = 3e4;
   const start = () => {
@@ -32542,7 +32557,7 @@ function getAnalyticsScriptTag(config) {
   const url = escapeAttr(config.collectUrl);
   const fallback = config.fallbackUrl ? ` data-fallback="${escapeAttr(config.fallbackUrl)}"` : "";
   const reading = config.reading ? `if(typeof crypto!=="undefined"&&crypto.getRandomValues){
- (${trackReading.toString()})(url,body,randomId,post);
+ (${trackReading.toString()})(url,body,randomId,post,${config.details === true});
  return;
 }` : "";
   return `<script data-collect="${url}"${fallback}>(()=>{
@@ -32551,7 +32566,7 @@ const url=document.currentScript.dataset.collect;
 const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 let body="";
 try{
- const key="link-trace:"+url,now=Date.now(),ttl=30*86400000;
+ const key="link-trace:"+url,now=Date.now(),ttl=90*86400000;
  const [id,expires]=(localStorage.getItem(key)||"").split(":");
  if(/^[0-9a-f]{32}$/.test(id)&&+expires>now&&+expires<=now+ttl)body=id;
  else{
@@ -32754,9 +32769,15 @@ var zh = {
   "stats.readingUnavailable": "\u7F3A\u5C11\u9605\u8BFB\u6837\u672C\u3002\u65E7\u9875\u9762\u9700\u91CD\u65B0\u53D1\u5E03\uFF0C\u672A\u6536\u5230\u7684\u4E0A\u62A5\u4E0D\u8BA1\u5165\u7EDF\u8BA1\u3002",
   "stats.seconds": "{sec} \u79D2",
   "stats.minutesSeconds": "{min} \u5206 {sec} \u79D2",
-  "stats.recentWindow": "\u8FD1 30 \u5929 \xB7 \u6700\u8FD1 5 \u6B21\u8BBF\u95EE",
+  "stats.recentWindow": "\u8FD1 {days} \u5929 \xB7 \u8BBF\u95EE\u8BB0\u5F55",
   "stats.visitTime": "\u8BBF\u95EE\u65F6\u95F4",
   "stats.region": "\u5730\u533A",
+  "settings.analytics.details": "\u8BB0\u5F55\u5B8C\u6574 IP \u548C\u8BBF\u95EE\u660E\u7EC6",
+  "settings.analytics.detailsDesc": "\u4FDD\u7559 90 \u5929\uFF0C\u5305\u62EC IP\u3001\u7701\u4EFD\u3001\u6D4F\u89C8\u5668\u4FE1\u606F\u3001\u8BED\u8A00\u3001\u7A97\u53E3\u5927\u5C0F\u3001\u65F6\u533A\u504F\u79FB\u548C\u9875\u9762\u5185\u8BBF\u5BA2\u6807\u8BC6\u6458\u8981\u3002\u5206\u4EAB\u9875\u4F1A\u663E\u793A\u63D0\u793A\u3002\u53D8\u66F4\u540E\u8BF7\u91CD\u65B0\u53D1\u5E03\u3002",
+  "stats.detailsUnavailable": "\u7EDF\u8BA1\u670D\u52A1\u5C1A\u672A\u542F\u7528\u8BBF\u95EE\u660E\u7EC6\uFF0C\u672C\u6B21\u4EC5\u53D1\u5E03\u57FA\u7840\u7EDF\u8BA1\u3002\u8BF7\u5728\u670D\u52A1\u5347\u7EA7\u540E\u91CD\u65B0\u53D1\u5E03\u3002",
+  "stats.visitNotice": "\u672C\u9875\u4F7F\u7528 Link Trace \u7EDF\u8BA1\u8BBF\u95EE\u548C\u9605\u8BFB\u60C5\u51B5\u3002\u5B8C\u6574 IP\u3001\u5730\u533A\u3001\u6D4F\u89C8\u5668\u3001\u8BED\u8A00\u3001\u7A97\u53E3\u5927\u5C0F\u3001\u65F6\u533A\u504F\u79FB\u548C\u672C\u9875\u8BBF\u5BA2\u6807\u8BC6\u6458\u8981\u5C06\u4FDD\u5B58 90 \u5929\uFF0C\u53D1\u5E03\u8005\u53EF\u67E5\u770B IP \u548C\u8BBF\u95EE\u8BB0\u5F55\u3002",
+  "stats.older": "\u52A0\u8F7D\u66F4\u65E9\u7684\u8BBF\u95EE\u660E\u7EC6",
+  "stats.olderRetry": "\u52A0\u8F7D\u5931\u8D25\uFF0C\u70B9\u51FB\u91CD\u8BD5",
   "stats.device": "\u8BBE\u5907",
   "stats.device.phone": "\u624B\u673A",
   "stats.device.desktop": "\u7535\u8111",
@@ -32797,7 +32818,7 @@ var zh = {
   "stats.openDetail": "\u67E5\u770B\u8BE6\u7EC6\u7EDF\u8BA1",
   "stats.detail.totalViews": "\u603B\u6D4F\u89C8\u91CF",
   "stats.detail.published": "\u53D1\u5E03\u4E8E {time}",
-  "stats.detail.noTrend": "\u8FD1 30 \u5929\u6682\u65E0\u8BBF\u95EE",
+  "stats.detail.noTrend": "\u8FD1\u671F\u6682\u65E0\u8BBF\u95EE",
   "cmd.exportLocal": "\u5BFC\u51FA\u4E3A ZIP",
   "cmd.exportOss": "\u5BFC\u51FA\u5230 OSS",
   "statusbar.shareNote": "\u5206\u4EAB\u7B14\u8BB0",
@@ -32878,7 +32899,7 @@ var zh = {
   "popover.stats.average": "\u5E73\u5747\u65F6\u957F",
   "popover.stats.samples": "{n} \u6B21\u6837\u672C",
   "popover.stats.daily": "\u6BCF\u65E5\u6D4F\u89C8",
-  "popover.stats.recent": "\u8FD1 30 \u5929 \xB7 \u6700\u8FD1 {n} \u6B21",
+  "popover.stats.recent": "\u8FD1 {days} \u5929 \xB7 \u6700\u8FD1 {n} \u6B21",
   "popover.stats.local": "\u672C\u5730\u65F6\u95F4",
   "popover.stats.measured": "{n} \u6B21\u53C2\u4E0E\u4F30\u7B97",
   "popover.stats.collapse": "\u6536\u8D77",
@@ -33049,9 +33070,15 @@ var en = {
   "stats.readingUnavailable": "Missing samples. Republish older pages. Only received reports count.",
   "stats.seconds": "{sec}s",
   "stats.minutesSeconds": "{min}m {sec}s",
-  "stats.recentWindow": "Latest 5 visits in 30 days",
+  "stats.recentWindow": "Visits in the last {days} days",
   "stats.visitTime": "Visit time",
   "stats.region": "Region",
+  "settings.analytics.details": "Record full IP addresses and visit details",
+  "settings.analytics.detailsDesc": "Keep IP, province, browser information, language, viewport size, UTC offset and a page-specific visitor hash for 90 days. Shared pages display a notice. Republish after changes.",
+  "stats.detailsUnavailable": "Visit details are unavailable on this server. Only basic analytics was added. Republish after the server upgrade.",
+  "stats.visitNotice": "This page uses Link Trace to measure visits and reading activity. Full IP, region, browser information, language, viewport size, UTC offset and a page-specific visitor hash are kept for 90 days. The publisher can view your IP and visit record.",
+  "stats.older": "Load earlier visit details",
+  "stats.olderRetry": "Couldn\u2019t load visits. Retry",
   "stats.device": "Device",
   "stats.device.phone": "Phone",
   "stats.device.desktop": "Computer",
@@ -33092,7 +33119,7 @@ var en = {
   "stats.openDetail": "View detailed stats",
   "stats.detail.totalViews": "Total views",
   "stats.detail.published": "Published {time}",
-  "stats.detail.noTrend": "No visits in the last 30 days",
+  "stats.detail.noTrend": "No recent visits",
   "cmd.exportLocal": "Export as ZIP",
   "cmd.exportOss": "Export to OSS",
   "statusbar.shareNote": "Share note",
@@ -33173,7 +33200,7 @@ var en = {
   "popover.stats.average": "Avg. time",
   "popover.stats.samples": "{n} samples",
   "popover.stats.daily": "Daily views",
-  "popover.stats.recent": "Latest {n} in 30 days",
+  "popover.stats.recent": "Latest {n} in {days} days",
   "popover.stats.local": "Local time",
   "popover.stats.measured": "{n} views sampled",
   "popover.stats.collapse": "Collapse",
@@ -33315,6 +33342,7 @@ function buildHtml(title, htmlBody, css, katexBase, analytics, styles) {
     </div>
     <div id="toc-inner"></div>
   </nav>
+  ${(analytics == null ? void 0 : analytics.details) ? '<aside class="link-trace-notice">' + t("stats.visitNotice") + "</aside>" : ""}
   ${readingView}<div class="markdown-preview-view${noteClasses2}">
 ${useSizer ? `<div class="markdown-preview-sizer markdown-preview-section">${htmlBody}</div>` : htmlBody}
   </div>${styles ? "</div>" : ""}
@@ -35021,6 +35049,7 @@ var DEFAULT_SETTINGS = {
   cosDomain: "",
   pageLinkLength: 3,
   analyticsProvider: "off",
+  visitDetails: false,
   language: "zh"
 };
 var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
@@ -35116,7 +35145,24 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
               }));
             }
           },
-          ...analytics ? [logSettings(this.plugin, (open) => this.showLogSettings(open))] : []
+          ...analytics ? [logSettings(this.plugin, (open) => this.showLogSettings(open)), {
+            name: t("settings.analytics.details"),
+            desc: t("settings.analytics.detailsDesc"),
+            render: (setting) => {
+              setting.addToggle((toggle) => toggle.setValue(this.plugin.settings.visitDetails).onChange(async (enabled) => {
+                toggle.setDisabled(true);
+                const previous = this.plugin.settings.visitDetails;
+                this.plugin.settings.visitDetails = enabled;
+                try {
+                  await this.plugin.saveSettings();
+                } catch (e) {
+                  this.plugin.settings.visitDetails = previous;
+                  new import_obsidian9.Notice(t("stats.saveFailed"));
+                }
+                this.update();
+              }));
+            }
+          }] : []
         ]
       }
     ];
@@ -35630,7 +35676,7 @@ async function requestAt(origin, path, method, token) {
   }
 }
 async function api(storage, path, method, token) {
-  var _a2, _b2;
+  var _a2;
   const onBackup = FALLBACK && ((_a2 = retryPrimaryAt.get(storage)) != null ? _a2 : 0) > Date.now();
   const first = onBackup ? FALLBACK : ORIGIN;
   const second = onBackup ? ORIGIN : FALLBACK;
@@ -35644,7 +35690,11 @@ async function api(storage, path, method, token) {
     else retryPrimaryAt.set(storage, Date.now() + RETRY_AFTER_MS);
   }
   if (method === "PUT" && response.status === 204) {
-    return Object.entries((_b2 = response.headers) != null ? _b2 : {}).some(([name, value]) => name.toLowerCase() === "x-link-trace-reading" && value === "1");
+    const supports = (key) => {
+      var _a3;
+      return Object.entries((_a3 = response.headers) != null ? _a3 : {}).some(([name, value]) => name.toLowerCase() === key && value === "1");
+    };
+    return { reading: supports("x-link-trace-reading"), details: supports("x-link-trace-details") };
   }
   if (method === "GET" && path.startsWith("stats/") && response.status === 404) return void 0;
   if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
@@ -35673,15 +35723,46 @@ async function enroll(storage) {
     pending.delete(storage);
   }
 }
-async function registerPage(storage, link) {
+async function registerPage(storage, link, details = false) {
   const token = await enroll(storage);
   const id = pageId(token, link);
-  const reading = await api(storage, "pages/" + id, "PUT", token);
+  const support = await api(storage, "pages/" + id + (details ? "?details=true" : ""), "PUT", token);
   const path = "/v1/collect/" + id;
-  return { collectUrl: ORIGIN + path, fallbackUrl: FALLBACK && FALLBACK + path, reading: reading === true };
+  return {
+    collectUrl: ORIGIN + path,
+    fallbackUrl: FALLBACK && FALLBACK + path,
+    reading: support.reading,
+    details: details && support.reading && support.details
+  };
 }
 function isCount(n) {
   return typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+}
+function parseVisit(v) {
+  return {
+    activeMs: isCount(v == null ? void 0 : v.activeMs) && v.activeMs <= 864e5 ? v.activeMs : null,
+    progress: isCount(v == null ? void 0 : v.progress) && v.progress <= 100 ? v.progress : null,
+    oneScreen: (v == null ? void 0 : v.oneScreen) === true && v.progress === 100,
+    device: typeof (v == null ? void 0 : v.device) === "string" ? v.device : null,
+    region: typeof (v == null ? void 0 : v.region) === "string" ? v.region : null,
+    ip: typeof (v == null ? void 0 : v.ip) === "string" && /^[a-fA-F0-9:.]{2,45}$/.test(v.ip) ? v.ip : null
+  };
+}
+async function readOlderVisits(storage, link, before) {
+  const token = credential(storage);
+  if (!token || !isCount(before) || !before) throw new Error("Invalid visit cursor");
+  const path = "stats/" + pageId(token, link) + "/visits?before=" + before;
+  const data = await api(storage, path, "GET", token);
+  if (!Array.isArray(data == null ? void 0 : data.entries) || data.entries.length > 25) throw new Error("Invalid visits");
+  let cursor = before;
+  const entries = data.entries.map((row) => {
+    const date = new Date(row == null ? void 0 : row.openedAt);
+    if (typeof (row == null ? void 0 : row.openedAt) !== "string" || !Number.isFinite(date.getTime()) || !isCount(row.viewNo) || !row.viewNo || row.viewNo >= cursor) throw new Error("Invalid visit");
+    cursor = row.viewNo;
+    return { date, visit: parseVisit(row) };
+  });
+  if (data.olderBefore != null && (cursor === before || data.olderBefore !== cursor)) throw new Error("Invalid cursor");
+  return { entries, olderBefore: data.olderBefore };
 }
 async function readDetail(storage, link) {
   try {
@@ -35694,14 +35775,9 @@ async function readDetail(storage, link) {
     const recent = data.recent.slice(0, 5).map((t2) => new Date(t2));
     if (recent.some((t2) => !Number.isFinite(t2.getTime()))) return null;
     const readingSince = data.readingSince === null || typeof data.readingSince === "string" && /^\d{4}-\d{2}-\d{2}$/.test(data.readingSince) ? data.readingSince : void 0;
-    const visits = Array.isArray(data.visits) && data.visits.length === data.recent.length ? data.visits.slice(0, 5).map((v) => ({
-      activeMs: isCount(v == null ? void 0 : v.activeMs) && v.activeMs <= 864e5 ? v.activeMs : null,
-      progress: isCount(v == null ? void 0 : v.progress) && v.progress <= 100 ? v.progress : null,
-      oneScreen: (v == null ? void 0 : v.oneScreen) === true && v.progress === 100,
-      device: typeof (v == null ? void 0 : v.device) === "string" ? v.device : null,
-      region: typeof (v == null ? void 0 : v.region) === "string" ? v.region : null
-    })) : void 0;
-    return { views: data.views, daily: data.daily, recent, visitors: data.visitors, readingSince, visits };
+    const visits = Array.isArray(data.visits) && data.visits.length === data.recent.length ? data.visits.slice(0, 5).map(parseVisit) : void 0;
+    const olderBefore = visits && isCount(data.olderBefore) && data.olderBefore > 0 ? data.olderBefore : void 0;
+    return { views: data.views, daily: data.daily, recent, visitors: data.visitors, readingSince, visits, olderBefore };
   } catch (e) {
     return null;
   }
@@ -36043,14 +36119,16 @@ function visitFields(visit) {
     (visit == null ? void 0 : visit.progress) == null ? missing : visit.progress + "%" + (visit.oneScreen ? t("stats.oneScreen") : "")
   ];
 }
-function renderVisits(parent, data) {
+function renderVisits(parent, data, loadOlder) {
   var _a2;
   parent.empty();
   if (!data.recent.length) {
     parent.createDiv({ cls: "opal-detail-empty", text: visitLabel(data.views, null) });
     return;
   }
+  const showIp = !!data.olderBefore || ((_a2 = data.visits) == null ? void 0 : _a2.some((v) => v.ip));
   const labels = ["stats.region", "stats.device", "stats.activeTime", "stats.progress"].map((key) => t(key));
+  if (showIp) labels.unshift("IP");
   if (data.readingSince !== void 0) {
     const table = parent.createDiv({ cls: "opal-visits-scroll" }).createEl("table", { cls: "opal-visits-table" });
     const header = table.createEl("thead").createEl("tr");
@@ -36058,14 +36136,39 @@ function renderVisits(parent, data) {
       header.createEl("th", { text, attr: { scope: "col" } });
     }
     const body = table.createEl("tbody");
-    for (const [i2, date] of data.recent.entries()) {
+    const append = (date, visit) => {
+      var _a3;
       const row = body.createEl("tr");
       row.createEl("td").createEl("time", {
         text: date.toLocaleString(getLanguage()),
         attr: { datetime: date.toISOString() }
       });
-      for (const text of visitFields((_a2 = data.visits) == null ? void 0 : _a2[i2])) row.createEl("td", { text });
-    }
+      if (showIp) row.createEl("td", { cls: "opal-visit-ip", text: (_a3 = visit == null ? void 0 : visit.ip) != null ? _a3 : "\u2014" });
+      for (const text of visitFields(visit)) row.createEl("td", { text });
+    };
+    data.recent.forEach((date, i2) => {
+      var _a3;
+      return append(date, (_a3 = data.visits) == null ? void 0 : _a3[i2]);
+    });
+    let before = data.olderBefore;
+    if (!before) return;
+    const more = parent.createEl("button", { cls: "opal-visit-more", text: t("stats.older") });
+    more.addEventListener("click", async () => {
+      if (more.disabled || !before) return;
+      more.disabled = true;
+      try {
+        const page = await loadOlder(before);
+        if (!more.isConnected) return;
+        for (const { date, visit } of page.entries) append(date, visit);
+        before = page.olderBefore;
+        if (!before) more.remove();
+        else more.setText(t("stats.older"));
+      } catch (e) {
+        more.setText(t("stats.olderRetry"));
+      } finally {
+        more.disabled = false;
+      }
+    });
     return;
   }
   for (const date of data.recent) {
@@ -36204,7 +36307,7 @@ function renderRecent(parent, data) {
   var _a2;
   if (!data.recent.length) return;
   const heading = parent.createDiv({ cls: "opal-trend-heading" });
-  heading.createEl("strong", { text: t("popover.stats.recent", { n: String(data.recent.length) }) });
+  heading.createEl("strong", { text: t("popover.stats.recent", { n: String(data.recent.length), days: String(data.daily.length) }) });
   heading.createEl("small", { text: t("popover.stats.local") });
   const format = new Intl.DateTimeFormat(getLanguage(), {
     month: "2-digit",
@@ -36223,7 +36326,7 @@ function renderRecent(parent, data) {
       row.createEl("time", stamp);
       continue;
     }
-    const description = [date.toLocaleString(getLanguage()), region, device, duration2, progress].join(" \xB7 ");
+    const description = [date.toLocaleString(getLanguage()), visit == null ? void 0 : visit.ip, region, device, duration2, progress].filter(Boolean).join(" \xB7 ");
     (0, import_obsidian13.setTooltip)(row, description);
     const icon = (visit == null ? void 0 : visit.device) === "desktop" ? "monitor" : (visit == null ? void 0 : visit.device) === "phone" ? "smartphone" : (visit == null ? void 0 : visit.device) === "tablet" ? "tablet" : "help-circle";
     (0, import_obsidian13.setIcon)(row.createSpan({ attr: { "aria-label": device } }), icon);
@@ -36236,6 +36339,7 @@ function renderRecent(parent, data) {
       track.createSpan();
     } else track.addClass("is-missing");
     row.createSpan({ text: (visit == null ? void 0 : visit.progress) == null ? "\u2014" : visit.progress + "%" });
+    if (visit == null ? void 0 : visit.ip) row.createDiv({ cls: "opal-visit-ip", text: visit.ip });
     if (visit == null ? void 0 : visit.oneScreen) row.createEl("small", { text: t("stats.oneScreen") });
   }
 }
@@ -37087,7 +37191,7 @@ var StatsDetailModal = class extends import_obsidian15.Modal {
       body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
       return;
     }
-    const recent = this.createSection(body, t("stats.recentWindow"));
+    const { heading, recent } = this.createSection(body);
     const period = body.createDiv();
     mountLogStats(body, this.logs, [this.row.shareLink], "detail");
     const data = await readDetail(this.app.secretStorage, this.row.shareLink);
@@ -37103,7 +37207,8 @@ var StatsDetailModal = class extends import_obsidian15.Modal {
       return;
     }
     numEl.setText(data.views.toLocaleString());
-    renderVisits(recent, data);
+    heading.setText(t("stats.recentWindow", { days: String(data.daily.length) }));
+    renderVisits(recent, data, (before) => readOlderVisits(this.app.secretStorage, this.row.shareLink, before));
     const controls = period.createDiv({ cls: "opal-stats-controls" });
     controls.createSpan({ text: t("stats.range") });
     const chart = period.createDiv({ attr: { "aria-live": "polite" } });
@@ -37114,7 +37219,8 @@ var StatsDetailModal = class extends import_obsidian15.Modal {
       }
       renderPeriod(chart, data, days);
     };
-    for (const days of [7, 30]) {
+    for (const days of [7, 30, 90]) {
+      if (days === 90 && data.daily.length < 90) continue;
       const button = controls.createEl("button", { text: t("stats.period", { days: String(days) }) });
       button.addEventListener("click", () => select(days));
       buttons.set(days, button);
@@ -37139,12 +37245,12 @@ var StatsDetailModal = class extends import_obsidian15.Modal {
       text: t("stats.detail.published", { time: formatDateTime2(this.row.publishedAt) })
     });
   }
-  createSection(parent, title) {
+  createSection(parent) {
     const section = parent.createDiv({ cls: "opal-detail-section" });
-    section.createDiv({ cls: "opal-detail-section-title", text: title });
+    const heading = section.createDiv({ cls: "opal-detail-section-title", text: t("stats.list.recent") });
     const sectionBody = section.createDiv({ cls: "opal-detail-section-body" });
     sectionBody.createDiv({ cls: "opal-detail-section-spinner opal-detail-spinner" });
-    return sectionBody;
+    return { heading, recent: sectionBody };
   }
 };
 
@@ -38132,12 +38238,19 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
       usedNames.add(mainName);
       const katexBase = katexBaseUrl(this.settings);
       let unavailable = false;
+      let warnedDetails = false;
       const analyticsFor = async (name) => {
         if (this.settings.analyticsProvider !== "link-trace" || unavailable) return void 0;
         try {
           const store = getStore(this.settings);
           const link = store.publicUrl(`${store.prefix}/${name}`);
-          return await registerPage(this.app.secretStorage, link);
+          const details = this.settings.visitDetails === true;
+          const config = await registerPage(this.app.secretStorage, link, details);
+          if (details && !config.details && !warnedDetails) {
+            warnedDetails = true;
+            new import_obsidian17.Notice(t("stats.detailsUnavailable"));
+          }
+          return config;
         } catch (e) {
           unavailable = true;
           new import_obsidian17.Notice(t("stats.registrationFailed"));

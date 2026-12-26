@@ -32,6 +32,7 @@ export interface ShareOnlineSettings {
 	cosDomain: string;
 	pageLinkLength: number;
 	analyticsProvider: "off" | "link-trace";
+	visitDetails: boolean;
 	language: Language;
 }
 
@@ -53,6 +54,7 @@ export const DEFAULT_SETTINGS: ShareOnlineSettings = {
 	cosDomain: "",
 	pageLinkLength: 3,
 	analyticsProvider: "off",
+	visitDetails: false,
 	language: "zh",
 };
 
@@ -170,7 +172,24 @@ export class ShareOnlineSettingTab extends PluginSettingTab {
 								}));
 						},
 					},
-					...(analytics ? [logSettings(this.plugin, open => this.showLogSettings(open))] : []),
+					...(analytics ? [logSettings(this.plugin, open => this.showLogSettings(open)), {
+						name: t("settings.analytics.details"),
+						desc: t("settings.analytics.detailsDesc"),
+						render: (setting: Setting) => {
+							setting.addToggle(toggle => toggle.setValue(this.plugin.settings.visitDetails).onChange(async enabled => {
+								toggle.setDisabled(true);
+								const previous = this.plugin.settings.visitDetails;
+								this.plugin.settings.visitDetails = enabled;
+								try {
+									await this.plugin.saveSettings();
+								} catch {
+									this.plugin.settings.visitDetails = previous;
+									new Notice(t("stats.saveFailed"));
+								}
+								this.update();
+							}));
+						},
+					}] : []),
 				],
 			},
 		];

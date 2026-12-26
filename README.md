@@ -31,9 +31,9 @@ Download `main.js`, `manifest.json` and `styles.css` from the same [GitHub relea
 At 16:00 on June 14, you change the meeting time to **17:30**. Click the share icon and choose **Re-publish**. Keep the same address so friends can use the original link and you can follow its history. You can also copy or open the link from the panel.
 
 - **Still in the note?** Click the share icon again for the last visit, daily views and estimated visitors over 14 days. Choose **See more** to switch between **7, 14 and 30 days**, refresh or check lifetime views.
-- **Looking for a link you shared earlier?** Click the bar chart in the left ribbon or share panel, or run **Open share stats page**. Sort by **Last visit** and find the title or short path. Click **empty space on the card** for page details (**7 or 30 days**). The title opens the original note. The short link opens the web page.
+- **Looking for a link you shared earlier?** Click the bar chart in the left ribbon or share panel, or run **Open share stats page**. Sort by **Last visit** and find the title or short path. Click **empty space on the card** for page details (**7, 30 or 90 days**). The title opens the original note. The short link opens the web page.
 
-Both views show **up to five latest visits from the past 30 days**. Changing the range affects the trend and period metrics only. Visit times are local. When available, each record includes device type, province, active time and furthest progress.
+Both views show **up to five latest visits from the past 90 days**. With visit details enabled, page details can load older records. Changing the range affects the trend and period metrics only. Visit times are local. When available, each record includes device type, province, active time and furthest progress.
 
 ![Illustrated share panel. Daily views for June 8–14 are 1, 0, 1, 2, 1, 4 and 3. That’s 12 views and 8 estimated visitors. Active time averages 42 seconds across 10 samples. Six of eight progress samples reached the end. The latest visit was on a phone at 16:42.](docs/images/report-en.png)
 
@@ -53,7 +53,7 @@ If the meeting time is buried at the end, move **Meet at Sail Pier at 17:30** to
 
 **Share Stats** shows how many pages are live and their combined views. When counts are available, sort by **Most views** or **Last visit**, or filter by **No visits**. If *Trail map* appears there, check which link you sent before sharing it again. Filtering leaves the totals unchanged.
 
-**0** means a registered page has no recorded views. **—** means the figure is unavailable. Refresh a newly published page’s stats or re-publish an older page when prompted. A page can have lifetime views with no visits in the past 30 days.
+**0** means a registered page has no recorded views. **—** means the figure is unavailable. Refresh a newly published page’s stats or re-publish an older page when prompted. A page can have lifetime views with no visits in the past 90 days.
 
 ## Agent visits (optional)
 
@@ -88,8 +88,9 @@ Each sync downloads up to 64 new files totaling at most 32 MiB. Each file must f
 
 ## What does browser tracking store?
 
-- **The browser** reports visits to the [Link Trace analytics service](server/analytics/README.md) at `stats.viii.me`, with `stats.tcyeee.top` as a fallback if the connection fails. Re-publish existing pages to enable automatic switching. Each page uses a separate random ID in local storage, valid for 30 days. Switching devices or clearing storage can count someone twice. People sharing a browser may count as one. Blocking local storage still allows views and reading activity to be recorded.
-- **The service** keeps lifetime views, up to 30 UTC days of trends and reading data, and recent visit times. It doesn’t store raw IPs, full User-Agent strings, titles, note contents or full URLs. Network requests still transmit IPs and proxies may log them.
+- **The browser** reports visits to the [Link Trace analytics service](server/analytics/README.md) at `stats.viii.me`, with `stats.tcyeee.top` as a fallback if the connection fails. Re-publish existing pages to enable automatic switching. Each page uses a separate random ID in local storage. New IDs expire after 90 days. Switching devices or clearing storage can count someone twice. People sharing a browser may count as one. Blocking local storage still allows views and reading activity to be recorded.
+- **The service** keeps lifetime views, up to 90 UTC days of trends and reading data, and recent visit times. Basic analytics omits raw IP addresses and User-Agent strings. Neither mode collects titles, note contents or full URLs. Network requests still transmit IPs and proxies may log them.
+- **Record full IP addresses and visit details** is off by default. [Configure the service](server/analytics/README.md#启用完整-ip-和省份), turn it on in Share Analytics and republish. Republish again to turn it off. Shared pages display a notice. For up to 90 UTC days the service keeps each visit’s IP, province, browser information, preferred language, viewport size, UTC offset and page-specific visitor hash. Publishers can see IPs and provinces in the share panel and page details. IP locations are estimates. Missing historical data can’t be recovered.
 - Link Trace **registers your vault** when you first publish with tracking on. If registration fails, affected pages go live without tracking. Re-publish later to retry. The vault credential lives in Obsidian SecretStorage and can’t be recovered if lost. Reading metrics require service support at publication and samples from the page. Missing data can’t be backfilled. GoatCounter history doesn’t transfer. [Upgrade and retention guide](docs/publishing.md#what-analytics-stores)
 
 **After the walk**, choose **Stop sharing** in the share panel and check which sub-pages to take down too. Deleting a note or its share properties leaves the page online. You can still review the link and take it down under **Share stats → Orphaned pages**. Taking it down leaves historical counts and saved copies intact.

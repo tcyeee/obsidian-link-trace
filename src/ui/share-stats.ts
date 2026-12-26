@@ -132,7 +132,7 @@ function renderReading(parent: HTMLElement, data: LinkTraceDetail, period: Perio
 function renderRecent(parent: HTMLElement, data: LinkTraceDetail) {
 	if (!data.recent.length) return;
 	const heading = parent.createDiv({ cls: "opal-trend-heading" });
-	heading.createEl("strong", { text: t("popover.stats.recent", { n: String(data.recent.length) }) });
+	heading.createEl("strong", { text: t("popover.stats.recent", { n: String(data.recent.length), days: String(data.daily.length) }) });
 	heading.createEl("small", { text: t("popover.stats.local") });
 	const format = new Intl.DateTimeFormat(getLanguage(), {
 		month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23",
@@ -147,7 +147,7 @@ function renderRecent(parent: HTMLElement, data: LinkTraceDetail) {
 			row.createEl("time", stamp);
 			continue;
 		}
-		const description = [date.toLocaleString(getLanguage()), region, device, duration, progress].join(" · ");
+		const description = [date.toLocaleString(getLanguage()), visit?.ip, region, device, duration, progress].filter(Boolean).join(" · ");
 		setTooltip(row, description);
 		const icon = visit?.device === "desktop" ? "monitor" : visit?.device === "phone" ? "smartphone"
 			: visit?.device === "tablet" ? "tablet" : "help-circle";
@@ -161,6 +161,7 @@ function renderRecent(parent: HTMLElement, data: LinkTraceDetail) {
 			track.createSpan();
 		} else track.addClass("is-missing");
 		row.createSpan({ text: visit?.progress == null ? "—" : visit.progress + "%" });
+		if (visit?.ip) row.createDiv({ cls: "opal-visit-ip", text: visit.ip });
 		if (visit?.oneScreen) row.createEl("small", { text: t("stats.oneScreen") });
 	}
 }

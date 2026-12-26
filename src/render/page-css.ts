@@ -179,6 +179,17 @@ body {
   .toc-backdrop.is-visible { display: block; }
 }
 
+.link-trace-notice {
+  max-width: 684px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  color: #525b63;
+  background: #f5f7f8;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
 /* ── Content container ── */
 .markdown-preview-view {
   width: 100%;
