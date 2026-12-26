@@ -88,7 +88,7 @@ Each sync downloads up to 64 new files totaling at most 32 MiB. Each file must f
 
 ## What does browser tracking store?
 
-- **The browser** reports visits to the [Link Trace analytics service](server/analytics/README.md) at `stats.viii.me`. Each page uses a separate random ID in local storage, valid for 30 days. Switching devices or clearing storage can count someone twice. People sharing a browser may count as one. Blocking local storage still allows views and reading activity to be recorded.
+- **The browser** reports visits to the [Link Trace analytics service](server/analytics/README.md) at `stats.viii.me`, with `stats.tcyeee.top` as a fallback if the connection fails. Re-publish existing pages to enable automatic switching. Each page uses a separate random ID in local storage, valid for 30 days. Switching devices or clearing storage can count someone twice. People sharing a browser may count as one. Blocking local storage still allows views and reading activity to be recorded.
 - **The service** keeps lifetime views, up to 30 UTC days of trends and reading data, and recent visit times. It doesn’t store raw IPs, full User-Agent strings, titles, note contents or full URLs. Network requests still transmit IPs and proxies may log them.
 - Link Trace **registers your vault** when you first publish with tracking on. If registration fails, affected pages go live without tracking. Re-publish later to retry. The vault credential lives in Obsidian SecretStorage and can’t be recovered if lost. Reading metrics require service support at publication and samples from the page. Missing data can’t be backfilled. GoatCounter history doesn’t transfer. [Upgrade and retention guide](docs/publishing.md#what-analytics-stores)
 

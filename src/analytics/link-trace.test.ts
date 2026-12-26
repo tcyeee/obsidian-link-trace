@@ -8,6 +8,7 @@ vi.mock("obsidian", () => ({ requestUrl: request }));
 
 const token = "a".repeat(64);
 const endpoint = "https://stats.viii.me";
+const backup = "https://stats.tcyeee.top";
 const link = "https://one.example/notes/abc";
 const other = "https://two.example/notes/abc";
 function secrets() {
@@ -38,8 +39,9 @@ describe("Link Trace analytics", () => {
 		expect(await registerPage(storage, link + "?utm=1#section")).toEqual(a);
 		expect(pageId("b".repeat(64), link)).not.toBe(pageId(token, link));
 		const html = getAnalyticsScriptTag(a);
-		expect(html).toContain("/v1/collect/" + pageId(token, link));
-		expect(html).toContain('referrerPolicy:"no-referrer"');
+		expect(html).toContain(endpoint + "/v1/collect/" + pageId(token, link));
+		expect(html).toContain(backup + "/v1/collect/" + pageId(token, link));
+		expect(html).toMatch(/referrerPolicy:\s*"no-referrer"/);
 		expect(html).not.toContain(token);
 		expect(html).not.toContain(link);
 	});
@@ -76,7 +78,7 @@ describe("Link Trace analytics", () => {
 		await registerPage(storage, link);
 		request.mockResolvedValueOnce({ status: 404 });
 		expect(await readDetail(storage, other)).toBeUndefined();
-		request.mockResolvedValueOnce({ status: 503 });
+		request.mockResolvedValueOnce({ status: 503 }).mockResolvedValueOnce({ status: 503 });
 		expect(await readDetail(storage, link)).toBeNull();
 		request.mockResolvedValueOnce({ status: 404 });
 		expect(await readSummaries(storage, [link])).toBeNull();
@@ -121,7 +123,7 @@ describe("Link Trace analytics", () => {
 		expect(summaries?.get(link)).toEqual({ views: 7, lastVisit: new Date(timestamp) });
 		expect(summaries?.get(other)).toEqual({ views: 3, lastVisit: null });
 		expect(request).toHaveBeenCalledTimes(3);
-		request.mockResolvedValueOnce({ status: 503 });
+		request.mockResolvedValueOnce({ status: 503 }).mockResolvedValueOnce({ status: 503 });
 		expect(await readSummaries(storage, [link, other])).toBeNull();
 	});
 
@@ -135,11 +137,55 @@ describe("Link Trace analytics", () => {
 		}
 	});
 
+	it("enrolls and publishes on backup, keeping the original ID and retrying primary after five minutes", async () => {
+		vi.useFakeTimers();
+		try {
+			const storage = secrets();
+			request.mockRejectedValueOnce(new Error("TLS"));
+			const config = await registerPage(storage, link);
+			const id = pageId(token, link);
+			expect(config.collectUrl).toBe(endpoint + "/v1/collect/" + id);
+			expect(config.fallbackUrl).toBe(backup + "/v1/collect/" + id);
+			request.mockResolvedValueOnce({ status: 200, json: [] });
+			await readSummaries(storage, [link]);
+			vi.advanceTimersByTime(5 * 60_000);
+			await registerPage(storage, link);
+			expect(request.mock.calls.map(([r]) => r.url)).toEqual([
+				endpoint + "/v1/register", backup + "/v1/register", backup + "/v1/pages/" + id,
+				backup + "/v1/stats", endpoint + "/v1/pages/" + id,
+			]);
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+
+	it("retries a block page and a backup outage without changing the vault token", async () => {
+		const storage = secrets();
+		await registerPage(storage, link);
+		request.mockClear()
+			.mockResolvedValueOnce({ status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } })
+			.mockResolvedValueOnce({ status: 200, json: [] })
+			.mockResolvedValueOnce({ status: 502 })
+			.mockResolvedValueOnce({ status: 200, json: [] });
+		expect(await readSummaries(storage, [link])).toEqual(new Map());
+		expect(await readSummaries(storage, [link])).toEqual(new Map());
+		expect(request.mock.calls.map(([r]) => new URL(r.url).origin)).toEqual([endpoint, backup, backup, endpoint]);
+		for (const [r] of request.mock.calls) expect(r.headers.Authorization).toBe("Bearer " + token);
+	});
+
+	it.each([401, 403, 404, 429])("does not retry HTTP %i on the second origin", async status => {
+		const storage = secrets();
+		await registerPage(storage, link);
+		request.mockClear().mockResolvedValueOnce({ status, headers: { "content-type": "text/html" } });
+		expect(await readDetail(storage, link)).toBe(status === 404 ? undefined : null);
+		expect(request).toHaveBeenCalledTimes(1);
+	});
+
 	it("clears the window timer on both timeout and successful retry", async () => {
 		vi.useFakeTimers();
 		try {
 			const storage = secrets();
-			request.mockReturnValueOnce(new Promise(() => {}));
+			request.mockReturnValueOnce(new Promise(() => {})).mockReturnValueOnce(new Promise(() => {}));
 			const failure = expect(registerPage(storage, link)).rejects.toThrow("Analytics timeout");
 			await vi.advanceTimersByTimeAsync(4000);
 			await failure;
@@ -155,7 +201,7 @@ describe("Link Trace analytics", () => {
 		const settings = { analyticsProvider: "link-trace" as const, goatcounterEndpoint: endpoint };
 		expect(canReadAnalytics(settings)).toBe(true);
 		expect(canReadAnalytics({ ...settings, analyticsProvider: "off" })).toBe(false);
-		request.mockRejectedValueOnce(new Error("offline"));
+		request.mockRejectedValueOnce(new Error("offline")).mockRejectedValueOnce(new Error("offline"));
 		await expect(registerPage(storage, link)).rejects.toThrow();
 		await registerPage(storage, link);
 		request.mockResolvedValueOnce({ status: 401 });

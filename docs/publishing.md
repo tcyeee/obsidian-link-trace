@@ -35,11 +35,17 @@ You can also set the random link length to 2–6 characters and strip timestamp 
 
 ## What analytics stores
 
-With analytics enabled, Link Trace registers the vault with the [analytics service](https://github.com/tcyeee/obsidian-link-trace/blob/main/server/analytics/README.md) at `stats.viii.me`. The credential lives in Obsidian SecretStorage. Lost credentials cannot be recovered.
+With analytics enabled, Link Trace registers the vault with the [analytics service](https://github.com/tcyeee/obsidian-link-trace/blob/main/server/analytics/README.md) at `stats.viii.me` or its backup `stats.tcyeee.top`. The credential lives in Obsidian SecretStorage. Lost credentials cannot be recovered.
 
 - **Visitor estimates** use a random ID in browser local storage, separate for each page and valid for 30 days. The service keeps a page-specific hash and last visit day. Clearing storage or changing devices can count someone twice. Blocking local storage still allows views and reading activity to be recorded.
 - **Reading activity** includes daily totals, visit times, active duration, maximum progress, device category and province when available. The service keeps up to 30 UTC days of detail and retains lifetime view counts. It does not store raw IP addresses, note titles, note contents or full page URLs.
 - **Controls** — Turn off statistics and re-publish existing pages to remove their trackers. Taking a page down does not erase historical counts. Older visits cannot be backfilled with new reading metrics.
+
+### Automatic failover
+
+Both domains use the same database. The plugin prefers `stats.viii.me`. After switching to `stats.tcyeee.top`, it tries the primary again on the next request after five minutes, or sooner if the backup fails. The vault credential and page IDs stay the same.
+
+Re-publish existing pages once to install the two-domain tracker. Each page load starts on the primary and retries a failed connection on the other domain. The tracker keeps the same visitor ID and reuses the visit ID for reading-enabled pages. Cross-origin reports use `no-cors`, so the browser cannot detect HTTP errors in opaque responses.
 
 ### Upgrading from GoatCounter
 

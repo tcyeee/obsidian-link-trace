@@ -1,11 +1,14 @@
 import { createHash, createHmac } from "crypto";
-import { requestUrl, type SecretStorage } from "obsidian";
+import { requestUrl, type RequestUrlResponse, type SecretStorage } from "obsidian";
 import type { DailyPoint, PageSummary, AnalyticsInjectConfig } from "./analytics";
 
-// Shared by page registration, the published tracker and all statistics reads.
-// Preserve the original origin-scoped secret ID across plugin upgrades.
-const ORIGIN = "https://stats.viii.me";
+// Only these two origins share a database. Self-hosted builds must never send
+// their vault credentials to the built-in fallback.
+const ORIGIN: string = "https://stats.viii.me";
+const FALLBACK = ORIGIN === "https://stats.viii.me" ? "https://stats.tcyeee.top" : undefined;
 const SECRET_ID = "link-trace-" + createHash("sha256").update(ORIGIN).digest("hex").slice(0, 32);
+const retryPrimaryAt = new WeakMap<SecretStorage, number>();
+const RETRY_AFTER_MS = 5 * 60_000;
 const HEX = /^[a-f0-9]{64}$/;
 const pending = new WeakMap<SecretStorage, Promise<string>>();
 
@@ -18,28 +21,51 @@ export function pageId(token: string, link: string): string {
 	return createHmac("sha256", token).update(url.origin + url.pathname).digest("hex");
 }
 
-async function api(path: string, method: string, token?: string): Promise<unknown> {
+async function requestAt(origin: string, path: string, method: string, token?: string) {
 	let timer: number | undefined;
 	try {
 		const response = await Promise.race([
 			requestUrl({
-				url: ORIGIN + "/v1/" + path, method, throw: false,
+				url: origin + "/v1/" + path, method, throw: false,
 				headers: token ? { Authorization: "Bearer " + token } : {},
 			}),
 			new Promise<never>((_, reject) => {
-				timer = window.setTimeout(() => reject(new Error("Analytics timeout")), 4000);
+				timer = window.setTimeout(() => reject(new Error("Analytics timeout")), FALLBACK ? 2000 : 4000);
 			}),
 		]);
-		if (method === "PUT" && response.status === 204) {
-			return Object.entries(response.headers ?? {}).some(([name, value]) =>
-				name.toLowerCase() === "x-link-trace-reading" && value === "1");
+		// A domain block page can arrive as HTML with a successful status.
+		const html = response.status < 400 && Object.entries(response.headers ?? {}).some(([name, value]) =>
+			name.toLowerCase() === "content-type" && /^text\/html/i.test(value));
+		if (html || response.status === 0 || response.status >= 500 || response.status === 408) {
+			throw new Error("Analytics unavailable");
 		}
-		if (method === "GET" && path.startsWith("stats/") && response.status === 404) return undefined;
-		if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
-		return response.json;
+		return response;
 	} finally {
 		window.clearTimeout(timer);
 	}
+}
+
+async function api(storage: SecretStorage, path: string, method: string, token?: string): Promise<unknown> {
+	const onBackup = FALLBACK && (retryPrimaryAt.get(storage) ?? 0) > Date.now();
+	const first = onBackup ? FALLBACK : ORIGIN;
+	const second = onBackup ? ORIGIN : FALLBACK;
+	let response: RequestUrlResponse;
+	try {
+		response = await requestAt(first, path, method, token);
+	} catch (error) {
+		if (!second) throw error;
+		response = await requestAt(second, path, method, token);
+		if (onBackup) retryPrimaryAt.delete(storage);
+		else retryPrimaryAt.set(storage, Date.now() + RETRY_AFTER_MS);
+	}
+	// Both hosts enforce the same permissions, quotas and page registrations.
+	if (method === "PUT" && response.status === 204) {
+		return Object.entries(response.headers ?? {}).some(([name, value]) =>
+			name.toLowerCase() === "x-link-trace-reading" && value === "1");
+	}
+	if (method === "GET" && path.startsWith("stats/") && response.status === 404) return undefined;
+	if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
+	return response.json;
 }
 
 function credential(storage: SecretStorage): string | null {
@@ -54,7 +80,7 @@ async function enroll(storage: SecretStorage): Promise<string> {
 	if (existing) return existing;
 	const active = pending.get(storage);
 	if (active !== undefined) return active;
-	const registration = api("register", "POST").then((data) => {
+	const registration = api(storage, "register", "POST").then((data) => {
 		const token = (data as { token?: unknown })?.token;
 		if (typeof token !== "string" || !HEX.test(token)) throw new Error("Invalid registration");
 		storage.setSecret(SECRET_ID, token);
@@ -71,8 +97,9 @@ async function enroll(storage: SecretStorage): Promise<string> {
 export async function registerPage(storage: SecretStorage, link: string): Promise<AnalyticsInjectConfig> {
 	const token = await enroll(storage);
 	const id = pageId(token, link);
-	const reading = await api("pages/" + id, "PUT", token);
-	return { collectUrl: ORIGIN + "/v1/collect/" + id, reading: reading === true };
+	const reading = await api(storage, "pages/" + id, "PUT", token);
+	const path = "/v1/collect/" + id;
+	return { collectUrl: ORIGIN + path, fallbackUrl: FALLBACK && FALLBACK + path, reading: reading === true };
 }
 
 export type StatsDays = 7 | 14 | 30;
@@ -111,7 +138,7 @@ export async function readDetail(storage: SecretStorage, link: string): Promise<
 	try {
 		const token = credential(storage);
 		if (!token) return undefined;
-		const data = await api("stats/" + pageId(token, link), "GET", token) as Omit<LinkTraceDetail, "recent"> & { recent: string[] };
+		const data = await api(storage, "stats/" + pageId(token, link), "GET", token) as Omit<LinkTraceDetail, "recent"> & { recent: string[] };
 		if (data === undefined) return undefined;
 		if (!isCount(data.views) || !Array.isArray(data.daily) || !Array.isArray(data.recent) ||
 			!data.daily.every(p => typeof p.day === "string" && isCount(p.count))) return null;
@@ -145,7 +172,7 @@ export async function readSummaries(storage: SecretStorage, links: string[]): Pr
 	try {
 		const token = credential(storage);
 		if (!token) return new Map();
-		const rows = await api("stats", "GET", token);
+		const rows = await api(storage, "stats", "GET", token);
 		if (!Array.isArray(rows)) return null;
 		const counts = new Map<string, PageSummary>();
 		for (const row of rows) {
