@@ -1,3 +1,10 @@
+# 0.2.5
+
+- Review up to 90 days of visit history in Share Stats. The share panel now shows a seven-day trend and recent visitor groups. Choose **Show all stats** to explore returning visits and expand the visit history.
+- **Record full IP addresses and visit details** is off by default and requires [server support](https://github.com/tcyeee/obsidian-link-trace/blob/0.2.5/server/analytics/README.md#启用完整-ip-和省份). Republish existing pages after turning it on or off. Pages with detailed tracking display a notice to visitors.
+- Find and take down shared pages under **Share Stats → Orphaned pages** even after deleting the local note or removing its share properties.
+- Stop sharing after changing your custom domain if the storage bucket and path are unchanged. For older links, Link Trace may ask you to confirm the deletion target.
+
 # 0.2.4
 
 - Analytics now switches to `stats.tcyeee.top` when `stats.viii.me` is unreachable. The plugin retries the primary domain after five minutes. **Republish existing pages once** to enable automatic switching for visitors.
