@@ -4,17 +4,44 @@ import type { ShareOnlineSettings } from "../ui/settings";
 
 export interface AnalyticsInjectConfig {
 	collectUrl: string;
+	fallbackUrl?: string;
 	reading?: boolean;
+}
+
+// Embedded in the page. Retry the same visit/sequence and keep subsequent
+// reading updates on the working host until this page is closed.
+function trackerPost(primary: string, backup?: string) {
+	let current = primary;
+	return async (url: string, body: string) => {
+		const send = (collect: string, signal?: AbortSignal) =>
+			fetch(url === primary ? collect : collect.replace("/collect/", "/reading/"), {
+				method: "POST", body, mode: "no-cors", credentials: "omit", referrerPolicy: "no-referrer",
+				keepalive: true, signal,
+			});
+		if (!backup) return send(primary);
+		const first = current;
+		try {
+			const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout
+				? AbortSignal.timeout(2000) : undefined;
+			return await send(first, signal);
+		} catch {
+			const second = first === primary ? backup : primary;
+			const result = await send(second);
+			current = second;
+			return result;
+		}
+	};
 }
 
 export function getAnalyticsScriptTag(config: AnalyticsInjectConfig): string {
 	const url = escapeAttr(config.collectUrl);
+	const fallback = config.fallbackUrl ? ` data-fallback="${escapeAttr(config.fallbackUrl)}"` : "";
 	// Servers without the capability header still receive their original PV/UV format.
 	const reading = config.reading ? `if(typeof crypto!=="undefined"&&crypto.getRandomValues){
  (${trackReading.toString()})(url,body,randomId,post);
  return;
 }` : "";
-	return `<script data-collect="${url}">(()=>{
+	return `<script data-collect="${url}"${fallback}>(()=>{
 if(!/^https?:$/.test(location.protocol))return;
 const url=document.currentScript.dataset.collect;
 const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
@@ -29,7 +56,7 @@ try{
   body=next;
  }
 }catch{}
-const post=(url,body)=>fetch(url,{method:"POST",body,mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true});
+const post=(${trackerPost.toString()})(url,document.currentScript.dataset.fallback);
 ${reading}
 post(url,body).catch(()=>{});
 })();</script>`;

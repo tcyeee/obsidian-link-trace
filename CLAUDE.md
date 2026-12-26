@@ -111,7 +111,8 @@ clean up orphaned pages (`findOrphans`) that frontmatter no longer points to.
 
 ### Analytics backend
 
-The plugin registers pages and reads private statistics through `https://stats.viii.me/v1/`.
+The plugin registers pages and reads private statistics through `https://stats.viii.me/v1/`
+with `https://stats.tcyeee.top/v1/` as a fallback for the same database.
 Keep vault credentials in Obsidian SecretStorage. Only online pages with analytics enabled
 receive a tracker. A page must be republished to replace its script. See the
 [service documentation](server/analytics/README.md) for deployment and legacy shutdown notes.

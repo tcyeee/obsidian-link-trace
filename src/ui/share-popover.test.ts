@@ -296,6 +296,7 @@ describe("analytics publication boundaries", () => {
 		const calls = vi.mocked(uploadPage).mock.calls;
 		const html = calls[calls.length - 1][3];
 		expect(html).toContain(origin + "/v1/collect/" + id);
+		expect(html).toContain("https://stats.tcyeee.top/v1/collect/" + id);
 		expect(html).not.toContain(token);
 		expect(html).not.toContain("data-goatcounter");
 	});

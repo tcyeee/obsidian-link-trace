@@ -5,8 +5,8 @@ import { getAnalyticsScriptTag } from "./analytics";
 
 const collect = "https://stats.example/v1/collect/test";
 
-function openPage(height: number, hidden = false, loading = false) {
-	const script = getAnalyticsScriptTag({ collectUrl: collect, reading: true });
+function openPage(height: number, hidden = false, loading = false, fallback?: string, failCalls: number[] = []) {
+	const script = getAnalyticsScriptTag({ collectUrl: collect, fallbackUrl: fallback, reading: true });
 	const events = new Map<string, () => void>();
 	const listen = (name: string, fn: () => void) => events.set(name, fn);
 	const requests: { url: string; body: Record<string, unknown> }[] = [];
@@ -20,7 +20,7 @@ function openPage(height: number, hidden = false, loading = false) {
 		addEventListener: listen,
 	};
 	const document = {
-		hidden, currentScript: { dataset: { collect } }, readyState: "loading",
+		hidden, currentScript: { dataset: { collect, fallback } }, readyState: "loading",
 		addEventListener: listen, querySelector: () => article,
 	};
 	runInNewContext(script.slice(script.indexOf(">") + 1, script.indexOf("</script>")), {
@@ -31,6 +31,7 @@ function openPage(height: number, hidden = false, loading = false) {
 			expect(options).toMatchObject({ method: "POST", referrerPolicy: "no-referrer",
 				credentials: "omit", keepalive: true, mode: "no-cors" });
 			requests.push({ url, body: JSON.parse(String(options.body)) });
+			if (failCalls.includes(requests.length)) throw new TypeError("offline");
 			return {};
 		},
 	});
@@ -47,6 +48,21 @@ function openPage(height: number, hidden = false, loading = false) {
 }
 
 describe("published reading tracker", () => {
+	it("retries the same opening and reading sequence, following the available host", async () => {
+		const backup = "https://backup.example/v1/collect/test";
+		const { requests, fire } = openPage(500, false, false, backup, [1, 4]);
+		await fire(10000, "timer");
+		await fire(20000, "timer");
+		await fire(25000, "pagehide");
+		expect(requests.map(r => r.url)).toEqual([
+			collect, backup, backup.replace("collect", "reading"), backup.replace("collect", "reading"),
+			collect.replace("collect", "reading"), collect.replace("collect", "reading"),
+		]);
+		expect(requests[0].body).toEqual(requests[1].body);
+		expect(requests[3].body).toEqual(requests[4].body);
+		expect(requests[2].body.visit).toBe(requests[0].body.visit);
+	});
+
 	it("pauses while hidden, caps idle time, resumes on interaction and flushes once", async () => {
 		const { document, requests, fire } = openPage(2000, true);
 		await fire(5000, "timer");

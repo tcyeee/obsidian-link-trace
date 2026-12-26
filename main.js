@@ -32513,13 +32513,39 @@ function trackReading(collect, visitor, randomId, post) {
 }
 
 // src/analytics/analytics.ts
+function trackerPost(primary, backup) {
+  let current = primary;
+  return async (url, body) => {
+    const send = (collect, signal) => fetch(url === primary ? collect : collect.replace("/collect/", "/reading/"), {
+      method: "POST",
+      body,
+      mode: "no-cors",
+      credentials: "omit",
+      referrerPolicy: "no-referrer",
+      keepalive: true,
+      signal
+    });
+    if (!backup) return send(primary);
+    const first = current;
+    try {
+      const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2e3) : void 0;
+      return await send(first, signal);
+    } catch (e) {
+      const second = first === primary ? backup : primary;
+      const result = await send(second);
+      current = second;
+      return result;
+    }
+  };
+}
 function getAnalyticsScriptTag(config) {
   const url = escapeAttr(config.collectUrl);
+  const fallback = config.fallbackUrl ? ` data-fallback="${escapeAttr(config.fallbackUrl)}"` : "";
   const reading = config.reading ? `if(typeof crypto!=="undefined"&&crypto.getRandomValues){
  (${trackReading.toString()})(url,body,randomId,post);
  return;
 }` : "";
-  return `<script data-collect="${url}">(()=>{
+  return `<script data-collect="${url}"${fallback}>(()=>{
 if(!/^https?:$/.test(location.protocol))return;
 const url=document.currentScript.dataset.collect;
 const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
@@ -32534,7 +32560,7 @@ try{
   body=next;
  }
 }catch{}
-const post=(url,body)=>fetch(url,{method:"POST",body,mode:"no-cors",credentials:"omit",referrerPolicy:"no-referrer",keepalive:true});
+const post=(${trackerPost.toString()})(url,document.currentScript.dataset.fallback);
 ${reading}
 post(url,body).catch(()=>{});
 })();</script>`;
@@ -35488,7 +35514,10 @@ var LogReader = class {
 var import_crypto = require("crypto");
 var import_obsidian9 = require("obsidian");
 var ORIGIN = "https://stats.viii.me";
+var FALLBACK = ORIGIN === "https://stats.viii.me" ? "https://stats.tcyeee.top" : void 0;
 var SECRET_ID = "link-trace-" + (0, import_crypto.createHash)("sha256").update(ORIGIN).digest("hex").slice(0, 32);
+var retryPrimaryAt = /* @__PURE__ */ new WeakMap();
+var RETRY_AFTER_MS = 5 * 6e4;
 var HEX = /^[a-f0-9]{64}$/;
 var pending = /* @__PURE__ */ new WeakMap();
 function pageId(token, link) {
@@ -35496,30 +35525,50 @@ function pageId(token, link) {
   if (!["https:", "http:"].includes(url.protocol)) throw new Error("Invalid share URL");
   return (0, import_crypto.createHmac)("sha256", token).update(url.origin + url.pathname).digest("hex");
 }
-async function api(path, method, token) {
+async function requestAt(origin, path, method, token) {
   var _a2;
   let timer;
   try {
     const response = await Promise.race([
       (0, import_obsidian9.requestUrl)({
-        url: ORIGIN + "/v1/" + path,
+        url: origin + "/v1/" + path,
         method,
         throw: false,
         headers: token ? { Authorization: "Bearer " + token } : {}
       }),
       new Promise((_, reject) => {
-        timer = window.setTimeout(() => reject(new Error("Analytics timeout")), 4e3);
+        timer = window.setTimeout(() => reject(new Error("Analytics timeout")), FALLBACK ? 2e3 : 4e3);
       })
     ]);
-    if (method === "PUT" && response.status === 204) {
-      return Object.entries((_a2 = response.headers) != null ? _a2 : {}).some(([name, value]) => name.toLowerCase() === "x-link-trace-reading" && value === "1");
+    const html = response.status < 400 && Object.entries((_a2 = response.headers) != null ? _a2 : {}).some(([name, value]) => name.toLowerCase() === "content-type" && /^text\/html/i.test(value));
+    if (html || response.status === 0 || response.status >= 500 || response.status === 408) {
+      throw new Error("Analytics unavailable");
     }
-    if (method === "GET" && path.startsWith("stats/") && response.status === 404) return void 0;
-    if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
-    return response.json;
+    return response;
   } finally {
     window.clearTimeout(timer);
   }
+}
+async function api(storage, path, method, token) {
+  var _a2, _b2;
+  const onBackup = FALLBACK && ((_a2 = retryPrimaryAt.get(storage)) != null ? _a2 : 0) > Date.now();
+  const first = onBackup ? FALLBACK : ORIGIN;
+  const second = onBackup ? ORIGIN : FALLBACK;
+  let response;
+  try {
+    response = await requestAt(first, path, method, token);
+  } catch (error) {
+    if (!second) throw error;
+    response = await requestAt(second, path, method, token);
+    if (onBackup) retryPrimaryAt.delete(storage);
+    else retryPrimaryAt.set(storage, Date.now() + RETRY_AFTER_MS);
+  }
+  if (method === "PUT" && response.status === 204) {
+    return Object.entries((_b2 = response.headers) != null ? _b2 : {}).some(([name, value]) => name.toLowerCase() === "x-link-trace-reading" && value === "1");
+  }
+  if (method === "GET" && path.startsWith("stats/") && response.status === 404) return void 0;
+  if (method === "PUT" || response.status !== 200) throw new Error("Analytics request failed");
+  return response.json;
 }
 function credential(storage) {
   const token = storage.getSecret(SECRET_ID);
@@ -35531,7 +35580,7 @@ async function enroll(storage) {
   if (existing) return existing;
   const active = pending.get(storage);
   if (active !== void 0) return active;
-  const registration = api("register", "POST").then((data) => {
+  const registration = api(storage, "register", "POST").then((data) => {
     const token = data == null ? void 0 : data.token;
     if (typeof token !== "string" || !HEX.test(token)) throw new Error("Invalid registration");
     storage.setSecret(SECRET_ID, token);
@@ -35547,8 +35596,9 @@ async function enroll(storage) {
 async function registerPage(storage, link) {
   const token = await enroll(storage);
   const id = pageId(token, link);
-  const reading = await api("pages/" + id, "PUT", token);
-  return { collectUrl: ORIGIN + "/v1/collect/" + id, reading: reading === true };
+  const reading = await api(storage, "pages/" + id, "PUT", token);
+  const path = "/v1/collect/" + id;
+  return { collectUrl: ORIGIN + path, fallbackUrl: FALLBACK && FALLBACK + path, reading: reading === true };
 }
 function isCount(n) {
   return typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
@@ -35557,7 +35607,7 @@ async function readDetail(storage, link) {
   try {
     const token = credential(storage);
     if (!token) return void 0;
-    const data = await api("stats/" + pageId(token, link), "GET", token);
+    const data = await api(storage, "stats/" + pageId(token, link), "GET", token);
     if (data === void 0) return void 0;
     if (!isCount(data.views) || !Array.isArray(data.daily) || !Array.isArray(data.recent) || !data.daily.every((p) => typeof p.day === "string" && isCount(p.count))) return null;
     if (!data.recent.every((t2) => typeof t2 === "string")) return null;
@@ -35583,7 +35633,7 @@ async function readSummaries(storage, links) {
   try {
     const token = credential(storage);
     if (!token) return /* @__PURE__ */ new Map();
-    const rows = await api("stats", "GET", token);
+    const rows = await api(storage, "stats", "GET", token);
     if (!Array.isArray(rows)) return null;
     const counts = /* @__PURE__ */ new Map();
     for (const row of rows) {
