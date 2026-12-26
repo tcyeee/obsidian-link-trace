@@ -1,3 +1,9 @@
+# 0.2.4
+
+- Analytics now switches to `stats.tcyeee.top` when `stats.viii.me` is unreachable. The plugin retries the primary domain after five minutes. **Republish existing pages once** to enable automatic switching for visitors.
+- Access log sync now downloads a fresh copy of a log file if its cached data is invalid, keeping other cached files intact.
+- Block the bundled Aliyun OSS SDK from accessing the local filesystem. Uploads continue to use in-memory data.
+
 # 0.2.3
 
 - **Upgrading with access logs connected?** Agent visits now require **Enable visit statistics** under **Share Analytics**. Turning visit statistics off pauses local log sync but keeps your connection and cloud delivery rule. Republish existing pages to add or remove the browser tracker.
