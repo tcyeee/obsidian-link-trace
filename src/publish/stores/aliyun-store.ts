@@ -4,6 +4,7 @@ import type { BlobStore, PutOptions } from "../storage";
 
 /** BlobStore backed by Alibaba Cloud OSS via the ali-oss SDK. */
 export class AliyunStore implements BlobStore {
+	readonly apiBase: string;
 	readonly prefix: string;
 	readonly isConfigured: boolean;
 	private readonly bucket: string;
@@ -15,7 +16,8 @@ export class AliyunStore implements BlobStore {
 		this.bucket = ossBucket;
 		this.prefix = (ossPrefix || "notes").replace(/\/$/, "");
 		this.isConfigured = !!(ossRegion && ossBucket && ossAccessKeyId && ossAccessKeySecret);
-		this.origin = (ossDomain || `https://${ossBucket}.${ossRegion}.aliyuncs.com`).replace(/\/$/, "");
+		this.apiBase = `https://${ossBucket}.${ossRegion}.aliyuncs.com`;
+		this.origin = (ossDomain || this.apiBase).replace(/\/$/, "");
 		this.client = this.isConfigured
 			? new OSS({
 					region: ossRegion,

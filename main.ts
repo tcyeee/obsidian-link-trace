@@ -1,13 +1,14 @@
 import { MarkdownView, Notice, Plugin, TFile, debounce, setIcon, setTooltip } from "obsidian";
 import { exportToZip, prepareExport, generateUniqueName, collectSubNoteTree, flattenSubTree, rewriteInternalLinks, makeUniquePrefixStripper, type ExportResult } from "./src/publish/exporter";
-import { uploadPage, deletePage, listPublishedNames, ensureKatexAssets, katexBaseUrl, getStore } from "./src/publish/storage";
+import { uploadPage, deletePage, listPublishedNames, ensureKatexAssets, katexBaseUrl, getStore, type UploadedPage } from "./src/publish/storage";
+import { confirmLegacyDeletion } from "./src/ui/confirm-legacy-deletion";
 import { ShareOnlineSettings, DEFAULT_SETTINGS, ShareOnlineSettingTab } from "./src/ui/settings";
 import { t, setLanguage } from "./src/core/i18n";
 import { LogReader } from "./src/analytics/log-sync";
 import type { LogConfig } from "./src/analytics/log-config";
 import { registerPage } from "./src/analytics/link-trace";
 import { noteHash, readNoteStyles } from "./src/render/note-styles";
-import { isPublishedFrontmatter, extractNoteName } from "./src/core/share-status";
+import { isPublishedFrontmatter, extractNoteName, sharePath } from "./src/core/share-status";
 import {
 	type LedgerData,
 	type LedgerEntry,
@@ -16,6 +17,7 @@ import {
 	recordPublish,
 	markUnpublished,
 	renameNotePath,
+	findByName,
 	findLiveByNotePath,
 	findOrphans,
 } from "./src/publish/ledger";
@@ -270,13 +272,14 @@ export default class ShareOnlinePlugin extends Plugin {
 		return isPublishedFrontmatter(this.app.metadataCache.getFileCache(file)?.frontmatter);
 	}
 
-	private async setShareMeta(file: TFile, url: string, hash: string, sub = false): Promise<void> {
+	private async setShareMeta(file: TFile, { url, storageBase }: UploadedPage, hash: string, sub = false): Promise<void> {
 		const time = new Date().toISOString();
 		// The upload succeeded even if the note was deleted or replaced in flight.
 		// Persist the online page before attempting the fallible local write.
 		recordPublish(this.ledger, {
 			name: extractNoteName(url),
 			url,
+			storageBase,
 			notePath: file.path,
 			publishedAt: time,
 			bodyHash: hash,
@@ -303,14 +306,27 @@ export default class ShareOnlinePlugin extends Plugin {
 	}
 
 	/** Close the exact share that was deleted, even if its file disappeared during the request. */
-	private async takeDownPage(url: string, file: TFile | null): Promise<void> {
+	private async takeDownPage(url: string, file: TFile | null): Promise<boolean> {
 		const name = extractNoteName(url);
-		await deletePage(this.settings, name, url);
+		const entry = findByName(this.ledger, name);
+		const publishedUrl = entry?.live ? entry.url : url;
+		// The user may also have replaced the domain directly in share_link.
+		if (publishedUrl !== url) {
+			const path = sharePath(url);
+			if (entry?.notePath !== file?.path || !path || path !== sharePath(publishedUrl)) {
+				throw new Error(t("stats.pageChanged"));
+			}
+		}
+		const deleted = await deletePage(this.settings, name, publishedUrl, entry?.storageBase,
+			target => confirmLegacyDeletion(this.app, publishedUrl, target));
+		if (!deleted) return false;
 		if (markUnpublished(this.ledger, name)) await this.persist();
-		if (!file || this.app.vault.getFileByPath(file.path) !== file || this.getShareLink(file) !== url) return;
-		await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
-			if (fm["share_link"] === url) fm["share_status"] = "unpublished";
-		});
+		if (file && this.app.vault.getFileByPath(file.path) === file && this.getShareLink(file) === url) {
+			await this.app.fileManager.processFrontMatter(file, (fm: Record<string, unknown>) => {
+				if (fm["share_link"] === url) fm["share_status"] = "unpublished";
+			});
+		}
+		return true;
 	}
 
 	/**
@@ -407,7 +423,7 @@ export default class ShareOnlinePlugin extends Plugin {
 			this.refreshStatsView();
 			return;
 		}
-		await this.takeDownPage(entry.url, file);
+		if (!await this.takeDownPage(entry.url, file)) return;
 		void this.updateStatusBar();
 		this.refreshStatsView();
 		new Notice(t("orphan.takedown.done"));
@@ -576,14 +592,14 @@ export default class ShareOnlinePlugin extends Plugin {
 				progress(t("toast.progress.subPage", { done: String(done + 1), total: String(total) }));
 				const subHtml = rewriteInternalLinks(p.result.html, subFolderMap, false, pageTitle);
 				this.requireCurrentFile(p.file);
-				const subUrl = await uploadPage(
+				const subPage = await uploadPage(
 					this.settings,
 					this.app.vault,
 					p.result.noteName,
 					subHtml,
 					p.result.images
 				);
-				await this.setShareMeta(p.file, subUrl, p.result.bodyHash, true);
+				await this.setShareMeta(p.file, subPage, p.result.bodyHash, true);
 				done++;
 				progress(t("toast.progress.subPage", { done: String(done), total: String(total) }));
 			}
@@ -592,14 +608,15 @@ export default class ShareOnlinePlugin extends Plugin {
 			if (result.hasMath) await ensureKatex();
 			progress(t("toast.progress.mainPage"));
 			this.requireCurrentFile(file);
-			const url = await uploadPage(
+			const page = await uploadPage(
 				this.settings,
 				this.app.vault,
 				result.noteName,
 				mainHtml,
 				result.images
 			);
-			await this.setShareMeta(file, url, result.bodyHash);
+			await this.setShareMeta(file, page, result.bodyHash);
+			const { url } = page;
 			void this.updateStatusBar();
 			this.refreshStatsView();
 			if (copyToClipboard) {
@@ -641,7 +658,7 @@ export default class ShareOnlinePlugin extends Plugin {
 			for (const sn of subNotesToDelete) {
 				progress(t("toast.progress.deleteSub", { done: String(done + 1), total: String(total) }));
 				try {
-					await this.takeDownPage(sn.shareLink, sn.file);
+					if (!await this.takeDownPage(sn.shareLink, sn.file)) failedSubs.push(sn.file.basename);
 				} catch (err: unknown) {
 					console.error(`删除二级笔记失败 (${sn.file.basename}):`, err);
 					failedSubs.push(sn.file.basename);
@@ -653,7 +670,11 @@ export default class ShareOnlinePlugin extends Plugin {
 			// Delete main note (fatal on failure)
 			if (mainUrl) {
 				progress(t("toast.progress.deleteMain"));
-				await this.takeDownPage(mainUrl, file);
+				if (!await this.takeDownPage(mainUrl, file)) {
+					if (!silent) this.sharePopover.close();
+					this.refreshStatsView();
+					return;
+				}
 			}
 			void this.updateStatusBar();
 			this.refreshStatsView();

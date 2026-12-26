@@ -238,6 +238,8 @@ const zh: Translations = {
 	"orphan.deleted": "笔记已删除，仍有 {count} 个关联分享页面在线。可在「异常页面」中下架。",
 	"orphan.writeFailed": "网页已上线，但未能写入笔记属性。请在「分享统计 → 异常页面」中处理。{url}",
 	"orphan.routeChanged": "当前存储配置与分享链接不匹配，请切换回发布时的配置后重试。",
+	"orphan.confirmStorage": "分享域名已变更，旧记录未保存存储桶。请确认此链接发布时使用的是下方的存储桶和路径。",
+	"orphan.deleteTarget": "确认后将删除以下页面及其附件。",
 	"orphan.assetsRemain": "部分云端文件未删除，请重试。",
 
 	"toast.uploading": "上传中...",
@@ -547,6 +549,8 @@ const en: Translations = {
 	"orphan.deleted": "Notes deleted. Shared pages still online ({count}). Take them down under Orphaned pages.",
 	"orphan.writeFailed": "The page is online, but the note properties could not be saved. Check Share stats → Orphaned pages. {url}",
 	"orphan.routeChanged": "The share link does not match the current storage settings. Restore the original settings and try again.",
+	"orphan.confirmStorage": "The domain changed and this older record has no bucket information. Verify that the link used the bucket and path shown below.",
+	"orphan.deleteTarget": "Confirming will delete this page and its attachments.",
 	"orphan.assetsRemain": "Some files are still online. Try again.",
 
 	"toast.uploading": "Uploading...",

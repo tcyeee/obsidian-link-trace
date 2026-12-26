@@ -1,5 +1,6 @@
 import { Vault, TFile, requestUrl } from "obsidian";
 import { t } from "../core/i18n";
+import { sharePath } from "../core/share-status";
 import type { ShareOnlineSettings } from "../ui/settings";
 import { AliyunStore } from "./stores/aliyun-store";
 import { TencentStore } from "./stores/tencent-store";
@@ -22,6 +23,8 @@ export interface PutOptions {
 
 /** The cloud-specific wire layer. Everything else is provider-agnostic flow below. */
 export interface BlobStore {
+	/** Native bucket endpoint (provider, bucket and region), never the public alias. */
+	readonly apiBase: string;
 	/** Publish prefix, no surrounding slashes (e.g. "notes"). */
 	readonly prefix: string;
 	/** Whether the provider's credentials are filled in. */
@@ -146,14 +149,23 @@ export async function listPublishedNames(settings: ShareOnlineSettings): Promise
 	return names;
 }
 
-/** Upload one rendered page (flat gzipped HTML + peer images/ folder). Returns its public URL. */
+export interface UploadedPage {
+	url: string;
+	storageBase: string;
+}
+
+function storageBase(store: BlobStore): string {
+	return `${store.apiBase}/${store.prefix}`;
+}
+
+/** Record the exact store used for the upload, even if settings change while it runs. */
 export async function uploadPage(
 	settings: ShareOnlineSettings,
 	vault: Vault,
 	noteName: string,
 	html: string,
 	images: Map<string, TFile>
-): Promise<string> {
+): Promise<UploadedPage> {
 	const store = getStore(settings);
 	if (!store.isConfigured) throw new Error("请先在设置中填写存储配置信息");
 
@@ -173,28 +185,52 @@ export async function uploadPage(
 		cacheControl: HTML_CACHE,
 		contentEncoding: "gzip",
 	});
-	return store.publicUrl(`${prefix}/${noteName}`);
+	return { url: store.publicUrl(`${prefix}/${noteName}`), storageBase: storageBase(store) };
 }
 
-/** Delete a page's flat HTML and all assets under its peer folder. */
-export async function deletePage(settings: ShareOnlineSettings, noteName: string, url: string): Promise<void> {
+/** Delete HTML and peer assets. False means the user cancelled a legacy route check. */
+export async function deletePage(
+	settings: ShareOnlineSettings,
+	noteName: string,
+	url: string,
+	publishedBase?: string,
+	confirmLegacy?: (target: string) => Promise<boolean>,
+): Promise<boolean> {
 	if (settings.storageProvider === "none") throw new Error(t("notice.noRoute"));
 	const store = getStore(settings);
 	if (!store.isConfigured) throw new Error(t("notice.routeNotConfigured"));
+	const mismatch = new Error(t("orphan.routeChanged"));
+	if (!/^[a-zA-Z0-9_-]+$/.test(noteName)) throw mismatch;
+	if (publishedBase !== undefined && publishedBase !== storageBase(store)) throw mismatch;
+
 	const key = `${store.prefix}/${noteName}`;
-	const expected = store.publicUrl(key);
-	// A different bucket/prefix could accept the DELETE for a nonexistent key.
-	if (!noteName || ![expected, expected + ".html", expected + "/index.html"].includes(url)) {
-		throw new Error(t("orphan.routeChanged"));
+	const suffix = url.endsWith("/index.html") ? "/index.html" : url.endsWith(".html") ? ".html" : "";
+	const pageKey = key + suffix;
+	const target = `${store.apiBase}/${pageKey}`;
+	const folderPrefix = key + "/";
+	if (url !== store.publicUrl(pageKey) && url !== target) {
+		// Only the public origin may differ. Never follow a link from frontmatter.
+		if (sharePath(url) !== "/" + pageKey) throw mismatch;
+
+		if (publishedBase === undefined) {
+			// Older custom domains don't identify a bucket. Never silently delete a
+			// same-named page elsewhere. A retry may only have assets left to remove.
+			let old: URL;
+			try { old = new URL(url); } catch { throw mismatch; }
+			if (/\.(aliyuncs\.com|myqcloud\.com)$/i.test(old.hostname) || !confirmLegacy) throw mismatch;
+			if (!await store.head(pageKey) && !(await store.listObjects(folderPrefix)).keys.length) throw mismatch;
+			if (!await confirmLegacy(target)) return false;
+		}
 	}
 
-	const folderPrefix = key + "/";
-	await store.delete(url === expected + ".html" ? key + ".html" : key);
+	// Legacy index.html is inside the folder. Leave any unrelated flat key alone.
+	if (suffix !== "/index.html") await store.delete(pageKey);
 	const { keys } = await store.listObjects(folderPrefix);
-	if (!keys.length) return;
+	if (!keys.length) return true;
 	for (let i = 0; i < keys.length; i += 1000) {
 		await store.deleteMany(keys.slice(i, i + 1000));
 	}
 	// Quiet bulk deletes can return HTTP 200 with per-object failures.
 	if ((await store.listObjects(folderPrefix)).keys.length) throw new Error(t("orphan.assetsRemain"));
+	return true;
 }

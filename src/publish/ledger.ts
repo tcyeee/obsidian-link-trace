@@ -13,6 +13,8 @@ export interface LedgerEntry {
 	name: string;
 	/** Full public URL at the last successful upload. */
 	url: string;
+	/** Provider's bucket endpoint and upload prefix, independent of the public domain. */
+	storageBase?: string;
 	/** Vault path of the owning note. Best-effort — kept fresh via rename events. */
 	notePath: string;
 	/** ISO timestamp of the last successful upload. */
@@ -42,12 +44,13 @@ export function normalizeLedger(raw: unknown): LedgerData {
 	if (!Array.isArray(entries)) return ledger;
 	for (const e of entries) {
 		if (!e || typeof e !== "object") continue;
-		const { name, url, notePath, publishedAt, bodyHash, live, sub } = e as Record<string, unknown>;
+		const { name, url, storageBase, notePath, publishedAt, bodyHash, live, sub } = e as Record<string, unknown>;
 		if (typeof name !== "string" || !name) continue;
 		if (typeof url !== "string" || typeof notePath !== "string") continue;
 		ledger.entries.push({
 			name,
 			url,
+			storageBase: typeof storageBase === "string" ? storageBase : undefined,
 			notePath,
 			publishedAt: typeof publishedAt === "string" ? publishedAt : "",
 			bodyHash: typeof bodyHash === "string" ? bodyHash : "",

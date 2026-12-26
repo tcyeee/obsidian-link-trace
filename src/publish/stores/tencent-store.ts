@@ -34,7 +34,7 @@ export class TencentStore implements BlobStore {
 	private readonly secretKey: string;
 	private readonly host: string;
 	/** API endpoint (always the COS host — writes never go to a custom domain). */
-	private readonly apiBase: string;
+	readonly apiBase: string;
 	/** Public origin for served pages (custom domain if set, else the COS host). */
 	private readonly publicOrigin: string;
 

@@ -15,11 +15,14 @@ vi.mock("obsidian", async (importOriginal) => ({
 	requestUrl: request,
 }));
 
+const uploaded = vi.hoisted(() => ({
+	url: "https://example.invalid/demo", storageBase: "https://example.oss-test.aliyuncs.com/notes",
+}));
 vi.mock("../publish/storage", () => ({
 	getStore: () => ({ prefix: "notes", publicUrl: (key: string) => "https://example.invalid/" + key }),
 	listPublishedNames: async () => new Set(["demo"]),
 	katexBaseUrl: () => "",
-	uploadPage: vi.fn(async () => "https://example.invalid/demo"),
+	uploadPage: vi.fn(async () => uploaded),
 }));
 vi.mock("../render/renderer", () => ({
 	renderNote: async (_app: App, _file: TFile, raw: string) => ({
@@ -105,6 +108,7 @@ describe("update → success card → reopen", () => {
 		expect(badges).toEqual([true, false, false]);
 		expect(frontmatter.share_hash).toBe(hashBody(changelog));
 		expect(plugin.ledger.entries[0].bodyHash).toBe(frontmatter.share_hash);
+		expect(plugin.ledger.entries[0].storageBase).toBe(uploaded.storageBase);
 		frontmatter.share_views = 43;
 		await reopen();
 		expect(badges[3]).toBe(false);
@@ -131,7 +135,7 @@ describe("update → success card → reopen", () => {
 		const { plugin, file, note, frontmatter, badges, reopen } = fixture();
 		vi.mocked(uploadPage).mockImplementationOnce(async () => {
 			note.body += "\nNew edit";
-			return "https://example.invalid/demo";
+			return uploaded;
 		});
 		await plugin.updateFromUi(file);
 		await reopen();
@@ -149,7 +153,7 @@ describe("update → success card → reopen", () => {
 		vi.mocked(uploadPage).mockImplementationOnce(async () => {
 			if (scenario === "write failed") write.mockRejectedValueOnce(new Error("File not found"));
 			else vi.spyOn(plugin.app.vault, "getFileByPath").mockReturnValue(scenario === "deleted" ? null : { ...file });
-			return url;
+			return uploaded;
 		});
 		await plugin.updateFromUi(file);
 		expect(plugin.ledger.entries).toMatchObject([{ notePath: file.path, url, live: true }]);
