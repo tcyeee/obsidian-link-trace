@@ -1,25 +1,22 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TFile, type App, type PluginManifest, type WorkspaceLeaf } from "obsidian";
 import ShareOnlinePlugin from "../../main";
 import { ShareStatsView } from "../analytics/stats-view";
 import { DEFAULT_SETTINGS } from "../ui/settings";
 import { t } from "../core/i18n";
-import { uploadPage } from "./storage";
+import { deletePage, uploadPage } from "./storage";
+import { AliyunStore } from "./stores/aliyun-store";
+import { TencentStore } from "./stores/tencent-store";
+import { normalizeLedger, type LedgerEntry } from "./ledger";
 
 const cloud = vi.hoisted(() => ({
-	put: vi.fn(), delete: vi.fn(), deleteMany: vi.fn(), listObjects: vi.fn(),
+	put: vi.fn(), head: vi.fn(), delete: vi.fn(), deleteMany: vi.fn(), listObjects: vi.fn(),
 }));
+const confirmLegacy = vi.hoisted(() => vi.fn());
+vi.mock("../ui/confirm-legacy-deletion", () => ({ confirmLegacyDeletion: confirmLegacy }));
 const notice = vi.hoisted(() => vi.fn());
 const summaries = vi.hoisted(() => vi.fn());
 vi.mock("../analytics/link-trace", () => ({ readSummaries: summaries }));
-vi.mock("./stores/aliyun-store", () => ({
-	AliyunStore: class {
-		constructor() { Object.assign(this, cloud); }
-		prefix = "notes";
-		isConfigured = true;
-		publicUrl(key: string) { return "https://example.invalid/" + key; }
-	},
-}));
 vi.mock("obsidian", async (original) => ({
 	...await original<typeof import("obsidian")>(),
 	Notice: class {
@@ -31,12 +28,21 @@ vi.mock("obsidian", async (original) => ({
 
 beforeEach(() => {
 	vi.clearAllMocks();
+	for (const store of [AliyunStore.prototype, TencentStore.prototype]) {
+		vi.spyOn(store, "put").mockImplementation(cloud.put);
+		vi.spyOn(store, "head").mockImplementation(cloud.head);
+		vi.spyOn(store, "delete").mockImplementation(cloud.delete);
+		vi.spyOn(store, "deleteMany").mockImplementation(cloud.deleteMany);
+		vi.spyOn(store, "listObjects").mockImplementation(cloud.listObjects);
+	}
+	cloud.head.mockResolvedValue(false);
 	cloud.listObjects.mockResolvedValue({ keys: [] });
 });
+afterEach(() => { vi.restoreAllMocks(); });
 
 function fixture() {
 	const file = Object.assign(new TFile(), { path: "Note.md", extension: "md", basename: "Note" });
-	const entry = {
+	const entry: LedgerEntry = {
 		name: "abc", notePath: file.path, url: "https://example.invalid/notes/abc",
 		live: true, sub: false, bodyHash: "hash", publishedAt: "2026-01-01",
 	};
@@ -57,7 +63,12 @@ function fixture() {
 	const plugin = new ShareOnlinePlugin(app, {} as PluginManifest);
 	plugin.ledger.entries.push(entry);
 	Object.assign(plugin, {
-		app, settings: { ...DEFAULT_SETTINGS, storageProvider: "aliyun", exportLevel: 1 },
+		app, settings: {
+			...DEFAULT_SETTINGS, storageProvider: "aliyun", exportLevel: 1,
+			ossRegion: "oss-test", ossBucket: "site", ossAccessKeyId: "id", ossAccessKeySecret: "secret",
+			cosRegion: "ap-test", cosBucket: "site-123", cosSecretId: "id", cosSecretKey: "secret",
+			ossDomain: "https://example.invalid", cosDomain: "https://example.invalid",
+		},
 		persist: vi.fn(), statusBarEl: { hide: vi.fn() }, logs: { read: vi.fn() },
 	});
 	const view = new ShareStatsView({} as WorkspaceLeaf, plugin);
@@ -143,6 +154,127 @@ describe("deleted shared notes", () => {
 		await plugin.unpublishFromStatsUi(file);
 		expect(entry.live).toBe(false);
 		expect(write).not.toHaveBeenCalled();
+	});
+});
+
+describe("public domain changes", () => {
+	it.each(["aliyun", "tencent"] as const)("uses the original %s bucket after reloading and changing domains", async provider => {
+		const { plugin, files, file, entry, fm } = fixture();
+		files.set(file.path, file);
+		plugin.settings.storageProvider = provider;
+		const domain = provider === "aliyun" ? "ossDomain" : "cosDomain";
+		const page = await uploadPage(plugin.settings, plugin.app.vault, entry.name, "html", new Map());
+		expect(page.url).toBe(fm.share_link);
+		expect(page.storageBase).toBe(provider === "aliyun"
+			? "https://site.oss-test.aliyuncs.com/notes" : "https://site-123.cos.ap-test.myqcloud.com/notes");
+		plugin.ledger = normalizeLedger({ entries: [{ ...entry, ...page }] });
+		plugin.settings[domain] = "https://new.invalid";
+		cloud.listObjects.mockResolvedValueOnce({ keys: ["notes/abc/images/a.png"] });
+		await plugin.unpublishFromStatsUi(file);
+		expect(cloud.delete).toHaveBeenCalledWith("notes/abc");
+		expect(cloud.deleteMany).toHaveBeenCalledWith(["notes/abc/images/a.png"]);
+		expect(confirmLegacy).not.toHaveBeenCalled();
+		expect(fm.share_status).toBe("unpublished");
+		expect(plugin.ledger.entries[0].live).toBe(false);
+	});
+
+	it.each([
+		{ ossRegion: "oss-elsewhere" }, { ossBucket: "other" }, { ossPrefix: "other" },
+		{ storageProvider: "tencent" as const },
+	])("blocks storage changes even with the same public domain %j", async changed => {
+		const { plugin, entry } = fixture();
+		Object.assign(entry, await uploadPage(plugin.settings, plugin.app.vault, entry.name, "html", new Map()));
+		Object.assign(plugin.settings, changed);
+		await expect(plugin.takeDownOrphan(entry)).rejects.toThrow(t("orphan.routeChanged"));
+		expect(confirmLegacy).not.toHaveBeenCalled();
+		expect(cloud.delete).not.toHaveBeenCalled();
+		expect(entry.live).toBe(true);
+	});
+
+	it("recognizes the original native bucket URL after adding a custom domain", async () => {
+		const { plugin, entry } = fixture();
+		entry.url = "https://site.oss-test.aliyuncs.com/notes/abc";
+		await plugin.takeDownOrphan(entry);
+		expect(cloud.delete).toHaveBeenCalledWith("notes/abc");
+		expect(confirmLegacy).not.toHaveBeenCalled();
+	});
+
+	it("accepts a domain-only edit in the note with a Unicode upload prefix", async () => {
+		const { plugin, files, file, entry, fm } = fixture();
+		files.set(file.path, file);
+		plugin.settings.ossPrefix = "公开/notes/";
+		Object.assign(entry, await uploadPage(plugin.settings, plugin.app.vault, entry.name, "html", new Map()));
+		plugin.settings.ossDomain = "https://new.invalid";
+		fm.share_link = "https://new.invalid/公开/notes/abc";
+		await plugin.unpublishFromStatsUi(file);
+		expect(cloud.delete).toHaveBeenCalledWith("公开/notes/abc");
+		expect(fm.share_status).toBe("unpublished");
+		expect(entry.live).toBe(false);
+	});
+
+	it("does not trust the same short name under a different path in the note", async () => {
+		const { plugin, files, file, entry, fm } = fixture();
+		files.set(file.path, file);
+		fm.share_link = "https://new.invalid/other/abc";
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		await plugin.unpublishFromStatsUi(file);
+		expect(cloud.delete).not.toHaveBeenCalled();
+		expect(fm.share_status).toBe("published");
+		expect(entry.live).toBe(true);
+	});
+
+	it.each(["https://other.oss-test.aliyuncs.com/notes/abc", "https://old.invalid/other/abc",
+		"https://old.invalid/notes/abc?x", "https://old.invalid/notes/../abc"])("rejects a conflicting legacy route %s", async url => {
+		const { plugin } = fixture();
+		await expect(deletePage(plugin.settings, "abc", url, undefined, confirmLegacy)).rejects.toThrow(t("orphan.routeChanged"));
+		expect(cloud.head).not.toHaveBeenCalled();
+		expect(confirmLegacy).not.toHaveBeenCalled();
+		expect(cloud.delete).not.toHaveBeenCalled();
+	});
+
+	it("allows cancelling a legacy custom-domain deletion and retrying after clearing the domain", async () => {
+		const { plugin, entry } = fixture();
+		plugin.settings.ossDomain = "";
+		entry.url += ".html";
+		cloud.head.mockResolvedValue(true);
+		confirmLegacy.mockResolvedValueOnce(false).mockResolvedValueOnce(true);
+		await plugin.takeDownOrphan(entry);
+		expect(confirmLegacy).toHaveBeenCalledWith(plugin.app, entry.url, "https://site.oss-test.aliyuncs.com/notes/abc.html");
+		expect(cloud.delete).not.toHaveBeenCalled();
+		expect(entry.live).toBe(true);
+		expect(notice).not.toHaveBeenCalled();
+		await plugin.takeDownOrphan(entry);
+		expect(cloud.delete).toHaveBeenCalledWith("notes/abc.html");
+		expect(entry.live).toBe(false);
+	});
+
+	it("cleans up an old index page without deleting a flat page with the same name", async () => {
+		const { plugin, entry } = fixture();
+		plugin.settings.ossDomain = "https://new.invalid";
+		entry.url += "/index.html";
+		cloud.head.mockResolvedValue(true);
+		confirmLegacy.mockResolvedValueOnce(true);
+		cloud.listObjects.mockResolvedValueOnce({ keys: ["notes/abc/index.html"] });
+		await plugin.takeDownOrphan(entry);
+		expect(cloud.head).toHaveBeenCalledWith("notes/abc/index.html");
+		expect(cloud.delete).not.toHaveBeenCalled();
+		expect(cloud.deleteMany).toHaveBeenCalledWith(["notes/abc/index.html"]);
+		expect(entry.live).toBe(false);
+	});
+
+	it("retries legacy cleanup when a domain changed and only attachments remain", async () => {
+		const { plugin, entry } = fixture();
+		plugin.settings.ossDomain = "https://new.invalid";
+		const keys = ["notes/abc/images/photo.jpg"];
+		cloud.head.mockResolvedValueOnce(true).mockResolvedValueOnce(false);
+		cloud.listObjects.mockResolvedValueOnce({ keys }).mockResolvedValueOnce({ keys }).mockResolvedValueOnce({ keys });
+		cloud.deleteMany.mockRejectedValueOnce(new Error("403"));
+		confirmLegacy.mockResolvedValueOnce(true).mockResolvedValueOnce(true);
+		await expect(plugin.takeDownOrphan(entry)).rejects.toThrow("403");
+		expect(entry.live).toBe(true);
+		await plugin.takeDownOrphan(entry);
+		expect(cloud.deleteMany).toHaveBeenCalledTimes(2);
+		expect(entry.live).toBe(false);
 	});
 });
 

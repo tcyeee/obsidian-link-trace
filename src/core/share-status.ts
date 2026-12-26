@@ -31,6 +31,11 @@ export function extractNoteName(shareLink: string): string {
 	return last === "index.html" ? (parts[parts.length - 2] ?? "") : last.replace(/\.html$/i, "");
 }
 
+/** Preserve the literal object path, including Unicode prefixes, without URL dot-segment normalization. */
+export function sharePath(link: string): string | undefined {
+	return /^https?:\/\/[^/?#@\\\s]+(\/[^?#\\]*)$/i.exec(link)?.[1];
+}
+
 /**
  * True when frontmatter represents a taken-down page that should still show up
  * in the stats page's "unpublished" list (so it can be republished or hidden).
