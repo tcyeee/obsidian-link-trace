@@ -38,17 +38,17 @@ const visitor = randomBytes(16).toString("hex");
 await request(hit, 400, "POST", undefined, "bad");
 await request(hit, 413, "POST", undefined, visitor + "0");
 await request(hit, 204, "POST"); // Legacy tracker.
-assert.deepEqual((await request(stats, 200, "GET", token)).visitors, { 7: 0, 14: 0, 30: 0 });
+assert.deepEqual((await request(stats, 200, "GET", token)).visitors, { 7: 0, 14: 0, 30: 0, 90: 0 });
 await Promise.all(Array.from({ length: 32 }, () => request(hit, 204, "POST", undefined, visitor)));
-assert.deepEqual((await request(stats, 200, "GET", token)).visitors, { 7: 1, 14: 1, 30: 1 });
+assert.deepEqual((await request(stats, 200, "GET", token)).visitors, { 7: 1, 14: 1, 30: 1, 90: 1 });
 await request(hit, 204, "POST", undefined, randomBytes(16).toString("hex"));
 await request(page, 204, "PUT", token);
 const data = await request(stats, 200, "GET", token);
 assert.equal(data.views, 34);
-assert.deepEqual(data.visitors, { 7: 2, 14: 2, 30: 2 });
+assert.deepEqual(data.visitors, { 7: 2, 14: 2, 30: 2, 90: 2 });
 assert.equal(data.daily.reduce((n, point) => n + point.measured, 0), 33);
 assert.deepEqual(await request("/v1/stats", 200, "GET", token), [{ id, views: 34, lastVisit: data.recent[0] }]);
-assert.equal(data.daily.length, 30);
+assert.equal(data.daily.length, 90);
 assert.equal(data.daily.reduce((n, point) => n + point.count, 0), 34);
 assert.equal(data.daily.at(-1).day, new Date().toISOString().slice(0, 10));
 assert.equal(data.recent.length, 5);
@@ -83,7 +83,7 @@ await Promise.all([3, 2, 3, 1].map(seq =>
 const updated = await request(stats, 200, "GET", token);
 assert.equal(updated.views, 35);
 assert.deepEqual(updated.recent, opened.recent);
-assert.deepEqual(updated.visits[0], { device: "unknown", region: null, activeMs: 15000, progress: 60, oneScreen: false });
+assert.deepEqual(updated.visits[0], { device: "unknown", region: null, ip: null, activeMs: 15000, progress: 60, oneScreen: false });
 assert.equal(updated.daily.at(-1).reachedEnd, 0);
 assert.equal(updated.daily.at(-1).oneScreen, 0);
 for (const progress of [undefined, 100]) {
@@ -120,3 +120,57 @@ for (const [ua, device, code] of [
     assert.equal(latest.region, process.env.TRUST_REGION_HEADER === "1" && code === "CN-SH" ? "SH" : null);
 }
 console.log("Passed: device classification and province-only proxy context.");
+
+const trusted = process.env.TRUST_IP_HEADER === "1";
+const details = { width: 1080, height: 720, utcOffset: 480 };
+async function detailedHit(ip, extra = details, key = randomBytes(16).toString("hex")) {
+    const response = await fetch(base + hit, {
+        method: "POST", body: JSON.stringify({ visit: key, visitor, details: extra }),
+        headers: {
+            "X-Link-Trace-IP": ip, "X-Link-Trace-Region": "CN-GD",
+            "X-Forwarded-For": "192.0.2.250", "User-Agent": "Example Browser",
+            "Accept-Language": "zh-CN,zh;q=0.8",
+        },
+    });
+    assert.equal(response.status, 204);
+}
+const last = async () => (await request(stats, 200, "GET", token)).visits[0];
+await detailedHit("192.0.2.1");
+assert.equal((await last()).ip, null); // Public request cannot opt the page in.
+await request(page + "?details=true", 409, "PUT", other);
+const registered = await fetch(base + page + "?details=true", { method: "PUT", headers: { Authorization: "Bearer " + token } });
+assert.equal(registered.status, 204);
+assert.equal(registered.headers.get("x-link-trace-details"), trusted ? "1" : "0");
+await detailedHit("192.0.2.2", null);
+assert.equal((await last()).ip, null); // Old HTML has no notice.
+await detailedHit("192.0.2.3, 198.51.100.1");
+assert.equal((await last()).ip, null);
+const key = randomBytes(16).toString("hex");
+await detailedHit("2001:db8::1", details, key);
+await detailedHit("192.0.2.4", details, key);
+assert.equal((await last()).ip, trusted ? "2001:db8::1" : null);
+assert.equal((await last()).region, process.env.TRUST_REGION_HEADER === "1" ? "GD" : null);
+for (let i = 1; i <= 30; ++i) await detailedHit("192.0.2." + i);
+const snapshot = await request(stats, 200, "GET", token);
+assert.equal(snapshot.visits[0].ip, trusted ? "192.0.2.30" : null);
+assert.equal(snapshot.olderBefore, trusted ? snapshot.views - 4 : null);
+const older = stats + "/visits?before=";
+await request(older + "0", 400, "GET", token);
+await request(older + "999", 401);
+assert.deepEqual((await request(older + "999", 200, "GET", other)).entries, []);
+await detailedHit("192.0.2.31"); // Newer visits must not shift pagination.
+const first = await request(older + (snapshot.views - 4), 200, "GET", token);
+assert.equal(first.entries.length, trusted ? 25 : 0);
+if (trusted) {
+    assert.equal(first.entries[0].ip, "192.0.2.25");
+    assert.equal(first.entries[24].ip, "192.0.2.1");
+    assert.ok(first.entries.every(v => Number.isFinite(Date.parse(v.openedAt))));
+    assert.equal(first.olderBefore, first.entries[24].viewNo);
+    const second = await request(older + first.olderBefore, 200, "GET", token);
+    assert.deepEqual(second.entries.map(v => v.ip), ["2001:db8::1", null]);
+    assert.equal(second.olderBefore, null);
+}
+await request(page, 204, "PUT", token);
+await detailedHit("192.0.2.32");
+assert.equal((await last()).ip, null);
+console.log("Passed: visit opt-in, IPv4/IPv6, invalid headers, idempotency, private paginated history and opt-out.");

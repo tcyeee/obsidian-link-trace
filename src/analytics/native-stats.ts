@@ -1,7 +1,7 @@
 import { Notice } from "obsidian";
 import { getLanguage, t } from "../core/i18n";
 import type { StatsRow } from "./analytics";
-import type { LinkTraceDetail, StatsDays, Visit } from "./link-trace";
+import type { LinkTraceDetail, StatsDays, Visit, readOlderVisits } from "./link-trace";
 
 export type ListMode = "views" | "recent" | "zero";
 
@@ -177,13 +177,16 @@ export function visitFields(visit?: Visit): string[] {
 			: visit.progress + "%" + (visit.oneScreen ? t("stats.oneScreen") : "")];
 }
 
-export function renderVisits(parent: HTMLElement, data: LinkTraceDetail): void {
+export function renderVisits(parent: HTMLElement, data: LinkTraceDetail,
+	loadOlder: (before: number) => ReturnType<typeof readOlderVisits>): void {
 	parent.empty();
 	if (!data.recent.length) {
 		parent.createDiv({ cls: "opal-detail-empty", text: visitLabel(data.views, null) });
 		return;
 	}
+	const showIp = !!data.olderBefore || data.visits?.some(v => v.ip);
 	const labels = ["stats.region", "stats.device", "stats.activeTime", "stats.progress"].map(key => t(key));
+	if (showIp) labels.unshift("IP");
 	if (data.readingSince !== undefined) {
 		const table = parent.createDiv({ cls: "opal-visits-scroll" }).createEl("table", { cls: "opal-visits-table" });
 		const header = table.createEl("thead").createEl("tr");
@@ -191,13 +194,34 @@ export function renderVisits(parent: HTMLElement, data: LinkTraceDetail): void {
 			header.createEl("th", { text, attr: { scope: "col" } });
 		}
 		const body = table.createEl("tbody");
-		for (const [i, date] of data.recent.entries()) {
+		const append = (date: Date, visit?: Visit) => {
 			const row = body.createEl("tr");
 			row.createEl("td").createEl("time", {
 				text: date.toLocaleString(getLanguage()), attr: { datetime: date.toISOString() },
 			});
-			for (const text of visitFields(data.visits?.[i])) row.createEl("td", { text });
-		}
+			if (showIp) row.createEl("td", { cls: "opal-visit-ip", text: visit?.ip ?? "—" });
+			for (const text of visitFields(visit)) row.createEl("td", { text });
+		};
+		data.recent.forEach((date, i) => append(date, data.visits?.[i]));
+		let before = data.olderBefore;
+		if (!before) return;
+		const more = parent.createEl("button", { cls: "opal-visit-more", text: t("stats.older") });
+		more.addEventListener("click", async () => {
+			if (more.disabled || !before) return;
+			more.disabled = true;
+			try {
+				const page = await loadOlder(before);
+				if (!more.isConnected) return;
+				for (const { date, visit } of page.entries) append(date, visit);
+				before = page.olderBefore;
+				if (!before) more.remove();
+				else more.setText(t("stats.older"));
+			} catch {
+				more.setText(t("stats.olderRetry"));
+			} finally {
+				more.disabled = false;
+			}
+		});
 		return;
 	}
 	for (const date of data.recent) {

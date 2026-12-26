@@ -5,8 +5,8 @@ import { getAnalyticsScriptTag } from "./analytics";
 
 const collect = "https://stats.example/v1/collect/test";
 
-function openPage(height: number, hidden = false, loading = false, fallback?: string, failCalls: number[] = []) {
-	const script = getAnalyticsScriptTag({ collectUrl: collect, fallbackUrl: fallback, reading: true });
+function openPage(height: number, hidden = false, loading = false, fallback?: string, failCalls: number[] = [], details = false) {
+	const script = getAnalyticsScriptTag({ collectUrl: collect, fallbackUrl: fallback, reading: true, details });
 	const events = new Map<string, () => void>();
 	const listen = (name: string, fn: () => void) => events.set(name, fn);
 	const requests: { url: string; body: Record<string, unknown> }[] = [];
@@ -25,7 +25,7 @@ function openPage(height: number, hidden = false, loading = false, fallback?: st
 	};
 	runInNewContext(script.slice(script.indexOf(">") + 1, script.indexOf("</script>")), {
 		document, innerHeight: 500,
-		window: { document, addEventListener: listen, setInterval: (fn: () => void) => listen("timer", fn) },
+		window: { document, innerWidth: 900, innerHeight: 500, addEventListener: listen, setInterval: (fn: () => void) => listen("timer", fn) },
 		location: { protocol: "https:" }, crypto: webcrypto, performance: { now: () => now },
 		fetch: async (url: string, options: RequestInit) => {
 			expect(options).toMatchObject({ method: "POST", referrerPolicy: "no-referrer",
@@ -48,6 +48,13 @@ function openPage(height: number, hidden = false, loading = false, fallback?: st
 }
 
 describe("published reading tracker", () => {
+	it("sends viewport and time offset only on an opted-in opening", async () => {
+		const page = openPage(1000, false, false, undefined, [], true);
+		expect(page.requests[0].body.details).toEqual({ width: 900, height: 500, utcOffset: expect.any(Number) });
+		expect(await page.fire(10000, "timer")).not.toHaveProperty("details");
+		expect(openPage(1000).requests[0].body).not.toHaveProperty("details");
+	});
+
 	it("retries the same opening and reading sequence, following the available host", async () => {
 		const backup = "https://backup.example/v1/collect/test";
 		const { requests, fire } = openPage(500, false, false, backup, [1, 4]);

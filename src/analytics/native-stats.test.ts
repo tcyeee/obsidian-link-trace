@@ -29,8 +29,8 @@ describe("published page tracker", () => {
 		expect(id).toMatch(/^[0-9a-f]{32}$/);
 		expect(visit(storage, "a", 1)).toBe(id);
 		expect(visit(storage, "b", 1)).not.toBe(id);
-		expect(visit(storage, "a", 29 * day)).toBe(id);
-		expect(visit(storage, "a", 30 * day)).not.toBe(id);
+		expect(visit(storage, "a", 89 * day)).toBe(id);
+		expect(visit(storage, "a", 90 * day)).not.toBe(id);
 	});
 
 	it("falls back to PV only when storage is unavailable or full", () => {
@@ -75,6 +75,14 @@ describe("native analytics", () => {
 		expect(periodStats(data, 30)?.reading).toBeNull();
 	});
 
+	it("uses 90 UTC days and a distinct visitor total for the whole window", () => {
+		const history = Array.from({ length: 90 }, (_, i) => ({
+			day: new Date(Date.UTC(2026, 0, i + 1)).toISOString().slice(0, 10), count: 1, measured: 1,
+		}));
+		expect(periodStats({ ...data, daily: history, visitors: { 90: 4 } }, 90)).toMatchObject({ views: 90, visitors: 4 });
+		expect(periodStats(data, 90)).toBeNull();
+	});
+
 	it("distinguishes missing legacy fields from unknown context and genuine zeroes", () => {
 		expect(visitFields()).toEqual(["—", "—", "—", "—"]);
 		expect(visitFields({ device: "unknown", region: null, activeMs: 0, progress: 0, oneScreen: false }))
@@ -86,7 +94,7 @@ describe("native analytics", () => {
 	it("distinguishes recent, never visited, expired and missing timestamps", () => {
 		expect(visitLabel(4, new Date(0), 180000)).toBe("3分钟前");
 		expect(visitLabel(0, null)).toBe("尚无访问");
-		expect(visitLabel(10, null)).toBe("近 30 天暂无访问");
+		expect(visitLabel(10, null)).toBe("近期暂无访问");
 		expect(visitLabel(10, undefined)).toBe("暂时无法读取访问记录");
 	});
 

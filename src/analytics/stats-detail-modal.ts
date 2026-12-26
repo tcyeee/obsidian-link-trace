@@ -1,7 +1,7 @@
 import { mountLogStats } from "../ui/log-stats";
 import type { LogReport } from "./log-sync";
 import { renderPeriod, renderRepublishPrompt, renderVisits } from "./native-stats";
-import { readDetail } from "./link-trace";
+import { readDetail, readOlderVisits } from "./link-trace";
 import { Modal, setIcon } from "obsidian";
 import type { App } from "obsidian";
 import { t } from "../core/i18n";
@@ -53,7 +53,7 @@ export class StatsDetailModal extends Modal {
 			body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
 			return;
 		}
-		const recent = this.createSection(body, t("stats.recentWindow"));
+		const { heading, recent } = this.createSection(body);
 		// Reserve the basic metrics slot so Agent stats stay last even during loading or errors.
 		const period = body.createDiv();
 		mountLogStats(body, this.logs, [this.row.shareLink], "detail");
@@ -70,18 +70,20 @@ export class StatsDetailModal extends Modal {
 			return;
 		}
 		numEl.setText(data.views.toLocaleString());
-		renderVisits(recent, data);
+		heading.setText(t("stats.recentWindow", { days: String(data.daily.length) }));
+		renderVisits(recent, data, before => readOlderVisits(this.app.secretStorage, this.row.shareLink, before));
 		const controls = period.createDiv({ cls: "opal-stats-controls" });
 		controls.createSpan({ text: t("stats.range") });
 		const chart = period.createDiv({ attr: { "aria-live": "polite" } });
 		const buttons = new Map<number, HTMLButtonElement>();
-		const select = (days: 7 | 30) => {
+		const select = (days: 7 | 30 | 90) => {
 			for (const [value, button] of buttons) {
 				button.setAttribute("aria-pressed", String(value === days));
 			}
 			renderPeriod(chart, data, days);
 		};
-		for (const days of [7, 30] as const) {
+		for (const days of [7, 30, 90] as const) {
+			if (days === 90 && data.daily.length < 90) continue;
 			const button = controls.createEl("button", { text: t("stats.period", { days: String(days) }) });
 			button.addEventListener("click", () => select(days));
 			buttons.set(days, button);
@@ -111,11 +113,11 @@ export class StatsDetailModal extends Modal {
 		});
 	}
 
-	private createSection(parent: HTMLElement, title: string): HTMLElement {
+	private createSection(parent: HTMLElement) {
 		const section = parent.createDiv({ cls: "opal-detail-section" });
-		section.createDiv({ cls: "opal-detail-section-title", text: title });
+		const heading = section.createDiv({ cls: "opal-detail-section-title", text: t("stats.list.recent") });
 		const sectionBody = section.createDiv({ cls: "opal-detail-section-body" });
 		sectionBody.createDiv({ cls: "opal-detail-section-spinner opal-detail-spinner" });
-		return sectionBody;
+		return { heading, recent: sectionBody };
 	}
 }

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { SecretStorage } from "obsidian";
-import { pageId, readSummaries, readDetail, registerPage } from "./link-trace";
+import { readOlderVisits, pageId, readSummaries, readDetail, registerPage } from "./link-trace";
 import { buildStatsRows, canReadAnalytics, getAnalyticsScriptTag } from "./analytics";
 
 const request = vi.hoisted(() => vi.fn());
@@ -61,6 +61,35 @@ describe("Link Trace analytics", () => {
 		});
 		request.mockResolvedValueOnce({ status: 200, json: { ...detail, visits: [] } });
 		expect((await readDetail(storage, link))?.visits).toBeUndefined();
+	});
+
+	it("requires both publisher opt-in and server support for detailed visits", async () => {
+		const storage = secrets();
+		const headers = { "X-Link-Trace-Reading": "1", "X-Link-Trace-Details": "1" };
+		expect((await registerPage(storage, link, true)).details).toBe(false);
+		request.mockResolvedValueOnce({ status: 204, headers });
+		expect((await registerPage(storage, link)).details).toBe(false);
+		request.mockResolvedValueOnce({ status: 204, headers });
+		expect((await registerPage(storage, link, true)).details).toBe(true);
+		expect(request.mock.calls[request.mock.calls.length - 1][0].url).toBe(endpoint + "/v1/pages/" + pageId(token, link) + "?details=true");
+	});
+
+	it("keeps IPs aligned with visits and only accepts descending history", async () => {
+		const storage = secrets();
+		await registerPage(storage, link);
+		const openedAt = "2026-12-17T08:00:00Z";
+		const row = { openedAt, viewNo: 4, ip: "2001:db8::1", region: "SH", device: "phone" };
+		request.mockResolvedValueOnce({ status: 200, json: {
+			views: 5, daily: [], recent: [openedAt], visits: [{ ip: "192.0.2.3" }], olderBefore: 5,
+		} });
+		expect(await readDetail(storage, link)).toMatchObject({ visits: [{ ip: "192.0.2.3" }], olderBefore: 5 });
+		request.mockResolvedValueOnce({ status: 200, json: { entries: [row], olderBefore: 4 } });
+		expect(await readOlderVisits(storage, link, 5)).toMatchObject({
+			entries: [{ visit: { ip: row.ip, region: row.region }, date: new Date(openedAt) }], olderBefore: 4,
+		});
+		expect(request.mock.calls[request.mock.calls.length - 1][0].headers.Authorization).toBe("Bearer " + token);
+		request.mockResolvedValueOnce({ status: 200, json: { entries: [row, row] } });
+		await expect(readOlderVisits(storage, link, 5)).rejects.toThrow("Invalid visit");
 	});
 
 	it("never enrolls on read or shares keys across vaults", async () => {

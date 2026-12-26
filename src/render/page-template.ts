@@ -1,5 +1,5 @@
 import { getAnalyticsScriptTag, type AnalyticsInjectConfig } from "../analytics/analytics";
-import { getLanguage } from "../core/i18n";
+import { getLanguage, t } from "../core/i18n";
 import { THEME } from "./page-css";
 import type { NoteStyles } from "./note-styles";
 
@@ -105,6 +105,7 @@ export function buildHtml(title: string, htmlBody: string, css: string, katexBas
     </div>
     <div id="toc-inner"></div>
   </nav>
+  ${analytics?.details ? '<aside class="link-trace-notice">' + t("stats.visitNotice") + "</aside>" : ""}
   ${readingView}<div class="markdown-preview-view${noteClasses}">
 ${useSizer ? `<div class="markdown-preview-sizer markdown-preview-section">${htmlBody}</div>` : htmlBody}
   </div>${styles ? "</div>" : ""}

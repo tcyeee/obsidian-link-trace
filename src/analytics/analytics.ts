@@ -6,6 +6,7 @@ export interface AnalyticsInjectConfig {
 	collectUrl: string;
 	fallbackUrl?: string;
 	reading?: boolean;
+	details?: boolean;
 }
 
 // Embedded in the page. Retry the same visit/sequence and keep subsequent
@@ -38,7 +39,7 @@ export function getAnalyticsScriptTag(config: AnalyticsInjectConfig): string {
 	const fallback = config.fallbackUrl ? ` data-fallback="${escapeAttr(config.fallbackUrl)}"` : "";
 	// Servers without the capability header still receive their original PV/UV format.
 	const reading = config.reading ? `if(typeof crypto!=="undefined"&&crypto.getRandomValues){
- (${trackReading.toString()})(url,body,randomId,post);
+ (${trackReading.toString()})(url,body,randomId,post,${config.details === true});
  return;
 }` : "";
 	return `<script data-collect="${url}"${fallback}>(()=>{
@@ -47,7 +48,7 @@ const url=document.currentScript.dataset.collect;
 const randomId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
 let body="";
 try{
- const key="link-trace:"+url,now=Date.now(),ttl=30*86400000;
+ const key="link-trace:"+url,now=Date.now(),ttl=90*86400000;
  const [id,expires]=(localStorage.getItem(key)||"").split(":");
  if(/^[0-9a-f]{32}$/.test(id)&&+expires>now&&+expires<=now+ttl)body=id;
  else{

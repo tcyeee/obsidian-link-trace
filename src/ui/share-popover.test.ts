@@ -268,7 +268,8 @@ describe("analytics publication boundaries", () => {
 		expect(JSON.stringify(enabled.slice(0, -1))).not.toContain("Agent");
 		const stats = enabled[enabled.length - 1];
 		if (!("type" in stats) || stats.type !== "group") throw new Error("Missing analytics group");
-		expect(stats.items).toHaveLength(2);
+		expect(stats.items).toHaveLength(3);
+		expect(plugin.settings.visitDetails).toBe(false);
 		const agent = stats.items[1];
 		if (!("render" in agent) || !agent.render) throw new Error("Missing Agent entry");
 		expect(agent.name).toBe("统计 Agent 访问");
@@ -322,6 +323,21 @@ describe("analytics publication boundaries", () => {
 		expect(html).toContain("https://stats.tcyeee.top/v1/collect/" + id);
 		expect(html).not.toContain(token);
 		expect(html).not.toContain("data-goatcounter");
+	});
+
+	it("publishes the visit notice only with confirmed IP tracking", async () => {
+		const { plugin, file } = fixture();
+		Object.assign(plugin.app, { secretStorage: { getSecret: () => "c".repeat(64) } });
+		Object.assign(plugin.settings, { analyticsProvider: "link-trace", visitDetails: true });
+		for (const enabled of [false, true]) {
+			request.mockResolvedValueOnce({ status: 204, headers: {
+				"x-link-trace-reading": "1", "x-link-trace-details": enabled ? "1" : "0",
+			} });
+			await plugin.updateFromUi(file);
+			const calls = vi.mocked(uploadPage).mock.calls;
+			const html = calls[calls.length - 1][3];
+			expect(html.includes('<aside class="link-trace-notice">')).toBe(enabled);
+		}
 	});
 
 	it("keeps disabled pages free of trackers even when the old endpoint is present", async () => {

@@ -1273,7 +1273,7 @@
 
 /* ── Detail modal ── */
 .opal-detail-modal {
-  max-width: 580px;
+  max-width: 720px;
   animation: opal-detail-in 0.18s ease-out;
 }
 @keyframes opal-detail-in {
@@ -1448,8 +1448,26 @@ button.opal-stats-republish {
   color: var(--text-on-accent);
 }
 
+.opal-visit-ip {
+  font-family: var(--font-monospace);
+  user-select: text;
+  overflow-wrap: anywhere;
+}
+.opal-trend-entry > .opal-visit-ip {
+  grid-column: 2 / -1;
+  padding-bottom: 6px;
+}
+.opal-visits-table td.opal-visit-ip {
+  white-space: normal;
+  min-width: 15ch;
+  max-width: 20ch;
+}
+.opal-visit-more {
+  margin-top: 8px;
+}
 .opal-visits-scroll {
-  overflow-x: auto;
+  max-height: 42vh;
+  overflow: auto;
 }
 .opal-visits-table {
   width: 100%;
@@ -1463,6 +1481,9 @@ button.opal-stats-republish {
   white-space: nowrap;
 }
 .opal-visits-table th {
+  position: sticky;
+  top: 0;
+  background-color: var(--background-primary);
   font-weight: var(--font-medium);
   color: var(--text-muted);
 }

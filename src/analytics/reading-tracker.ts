@@ -1,10 +1,13 @@
 // Embedded verbatim in the published HTML. Keep this function self-contained,
 // including its constants, and independent of the plugin and vault.
 export function trackReading(collect: string, visitor: string, randomId: () => string,
-	post: (url: string, body: string) => Promise<Response>): void {
+	post: (url: string, body: string) => Promise<Response>, details = false): void {
 	const doc = window.document;
 	const visit = randomId();
-	const opened = post(collect, JSON.stringify({ visit, visitor: visitor || undefined })).catch(() => null);
+	const opened = post(collect, JSON.stringify({
+		visit, visitor: visitor || undefined,
+		details: details ? { width: window.innerWidth, height: window.innerHeight, utcOffset: -new Date().getTimezoneOffset() } : undefined,
+	})).catch(() => null);
 	const endpoint = collect.replace("/collect/", "/reading/");
 	const idleMs = 30_000;
 	const start = () => {
