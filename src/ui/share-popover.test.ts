@@ -54,7 +54,7 @@ function fixture({ eol = "\n", bom = "", title = "Demo", preview = false } = {})
 	const app = {
 		workspace: { getActiveFile: () => file, getActiveViewOfType: () => view, getLeavesOfType: () => [] },
 		metadataCache: { getFileCache: () => ({ frontmatter }) },
-		vault: { read, cachedRead: read },
+		vault: { read, cachedRead: read, getFileByPath: (path: string) => path === file.path ? file : null },
 		fileManager: { processFrontMatter: async (_file: TFile, change: (fm: typeof frontmatter) => void) => change(frontmatter) },
 	} as unknown as App;
 	const plugin = new ShareOnlinePlugin(app, {} as PluginManifest);
@@ -138,6 +138,25 @@ describe("update → success card → reopen", () => {
 		expect(badges).toEqual([true, true]);
 		expect(frontmatter.share_hash).toBe(hashBody(changelog));
 		expect(plugin.ledger.entries[0].bodyHash).toBe(hashBody(changelog));
+	});
+
+	it.each(["deleted", "replaced", "write failed"])("retains an uploaded page if the local note is %s", async scenario => {
+		const { plugin, file } = fixture();
+		const url = "https://example.invalid/demo";
+		const write = vi.spyOn(plugin.app.fileManager, "processFrontMatter");
+		vi.spyOn(console, "error").mockImplementation(() => {});
+		const failure = vi.spyOn(plugin.sharePopover, "showError").mockImplementation(() => {});
+		vi.mocked(uploadPage).mockImplementationOnce(async () => {
+			if (scenario === "write failed") write.mockRejectedValueOnce(new Error("File not found"));
+			else vi.spyOn(plugin.app.vault, "getFileByPath").mockReturnValue(scenario === "deleted" ? null : { ...file });
+			return url;
+		});
+		await plugin.updateFromUi(file);
+		expect(plugin.ledger.entries).toMatchObject([{ notePath: file.path, url, live: true }]);
+		expect(plugin.persist).toHaveBeenCalledOnce();
+		if (scenario === "write failed") expect(plugin.persist).toHaveBeenCalledBefore(write);
+		else expect(write).not.toHaveBeenCalled();
+		expect(failure).toHaveBeenCalledWith(expect.anything(), expect.stringContaining(url));
 	});
 
 	it("handles digit-only hashes parsed as numbers and treats missing hashes as stale", async () => {

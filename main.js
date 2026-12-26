@@ -32813,6 +32813,10 @@ var zh = {
   "orphan.recover.done": "\u5DF2\u6062\u590D\u53D1\u5E03\u5C5E\u6027",
   "orphan.recover.missing": "\u7B14\u8BB0\u4E0D\u5B58\u5728\uFF0C\u65E0\u6CD5\u6062\u590D\uFF1B\u53EF\u6539\u7528\u300C\u4E0B\u67B6\u300D",
   "orphan.takedown.done": "\u9875\u9762\u5DF2\u4E0B\u67B6",
+  "orphan.deleted": "\u7B14\u8BB0\u5DF2\u5220\u9664\uFF0C\u4ECD\u6709 {count} \u4E2A\u5173\u8054\u5206\u4EAB\u9875\u9762\u5728\u7EBF\u3002\u53EF\u5728\u300C\u5F02\u5E38\u9875\u9762\u300D\u4E2D\u4E0B\u67B6\u3002",
+  "orphan.writeFailed": "\u7F51\u9875\u5DF2\u4E0A\u7EBF\uFF0C\u4F46\u672A\u80FD\u5199\u5165\u7B14\u8BB0\u5C5E\u6027\u3002\u8BF7\u5728\u300C\u5206\u4EAB\u7EDF\u8BA1 \u2192 \u5F02\u5E38\u9875\u9762\u300D\u4E2D\u5904\u7406\u3002{url}",
+  "orphan.routeChanged": "\u5F53\u524D\u5B58\u50A8\u914D\u7F6E\u4E0E\u5206\u4EAB\u94FE\u63A5\u4E0D\u5339\u914D\uFF0C\u8BF7\u5207\u6362\u56DE\u53D1\u5E03\u65F6\u7684\u914D\u7F6E\u540E\u91CD\u8BD5\u3002",
+  "orphan.assetsRemain": "\u90E8\u5206\u4E91\u7AEF\u6587\u4EF6\u672A\u5220\u9664\uFF0C\u8BF7\u91CD\u8BD5\u3002",
   "toast.uploading": "\u4E0A\u4F20\u4E2D...",
   "toast.progress.rendering": "\u6B63\u5728\u6E32\u67D3\u9875\u9762...",
   "toast.progress.subPage": "\u4E0A\u4F20\u5173\u8054\u9875 {done}/{total}...",
@@ -33102,6 +33106,10 @@ var en = {
   "orphan.recover.done": "Publish properties restored",
   "orphan.recover.missing": 'Note not found \u2014 use "Take down" instead',
   "orphan.takedown.done": "Page taken down",
+  "orphan.deleted": "Notes deleted. Shared pages still online ({count}). Take them down under Orphaned pages.",
+  "orphan.writeFailed": "The page is online, but the note properties could not be saved. Check Share stats \u2192 Orphaned pages. {url}",
+  "orphan.routeChanged": "The share link does not match the current storage settings. Restore the original settings and try again.",
+  "orphan.assetsRemain": "Some files are still online. Try again.",
   "toast.uploading": "Uploading...",
   "toast.progress.rendering": "Rendering page...",
   "toast.progress.subPage": "Uploading linked page {done}/{total}...",
@@ -34446,11 +34454,6 @@ async function uploadPage(settings, vault, noteName, html, images) {
   const store = getStore(settings);
   if (!store.isConfigured) throw new Error("\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u586B\u5199\u5B58\u50A8\u914D\u7F6E\u4FE1\u606F");
   const prefix = store.prefix;
-  await store.put(`${prefix}/${noteName}`, zlib.gzipSync(Buffer.from(html, "utf-8")), {
-    mime: "text/html; charset=utf-8",
-    cacheControl: HTML_CACHE,
-    contentEncoding: "gzip"
-  });
   for (const [exportName, imgFile] of images) {
     const data = await vault.readBinary(imgFile);
     await store.put(`${prefix}/${noteName}/images/${exportName}`, Buffer.from(data), {
@@ -34458,24 +34461,30 @@ async function uploadPage(settings, vault, noteName, html, images) {
       cacheControl: IMAGE_CACHE
     });
   }
+  await store.put(`${prefix}/${noteName}`, zlib.gzipSync(Buffer.from(html, "utf-8")), {
+    mime: "text/html; charset=utf-8",
+    cacheControl: HTML_CACHE,
+    contentEncoding: "gzip"
+  });
   return store.publicUrl(`${prefix}/${noteName}`);
 }
-async function deletePage(settings, noteName) {
+async function deletePage(settings, noteName, url) {
+  if (settings.storageProvider === "none") throw new Error(t("notice.noRoute"));
   const store = getStore(settings);
-  if (!store.isConfigured) throw new Error("\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u586B\u5199\u5B58\u50A8\u914D\u7F6E\u4FE1\u606F");
-  const prefix = store.prefix;
-  const folderPrefix = `${prefix}/${noteName}/`;
-  await store.delete(`${prefix}/${noteName}`).catch(() => {
-  });
-  try {
-    const { keys } = await store.listObjects(folderPrefix);
-    if (keys.length > 0) await store.deleteMany(keys);
-  } catch (e) {
-    await store.delete(`${folderPrefix}index.html`).catch(() => {
-    });
-    await store.delete(`${folderPrefix}style.css`).catch(() => {
-    });
+  if (!store.isConfigured) throw new Error(t("notice.routeNotConfigured"));
+  const key = `${store.prefix}/${noteName}`;
+  const expected = store.publicUrl(key);
+  if (!noteName || ![expected, expected + ".html", expected + "/index.html"].includes(url)) {
+    throw new Error(t("orphan.routeChanged"));
   }
+  const folderPrefix = key + "/";
+  await store.delete(url === expected + ".html" ? key + ".html" : key);
+  const { keys } = await store.listObjects(folderPrefix);
+  if (!keys.length) return;
+  for (let i2 = 0; i2 < keys.length; i2 += 1e3) {
+    await store.deleteMany(keys.slice(i2, i2 + 1e3));
+  }
+  if ((await store.listObjects(folderPrefix)).keys.length) throw new Error(t("orphan.assetsRemain"));
 }
 
 // src/ui/log-settings.ts
@@ -37130,6 +37139,7 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
     this.plugin = plugin;
     this.loading = false;
     this.refreshPending = false;
+    this.listRefreshPending = false;
     /** UI-only: whether the "unpublished" section's list is expanded. Resets on reopen. */
     this.unpublishedExpanded = true;
     /**
@@ -37162,16 +37172,17 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
   }
   async onOpen() {
     this.contentEl.addClass("opal-stats-view");
-    await this.render();
     const debouncedRefreshList = (0, import_obsidian15.debounce)(() => void this.refreshList(), 300, true);
     this.registerEvent(
       this.app.metadataCache.on("changed", (file) => {
         var _a2;
         const fm = (_a2 = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter;
-        if (typeof (fm == null ? void 0 : fm["share_link"]) !== "string" || !fm["share_link"]) return;
+        if (!(fm == null ? void 0 : fm["share_link"]) && !findLiveByNotePath(this.plugin.ledger, file.path)) return;
         debouncedRefreshList();
       })
     );
+    this.register(() => debouncedRefreshList.cancel());
+    await this.render();
   }
   async onClose() {
     this.contentEl.empty();
@@ -37192,11 +37203,15 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
    * the last-known view counts, with no network call. This is what keeps
    * "which notes are currently shared" instant — view-count freshness isn't
    * time-sensitive the way list membership is, so it's left to {@link render}.
-   * No-ops until a full render has painted the header once, and while one is
-   * in flight (it will produce a fresher repaint on its own shortly).
+   * A full render snapshots the file list before fetching analytics. Replay
+   * changes made during the fetch without making a second network request.
    */
   async refreshList() {
-    if (this.loading || !this.cardsEl || !this.bodyEl) return;
+    if (this.loading) {
+      this.listRefreshPending = true;
+      return;
+    }
+    if (!this.cardsEl || !this.bodyEl) return;
     const titleFor = await makeUniquePrefixStripper(this.app, this.plugin.settings.stripUniquePrefix);
     const pages = collectPublishedPages(this.app, titleFor);
     const unpublishedPages = collectUnpublishedPages(this.app, titleFor);
@@ -37240,8 +37255,8 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
         this.app,
         this.plugin.settings.stripUniquePrefix
       );
-      const pages = collectPublishedPages(this.app, titleFor);
-      const unpublishedPages = collectUnpublishedPages(this.app, titleFor);
+      let pages = collectPublishedPages(this.app, titleFor);
+      let unpublishedPages = collectUnpublishedPages(this.app, titleFor);
       const configured = canReadAnalytics(this.plugin.settings);
       const hits = configured ? await readSummaries(this.app.secretStorage, [...pages, ...unpublishedPages].map((p) => p.shareLink)) : null;
       const countsAvailable = hits !== null;
@@ -37249,6 +37264,10 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
       this.lastHitsMap = hitsMap;
       this.lastCountsAvailable = countsAvailable;
       this.lastConfigured = configured;
+      if (this.listRefreshPending) {
+        pages = collectPublishedPages(this.app, titleFor);
+        unpublishedPages = collectUnpublishedPages(this.app, titleFor);
+      }
       this.paintList(pages, unpublishedPages, hitsMap, countsAvailable, configured);
     } catch (err2) {
       body.empty();
@@ -37256,6 +37275,7 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
       console.error(err2);
     } finally {
       this.loading = false;
+      this.listRefreshPending = false;
       if (this.refreshPending) {
         this.refreshPending = false;
         if (root.isConnected) void this.render();
@@ -37294,7 +37314,8 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
     } else if (!countsAvailable || rows.some((row) => row.untracked)) {
       body.createDiv({ cls: "opal-stats-notice", text: t(countsAvailable ? "stats.noData" : "stats.fetchFailed") });
     }
-    if (rows.length === 0 && unpublishedRows.length === 0) {
+    const orphans = this.plugin.detectOrphans();
+    if (rows.length === 0 && unpublishedRows.length === 0 && orphans.length === 0) {
       body.createDiv({ cls: "opal-stats-empty", text: t("stats.empty") });
       return;
     }
@@ -37309,7 +37330,6 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
     if (unpublishedRows.length > 0) {
       this.renderUnpublishedSection(body, unpublishedRows, countsAvailable);
     }
-    const orphans = this.plugin.detectOrphans();
     if (orphans.length > 0) this.renderOrphanSection(body, orphans);
     if (rows.length && this.logs !== void 0) mountLogStats(body, this.logs, rows.map((row) => row.shareLink), "overview");
   }
@@ -37339,8 +37359,10 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
       const titleRow = item.createDiv({ cls: "opal-stats-itemtitle" });
       const noteName = orphan.entry.notePath.replace(/\.md$/i, "").split("/").pop() || orphan.entry.name;
       const nameEl = titleRow.createSpan({ cls: "opal-stats-notename", text: noteName });
-      (0, import_obsidian15.setTooltip)(nameEl, t("stats.openNote"));
-      nameEl.addEventListener("click", () => void this.openNote(orphan.entry.notePath));
+      if (orphan.kind === "detached") {
+        (0, import_obsidian15.setTooltip)(nameEl, t("stats.openNote"));
+        nameEl.addEventListener("click", () => void this.openNote(orphan.entry.notePath));
+      }
       titleRow.createSpan({
         cls: "opal-stats-orphan-badge",
         text: t(
@@ -37644,6 +37666,8 @@ var ShareStatsView = class extends import_obsidian15.ItemView {
     trigger.addClass("is-loading");
     try {
       await this.plugin.takeDownOrphan(entry);
+    } catch (error) {
+      new import_obsidian15.Notice(t("toast.stopFailed", { error: error instanceof Error ? error.message : String(error) }));
     } finally {
       trigger.removeClass("is-loading");
     }
@@ -37720,6 +37744,25 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
         }
       })
     );
+    const deletedPaths = /* @__PURE__ */ new Set();
+    const refreshAfterDelete = (0, import_obsidian16.debounce)(() => {
+      const missing = this.ledger.entries.filter((e) => e.live && deletedPaths.has(e.notePath) && !this.app.vault.getFileByPath(e.notePath));
+      deletedPaths.clear();
+      this.refreshStatsView();
+      if (!missing.length) return;
+      const notice = new import_obsidian16.Notice(t("orphan.deleted", { count: String(missing.length) }), 1e4);
+      const button = notice.messageEl.createEl("button", { text: t("stats.command") });
+      button.addEventListener("click", () => {
+        notice.hide();
+        void this.activateStatsView();
+      });
+    }, 300, true);
+    this.register(() => refreshAfterDelete.cancel());
+    this.registerEvent(this.app.vault.on("delete", (file) => {
+      if (!(file instanceof import_obsidian16.TFile) || !this.isMarkdown(file)) return;
+      deletedPaths.add(file.path);
+      refreshAfterDelete();
+    }));
     const debouncedStatusRefresh = (0, import_obsidian16.debounce)(() => void this.updateStatusBar(), 500, true);
     this.registerEvent(
       this.app.workspace.on("editor-change", () => debouncedStatusRefresh())
@@ -37840,12 +37883,6 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
   }
   async setShareMeta(file, url, hash, sub = false) {
     const time = (/* @__PURE__ */ new Date()).toISOString();
-    await this.app.fileManager.processFrontMatter(file, (fm) => {
-      fm["share_link"] = url;
-      fm["share_time"] = time;
-      fm["share_hash"] = hash;
-      fm["share_status"] = "published";
-    });
     recordPublish(this.ledger, {
       name: extractNoteName(url),
       url,
@@ -37856,14 +37893,31 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
       sub
     });
     await this.persist();
+    try {
+      this.requireCurrentFile(file);
+      await this.app.fileManager.processFrontMatter(file, (fm) => {
+        fm["share_link"] = url;
+        fm["share_time"] = time;
+        fm["share_hash"] = hash;
+        fm["share_status"] = "published";
+      });
+    } catch (e) {
+      this.refreshStatsView();
+      throw new Error(t("orphan.writeFailed", { url }));
+    }
   }
-  /** Mark the note as taken down without deleting `share_link`, so republishing can reuse it. */
-  async setUnpublished(file) {
+  requireCurrentFile(file) {
+    if (this.app.vault.getFileByPath(file.path) !== file) throw new Error(t("stats.pageChanged"));
+  }
+  /** Close the exact share that was deleted, even if its file disappeared during the request. */
+  async takeDownPage(url, file) {
+    const name = extractNoteName(url);
+    await deletePage(this.settings, name, url);
+    if (markUnpublished(this.ledger, name)) await this.persist();
+    if (!file || this.app.vault.getFileByPath(file.path) !== file || this.getShareLink(file) !== url) return;
     await this.app.fileManager.processFrontMatter(file, (fm) => {
-      fm["share_status"] = "unpublished";
+      if (fm["share_link"] === url) fm["share_status"] = "unpublished";
     });
-    const name = extractNoteName(this.getShareLink(file));
-    if (name && markUnpublished(this.ledger, name)) await this.persist();
   }
   /**
    * Hide a taken-down note's record from the stats page's "unpublished" list
@@ -37922,27 +37976,28 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
       new import_obsidian16.Notice(t("orphan.recover.missing"));
       return;
     }
+    let restored = false;
     await this.app.fileManager.processFrontMatter(file, (fm) => {
+      if (fm["share_link"] && fm["share_link"] !== entry.url) return;
       fm["share_link"] = entry.url;
       fm["share_time"] = entry.publishedAt;
       fm["share_hash"] = entry.bodyHash;
       fm["share_status"] = "published";
+      restored = true;
     });
     void this.updateStatusBar();
     this.refreshStatsView();
-    new import_obsidian16.Notice(t("orphan.recover.done"));
+    new import_obsidian16.Notice(t(restored ? "orphan.recover.done" : "stats.pageChanged"));
   }
   /** Take a ghost page down on OSS and close out its ledger record. */
   async takeDownOrphan(entry) {
-    await deletePage(this.settings, entry.name);
-    markUnpublished(this.ledger, entry.name);
-    await this.persist();
-    const file = this.app.vault.getAbstractFileByPath(entry.notePath);
-    if (file instanceof import_obsidian16.TFile && this.getShareLink(file)) {
-      await this.app.fileManager.processFrontMatter(file, (fm) => {
-        fm["share_status"] = "unpublished";
-      });
+    const file = this.app.vault.getFileByPath(entry.notePath);
+    if (!entry.live || file && this.isPublished(file) && this.getShareLink(file) === entry.url) {
+      new import_obsidian16.Notice(t("stats.pageChanged"));
+      this.refreshStatsView();
+      return;
     }
+    await this.takeDownPage(entry.url, file);
     void this.updateStatusBar();
     this.refreshStatsView();
     new import_obsidian16.Notice(t("orphan.takedown.done"));
@@ -38052,6 +38107,7 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
         if (p.result.hasMath) await ensureKatex();
         progress(t("toast.progress.subPage", { done: String(done + 1), total: String(total) }));
         const subHtml = rewriteInternalLinks(p.result.html, subFolderMap, false, pageTitle);
+        this.requireCurrentFile(p.file);
         const subUrl = await uploadPage(
           this.settings,
           this.app.vault,
@@ -38066,6 +38122,7 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
       const mainHtml = rewriteInternalLinks(result.html, subFolderMap, false, pageTitle);
       if (result.hasMath) await ensureKatex();
       progress(t("toast.progress.mainPage"));
+      this.requireCurrentFile(file);
       const url = await uploadPage(
         this.settings,
         this.app.vault,
@@ -38091,7 +38148,8 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
     }
   }
   async doUnpublish(file, subNotesToDelete, silent = false) {
-    const total = subNotesToDelete.length + (this.isPublished(file) ? 1 : 0);
+    const mainUrl = this.isPublished(file) ? this.getShareLink(file) : "";
+    const total = subNotesToDelete.length + (mainUrl ? 1 : 0);
     let done = 0;
     const progress = (label) => {
       if (!silent) this.sharePopover.showProgress(this.statusBarEl, label, done, total);
@@ -38100,11 +38158,9 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
     try {
       const failedSubs = [];
       for (const sn of subNotesToDelete) {
-        const snName = extractNoteName(sn.shareLink);
         progress(t("toast.progress.deleteSub", { done: String(done + 1), total: String(total) }));
         try {
-          await deletePage(this.settings, snName);
-          await this.setUnpublished(sn.file);
+          await this.takeDownPage(sn.shareLink, sn.file);
         } catch (err2) {
           console.error(`\u5220\u9664\u4E8C\u7EA7\u7B14\u8BB0\u5931\u8D25 (${sn.file.basename}):`, err2);
           failedSubs.push(sn.file.basename);
@@ -38112,12 +38168,10 @@ var ShareOnlinePlugin = class extends import_obsidian16.Plugin {
         done++;
         progress(t("toast.progress.deleteSub", { done: String(done), total: String(total) }));
       }
-      if (this.isPublished(file)) {
+      if (mainUrl) {
         progress(t("toast.progress.deleteMain"));
-        const existingName = extractNoteName(this.getShareLink(file));
-        await deletePage(this.settings, existingName);
+        await this.takeDownPage(mainUrl, file);
       }
-      await this.setUnpublished(file);
       void this.updateStatusBar();
       this.refreshStatsView();
       const successText = failedSubs.length > 0 ? t("toast.stoppedWithWarn", { names: failedSubs.join("\u3001") }) : t("toast.stopped");

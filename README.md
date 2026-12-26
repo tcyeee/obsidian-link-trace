@@ -92,7 +92,7 @@ Each sync downloads up to 64 new files totaling at most 32 MiB. Each file must f
 - **The service** keeps lifetime views, up to 30 UTC days of trends and reading data, and recent visit times. It doesn’t store raw IPs, full User-Agent strings, titles, note contents or full URLs. Network requests still transmit IPs and proxies may log them.
 - Link Trace **registers your vault** when you first publish with tracking on. If registration fails, affected pages go live without tracking. Re-publish later to retry. The vault credential lives in Obsidian SecretStorage and can’t be recovered if lost. Reading metrics require service support at publication and samples from the page. Missing data can’t be backfilled. GoatCounter history doesn’t transfer. [Upgrade and retention guide](docs/publishing.md#what-analytics-stores)
 
-**After the walk**, choose **Stop sharing** in the share panel and check which sub-pages to take down too. Deleting a note or its share properties leaves the page online. Taking it down leaves historical counts and saved copies intact.
+**After the walk**, choose **Stop sharing** in the share panel and check which sub-pages to take down too. Deleting a note or its share properties leaves the page online. You can still review the link and take it down under **Share stats → Orphaned pages**. Taking it down leaves historical counts and saved copies intact.
 
 ## No signal on the trail?
 

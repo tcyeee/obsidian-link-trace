@@ -1,4 +1,5 @@
 import { Vault, TFile, requestUrl } from "obsidian";
+import { t } from "../core/i18n";
 import type { ShareOnlineSettings } from "../ui/settings";
 import { AliyunStore } from "./stores/aliyun-store";
 import { TencentStore } from "./stores/tencent-store";
@@ -157,12 +158,6 @@ export async function uploadPage(
 	if (!store.isConfigured) throw new Error("请先在设置中填写存储配置信息");
 
 	const prefix = store.prefix;
-	await store.put(`${prefix}/${noteName}`, zlib.gzipSync(Buffer.from(html, "utf-8")), {
-		mime: "text/html; charset=utf-8",
-		cacheControl: HTML_CACHE,
-		contentEncoding: "gzip",
-	});
-
 	for (const [exportName, imgFile] of images) {
 		const data = await vault.readBinary(imgFile);
 		await store.put(`${prefix}/${noteName}/images/${exportName}`, Buffer.from(data), {
@@ -171,25 +166,35 @@ export async function uploadPage(
 		});
 	}
 
+	// Publish the page last so a missing local image cannot leave live HTML
+	// behind before the caller gets its URL and records it in the ledger.
+	await store.put(`${prefix}/${noteName}`, zlib.gzipSync(Buffer.from(html, "utf-8")), {
+		mime: "text/html; charset=utf-8",
+		cacheControl: HTML_CACHE,
+		contentEncoding: "gzip",
+	});
 	return store.publicUrl(`${prefix}/${noteName}`);
 }
 
 /** Delete a page's flat HTML and all assets under its peer folder. */
-export async function deletePage(settings: ShareOnlineSettings, noteName: string): Promise<void> {
+export async function deletePage(settings: ShareOnlineSettings, noteName: string, url: string): Promise<void> {
+	if (settings.storageProvider === "none") throw new Error(t("notice.noRoute"));
 	const store = getStore(settings);
-	if (!store.isConfigured) throw new Error("请先在设置中填写存储配置信息");
-
-	const prefix = store.prefix;
-	const folderPrefix = `${prefix}/${noteName}/`;
-
-	await store.delete(`${prefix}/${noteName}`).catch(() => {});
-
-	try {
-		const { keys } = await store.listObjects(folderPrefix);
-		if (keys.length > 0) await store.deleteMany(keys);
-	} catch {
-		// Fallback: delete known files individually (also handles old index.html format).
-		await store.delete(`${folderPrefix}index.html`).catch(() => {});
-		await store.delete(`${folderPrefix}style.css`).catch(() => {});
+	if (!store.isConfigured) throw new Error(t("notice.routeNotConfigured"));
+	const key = `${store.prefix}/${noteName}`;
+	const expected = store.publicUrl(key);
+	// A different bucket/prefix could accept the DELETE for a nonexistent key.
+	if (!noteName || ![expected, expected + ".html", expected + "/index.html"].includes(url)) {
+		throw new Error(t("orphan.routeChanged"));
 	}
+
+	const folderPrefix = key + "/";
+	await store.delete(url === expected + ".html" ? key + ".html" : key);
+	const { keys } = await store.listObjects(folderPrefix);
+	if (!keys.length) return;
+	for (let i = 0; i < keys.length; i += 1000) {
+		await store.deleteMany(keys.slice(i, i + 1000));
+	}
+	// Quiet bulk deletes can return HTTP 200 with per-object failures.
+	if ((await store.listObjects(folderPrefix)).keys.length) throw new Error(t("orphan.assetsRemain"));
 }

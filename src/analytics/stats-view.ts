@@ -16,7 +16,7 @@ import { publishedRows, visitLabel, type ListMode } from "./native-stats";
 import { readSummaries } from "./link-trace";
 import { StatsDetailModal } from "./stats-detail-modal";
 import { isPublishedFrontmatter, isUnpublishedVisibleFrontmatter } from "../core/share-status";
-import type { Orphan, LedgerEntry } from "../publish/ledger";
+import { findLiveByNotePath, type Orphan, type LedgerEntry } from "../publish/ledger";
 import { makeUniquePrefixStripper } from "../publish/exporter";
 
 export const VIEW_TYPE_SHARE_STATS = "share-stats-view";
@@ -99,6 +99,7 @@ const UNPUBLISHED_PAGE_SIZE = 20;
 export class ShareStatsView extends ItemView {
 	private loading = false;
 	private refreshPending = false;
+	private listRefreshPending = false;
 	/** UI-only: whether the "unpublished" section's list is expanded. Resets on reopen. */
 	private unpublishedExpanded = true;
 	/**
@@ -140,7 +141,6 @@ export class ShareStatsView extends ItemView {
 
 	async onOpen(): Promise<void> {
 		this.contentEl.addClass("opal-stats-view");
-		await this.render();
 
 		// A leaf tabbed behind another one stays mounted (onClose only fires when
 		// the leaf itself closes), so this keeps the page list correct in the
@@ -152,10 +152,12 @@ export class ShareStatsView extends ItemView {
 		this.registerEvent(
 			this.app.metadataCache.on("changed", (file) => {
 				const fm = this.app.metadataCache.getFileCache(file)?.frontmatter;
-				if (typeof fm?.["share_link"] !== "string" || !fm["share_link"]) return;
+				if (!fm?.["share_link"] && !findLiveByNotePath(this.plugin.ledger, file.path)) return;
 				debouncedRefreshList();
 			})
 		);
+		this.register(() => debouncedRefreshList.cancel());
+		await this.render();
 	}
 
 	async onClose(): Promise<void> {
@@ -179,11 +181,15 @@ export class ShareStatsView extends ItemView {
 	 * the last-known view counts, with no network call. This is what keeps
 	 * "which notes are currently shared" instant — view-count freshness isn't
 	 * time-sensitive the way list membership is, so it's left to {@link render}.
-	 * No-ops until a full render has painted the header once, and while one is
-	 * in flight (it will produce a fresher repaint on its own shortly).
+	 * A full render snapshots the file list before fetching analytics. Replay
+	 * changes made during the fetch without making a second network request.
 	 */
 	async refreshList(): Promise<void> {
-		if (this.loading || !this.cardsEl || !this.bodyEl) return;
+		if (this.loading) {
+			this.listRefreshPending = true;
+			return;
+		}
+		if (!this.cardsEl || !this.bodyEl) return;
 		const titleFor = await makeUniquePrefixStripper(this.app, this.plugin.settings.stripUniquePrefix);
 		const pages = collectPublishedPages(this.app, titleFor);
 		const unpublishedPages = collectUnpublishedPages(this.app, titleFor);
@@ -237,8 +243,8 @@ export class ShareStatsView extends ItemView {
 				this.app,
 				this.plugin.settings.stripUniquePrefix
 			);
-			const pages = collectPublishedPages(this.app, titleFor);
-			const unpublishedPages = collectUnpublishedPages(this.app, titleFor);
+			let pages = collectPublishedPages(this.app, titleFor);
+			let unpublishedPages = collectUnpublishedPages(this.app, titleFor);
 			const configured = canReadAnalytics(this.plugin.settings);
 			const hits = configured
 				? await readSummaries(this.app.secretStorage, [...pages, ...unpublishedPages].map(p => p.shareLink))
@@ -249,6 +255,10 @@ export class ShareStatsView extends ItemView {
 			this.lastCountsAvailable = countsAvailable;
 			this.lastConfigured = configured;
 
+			if (this.listRefreshPending) {
+				pages = collectPublishedPages(this.app, titleFor);
+				unpublishedPages = collectUnpublishedPages(this.app, titleFor);
+			}
 			this.paintList(pages, unpublishedPages, hitsMap, countsAvailable, configured);
 		} catch (err: unknown) {
 			body.empty();
@@ -256,6 +266,7 @@ export class ShareStatsView extends ItemView {
 			console.error(err);
 		} finally {
 			this.loading = false;
+			this.listRefreshPending = false;
 			if (this.refreshPending) {
 				this.refreshPending = false;
 				if (root.isConnected) void this.render();
@@ -310,7 +321,8 @@ export class ShareStatsView extends ItemView {
 			body.createDiv({ cls: "opal-stats-notice", text: t(countsAvailable ? "stats.noData" : "stats.fetchFailed") });
 		}
 
-		if (rows.length === 0 && unpublishedRows.length === 0) {
+		const orphans = this.plugin.detectOrphans();
+		if (rows.length === 0 && unpublishedRows.length === 0 && orphans.length === 0) {
 			body.createDiv({ cls: "opal-stats-empty", text: t("stats.empty") });
 			return;
 		}
@@ -329,7 +341,6 @@ export class ShareStatsView extends ItemView {
 		}
 
 		// "Ghost pages": live on OSS per the ledger, but the note no longer says so.
-		const orphans = this.plugin.detectOrphans();
 		if (orphans.length > 0) this.renderOrphanSection(body, orphans);
 
 		if (rows.length && this.logs !== undefined) mountLogStats(body, this.logs, rows.map(row => row.shareLink), "overview");
@@ -363,8 +374,10 @@ export class ShareStatsView extends ItemView {
 			const noteName =
 				orphan.entry.notePath.replace(/\.md$/i, "").split("/").pop() || orphan.entry.name;
 			const nameEl = titleRow.createSpan({ cls: "opal-stats-notename", text: noteName });
-			setTooltip(nameEl, t("stats.openNote"));
-			nameEl.addEventListener("click", () => void this.openNote(orphan.entry.notePath));
+			if (orphan.kind === "detached") {
+				setTooltip(nameEl, t("stats.openNote"));
+				nameEl.addEventListener("click", () => void this.openNote(orphan.entry.notePath));
+			}
 
 			titleRow.createSpan({
 				cls: "opal-stats-orphan-badge",
@@ -721,6 +734,8 @@ export class ShareStatsView extends ItemView {
 		trigger.addClass("is-loading");
 		try {
 			await this.plugin.takeDownOrphan(entry);
+		} catch (error) {
+			new Notice(t("toast.stopFailed", { error: error instanceof Error ? error.message : String(error) }));
 		} finally {
 			trigger.removeClass("is-loading");
 		}
