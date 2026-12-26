@@ -119,6 +119,8 @@ export interface ReadingTotals {
 }
 
 export interface Visit {
+	/** Page-scoped browser identifier, only available for opted-in detailed visits. */
+	visitorKey?: string;
 	device: string | null;
 	region: string | null;
 	ip?: string | null;
@@ -143,6 +145,7 @@ function isCount(n: unknown): n is number {
 
 function parseVisit(v: Visit): Visit {
 	return {
+		visitorKey: typeof v?.visitorKey === "string" && HEX.test(v.visitorKey) ? v.visitorKey : undefined,
 		activeMs: isCount(v?.activeMs) && v.activeMs <= 86400000 ? v.activeMs : null,
 		progress: isCount(v?.progress) && v.progress <= 100 ? v.progress : null,
 		oneScreen: v?.oneScreen === true && v.progress === 100,

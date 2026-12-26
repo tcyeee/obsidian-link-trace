@@ -29840,7 +29840,7 @@ __export(main_exports, {
   default: () => ShareOnlinePlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian17 = require("obsidian");
+var import_obsidian18 = require("obsidian");
 
 // node_modules/.pnpm/fflate@0.8.3/node_modules/fflate/esm/index.mjs
 var import_module = require("module");
@@ -32894,7 +32894,29 @@ var zh = {
   "popover.unpublished.subline": "\u53D1\u5E03\u540E\u53EF\u83B7\u5F97\u5206\u4EAB\u94FE\u63A5",
   "popover.unpublished.notConfigured": "\u53D1\u5E03\u524D\u9700\u5148\u914D\u7F6E\u5B58\u50A8\u8DEF\u7EBF",
   "popover.unpublished.goSettings": "\u524D\u5F80\u8BBE\u7F6E",
-  "popover.stats.more": "\u67E5\u770B\u66F4\u591A",
+  "popover.stats.today": "\u4ECA\u65E5\u6D4F\u89C8",
+  "popover.stats.yesterday": "\u6628\u5929 {n} \u6B21",
+  "popover.stats.todayGroups": "\u4ECA\u65E5\u8BBF\u5BA2 \xB7 {n} \u7EC4",
+  "popover.stats.groups": "\u8BBF\u5BA2 \xB7 {n} \u7EC4",
+  "popover.stats.repeats": "{n} \u7EC4\u591A\u6B21\u8BBF\u95EE",
+  "popover.stats.count": "\u6B21\u6570",
+  "popover.stats.totalTime": "\u603B\u65F6\u957F",
+  "popover.stats.grouping": "\u6309\u672C\u9875\u533F\u540D\u6D4F\u89C8\u5668\u6807\u8BC6\u5F52\u7EC4\u3002\u865A\u7EBF\u8868\u793A\u4EC5\u6309 IP \u548C\u8BBE\u5907\u7C7B\u578B\u63A8\u6D4B\u3002",
+  "popover.stats.guess": "\u63A8\u6D4B",
+  "popover.stats.noIp": "IP \u672A\u8BB0\u5F55",
+  "popover.stats.unavailable": "\u7F3A\u5C11\u8BBF\u5BA2\u6807\u8BC6\u6216 IP \u548C\u8BBE\u5907\u7C7B\u578B\uFF0C\u65E0\u6CD5\u5F52\u7EC4\u3002",
+  "popover.stats.records": "\u8BBF\u95EE\u8BB0\u5F55",
+  "popover.stats.preview": "\u6700\u8FD1 5 \u6761 / \u5171 {n} \u6761",
+  "popover.stats.all": "\u5171 {n} \u6761",
+  "popover.stats.older": "\u5C55\u5F00\u5176\u4F59 {n} \u6761",
+  "popover.stats.less": "\u6536\u8D77\u8BB0\u5F55",
+  "popover.stats.loading": "\u6B63\u5728\u8BFB\u53D6\u8BBF\u95EE\u8BB0\u5F55\u2026",
+  "popover.stats.partial": "\u4EC5\u6709 {n} / {total} \u6761\u8BBF\u95EE\u8BB0\u5F55",
+  "popover.stats.moreHint": "\u67E5\u770B\u5206\u4EAB\u64CD\u4F5C",
+  "popover.stats.timeZone": "\u6309 UTC \u81EA\u7136\u65E5\u7EDF\u8BA1",
+  "popover.stats.groupHint": "\u540C\u4E00\u6D4F\u89C8\u5668\u7684\u8BBF\u95EE\uFF0C\u663E\u793A\u6700\u8FD1\u4F7F\u7528\u7684 IP \u548C\u8BBE\u5907\u3002",
+  "popover.stats.moreToday": "\u5176\u4F59 {n} \u7EC4\u89C1\u5B8C\u6574\u7EDF\u8BA1",
+  "popover.stats.more": "\u5C55\u5F00\u5168\u90E8\u7EDF\u8BA1",
   "popover.stats.days": "{days} \u5929",
   "popover.stats.average": "\u5E73\u5747\u65F6\u957F",
   "popover.stats.samples": "{n} \u6B21\u6837\u672C",
@@ -32902,7 +32924,7 @@ var zh = {
   "popover.stats.recent": "\u8FD1 {days} \u5929 \xB7 \u6700\u8FD1 {n} \u6B21",
   "popover.stats.local": "\u672C\u5730\u65F6\u95F4",
   "popover.stats.measured": "{n} \u6B21\u53C2\u4E0E\u4F30\u7B97",
-  "popover.stats.collapse": "\u6536\u8D77",
+  "popover.stats.collapse": "\u6536\u8D77\u5168\u90E8\u7EDF\u8BA1",
   "popover.stats.recentVisits": "\u6700\u8FD1\u8BBF\u95EE",
   "popover.stats.recentVisitsUnavailable": "\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u8BBF\u95EE\u8BB0\u5F55"
 };
@@ -33195,7 +33217,29 @@ var en = {
   "popover.unpublished.subline": "Publish to get a shareable link",
   "popover.unpublished.notConfigured": "Configure a publish route before publishing",
   "popover.unpublished.goSettings": "Go to settings",
-  "popover.stats.more": "See more",
+  "popover.stats.today": "Views today",
+  "popover.stats.yesterday": "Yesterday \xB7 {n}",
+  "popover.stats.todayGroups": "Today\u2019s groups \xB7 {n}",
+  "popover.stats.groups": "Visitor groups \xB7 {n}",
+  "popover.stats.repeats": "{n} with repeat visits",
+  "popover.stats.count": "Visits",
+  "popover.stats.totalTime": "Total time",
+  "popover.stats.grouping": "Grouped by browser ID for this page. Dashed icons indicate matches by IP and device type only.",
+  "popover.stats.guess": "Inferred",
+  "popover.stats.noIp": "IP not recorded",
+  "popover.stats.unavailable": "Grouping requires a browser ID or an IP and device type.",
+  "popover.stats.records": "Visit history",
+  "popover.stats.preview": "Latest 5 of {n}",
+  "popover.stats.all": "{n} records",
+  "popover.stats.older": "Show {n} more",
+  "popover.stats.less": "Collapse history",
+  "popover.stats.loading": "Loading visits\u2026",
+  "popover.stats.partial": "{n} of {total} visits available",
+  "popover.stats.moreHint": "Share actions",
+  "popover.stats.timeZone": "Days are counted in UTC",
+  "popover.stats.groupHint": "Same browser. Showing the latest IP and device.",
+  "popover.stats.moreToday": "{n} more in full stats",
+  "popover.stats.more": "Show all stats",
   "popover.stats.days": "{days} d",
   "popover.stats.average": "Avg. time",
   "popover.stats.samples": "{n} samples",
@@ -33203,7 +33247,7 @@ var en = {
   "popover.stats.recent": "Latest {n} in {days} days",
   "popover.stats.local": "Local time",
   "popover.stats.measured": "{n} views sampled",
-  "popover.stats.collapse": "Collapse",
+  "popover.stats.collapse": "Collapse all stats",
   "popover.stats.recentVisits": "Recent visits",
   "popover.stats.recentVisitsUnavailable": "Couldn't load recent visits"
 };
@@ -35740,6 +35784,7 @@ function isCount(n) {
 }
 function parseVisit(v) {
   return {
+    visitorKey: typeof (v == null ? void 0 : v.visitorKey) === "string" && HEX.test(v.visitorKey) ? v.visitorKey : void 0,
     activeMs: isCount(v == null ? void 0 : v.activeMs) && v.activeMs <= 864e5 ? v.activeMs : null,
     progress: isCount(v == null ? void 0 : v.progress) && v.progress <= 100 ? v.progress : null,
     oneScreen: (v == null ? void 0 : v.oneScreen) === true && v.progress === 100,
@@ -35902,20 +35947,20 @@ function mountLogStats(parent, snapshot, links, mode) {
     }
     const count = pages.reduce((n, page) => n + page.count, 0);
     const last = pages.reduce((ms, page) => Math.max(ms, page.last), 0);
-    const stamp = (ms) => ms ? new Date(ms).toLocaleString(getLanguage()) : "\u2014";
-    label.setText(t("logs.summary", { count: count.toLocaleString(), time: stamp(last) }));
+    const stamp2 = (ms) => ms ? new Date(ms).toLocaleString(getLanguage()) : "\u2014";
+    label.setText(t("logs.summary", { count: count.toLocaleString(), time: stamp2(last) }));
     if (report.status === "partial") panel.createDiv({ text: t("logs.partial") });
     if (mode !== "detail") return;
     for (const [name, info] of [...pages[0].agents].sort((a, b) => b[1].last - a[1].last)) {
       const entry = panel.createDiv({ cls: "opal-log-agent" });
       entry.createEl("strong", { text: name + " \xD7 " + info.count.toLocaleString() });
-      entry.createEl("time", { text: stamp(info.last), attr: { datetime: new Date(info.last).toISOString() } });
+      entry.createEl("time", { text: stamp2(info.last), attr: { datetime: new Date(info.last).toISOString() } });
     }
   });
 }
 
 // src/ui/share-stats.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 
 // src/analytics/native-stats.ts
 var import_obsidian12 = require("obsidian");
@@ -36177,13 +36222,213 @@ function renderVisits(parent, data, loadOlder) {
   }
 }
 
-// src/ui/share-stats.ts
-var ranges = [7, 14, 30];
+// src/analytics/visitor-groups.ts
+function visitorKey(visit) {
+  if (visit == null ? void 0 : visit.visitorKey) return visit.visitorKey;
+  if ((visit == null ? void 0 : visit.ip) && ["phone", "tablet", "desktop"].includes(visit.device)) {
+    return visit.ip + "/" + visit.device;
+  }
+}
+function groupVisits(entries) {
+  const groups = /* @__PURE__ */ new Map();
+  for (const entry of entries) {
+    const key = visitorKey(entry.visit);
+    if (!key) continue;
+    if (!groups.has(key)) groups.set(key, { key, inferred: !entry.visit.visitorKey, entries: [] });
+    groups.get(key).entries.push(entry);
+  }
+  return [...groups.values()];
+}
+var VisitHistory = class {
+  constructor(data) {
+    var _a2;
+    this.entries = data.recent.map((date, i2) => {
+      var _a3;
+      return { date, visit: (_a3 = data.visits) == null ? void 0 : _a3[i2] };
+    });
+    this.before = data.olderBefore;
+    this.end = Date.parse((_a2 = data.daily[data.daily.length - 1]) == null ? void 0 : _a2.day) + 864e5;
+  }
+  window(days) {
+    const start = this.end - days * 864e5;
+    return this.entries.filter((e) => e.date.getTime() >= start && e.date.getTime() < this.end);
+  }
+  hasMore(days) {
+    const oldest = this.entries[this.entries.length - 1];
+    return !!this.before && !!oldest && oldest.date.getTime() >= this.end - days * 864e5;
+  }
+  async next(load) {
+    const page = await load(this.before);
+    this.entries.push(...page.entries);
+    this.before = page.olderBefore;
+  }
+};
+
+// src/ui/share-visitors.ts
+var import_obsidian13 = require("obsidian");
 function compactDuration(ms) {
   if (ms == null) return t("stats.views.unknown");
   const seconds = Math.round(ms / 1e3);
-  return seconds < 60 ? `${seconds}\u2033` : `${Math.floor(seconds / 60)}\u2032${String(seconds % 60).padStart(2, "0")}\u2033`;
+  return seconds < 60 ? seconds + "\u2033" : Math.floor(seconds / 60) + "\u2032" + String(seconds % 60).padStart(2, "0") + "\u2033";
 }
+function stamp(date) {
+  return date.toLocaleString(getLanguage(), {
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
+  });
+}
+function identity(row, { visit }) {
+  var _a2;
+  const key = visitorKey(visit);
+  const name = row.createDiv({ cls: "opal-identity" });
+  const badge = name.createSpan({ cls: "opal-avatar" });
+  if (key) {
+    let hash = 0;
+    for (const c of key) hash = Math.imul(hash, 31) + c.charCodeAt(0) >>> 0;
+    const icons = ["flower", "diamond", "triangle", "hexagon", "clover", "star", "asterisk", "shapes"];
+    row.addClass("opal-hue-" + hash % 7);
+    (0, import_obsidian13.setIcon)(badge, icons[(hash >>> 8) % icons.length]);
+    badge.toggleClass("is-inferred", !visit.visitorKey);
+    (0, import_obsidian13.setTooltip)(badge, t(visit.visitorKey ? "popover.stats.groupHint" : "popover.stats.grouping"));
+  } else (0, import_obsidian13.setIcon)(badge, "help-circle");
+  const text = name.createDiv();
+  const ip = text.createDiv({ cls: "opal-visit-ip", text: (_a2 = visit == null ? void 0 : visit.ip) != null ? _a2 : t("popover.stats.noIp") });
+  if (visit == null ? void 0 : visit.ip) (0, import_obsidian13.setTooltip)(ip, visit.ip);
+  const [region, device] = visitFields(visit);
+  if (visit == null ? void 0 : visit.device) {
+    const meta = text.createDiv({ cls: "opal-meta" });
+    const icon = visit.device === "desktop" ? "monitor" : visit.device === "phone" ? "smartphone" : visit.device === "tablet" ? "tablet" : "help-circle";
+    (0, import_obsidian13.setIcon)(meta.createSpan(), icon);
+    meta.createSpan({ text: [device, region, key && !visit.visitorKey ? t("popover.stats.guess") : ""].filter(Boolean).join(" \xB7 ") });
+  }
+}
+function renderTime(row, date) {
+  const time = row.createEl("time", { text: visitLabel(1, date), attr: { datetime: date.toISOString() } });
+  (0, import_obsidian13.setTooltip)(time, date.toLocaleString(getLanguage()));
+}
+function renderToday(parent, entries, count, lastVisit) {
+  var _a2;
+  parent.empty();
+  const groups = groupVisits(entries);
+  const heading = parent.createDiv({ cls: "opal-trend-heading" });
+  if (!groups.length) {
+    heading.createEl("strong", { text: t("stats.list.recent") });
+    for (const entry of entries.slice(0, 3)) {
+      const row = parent.createDiv({ cls: "opal-today-row" });
+      identity(row, entry);
+      renderTime(row, entry.date);
+      row.createSpan({ text: compactDuration((_a2 = entry.visit) == null ? void 0 : _a2.activeMs) });
+    }
+    parent.createDiv({ cls: "opal-period-note", text: count ? t("popover.stats.unavailable") : lastVisit });
+    return;
+  }
+  heading.createEl("strong", { text: t("popover.stats.todayGroups", { n: String(groups.length) }) });
+  heading.createEl("small", { text: t("stats.list.recent") });
+  for (const group of groups.slice(0, 3)) {
+    const row = parent.createDiv({ cls: "opal-today-row" });
+    const first = group.entries[0];
+    identity(row, first);
+    renderTime(row, first.date);
+    const qty = row.createSpan({ text: group.entries.length + " " + t("stats.card.unit.views") });
+    qty.toggleClass("is-repeat", group.entries.length > 1);
+  }
+  if (groups.length > 3) parent.createDiv({ cls: "opal-period-note", text: t("popover.stats.moreToday", { n: String(groups.length - 3) }) });
+}
+function renderGroups(parent, entries, byTime, sort) {
+  parent.empty();
+  const groups = groupVisits(entries);
+  if (!groups.length) return;
+  const title = parent.createDiv({ cls: "opal-trend-heading" });
+  title.createEl("strong", { text: t("popover.stats.groups", { n: String(groups.length) }) });
+  title.createEl("small", { text: t("popover.stats.repeats", { n: String(groups.filter((g) => g.entries.length > 1).length) }) });
+  const labels = parent.createDiv({ cls: "opal-group-row opal-columns" });
+  labels.createSpan({ text: "IP / " + t("stats.device") });
+  for (const recent of [true, false]) {
+    const b = labels.createEl("button", {
+      cls: "clickable-icon",
+      text: t(recent ? "stats.list.recent" : "popover.stats.count"),
+      attr: { "aria-pressed": String(recent === byTime) }
+    });
+    if (recent === byTime) (0, import_obsidian13.setIcon)(b.createSpan(), "chevron-down");
+    b.addEventListener("click", () => sort(recent));
+  }
+  labels.createSpan({ text: t("popover.stats.totalTime") });
+  if (!byTime) groups.sort((a, b) => b.entries.length - a.entries.length);
+  for (const group of groups) {
+    const row = parent.createDiv({ cls: "opal-group-row" });
+    const list = group.entries;
+    identity(row, list[0]);
+    row.createEl("time", { text: stamp(list[0].date) });
+    const dots = row.createDiv({ cls: "opal-visit-dots" });
+    dots.toggleClass("is-inferred", group.inferred);
+    if (list.length > 8) dots.createSpan({ text: "\u2026" });
+    for (const entry of list.slice(0, 8).reverse()) {
+      const dot = dots.createSpan({ cls: "opal-dot" });
+      (0, import_obsidian13.setTooltip)(dot, [stamp(entry.date), entry.visit.ip, ...visitFields(entry.visit)].filter(Boolean).join(" \xB7 "));
+    }
+    dots.createEl("strong", { text: String(list.length) });
+    const samples = list.filter((e) => e.visit.activeMs != null);
+    const total = row.createSpan({ text: compactDuration(samples.length ? samples.reduce((s, e) => s + e.visit.activeMs, 0) : null) });
+    (0, import_obsidian13.setTooltip)(total, t("popover.stats.samples", { n: String(samples.length) }));
+  }
+  parent.createDiv({ cls: "opal-period-note", text: t("popover.stats.grouping") });
+}
+function renderEntry(parent, entry) {
+  const { date, visit } = entry;
+  const row = parent.createDiv({ cls: "opal-record-row" });
+  identity(row, entry);
+  row.createEl("time", { text: stamp(date), attr: { datetime: date.toISOString() } });
+  row.createSpan({ text: compactDuration(visit == null ? void 0 : visit.activeMs) });
+  const progress = row.createDiv({ cls: "opal-progress" });
+  const track = progress.createDiv({ cls: "opal-trend-track" });
+  if ((visit == null ? void 0 : visit.progress) != null) {
+    track.setCssProps({ "--opal-progress": visit.progress + "%" });
+    track.createSpan();
+  }
+  progress.createSpan({ text: (visit == null ? void 0 : visit.progress) == null ? "\u2014" : visit.progress + "%" });
+  (0, import_obsidian13.setTooltip)(progress, [date.toLocaleString(getLanguage()), ...visitFields(visit)].join(" \xB7 "));
+}
+var preview = 5;
+function renderRecords(parent, entries, open, onChange) {
+  parent.empty();
+  if (!entries.length) return;
+  const title = parent.createDiv({ cls: "opal-trend-heading" });
+  title.createEl("strong", { text: t("popover.stats.records") });
+  const caption = title.createEl("small");
+  title.createEl("small", { text: t("popover.stats.local") });
+  const labels = parent.createDiv({ cls: "opal-record-row opal-columns" });
+  for (const label2 of ["IP / " + t("stats.device"), t("stats.visitTime"), t("stats.activeTime"), t("stats.progress")]) {
+    labels.createSpan({ text: label2 });
+  }
+  for (const entry of entries.slice(0, preview)) renderEntry(parent, entry);
+  const n = entries.length;
+  caption.setText(t("popover.stats.all", { n: String(n) }));
+  if (n <= preview) return;
+  const rest = parent.createDiv();
+  const button = parent.createEl("button", { cls: "clickable-icon opal-record-toggle" });
+  const label = button.createSpan();
+  (0, import_obsidian13.setIcon)(button.createSpan(), "chevron-down");
+  function setOpen(value) {
+    open = value;
+    rest.hidden = !open;
+    if (open && !rest.childElementCount) for (const entry of entries.slice(preview)) renderEntry(rest, entry);
+    caption.setText(t(open ? "popover.stats.all" : "popover.stats.preview", { n: String(n) }));
+    button.setAttr("aria-expanded", String(open));
+    label.setText(t(open ? "popover.stats.less" : "popover.stats.older", { n: String(n - preview) }));
+  }
+  button.addEventListener("click", () => {
+    setOpen(!open);
+    onChange(open);
+    if (!open) title.scrollIntoView({ block: "start" });
+  });
+  setOpen(open);
+}
+
+// src/ui/share-stats.ts
+var ranges = [7, 14, 30];
 function countUp(node, value, previous) {
   if (value == null) {
     node.setText(t("stats.views.unknown"));
@@ -36254,188 +36499,209 @@ function renderChart(parent, period) {
     }
   });
 }
-function renderNumbers(parent, period, previous) {
-  const numbers = parent.createDiv({ cls: "opal-trend-numbers" });
-  for (const [key, icon, metric] of [
-    ["stats.periodViews", "eye", "views"],
-    ["stats.visitors", "users", "visitors"]
-  ]) {
-    const item = numbers.createDiv();
-    const value = item.createEl("strong");
-    countUp(value, period[metric], previous == null ? void 0 : previous[metric]);
-    const label = item.createSpan();
-    (0, import_obsidian13.setIcon)(label.createSpan(), icon);
-    label.createSpan({ text: t(key) });
-  }
-  if (period.visitors == null) {
-    parent.createDiv({ cls: "opal-period-note", text: t("stats.uvUnavailable") });
-  } else if (period.measured < period.views) {
-    parent.createDiv({ cls: "opal-period-note", text: t("popover.stats.measured", { n: period.measured.toLocaleString() }) });
-  }
-}
-function renderReading(parent, data, period) {
-  if (data.readingSince === void 0) return;
-  const r = period.reading;
-  const row = parent.createDiv({ cls: "opal-trend-reading" });
-  const rate = row.createDiv({ cls: "opal-trend-rate" });
-  const meter = rate.createDiv({ cls: "opal-trend-ring" });
-  if ((r == null ? void 0 : r.endRate) != null) {
-    const svg = meter.createSvg("svg", { attr: { viewBox: "0 0 50 50", "aria-hidden": "true" } });
-    const circle = { cx: 25, cy: 25, r: 21, pathLength: 100 };
-    svg.createSvg("circle", { attr: circle });
-    svg.createSvg("circle", { cls: "opal-trend-arc", attr: {
-      ...circle,
-      "stroke-dasharray": 100,
-      "stroke-dashoffset": 100 * (1 - r.endRate)
-    } });
-  }
-  meter.createEl("strong", { text: (r == null ? void 0 : r.endRate) == null ? "\u2014" : r.endRate.toLocaleString(getLanguage(), { style: "percent" }) });
-  const end = rate.createDiv();
-  end.createDiv({ text: t("stats.endRate") });
-  if (r == null ? void 0 : r.progressSamples) end.createEl("small", { text: `${r.reachedEnd} / ${r.progressSamples}` });
-  const average = row.createDiv();
-  average.createEl("strong", { text: compactDuration(r == null ? void 0 : r.averageMs) });
-  average.createSpan({ text: t("popover.stats.average") });
-  if (r == null ? void 0 : r.durationSamples) average.createEl("small", { text: t("popover.stats.samples", { n: String(r.durationSamples) }) });
-  if (data.readingSince) (0, import_obsidian13.setTooltip)(row, t("stats.readingSince", { day: data.readingSince }));
-  if (r == null ? void 0 : r.short) parent.createDiv({ cls: "opal-period-note", text: t("stats.shortSamples", { n: String(r.short) }) });
-  if (period.views && (!(r == null ? void 0 : r.durationSamples) || !(r == null ? void 0 : r.progressSamples))) {
-    parent.createDiv({ cls: "opal-period-note", text: t("stats.readingUnavailable") });
-  }
-}
-function renderRecent(parent, data) {
+function renderMetrics(parent, period, data) {
   var _a2;
-  if (!data.recent.length) return;
-  const heading = parent.createDiv({ cls: "opal-trend-heading" });
-  heading.createEl("strong", { text: t("popover.stats.recent", { n: String(data.recent.length), days: String(data.daily.length) }) });
-  heading.createEl("small", { text: t("popover.stats.local") });
-  const format = new Intl.DateTimeFormat(getLanguage(), {
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23"
-  });
-  for (const [i2, date] of data.recent.entries()) {
-    const visit = (_a2 = data.visits) == null ? void 0 : _a2[i2];
-    const [region, device, duration2, progress] = visitFields(visit);
-    const row = parent.createDiv({ cls: "opal-trend-entry" });
-    row.setCssProps({ "--opal-delay": i2 * 55 + "ms" });
-    const stamp = { text: format.format(date), attr: { datetime: date.toISOString() } };
-    if (data.readingSince === void 0) {
-      row.createEl("time", stamp);
-      continue;
-    }
-    const description = [date.toLocaleString(getLanguage()), visit == null ? void 0 : visit.ip, region, device, duration2, progress].filter(Boolean).join(" \xB7 ");
-    (0, import_obsidian13.setTooltip)(row, description);
-    const icon = (visit == null ? void 0 : visit.device) === "desktop" ? "monitor" : (visit == null ? void 0 : visit.device) === "phone" ? "smartphone" : (visit == null ? void 0 : visit.device) === "tablet" ? "tablet" : "help-circle";
-    (0, import_obsidian13.setIcon)(row.createSpan({ attr: { "aria-label": device } }), icon);
-    const place = row.createDiv({ text: region });
-    place.createEl("time", stamp);
-    row.createSpan({ text: compactDuration(visit == null ? void 0 : visit.activeMs) });
-    const track = row.createDiv({ cls: "opal-trend-track" });
-    if ((visit == null ? void 0 : visit.progress) != null) {
-      track.setCssProps({ "--opal-progress": visit.progress + "%" });
-      track.createSpan();
-    } else track.addClass("is-missing");
-    row.createSpan({ text: (visit == null ? void 0 : visit.progress) == null ? "\u2014" : visit.progress + "%" });
-    if (visit == null ? void 0 : visit.ip) row.createDiv({ cls: "opal-visit-ip", text: visit.ip });
-    if (visit == null ? void 0 : visit.oneScreen) row.createEl("small", { text: t("stats.oneScreen") });
+  const numbers = parent.createDiv({ cls: "opal-trend-numbers" });
+  function metric(icon, key, value, note) {
+    const item = numbers.createDiv();
+    const label = item.createSpan();
+    (0, import_obsidian14.setIcon)(label.createSpan(), icon);
+    label.createSpan({ text: t(key) });
+    item.createEl("strong", { text: value });
+    if (note) item.createEl("small", { text: note });
   }
+  const { views, visitors, measured, reading: r, daily } = period;
+  metric("eye", "stats.periodViews", views.toLocaleString());
+  metric(
+    "users",
+    "stats.visitors",
+    (_a2 = visitors == null ? void 0 : visitors.toLocaleString()) != null ? _a2 : "\u2014",
+    t("popover.stats.measured", { n: measured.toLocaleString() })
+  );
+  if (data.readingSince !== void 0) {
+    metric(
+      "book-open",
+      "stats.endRate",
+      (r == null ? void 0 : r.endRate) == null ? "\u2014" : Math.round(r.endRate * 100) + "%",
+      (r == null ? void 0 : r.progressSamples) ? r.reachedEnd + " / " + r.progressSamples : ""
+    );
+    metric(
+      "clock",
+      "popover.stats.average",
+      compactDuration(r == null ? void 0 : r.averageMs),
+      (r == null ? void 0 : r.durationSamples) ? t("popover.stats.samples", { n: String(r.durationSamples) }) : ""
+    );
+    if (data.readingSince) (0, import_obsidian14.setTooltip)(numbers, t("stats.readingSince", { day: data.readingSince }));
+    if (r == null ? void 0 : r.short) parent.createDiv({ cls: "opal-period-note", text: t("stats.shortSamples", { n: String(r.short) }) });
+    if (views && (!(r == null ? void 0 : r.durationSamples) || !(r == null ? void 0 : r.progressSamples))) parent.createDiv({ cls: "opal-period-note", text: t("stats.readingUnavailable") });
+  }
+  if (visitors == null) parent.createDiv({ cls: "opal-period-note", text: t("stats.uvUnavailable") });
+  renderChart(parent, period);
+  const dates = parent.createDiv({ cls: "opal-trend-dates" });
+  dates.createSpan({ text: daily[0].day.slice(5) });
+  dates.createSpan({ text: t("popover.stats.daily") + " \xB7 UTC" });
+  dates.createSpan({ text: daily[daily.length - 1].day.slice(5) });
 }
-function mountShareStats(root, actions, published, cached, load, republish) {
+function mountShareStats(root, actions, refresh, published, cached, load, loadOlder, republish) {
   let data = cached;
+  let history;
+  let todayList;
   let days = 14;
-  let expanded = false;
-  let previous = null;
-  const header = root.createDiv({ cls: "opal-trend-header" });
-  const last = header.createDiv();
-  (0, import_obsidian13.setIcon)(last.createSpan(), "history");
-  const time = last.createSpan({ text: "\u2026" });
-  header.createSpan({ text: t("stats.period", { days: "14" }) });
-  const tabs = header.createDiv({ cls: "opal-trend-tabs" });
+  let expanded = false, recordsOpen = false, byTime = false;
+  let loading = false, failed = false;
   const summary = root.createDiv();
+  const todayStatus = root.createDiv({ attr: { role: "status" } });
   const drawer = root.createDiv({ cls: "opal-trend-drawer" });
   const extra = drawer.createDiv();
+  const header = extra.createDiv({ cls: "opal-trend-heading" });
+  header.createEl("strong", { text: t("stats.title") });
+  const tabs = header.createDiv({ cls: "opal-trend-tabs" });
   const metrics = extra.createDiv();
-  const records = extra.createDiv();
+  const status = extra.createDiv({ attr: { role: "status" } });
+  const groups = extra.createDiv({ cls: "opal-visitor-groups" });
+  const records = extra.createDiv({ cls: "opal-records" });
+  const agents2 = extra.createDiv();
   const total = extra.createDiv({ cls: "opal-trend-total" });
   const views = total.createSpan();
   total.createEl("small", { text: published.slice(0, -3), attr: { title: published } });
-  const refresh = total.createEl("button", { cls: "clickable-icon", attr: { "aria-label": t("stats.refresh") } });
-  (0, import_obsidian13.setIcon)(refresh, "refresh-cw");
-  (0, import_obsidian13.setTooltip)(refresh, t("stats.refresh"));
   const more = actions.createEl("button", { cls: "clickable-icon opal-trend-more" });
   const label = more.createSpan();
-  (0, import_obsidian13.setIcon)(more.createSpan(), "chevron-down");
+  (0, import_obsidian14.setIcon)(more.createSpan(), "chevron-down");
   const buttons = ranges.map((n) => {
     const button = tabs.createEl("button", { cls: "clickable-icon", text: t("popover.stats.days", { days: String(n) }) });
     button.addEventListener("click", () => {
       if (n === days) return;
       days = n;
+      recordsOpen = false;
       paintPeriod();
     });
     return button;
   });
-  function paintPeriod() {
+  function paintToday() {
     summary.empty();
-    metrics.empty();
-    buttons.forEach((button, i2) => button.setAttr("aria-pressed", String(days === ranges[i2])));
-    tabs.setCssProps({ "--opal-index": String(ranges.indexOf(days)) });
-    const period = data && periodStats(data, days);
-    if (!period) {
+    const week = periodStats(data, 7);
+    if (!week) {
       summary.createDiv({ cls: "opal-period-note", text: t("stats.periodUnavailable") });
       return;
     }
-    renderChart(summary, period);
-    renderNumbers(summary, period, previous);
-    previous = period;
-    const dates = metrics.createDiv({ cls: "opal-trend-dates" });
-    dates.createSpan({ text: period.daily[0].day.slice(5) });
-    dates.createSpan({ text: t("popover.stats.daily") + " \xB7 UTC" });
-    dates.createSpan({ text: period.daily[days - 1].day.slice(5) });
-    renderReading(metrics, data, period);
+    const today = summary.createDiv({ cls: "opal-today" });
+    const left = today.createDiv({ cls: "opal-today-count" });
+    left.createDiv({ text: t("popover.stats.today") });
+    const count = week.daily[6].count;
+    countUp(left.createEl("strong"), count);
+    left.createEl("small", { text: t("popover.stats.yesterday", { n: String(week.daily[5].count) }) });
+    renderChart(left, week);
+    const dates = left.createDiv({ cls: "opal-trend-dates" });
+    dates.createSpan({ text: week.daily[0].day.slice(5) });
+    dates.createSpan({ text: "UTC", attr: { title: t("popover.stats.timeZone") } });
+    dates.createSpan({ text: week.daily[6].day.slice(5) });
+    todayList = today.createDiv({ cls: "opal-today-list" });
+  }
+  function paintTodayList() {
+    var _a2;
+    if (!todayList) return;
+    const count = data.daily[data.daily.length - 1].count;
+    const entries = history.window(1);
+    renderToday(todayList, entries, count, visitLabel(data.views, (_a2 = data.recent[0]) != null ? _a2 : null));
+    if (entries.length < count && count) {
+      todayList.createDiv({ cls: "opal-period-note", text: t("popover.stats.partial", { n: String(entries.length), total: String(count) }) });
+    }
+  }
+  function paintGroups() {
+    renderGroups(groups, history.window(days), byTime, (recent) => {
+      byTime = recent;
+      paintGroups();
+    });
+  }
+  function paintHistory() {
+    status.empty();
+    todayStatus.empty();
+    const morePages = history.hasMore(expanded ? days : 1);
+    const note = expanded ? status : todayStatus;
+    if (morePages) {
+      if (loading) note.createDiv({ cls: "opal-period-note", text: t("popover.stats.loading") });
+      else {
+        const retry = note.createEl("button", { cls: "clickable-icon opal-load-history", text: t(failed ? "stats.olderRetry" : "stats.older") });
+        retry.addEventListener("click", () => void fetchHistory());
+      }
+    }
+    if (!expanded) return;
+    const entries = history.window(days);
+    const period = periodStats(data, days);
+    if (!morePages && period && entries.length < period.views) {
+      status.createDiv({ cls: "opal-period-note", text: t("popover.stats.partial", {
+        n: String(entries.length),
+        total: String(period.views)
+      }) });
+    }
+    paintGroups();
+    renderRecords(records, entries, recordsOpen, (open) => {
+      recordsOpen = open;
+    });
+  }
+  async function fetchHistory() {
+    if (loading) return;
+    const snapshot = history;
+    loading = true;
+    failed = false;
+    paintHistory();
+    try {
+      for (let i2 = 0; i2 < 10 && snapshot.hasMore(expanded ? days : 1); i2++) {
+        await snapshot.next(loadOlder);
+        if (history !== snapshot || !root.isConnected) return;
+      }
+    } catch (e) {
+      if (snapshot === history) failed = true;
+    } finally {
+      if (snapshot === history && root.isConnected) {
+        loading = false;
+        paintTodayList();
+        paintHistory();
+      }
+    }
+  }
+  function paintPeriod() {
+    buttons.forEach((b, i2) => b.setAttr("aria-pressed", String(ranges[i2] === days)));
+    metrics.empty();
+    const period = periodStats(data, days);
+    if (period) renderMetrics(metrics, period, data);
+    else metrics.createDiv({ cls: "opal-period-note", text: t("stats.periodUnavailable") });
+    if (!loading && history.hasMore(expanded ? days : 1)) void fetchHistory();
+    else paintHistory();
   }
   function setExpanded(open) {
     expanded = open;
-    root.toggleClass("is-expanded", open);
-    drawer.inert = tabs.inert = !open;
+    recordsOpen = false;
     more.setAttr("aria-expanded", String(open));
     label.setText(t(open ? "popover.stats.collapse" : "popover.stats.more"));
-    if (!open) {
+    root.toggleClass("is-expanded", open);
+    drawer.inert = !open;
+    if (open) paintPeriod();
+    else {
+      if (history) paintHistory();
       root.scrollTop = 0;
-      if (days !== 14) {
-        days = 14;
-        paintPeriod();
-      }
+      records.empty();
+      groups.empty();
     }
   }
   function paint() {
-    var _a2;
     more.hidden = !data;
-    header.hidden = !data;
-    summary.toggleClass("opal-trend-error", data === null);
+    summary.empty();
+    todayList = void 0;
+    todayStatus.empty();
+    loading = failed = recordsOpen = false;
+    history = data ? new VisitHistory(data) : void 0;
     if (!data) {
       setExpanded(false);
-      previous = null;
-      summary.empty();
-      if (data === void 0) {
-        renderRepublishPrompt(summary, republish);
-      } else {
-        summary.createSpan({ text: t("stats.loadError") });
-        summary.appendChild(refresh);
-      }
+      if (data === void 0) renderRepublishPrompt(summary, republish);
+      else summary.createDiv({ cls: "opal-period-note", text: t("stats.loadError") });
       return;
     }
-    total.appendChild(refresh);
-    const latest = visitLabel(data.views, (_a2 = data.recent[0]) != null ? _a2 : null);
-    time.setText(latest);
-    last.setAttr("aria-label", data.recent.length ? t("stats.lastVisit", { time: latest }) : latest);
-    last.title = data.recent.length ? t("stats.lastVisit", { time: data.recent[0].toLocaleString(getLanguage()) }) : latest;
     views.setText(t("stats.detail.totalViews") + " \xB7 " + data.views.toLocaleString());
-    paintPeriod();
-    records.empty();
-    renderRecent(records, data);
+    paintToday();
+    paintTodayList();
+    if (expanded) paintPeriod();
+    else if (history.hasMore(1)) void fetchHistory();
   }
   async function reload() {
     if (refresh.disabled) return;
@@ -36452,11 +36718,13 @@ function mountShareStats(root, actions, published, cached, load, republish) {
   setExpanded(false);
   more.hidden = !data;
   if (data) paint();
+  else summary.createDiv({ cls: "opal-period-note", text: t("popover.stats.loading") });
   void reload();
+  return agents2;
 }
 
 // src/ui/share-popover.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 var POPOVER_CLASS = "opal-share-popover";
 function formatDateTime(d) {
   const pad = (n) => String(n).padStart(2, "0");
@@ -36664,7 +36932,7 @@ var SharePopover = class {
     card.addClass(`${POPOVER_CLASS}--error`);
     const row = card.createDiv({ cls: "opal-share-popover-progress" });
     const icon = row.createDiv({ cls: "opal-share-popover-erroricon" });
-    (0, import_obsidian14.setIcon)(icon, "alert-triangle");
+    (0, import_obsidian15.setIcon)(icon, "alert-triangle");
     row.createSpan({ text });
     this.position(card, anchor);
     this.registerDismiss(card, anchor);
@@ -36756,7 +37024,7 @@ var SharePopover = class {
       this.progressFill = null;
       const el2 = card.createDiv({ cls: "opal-share-popover-success" });
       const check2 = el2.createDiv({ cls: "opal-share-popover-successicon" });
-      (0, import_obsidian14.setIcon)(check2, "check");
+      (0, import_obsidian15.setIcon)(check2, "check");
       el2.createSpan({ text: banner.text });
       return;
     }
@@ -36776,39 +37044,41 @@ var SharePopover = class {
     const status = t(stale ? "popover.badge.stale" : "popover.badge.fresh");
     const header = card.createDiv({ cls: "opal-share-popover-header" });
     const icon = header.createDiv({ cls: "opal-share-popover-icon" });
-    (0, import_obsidian14.setIcon)(icon, "globe");
+    (0, import_obsidian15.setIcon)(icon, analytics ? "file-text" : "globe");
     if (analytics) {
       card.addClass("opal-share-popover--native");
-      (0, import_obsidian14.setTooltip)(icon, [t("popover.title"), status, published].filter(Boolean).join(" \xB7 "));
+      (0, import_obsidian15.setTooltip)(icon, [t("popover.title"), status, published].filter(Boolean).join(" \xB7 "));
     } else {
       const headText = header.createDiv({ cls: "opal-share-popover-headtext" });
       headText.createDiv({ cls: "opal-share-popover-title", text: t("popover.title") });
       header.createSpan({ cls: "opal-share-popover-badge", text: status });
     }
-    const urlRow = analytics ? header : card.createDiv({ cls: "opal-share-popover-urlrow" });
+    const identity2 = analytics ? header.createDiv({ cls: "opal-share-popover-headtext" }) : card;
+    if (analytics) identity2.createDiv({ cls: "opal-share-popover-title", text: file.basename });
+    const urlRow = identity2.createDiv({ cls: "opal-share-popover-urlrow" });
     const link = urlRow.createEl("a", {
       cls: "opal-share-popover-url",
       text: analytics ? shareLink.replace(/^https?:\/\//, "") : shareLink,
       href: shareLink,
       attr: { target: "_blank", rel: "noopener" }
     });
-    if (analytics) (0, import_obsidian14.setTooltip)(link, shareLink);
+    if (analytics) (0, import_obsidian15.setTooltip)(link, shareLink);
     const copyBtn = urlRow.createEl("button", { cls: "clickable-icon opal-share-popover-copy" });
-    (0, import_obsidian14.setIcon)(copyBtn, "copy");
-    (0, import_obsidian14.setTooltip)(copyBtn, t("popover.copy"));
+    (0, import_obsidian15.setIcon)(copyBtn, "copy");
+    (0, import_obsidian15.setTooltip)(copyBtn, t("popover.copy"));
     let copiedTimer = 0;
     copyBtn.addEventListener("click", (e) => {
       e.preventDefault();
       void navigator.clipboard.writeText(shareLink).then(() => {
         copyBtn.addClass("is-copied");
-        (0, import_obsidian14.setIcon)(copyBtn, "check");
-        (0, import_obsidian14.setTooltip)(copyBtn, t("popover.copied"));
+        (0, import_obsidian15.setIcon)(copyBtn, "check");
+        (0, import_obsidian15.setTooltip)(copyBtn, t("popover.copied"));
         window.clearTimeout(copiedTimer);
         copiedTimer = window.setTimeout(() => {
           if (!copyBtn.isConnected) return;
           copyBtn.removeClass("is-copied");
-          (0, import_obsidian14.setIcon)(copyBtn, "copy");
-          (0, import_obsidian14.setTooltip)(copyBtn, t("popover.copy"));
+          (0, import_obsidian15.setIcon)(copyBtn, "copy");
+          (0, import_obsidian15.setTooltip)(copyBtn, t("popover.copy"));
         }, 1500);
       });
     });
@@ -36829,7 +37099,7 @@ var SharePopover = class {
       updateBtn.addEventListener("click", onUpdateClick);
     }
     const actions = card.createDiv({ cls: "opal-share-popover-actions" });
-    const left = actions.createDiv({ cls: "opal-share-popover-actions-left" });
+    const left = analytics ? header.createDiv({ cls: "opal-share-menu" }) : actions.createDiv({ cls: "opal-share-popover-actions-left" });
     this.iconAction(left, "external-link", t("menu.openLink"), () => {
       this.close();
       this.plugin.openShareLink(file);
@@ -36857,7 +37127,22 @@ var SharePopover = class {
       });
       this.resize.observe(card);
       this.resize.observe(card.ownerDocument.documentElement);
-      mountShareStats(stats, right, published, this.statsCache.get(shareLink), async () => {
+      const refresh = header.createEl("button", { cls: "clickable-icon opal-share-refresh", attr: { "aria-label": t("stats.refresh") } });
+      (0, import_obsidian15.setIcon)(refresh, "refresh-cw");
+      (0, import_obsidian15.setTooltip)(refresh, t("stats.refresh"));
+      left.hidden = true;
+      const toggle = this.iconAction(header, "ellipsis", t("popover.stats.moreHint"), () => {
+        left.hidden = !left.hidden;
+        toggle.setAttr("aria-expanded", String(!left.hidden));
+      });
+      toggle.setAttr("aria-expanded", "false");
+      header.appendChild(left);
+      header.addEventListener("focusout", (event) => {
+        if (event.relatedTarget === toggle || left.contains(event.relatedTarget)) return;
+        left.hidden = true;
+        toggle.setAttr("aria-expanded", "false");
+      });
+      const agents2 = mountShareStats(stats, right, refresh, published, this.statsCache.get(shareLink), async () => {
         const data = await readDetail(this.plugin.app.secretStorage, shareLink);
         if (this.el === card && stats.isConnected) {
           if (data === void 0) updateIcon == null ? void 0 : updateIcon.remove();
@@ -36865,8 +37150,8 @@ var SharePopover = class {
           else this.statsCache.delete(shareLink);
         }
         return data;
-      }, updateIcon ? update : void 0);
-      mountLogStats(stats, this.plugin.logs.read(), [shareLink], "popover");
+      }, (before) => readOlderVisits(this.plugin.app.secretStorage, shareLink, before), updateIcon ? update : void 0);
+      mountLogStats(agents2, this.plugin.logs.read(), [shareLink], "popover");
     }
   }
   renderUnpublished(card, file, banner) {
@@ -36874,7 +37159,7 @@ var SharePopover = class {
     if (banner) this.renderTopBanner(card, banner);
     const header = card.createDiv({ cls: "opal-share-popover-header" });
     const icon = header.createDiv({ cls: "opal-share-popover-icon" });
-    (0, import_obsidian14.setIcon)(icon, "globe");
+    (0, import_obsidian15.setIcon)(icon, "globe");
     const headText = header.createDiv({ cls: "opal-share-popover-headtext" });
     headText.createDiv({ cls: "opal-share-popover-title", text: t("popover.unpublished.title") });
     headText.createDiv({
@@ -36929,15 +37214,15 @@ var SharePopover = class {
   openPublishConfirm(anchor) {
     const file = this.plugin.app.workspace.getActiveFile();
     if (!file || file.extension !== "md") {
-      new import_obsidian14.Notice(t("notice.onlyMarkdown.publish"));
+      new import_obsidian15.Notice(t("notice.onlyMarkdown.publish"));
       return;
     }
     if (this.plugin.settings.storageProvider === "none") {
-      new import_obsidian14.Notice(t("notice.noRoute"));
+      new import_obsidian15.Notice(t("notice.noRoute"));
       return;
     }
     if (!this.plugin.isPublishReady()) {
-      new import_obsidian14.Notice(t("notice.routeNotConfigured"));
+      new import_obsidian15.Notice(t("notice.routeNotConfigured"));
       return;
     }
     this.ensureCard(anchor);
@@ -36985,7 +37270,7 @@ var SharePopover = class {
     const header = card.createDiv({ cls: "opal-share-popover-header" });
     const icon = header.createDiv({ cls: "opal-share-popover-icon" });
     if (!isPublish) icon.addClass("opal-share-popover-icon--danger");
-    (0, import_obsidian14.setIcon)(icon, isPublish ? "globe" : "trash-2");
+    (0, import_obsidian15.setIcon)(icon, isPublish ? "globe" : "trash-2");
     const headText = header.createDiv({ cls: "opal-share-popover-headtext" });
     headText.createDiv({
       cls: "opal-share-popover-title",
@@ -36997,7 +37282,7 @@ var SharePopover = class {
       text: isPublish ? t("modal.mainNote") : t("modal.mainNote.stopping")
     });
     const mainRow = body.createDiv({ cls: "opal-share-popover-confirm-item" });
-    (0, import_obsidian14.setIcon)(mainRow.createDiv({ cls: "opal-share-popover-confirm-icon" }), "file-text");
+    (0, import_obsidian15.setIcon)(mainRow.createDiv({ cls: "opal-share-popover-confirm-icon" }), "file-text");
     this.createConfirmName(mainRow, displayName(file.basename) + ".md");
     if (isPublish) this.showConfirmViews(mainRow, this.plugin.getShareLink(file));
     let updateGate = () => {
@@ -37040,10 +37325,10 @@ var SharePopover = class {
         } else {
           row.addClass("is-skip");
           const inactive = row.createDiv({ cls: "opal-share-popover-confirm-check-inactive" });
-          (0, import_obsidian14.setIcon)(inactive, "eye-off");
-          (0, import_obsidian14.setTooltip)(inactive, t("modal.check.notShared"));
+          (0, import_obsidian15.setIcon)(inactive, "eye-off");
+          (0, import_obsidian15.setTooltip)(inactive, t("modal.check.notShared"));
         }
-        (0, import_obsidian14.setIcon)(row.createDiv({ cls: "opal-share-popover-confirm-icon" }), "file-text");
+        (0, import_obsidian15.setIcon)(row.createDiv({ cls: "opal-share-popover-confirm-icon" }), "file-text");
         this.createConfirmName(row, displayName(node.file.basename) + ".md");
         if (isPublish) {
           row.createSpan({
@@ -37148,18 +37433,20 @@ var SharePopover = class {
   iconAction(parent, icon, tooltip, onClick, danger = false) {
     const btn = parent.createEl("button", { cls: "clickable-icon opal-share-popover-action" });
     if (danger) btn.addClass("opal-share-popover-action--danger");
-    (0, import_obsidian14.setIcon)(btn, icon);
-    (0, import_obsidian14.setTooltip)(btn, tooltip);
+    (0, import_obsidian15.setIcon)(btn, icon);
+    btn.setAttr("aria-label", tooltip);
+    if (parent.hasClass("opal-share-menu")) btn.createSpan({ text: tooltip });
+    else (0, import_obsidian15.setTooltip)(btn, tooltip);
     btn.addEventListener("click", onClick);
     return btn;
   }
 };
 
 // src/analytics/stats-view.ts
-var import_obsidian16 = require("obsidian");
+var import_obsidian17 = require("obsidian");
 
 // src/analytics/stats-detail-modal.ts
-var import_obsidian15 = require("obsidian");
+var import_obsidian16 = require("obsidian");
 function formatDateTime2(ms) {
   if (ms == null) return t("stats.views.unknown");
   const d = new Date(ms);
@@ -37167,7 +37454,7 @@ function formatDateTime2(ms) {
   const pad = (n) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
-var StatsDetailModal = class extends import_obsidian15.Modal {
+var StatsDetailModal = class extends import_obsidian16.Modal {
   constructor(app, settings, row, countsAvailable, republish, logs) {
     super(app);
     this.settings = settings;
@@ -37235,7 +37522,7 @@ var StatsDetailModal = class extends import_obsidian15.Modal {
     header.createDiv({ cls: "opal-detail-title", text: this.row.title });
     const urlEl = header.createDiv({ cls: "opal-detail-url" });
     const linkIcon = urlEl.createSpan({ cls: "opal-detail-url-icon" });
-    (0, import_obsidian15.setIcon)(linkIcon, "external-link");
+    (0, import_obsidian16.setIcon)(linkIcon, "external-link");
     const linkText = urlEl.createSpan({ cls: "opal-detail-url-text", text: this.row.shareLink });
     const open = () => window.open(this.row.shareLink, "_blank");
     urlEl.addEventListener("click", open);
@@ -37291,7 +37578,7 @@ function collectUnpublishedPages(app, titleFor = (n) => n) {
   return collectPages(app, isUnpublishedVisibleFrontmatter, titleFor);
 }
 var UNPUBLISHED_PAGE_SIZE = 20;
-var ShareStatsView = class extends import_obsidian16.ItemView {
+var ShareStatsView = class extends import_obsidian17.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
@@ -37330,7 +37617,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
   }
   async onOpen() {
     this.contentEl.addClass("opal-stats-view");
-    const debouncedRefreshList = (0, import_obsidian16.debounce)(() => void this.refreshList(), 300, true);
+    const debouncedRefreshList = (0, import_obsidian17.debounce)(() => void this.refreshList(), 300, true);
     this.registerEvent(
       this.app.metadataCache.on("changed", (file) => {
         var _a2;
@@ -37394,12 +37681,12 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
       const headLeft = header.createDiv({ cls: "opal-stats-headleft" });
       const titleRow = headLeft.createDiv({ cls: "opal-stats-titlerow" });
       const titleIcon = titleRow.createDiv({ cls: "opal-stats-titleicon" });
-      (0, import_obsidian16.setIcon)(titleIcon, "bar-chart-3");
+      (0, import_obsidian17.setIcon)(titleIcon, "bar-chart-3");
       titleRow.createSpan({ cls: "opal-stats-title", text: t("stats.title") });
       this.cardsEl = headLeft.createDiv({ cls: "opal-stats-cards" });
       const refreshBtn = header.createDiv({ cls: "opal-stats-refresh" });
-      (0, import_obsidian16.setIcon)(refreshBtn, "refresh-cw");
-      (0, import_obsidian16.setTooltip)(refreshBtn, t("stats.refresh"));
+      (0, import_obsidian17.setIcon)(refreshBtn, "refresh-cw");
+      (0, import_obsidian17.setTooltip)(refreshBtn, t("stats.refresh"));
       refreshBtn.addEventListener("click", () => void this.render());
       this.bodyEl = root.createDiv({ cls: "opal-stats-body" });
     }
@@ -37518,7 +37805,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
       const noteName = orphan.entry.notePath.replace(/\.md$/i, "").split("/").pop() || orphan.entry.name;
       const nameEl = titleRow.createSpan({ cls: "opal-stats-notename", text: noteName });
       if (orphan.kind === "detached") {
-        (0, import_obsidian16.setTooltip)(nameEl, t("stats.openNote"));
+        (0, import_obsidian17.setTooltip)(nameEl, t("stats.openNote"));
         nameEl.addEventListener("click", () => void this.openNote(orphan.entry.notePath));
       }
       titleRow.createSpan({
@@ -37529,26 +37816,26 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
       });
       const actions = titleRow.createDiv({ cls: "opal-stats-orphan-actions" });
       const linkEl = actions.createDiv({ cls: "opal-stats-itemaction" });
-      (0, import_obsidian16.setIcon)(linkEl, "external-link");
-      (0, import_obsidian16.setTooltip)(linkEl, t("stats.openLink"));
+      (0, import_obsidian17.setIcon)(linkEl, "external-link");
+      (0, import_obsidian17.setTooltip)(linkEl, t("stats.openLink"));
       linkEl.addEventListener("click", () => window.open(orphan.entry.url, "_blank"));
       if (orphan.kind === "detached") {
         const recoverEl = actions.createDiv({ cls: "opal-stats-itemaction" });
-        (0, import_obsidian16.setIcon)(recoverEl, "rotate-ccw");
-        (0, import_obsidian16.setTooltip)(recoverEl, t("stats.orphan.recover"));
+        (0, import_obsidian17.setIcon)(recoverEl, "rotate-ccw");
+        (0, import_obsidian17.setTooltip)(recoverEl, t("stats.orphan.recover"));
         recoverEl.addEventListener("click", () => void this.handleRecoverOrphan(orphan.entry, recoverEl));
       }
       const takedownEl = actions.createDiv({
         cls: "opal-stats-itemaction opal-stats-itemaction--danger"
       });
-      (0, import_obsidian16.setIcon)(takedownEl, "trash-2");
-      (0, import_obsidian16.setTooltip)(takedownEl, t("stats.orphan.takedown"));
+      (0, import_obsidian17.setIcon)(takedownEl, "trash-2");
+      (0, import_obsidian17.setTooltip)(takedownEl, t("stats.orphan.takedown"));
       takedownEl.addEventListener("click", () => void this.handleTakeDownOrphan(orphan.entry, takedownEl));
       const metaRow = item.createDiv({ cls: "opal-stats-itemmeta" });
       const chip = metaRow.createDiv({ cls: "opal-stats-linkchip" });
-      (0, import_obsidian16.setIcon)(chip.createSpan({ cls: "opal-stats-linkchip-icon" }), "link");
+      (0, import_obsidian17.setIcon)(chip.createSpan({ cls: "opal-stats-linkchip-icon" }), "link");
       chip.createSpan({ text: (_a2 = extractPathname(orphan.entry.url)) != null ? _a2 : orphan.entry.url });
-      (0, import_obsidian16.setTooltip)(chip, orphan.entry.url);
+      (0, import_obsidian17.setTooltip)(chip, orphan.entry.url);
       chip.addEventListener("click", () => window.open(orphan.entry.url, "_blank"));
     }
   }
@@ -37591,7 +37878,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
     const titleRow = header.createDiv({ cls: "opal-stats-listheader-titlerow" });
     titleRow.createDiv({ cls: "opal-stats-listtitle", text: t("stats.list.unpublished.title") });
     const toggle = titleRow.createDiv({ cls: "opal-stats-listheader-action" });
-    (0, import_obsidian16.setIcon)(toggle, "chevron-down");
+    (0, import_obsidian17.setIcon)(toggle, "chevron-down");
     header.createDiv({
       cls: "opal-stats-listcount",
       text: t("stats.list.count", { count: rows.length.toLocaleString() })
@@ -37601,7 +37888,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
     const applyState = () => {
       toggle.toggleClass("is-expanded", this.unpublishedExpanded);
       panel.toggleClass("is-collapsed", !this.unpublishedExpanded);
-      (0, import_obsidian16.setTooltip)(
+      (0, import_obsidian17.setTooltip)(
         toggle,
         t(this.unpublishedExpanded ? "stats.unpublished.collapse" : "stats.unpublished.expand")
       );
@@ -37642,7 +37929,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
     const list = parent.createDiv({ cls: "opal-stats-list" });
     for (const row of rows) {
       const item = list.createDiv({ cls: "opal-stats-item" });
-      (0, import_obsidian16.setTooltip)(item, t("stats.openDetail"));
+      (0, import_obsidian17.setTooltip)(item, t("stats.openDetail"));
       item.addEventListener(
         "click",
         () => new StatsDetailModal(
@@ -37656,15 +37943,15 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
       );
       const titleRow = item.createDiv({ cls: "opal-stats-itemtitle" });
       const nameEl = titleRow.createSpan({ cls: "opal-stats-notename", text: row.title });
-      (0, import_obsidian16.setTooltip)(nameEl, t("stats.openNote"));
+      (0, import_obsidian17.setTooltip)(nameEl, t("stats.openNote"));
       nameEl.addEventListener("click", (e) => {
         e.stopPropagation();
         void this.openNote(row.filePath);
       });
       const actions = titleRow.createDiv({ cls: "opal-stats-titleactions" });
       const linkEl = actions.createDiv({ cls: "opal-stats-itemaction" });
-      (0, import_obsidian16.setIcon)(linkEl, "external-link");
-      (0, import_obsidian16.setTooltip)(linkEl, t("stats.openLink"));
+      (0, import_obsidian17.setIcon)(linkEl, "external-link");
+      (0, import_obsidian17.setTooltip)(linkEl, t("stats.openLink"));
       linkEl.addEventListener("click", (e) => {
         e.stopPropagation();
         window.open(row.shareLink, "_blank");
@@ -37672,8 +37959,8 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
       const stopEl = actions.createDiv({
         cls: "opal-stats-itemaction opal-stats-itemaction--danger"
       });
-      (0, import_obsidian16.setIcon)(stopEl, "trash-2");
-      (0, import_obsidian16.setTooltip)(stopEl, t("menu.unpublish"));
+      (0, import_obsidian17.setIcon)(stopEl, "trash-2");
+      (0, import_obsidian17.setTooltip)(stopEl, t("menu.unpublish"));
       stopEl.addEventListener("click", (e) => {
         e.stopPropagation();
         void this.handleStopSharing(row.filePath, stopEl);
@@ -37681,21 +37968,21 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
       const metaRow = item.createDiv({ cls: "opal-stats-itemmeta" });
       const chip = metaRow.createDiv({ cls: "opal-stats-linkchip" });
       const chipIcon = chip.createSpan({ cls: "opal-stats-linkchip-icon" });
-      (0, import_obsidian16.setIcon)(chipIcon, "link");
+      (0, import_obsidian17.setIcon)(chipIcon, "link");
       chip.createSpan({ text: row.path });
-      (0, import_obsidian16.setTooltip)(chip, row.shareLink);
+      (0, import_obsidian17.setTooltip)(chip, row.shareLink);
       chip.addEventListener("click", (e) => {
         e.stopPropagation();
         window.open(row.shareLink, "_blank");
       });
       const metaGroup = metaRow.createDiv({ cls: "opal-stats-metagroup" });
       const viewsEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
-      (0, import_obsidian16.setIcon)(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
+      (0, import_obsidian17.setIcon)(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
       viewsEl.createSpan({
         text: countsAvailable && !row.untracked ? t("stats.viewsCount", { count: row.views.toLocaleString() }) : t("stats.views.unknown")
       });
       const dateEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
-      (0, import_obsidian16.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
+      (0, import_obsidian17.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
       dateEl.createSpan({ text: formatDate(row.publishedAt) });
       if (countsAvailable && !row.untracked && row.lastVisit !== void 0) {
         const time = visitLabel(row.views, row.lastVisit);
@@ -37703,7 +37990,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
           cls: "opal-period-note",
           text: row.lastVisit ? t("stats.lastVisit", { time }) : time
         });
-        if (row.lastVisit) (0, import_obsidian16.setTooltip)(last, row.lastVisit.toLocaleString());
+        if (row.lastVisit) (0, import_obsidian17.setTooltip)(last, row.lastVisit.toLocaleString());
       }
     }
   }
@@ -37723,28 +38010,28 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
       const content = item.createDiv({ cls: "opal-stats-item-content" });
       const titleRow = content.createDiv({ cls: "opal-stats-itemtitle" });
       const nameEl = titleRow.createSpan({ cls: "opal-stats-notename", text: row.title });
-      (0, import_obsidian16.setTooltip)(nameEl, t("stats.openNote"));
+      (0, import_obsidian17.setTooltip)(nameEl, t("stats.openNote"));
       nameEl.addEventListener("click", () => void this.openNote(row.filePath));
       const viewsKnown = countsAvailable && !row.untracked;
       const viewsEl = titleRow.createDiv({ cls: "opal-stats-metaitem" });
-      (0, import_obsidian16.setIcon)(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
+      (0, import_obsidian17.setIcon)(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
       viewsEl.createSpan({
         text: viewsKnown ? t("stats.viewsCount", { count: row.views.toLocaleString() }) : t("stats.views.unknown")
       });
       const dateEl = titleRow.createDiv({ cls: "opal-stats-metaitem" });
-      (0, import_obsidian16.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
+      (0, import_obsidian17.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
       dateEl.createSpan({ text: formatDate(row.publishedAt) });
       const hoverlay = item.createDiv({ cls: "opal-stats-item-hoverlay" });
       const actions = hoverlay.createDiv({ cls: "opal-stats-itemactions" });
       const republishBtn = actions.createDiv({ cls: "opal-stats-itemaction" });
-      (0, import_obsidian16.setIcon)(republishBtn, "rotate-ccw");
-      (0, import_obsidian16.setTooltip)(republishBtn, t("stats.unpublished.republish"));
+      (0, import_obsidian17.setIcon)(republishBtn, "rotate-ccw");
+      (0, import_obsidian17.setTooltip)(republishBtn, t("stats.unpublished.republish"));
       republishBtn.addEventListener("click", () => void this.handleRepublish(row.filePath, republishBtn));
       const hideBtn = actions.createDiv({
         cls: "opal-stats-itemaction opal-stats-itemaction--danger"
       });
-      (0, import_obsidian16.setIcon)(hideBtn, "eye-off");
-      (0, import_obsidian16.setTooltip)(hideBtn, t("stats.unpublished.hide"));
+      (0, import_obsidian17.setIcon)(hideBtn, "eye-off");
+      (0, import_obsidian17.setTooltip)(hideBtn, t("stats.unpublished.hide"));
       hideBtn.addEventListener("click", () => void this.handleHide(row.filePath));
     }
     if (rows.length > visibleCount) {
@@ -37765,7 +38052,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
    */
   async handleStopSharing(filePath, trigger) {
     const file = this.app.vault.getAbstractFileByPath(filePath);
-    if (!(file instanceof import_obsidian16.TFile)) return;
+    if (!(file instanceof import_obsidian17.TFile)) return;
     trigger.addClass("is-loading");
     try {
       await this.plugin.unpublishFromStatsUi(file);
@@ -37777,7 +38064,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
   async republishForAnalytics(row) {
     const file = this.app.vault.getFileByPath(row.filePath);
     if (!file || !this.plugin.isPublished(file) || this.plugin.getShareLink(file) !== row.shareLink) {
-      new import_obsidian16.Notice(t("stats.pageChanged"));
+      new import_obsidian17.Notice(t("stats.pageChanged"));
       return false;
     }
     const published = await this.plugin.republishFromUi(file);
@@ -37793,7 +38080,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
    */
   async handleRepublish(filePath, trigger) {
     const file = this.app.vault.getAbstractFileByPath(filePath);
-    if (!(file instanceof import_obsidian16.TFile)) return;
+    if (!(file instanceof import_obsidian17.TFile)) return;
     trigger.addClass("is-loading");
     try {
       await this.plugin.republishFromUi(file);
@@ -37805,7 +38092,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
   /** Drop a taken-down note's record from the unpublished list, then sync silently (see {@link handleRepublish}). */
   async handleHide(filePath) {
     const file = this.app.vault.getAbstractFileByPath(filePath);
-    if (!(file instanceof import_obsidian16.TFile)) return;
+    if (!(file instanceof import_obsidian17.TFile)) return;
     await this.plugin.hideShareRecordFromUi(file);
     await this.refreshList();
   }
@@ -37825,7 +38112,7 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
     try {
       await this.plugin.takeDownOrphan(entry);
     } catch (error) {
-      new import_obsidian16.Notice(t("toast.stopFailed", { error: error instanceof Error ? error.message : String(error) }));
+      new import_obsidian17.Notice(t("toast.stopFailed", { error: error instanceof Error ? error.message : String(error) }));
     } finally {
       trigger.removeClass("is-loading");
     }
@@ -37833,14 +38120,14 @@ var ShareStatsView = class extends import_obsidian16.ItemView {
   }
   async openNote(filePath) {
     const file = this.app.vault.getAbstractFileByPath(filePath);
-    if (file instanceof import_obsidian16.TFile) {
+    if (file instanceof import_obsidian17.TFile) {
       await this.app.workspace.getLeaf(false).openFile(file);
     }
   }
 };
 
 // main.ts
-var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
+var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
   constructor() {
     super(...arguments);
     /** Durable record of every page uploaded to OSS — see src/publish/ledger.ts. */
@@ -37872,8 +38159,8 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
     });
     this.statusBarEl = this.addStatusBarItem();
     this.statusBarEl.addClass("opal-status-bar-btn");
-    (0, import_obsidian17.setTooltip)(this.statusBarEl, t("statusbar.shareNote"));
-    (0, import_obsidian17.setIcon)(this.statusBarEl, "share-2");
+    (0, import_obsidian18.setTooltip)(this.statusBarEl, t("statusbar.shareNote"));
+    (0, import_obsidian18.setIcon)(this.statusBarEl, "share-2");
     void this.updateStatusBar();
     this.statusBarEl.addEventListener("click", () => void this.sharePopover.toggle(this.statusBarEl));
     this.registerEvent(
@@ -37896,19 +38183,19 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
     );
     this.registerEvent(
       this.app.vault.on("rename", (file, oldPath) => {
-        if (file instanceof import_obsidian17.TFile && renameNotePath(this.ledger, oldPath, file.path)) {
+        if (file instanceof import_obsidian18.TFile && renameNotePath(this.ledger, oldPath, file.path)) {
           void this.persist();
           this.refreshStatsView();
         }
       })
     );
     const deletedPaths = /* @__PURE__ */ new Set();
-    const refreshAfterDelete = (0, import_obsidian17.debounce)(() => {
+    const refreshAfterDelete = (0, import_obsidian18.debounce)(() => {
       const missing = this.ledger.entries.filter((e) => e.live && deletedPaths.has(e.notePath) && !this.app.vault.getFileByPath(e.notePath));
       deletedPaths.clear();
       this.refreshStatsView();
       if (!missing.length) return;
-      const notice = new import_obsidian17.Notice(t("orphan.deleted", { count: String(missing.length) }), 1e4);
+      const notice = new import_obsidian18.Notice(t("orphan.deleted", { count: String(missing.length) }), 1e4);
       const button = notice.messageEl.createEl("button", { text: t("stats.command") });
       button.addEventListener("click", () => {
         notice.hide();
@@ -37917,11 +38204,11 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
     }, 300, true);
     this.register(() => refreshAfterDelete.cancel());
     this.registerEvent(this.app.vault.on("delete", (file) => {
-      if (!(file instanceof import_obsidian17.TFile) || !this.isMarkdown(file)) return;
+      if (!(file instanceof import_obsidian18.TFile) || !this.isMarkdown(file)) return;
       deletedPaths.add(file.path);
       refreshAfterDelete();
     }));
-    const debouncedStatusRefresh = (0, import_obsidian17.debounce)(() => void this.updateStatusBar(), 500, true);
+    const debouncedStatusRefresh = (0, import_obsidian18.debounce)(() => void this.updateStatusBar(), 500, true);
     this.registerEvent(
       this.app.workspace.on("editor-change", () => debouncedStatusRefresh())
     );
@@ -37954,11 +38241,11 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
     setLanguage(this.settings.language);
     this.ledger = normalizeLedger(wrapped ? raw["ledger"] : null);
     if (legacy || goatcounterEndpoint !== void 0 || _oldToken !== void 0) {
-      if (wasEnabled) new import_obsidian17.Notice(t(useBuiltIn ? "stats.migrated" : "stats.customDisabled"), 1e4);
+      if (wasEnabled) new import_obsidian18.Notice(t(useBuiltIn ? "stats.migrated" : "stats.customDisabled"), 1e4);
       try {
         await this.persist();
       } catch (e) {
-        new import_obsidian17.Notice(t("stats.migrationSaveFailed"));
+        new import_obsidian18.Notice(t("stats.migrationSaveFailed"));
       }
     }
   }
@@ -38127,7 +38414,7 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
     this.statusBarEl.toggleClass("opal-status-published", published && !stale);
     this.statusBarEl.toggleClass("opal-status-stale", published && stale);
     this.statusBarEl.toggleClass("opal-status-detached", detached);
-    (0, import_obsidian17.setTooltip)(
+    (0, import_obsidian18.setTooltip)(
       this.statusBarEl,
       detached ? t("statusbar.detached") : !published ? t("statusbar.shareNote") : stale ? t("statusbar.stale") : t("statusbar.published")
     );
@@ -38140,16 +38427,16 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
       (path) => {
         var _a2;
         const f = this.app.vault.getAbstractFileByPath(path);
-        return f instanceof import_obsidian17.TFile ? (_a2 = this.app.metadataCache.getFileCache(f)) == null ? void 0 : _a2.frontmatter : null;
+        return f instanceof import_obsidian18.TFile ? (_a2 = this.app.metadataCache.getFileCache(f)) == null ? void 0 : _a2.frontmatter : null;
       },
-      (path) => this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian17.TFile
+      (path) => this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian18.TFile
     );
   }
   /** Write the publish frontmatter a detached note lost back from the ledger record. */
   async recoverOrphan(entry) {
     const file = this.app.vault.getAbstractFileByPath(entry.notePath);
-    if (!(file instanceof import_obsidian17.TFile)) {
-      new import_obsidian17.Notice(t("orphan.recover.missing"));
+    if (!(file instanceof import_obsidian18.TFile)) {
+      new import_obsidian18.Notice(t("orphan.recover.missing"));
       return;
     }
     let restored = false;
@@ -38163,20 +38450,20 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
     });
     void this.updateStatusBar();
     this.refreshStatsView();
-    new import_obsidian17.Notice(t(restored ? "orphan.recover.done" : "stats.pageChanged"));
+    new import_obsidian18.Notice(t(restored ? "orphan.recover.done" : "stats.pageChanged"));
   }
   /** Take a ghost page down on OSS and close out its ledger record. */
   async takeDownOrphan(entry) {
     const file = this.app.vault.getFileByPath(entry.notePath);
     if (!entry.live || file && this.isPublished(file) && this.getShareLink(file) === entry.url) {
-      new import_obsidian17.Notice(t("stats.pageChanged"));
+      new import_obsidian18.Notice(t("stats.pageChanged"));
       this.refreshStatsView();
       return;
     }
     if (!await this.takeDownPage(entry.url, file)) return;
     void this.updateStatusBar();
     this.refreshStatsView();
-    new import_obsidian17.Notice(t("orphan.takedown.done"));
+    new import_obsidian18.Notice(t("orphan.takedown.done"));
   }
   /** True when a publish route is selected and its credentials are all present. */
   isPublishReady() {
@@ -38188,7 +38475,7 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
     var _a2, _b2, _c;
     const shareHash = publishedHash != null ? publishedHash : (_b2 = (_a2 = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter) == null ? void 0 : _b2["share_hash"];
     if (typeof shareHash !== "string" && typeof shareHash !== "number") return true;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian17.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian18.MarkdownView);
     const raw = ((_c = view == null ? void 0 : view.file) == null ? void 0 : _c.path) === file.path && view.getMode() === "source" && view.editor ? view.editor.getValue() : await this.app.vault.cachedRead(file);
     return noteHash(raw, readNoteStyles(raw)) !== String(shareHash);
   }
@@ -38206,11 +38493,11 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
    */
   publishFromUi(file, subNotes) {
     if (this.settings.storageProvider === "none") {
-      new import_obsidian17.Notice(t("notice.noRoute"));
+      new import_obsidian18.Notice(t("notice.noRoute"));
       return;
     }
     if (!this.isPublishReady()) {
-      new import_obsidian17.Notice(t("notice.routeNotConfigured"));
+      new import_obsidian18.Notice(t("notice.routeNotConfigured"));
       return;
     }
     const existingUrl = this.getShareLink(file);
@@ -38248,12 +38535,12 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
           const config = await registerPage(this.app.secretStorage, link, details);
           if (details && !config.details && !warnedDetails) {
             warnedDetails = true;
-            new import_obsidian17.Notice(t("stats.detailsUnavailable"));
+            new import_obsidian18.Notice(t("stats.detailsUnavailable"));
           }
           return config;
         } catch (e) {
           unavailable = true;
-          new import_obsidian17.Notice(t("stats.registrationFailed"));
+          new import_obsidian18.Notice(t("stats.registrationFailed"));
           return void 0;
         }
       };
@@ -38320,12 +38607,12 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
       if (copyToClipboard) {
         await navigator.clipboard.writeText(url);
       }
-      if (silent) new import_obsidian17.Notice(successText);
+      if (silent) new import_obsidian18.Notice(successText);
       else await this.sharePopover.showResult(this.statusBarEl, file, successText, { url, bodyHash: result.bodyHash });
       return true;
     } catch (err2) {
       const msg = t("toast.publishFailed", { error: err2.message });
-      if (silent) new import_obsidian17.Notice(msg);
+      if (silent) new import_obsidian18.Notice(msg);
       else this.sharePopover.showError(this.statusBarEl, msg);
       console.error(err2);
       return false;
@@ -38363,11 +38650,11 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
       void this.updateStatusBar();
       this.refreshStatsView();
       const successText = failedSubs.length > 0 ? t("toast.stoppedWithWarn", { names: failedSubs.join("\u3001") }) : t("toast.stopped");
-      if (silent) new import_obsidian17.Notice(successText);
+      if (silent) new import_obsidian18.Notice(successText);
       else await this.sharePopover.showResult(this.statusBarEl, file, successText, null);
     } catch (err2) {
       const msg = t("toast.stopFailed", { error: err2.message });
-      if (silent) new import_obsidian17.Notice(msg);
+      if (silent) new import_obsidian18.Notice(msg);
       else this.sharePopover.showError(this.statusBarEl, msg);
       console.error(err2);
     }
@@ -38407,7 +38694,7 @@ var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
   async exportCurrentNote() {
     const file = this.app.workspace.getActiveFile();
     if (!this.isMarkdown(file)) {
-      new import_obsidian17.Notice(t("notice.onlyMarkdown.publish"));
+      new import_obsidian18.Notice(t("notice.onlyMarkdown.publish"));
       return;
     }
     await this.exportFile(file);

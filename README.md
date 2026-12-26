@@ -30,10 +30,10 @@ Download `main.js`, `manifest.json` and `styles.css` from the same [GitHub relea
 
 At 16:00 on June 14, you change the meeting time to **17:30**. Click the share icon and choose **Re-publish**. Keep the same address so friends can use the original link and you can follow its history. You can also copy or open the link from the panel.
 
-- **Still in the note?** Click the share icon again for the last visit, daily views and estimated visitors over 14 days. Choose **See more** to switch between **7, 14 and 30 days**, refresh or check lifetime views.
-- **Looking for a link you shared earlier?** Click the bar chart in the left ribbon or share panel, or run **Open share stats page**. Sort by **Last visit** and find the title or short path. Click **empty space on the card** for page details (**7, 30 or 90 days**). The title opens the original note. The short link opens the web page.
+- **Still in the note?** Click the share icon again for today’s views, a seven-day trend and up to three recent visitor groups. Choose **Show all stats** to see reading metrics, visitor groups and visits for **7, 14 or 30 days**.
+- **Looking for a link you shared earlier?** Click the bar chart in the left ribbon or choose **… → Share Stats** in the share panel, or run **Open share stats page**. Sort by **Last visit** and find the title or short path. Click **empty space on the card** for page details (**7, 30 or 90 days**). The title opens the original note. The short link opens the web page.
 
-Both views show **up to five latest visits from the past 90 days**. With visit details enabled, page details can load older records. Changing the range affects the trend and period metrics only. Visit times are local. When available, each record includes device type, province, active time and furthest progress.
+The share panel initially shows the **five latest visits** in the selected range. Expand or collapse the history independently. Days use UTC and timestamps use local time. With detailed visits enabled, groups use a per-page browser ID when available. Dashed icons indicate inferred matches by IP and device type. Neither method identifies a person. Ungrouped visits remain in the history. In page details, the history covers up to 90 days independently of the trend range.
 
 ![Illustrated share panel. Daily views for June 8–14 are 1, 0, 1, 2, 1, 4 and 3. That’s 12 views and 8 estimated visitors. Active time averages 42 seconds across 10 samples. Six of eight progress samples reached the end. The latest visit was on a phone at 16:42.](docs/images/report-en.png)
 
