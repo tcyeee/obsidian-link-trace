@@ -63,15 +63,16 @@ describe("Link Trace analytics", () => {
 		expect((await readDetail(storage, link))?.visits).toBeUndefined();
 	});
 
-	it("requires both publisher opt-in and server support for detailed visits", async () => {
+	it("requests detailed visits by default and requires both server capabilities", async () => {
 		const storage = secrets();
-		const headers = { "X-Link-Trace-Reading": "1", "X-Link-Trace-Details": "1" };
-		expect((await registerPage(storage, link, true)).details).toBe(false);
-		request.mockResolvedValueOnce({ status: 204, headers });
 		expect((await registerPage(storage, link)).details).toBe(false);
-		request.mockResolvedValueOnce({ status: 204, headers });
-		expect((await registerPage(storage, link, true)).details).toBe(true);
-		expect(request.mock.calls[request.mock.calls.length - 1][0].url).toBe(endpoint + "/v1/pages/" + pageId(token, link) + "?details=true");
+		expect(request.mock.calls[1][0].url).toBe(endpoint + "/v1/pages/" + pageId(token, link) + "?details=true");
+		for (const [reading, details] of [["1", "0"], ["0", "1"], ["1", "1"]]) {
+			request.mockResolvedValueOnce({ status: 204, headers: {
+				"X-Link-Trace-Reading": reading, "X-Link-Trace-Details": details,
+			} });
+			expect((await registerPage(storage, link)).details).toBe(reading === "1" && details === "1");
+		}
 	});
 
 	it("keeps IPs aligned with visits and only accepts descending history", async () => {
@@ -123,7 +124,7 @@ describe("Link Trace analytics", () => {
 		request.mockResolvedValueOnce({ status: 200, json: [] });
 		await readSummaries(storage, [link]);
 		expect(request.mock.calls.map(([r]) => r.url)).toEqual([
-			endpoint + "/v1/pages/" + pageId(token, link),
+			endpoint + "/v1/pages/" + pageId(token, link) + "?details=true",
 			endpoint + "/v1/stats/" + pageId(token, link),
 			endpoint + "/v1/stats",
 		]);
@@ -181,8 +182,8 @@ describe("Link Trace analytics", () => {
 			vi.advanceTimersByTime(5 * 60_000);
 			await registerPage(storage, link);
 			expect(request.mock.calls.map(([r]) => r.url)).toEqual([
-				endpoint + "/v1/register", backup + "/v1/register", backup + "/v1/pages/" + id,
-				backup + "/v1/stats", endpoint + "/v1/pages/" + id,
+				endpoint + "/v1/register", backup + "/v1/register", backup + "/v1/pages/" + id + "?details=true",
+				backup + "/v1/stats", endpoint + "/v1/pages/" + id + "?details=true",
 			]);
 		} finally {
 			vi.useRealTimers();

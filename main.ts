@@ -148,6 +148,7 @@ export default class ShareOnlinePlugin extends Plugin {
 				analyticsProvider?: string;
 				analyticsOrigin?: string;
 				analyticsEnabled?: boolean;
+				visitDetails?: boolean;
 				goatcounterEndpoint?: string;
 				goatcounterApiToken?: string;
 			})
@@ -155,7 +156,7 @@ export default class ShareOnlinePlugin extends Plugin {
 			| undefined;
 		const {
 			analyticsOrigin: _oldOrigin, includeLinkedNotes, analyticsProvider, analyticsEnabled,
-			goatcounterEndpoint, goatcounterApiToken: _oldToken, ...saved
+			goatcounterEndpoint, goatcounterApiToken: _oldToken, visitDetails, ...saved
 		} = rawSettings ?? {};
 		this.settings = Object.assign({}, DEFAULT_SETTINGS, saved);
 		// Before provider selection, a nonempty endpoint enabled statistics. Never
@@ -173,8 +174,11 @@ export default class ShareOnlinePlugin extends Plugin {
 		}
 		setLanguage(this.settings.language);
 		this.ledger = normalizeLedger(wrapped ? raw["ledger"] : null);
-		if (legacy || goatcounterEndpoint !== undefined || _oldToken !== undefined) {
+		if (legacy || goatcounterEndpoint !== undefined || _oldToken !== undefined || visitDetails !== undefined) {
 			if (wasEnabled) new Notice(t(useBuiltIn ? "stats.migrated" : "stats.customDisabled"), 10000);
+			else if (visitDetails === false && this.settings.analyticsProvider === "link-trace") {
+				new Notice(t("stats.detailsMigrated"), 10000);
+			}
 			try {
 				await this.persist();
 			} catch {
@@ -537,9 +541,8 @@ export default class ShareOnlinePlugin extends Plugin {
 				try {
 					const store = getStore(this.settings);
 					const link = store.publicUrl(`${store.prefix}/${name}`);
-					const details = this.settings.visitDetails === true;
-					const config = await registerPage(this.app.secretStorage, link, details);
-					if (details && !config.details && !warnedDetails) {
+					const config = await registerPage(this.app.secretStorage, link);
+					if (!config.details && !warnedDetails) {
 						warnedDetails = true;
 						new Notice(t("stats.detailsUnavailable"));
 					}

@@ -268,8 +268,8 @@ describe("analytics publication boundaries", () => {
 		expect(JSON.stringify(enabled.slice(0, -1))).not.toContain("Agent");
 		const stats = enabled[enabled.length - 1];
 		if (!("type" in stats) || stats.type !== "group") throw new Error("Missing analytics group");
-		expect(stats.items).toHaveLength(3);
-		expect(plugin.settings.visitDetails).toBe(false);
+		expect(stats.items).toHaveLength(2);
+		expect(plugin.settings).not.toHaveProperty("visitDetails");
 		const agent = stats.items[1];
 		if (!("render" in agent) || !agent.render) throw new Error("Missing Agent entry");
 		expect(agent.name).toBe("统计 Agent 访问");
@@ -316,7 +316,7 @@ describe("analytics publication boundaries", () => {
 		request.mockResolvedValueOnce({ status: 204 });
 		await plugin.updateFromUi(file);
 		const id = pageId(token, "https://example.invalid/notes/demo");
-		expect(request).toHaveBeenCalledWith(expect.objectContaining({ url: origin + "/v1/pages/" + id, method: "PUT" }));
+		expect(request).toHaveBeenCalledWith(expect.objectContaining({ url: origin + "/v1/pages/" + id + "?details=true", method: "PUT" }));
 		const calls = vi.mocked(uploadPage).mock.calls;
 		const html = calls[calls.length - 1][3];
 		expect(html).toContain(origin + "/v1/collect/" + id);
@@ -325,10 +325,13 @@ describe("analytics publication boundaries", () => {
 		expect(html).not.toContain("data-goatcounter");
 	});
 
-	it("publishes the visit notice only with confirmed IP tracking", async () => {
+	it("replaces the old disabled details setting with server-confirmed IP tracking on republish", async () => {
 		const { plugin, file } = fixture();
 		Object.assign(plugin.app, { secretStorage: { getSecret: () => "c".repeat(64) } });
-		Object.assign(plugin.settings, { analyticsProvider: "link-trace", visitDetails: true });
+		Object.assign(plugin, { loadData: async () => ({ settings: { analyticsProvider: "link-trace", visitDetails: false } }) });
+		await plugin.loadSettings();
+		expect(plugin.settings).not.toHaveProperty("visitDetails");
+		expect(plugin.persist).toHaveBeenCalledTimes(1);
 		for (const enabled of [false, true]) {
 			request.mockResolvedValueOnce({ status: 204, headers: {
 				"x-link-trace-reading": "1", "x-link-trace-details": enabled ? "1" : "0",
@@ -342,13 +345,13 @@ describe("analytics publication boundaries", () => {
 
 	it("keeps disabled pages free of trackers even when the old endpoint is present", async () => {
 		const { plugin, file } = fixture();
-		Object.assign(plugin, { loadData: async () => ({ settings: { analyticsProvider: "off", goatcounterEndpoint } }) });
+		Object.assign(plugin, { loadData: async () => ({ settings: { analyticsProvider: "off", goatcounterEndpoint, visitDetails: true } }) });
 		await plugin.loadSettings();
 		const before = request.mock.calls.length;
 		await plugin.updateFromUi(file);
 		expect(request.mock.calls).toHaveLength(before);
 		const calls = vi.mocked(uploadPage).mock.calls;
-		expect(calls[calls.length - 1][3]).not.toMatch(/data-goatcounter|data-collect/);
+		expect(calls[calls.length - 1][3]).not.toMatch(/data-goatcounter|data-collect|<aside class="link-trace-notice"/);
 	});
 
 	it("still publishes without a tracker when enrollment is unavailable", async () => {
@@ -361,12 +364,12 @@ describe("analytics publication boundaries", () => {
 		const before = calls.length;
 		await plugin.updateFromUi(file);
 		expect(calls.length).toBe(before + 1);
-		expect(calls[before][3]).not.toMatch(/data-goatcounter|data-collect/);
+		expect(calls[before][3]).not.toMatch(/data-goatcounter|data-collect|<aside class="link-trace-notice"/);
 	});
 
 	it("never adds a tracker to local exports", async () => {
 		const { plugin, file } = fixture();
 		const { result } = await exportToZip(plugin.app, plugin.app.vault, file);
-		expect(result.html).not.toMatch(/data-goatcounter|data-collect/);
+		expect(result.html).not.toMatch(/data-goatcounter|data-collect|<aside class="link-trace-notice"/);
 	});
 });
