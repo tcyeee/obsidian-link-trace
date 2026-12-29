@@ -32712,7 +32712,8 @@ var zh = {
   "settings.general.heading": "\u901A\u7528",
   "settings.analytics.heading": "\u5206\u4EAB\u7EDF\u8BA1",
   "settings.analytics.enabled": "\u542F\u7528\u8BBF\u95EE\u7EDF\u8BA1",
-  "settings.analytics.description": "\u7EDF\u8BA1\u6D4F\u89C8\u91CF\u3001\u8BBF\u5BA2\u548C\u9605\u8BFB\u60C5\u51B5\uFF0C\u65E0\u9700\u65E5\u5FD7\u8F6C\u5B58\u3002\u5F00\u5173\u53D8\u66F4\u540E\u8BF7\u91CD\u65B0\u53D1\u5E03\u65E7\u9875\u9762\u3002",
+  "settings.analytics.description": "\u7EDF\u8BA1\u6D4F\u89C8\u91CF\u3001\u8BBF\u5BA2\u548C\u9605\u8BFB\u60C5\u51B5\u3002\u5206\u4EAB\u9875\u4F1A\u63D0\u793A\u8BFB\u8005\uFF0C\u5B8C\u6574 IP \u548C\u8BBF\u95EE\u660E\u7EC6\u4FDD\u7559 90 \u5929\u3002\u66F4\u6539\u540E\u8BF7\u91CD\u65B0\u53D1\u5E03\u5DF2\u6709\u9875\u9762\u3002",
+  "stats.detailsMigrated": "\u8BBF\u95EE\u7EDF\u8BA1\u73B0\u5DF2\u5305\u542B\u5B8C\u6574 IP \u548C\u8BBF\u95EE\u660E\u7EC6\u3002\u65B0\u53D1\u5E03\u7684\u9875\u9762\u4F1A\u63D0\u793A\u8BFB\u8005\uFF0C\u5DF2\u6709\u9875\u9762\u9700\u91CD\u65B0\u53D1\u5E03\u624D\u751F\u6548\u3002",
   "stats.migrationSaveFailed": "\u7EDF\u8BA1\u8BBE\u7F6E\u6682\u65F6\u65E0\u6CD5\u4FDD\u5B58\uFF0C\u4E0B\u6B21\u542F\u52A8\u65F6\u5C06\u91CD\u8BD5\u3002",
   "stats.migrated": "\u5DF2\u5207\u6362\u5230\u5185\u7F6E\u8BBF\u95EE\u7EDF\u8BA1\u3002\u8BF7\u91CD\u65B0\u53D1\u5E03\u65E7\u9875\u9762\u4EE5\u5F00\u59CB\u7EDF\u8BA1\uFF0C\u5386\u53F2\u6570\u636E\u4E0D\u4F1A\u8FC1\u79FB\u3002\u53EF\u5728 Link Trace \u8BBE\u7F6E\u4E2D\u5173\u95ED\u7EDF\u8BA1\u3002",
   "stats.customDisabled": "\u5DF2\u505C\u6B62\u652F\u6301\u81EA\u5B9A\u4E49\u7EDF\u8BA1\u670D\u52A1\u3002\u8BBF\u95EE\u7EDF\u8BA1\u5DF2\u5173\u95ED\uFF0C\u53EF\u5728 Link Trace \u8BBE\u7F6E\u4E2D\u542F\u7528\u5185\u7F6E\u7EDF\u8BA1\u5E76\u91CD\u65B0\u53D1\u5E03\u9875\u9762\u3002",
@@ -32772,8 +32773,6 @@ var zh = {
   "stats.recentWindow": "\u8FD1 {days} \u5929 \xB7 \u8BBF\u95EE\u8BB0\u5F55",
   "stats.visitTime": "\u8BBF\u95EE\u65F6\u95F4",
   "stats.region": "\u5730\u533A",
-  "settings.analytics.details": "\u8BB0\u5F55\u5B8C\u6574 IP \u548C\u8BBF\u95EE\u660E\u7EC6",
-  "settings.analytics.detailsDesc": "\u4FDD\u7559 90 \u5929\uFF0C\u5305\u62EC IP\u3001\u7701\u4EFD\u3001\u6D4F\u89C8\u5668\u4FE1\u606F\u3001\u8BED\u8A00\u3001\u7A97\u53E3\u5927\u5C0F\u3001\u65F6\u533A\u504F\u79FB\u548C\u9875\u9762\u5185\u8BBF\u5BA2\u6807\u8BC6\u6458\u8981\u3002\u5206\u4EAB\u9875\u4F1A\u663E\u793A\u63D0\u793A\u3002\u53D8\u66F4\u540E\u8BF7\u91CD\u65B0\u53D1\u5E03\u3002",
   "stats.detailsUnavailable": "\u7EDF\u8BA1\u670D\u52A1\u5C1A\u672A\u542F\u7528\u8BBF\u95EE\u660E\u7EC6\uFF0C\u672C\u6B21\u4EC5\u53D1\u5E03\u57FA\u7840\u7EDF\u8BA1\u3002\u8BF7\u5728\u670D\u52A1\u5347\u7EA7\u540E\u91CD\u65B0\u53D1\u5E03\u3002",
   "stats.visitNotice": "\u672C\u9875\u4F7F\u7528 Link Trace \u7EDF\u8BA1\u8BBF\u95EE\u548C\u9605\u8BFB\u60C5\u51B5\u3002\u5B8C\u6574 IP\u3001\u5730\u533A\u3001\u6D4F\u89C8\u5668\u3001\u8BED\u8A00\u3001\u7A97\u53E3\u5927\u5C0F\u3001\u65F6\u533A\u504F\u79FB\u548C\u672C\u9875\u8BBF\u5BA2\u6807\u8BC6\u6458\u8981\u5C06\u4FDD\u5B58 90 \u5929\uFF0C\u53D1\u5E03\u8005\u53EF\u67E5\u770B IP \u548C\u8BBF\u95EE\u8BB0\u5F55\u3002",
   "stats.older": "\u52A0\u8F7D\u66F4\u65E9\u7684\u8BBF\u95EE\u660E\u7EC6",
@@ -33035,7 +33034,8 @@ var en = {
   "settings.general.heading": "General",
   "settings.analytics.heading": "Share Analytics",
   "settings.analytics.enabled": "Enable visit statistics",
-  "settings.analytics.description": "Track views, visitors and reading activity without bucket logs. Republish existing pages after changes.",
+  "settings.analytics.description": "Track views, visitors and reading activity. Shared pages notify readers that full IP addresses and visit details are kept for 90 days. Republish existing pages after changes.",
+  "stats.detailsMigrated": "Visit statistics now include full IP addresses and visit details. New pages notify readers. Republish existing pages to apply this change.",
   "stats.migrationSaveFailed": "Could not save analytics settings. Link Trace will retry on startup.",
   "stats.migrated": "Switched to built-in analytics. Republish existing pages to start counting visits. History won\u2019t transfer. You can turn analytics off in Link Trace settings.",
   "stats.customDisabled": "Custom analytics is no longer supported. Analytics is off. To use built-in analytics, enable it in Link Trace settings and republish.",
@@ -33095,8 +33095,6 @@ var en = {
   "stats.recentWindow": "Visits in the last {days} days",
   "stats.visitTime": "Visit time",
   "stats.region": "Region",
-  "settings.analytics.details": "Record full IP addresses and visit details",
-  "settings.analytics.detailsDesc": "Keep IP, province, browser information, language, viewport size, UTC offset and a page-specific visitor hash for 90 days. Shared pages display a notice. Republish after changes.",
   "stats.detailsUnavailable": "Visit details are unavailable on this server. Only basic analytics was added. Republish after the server upgrade.",
   "stats.visitNotice": "This page uses Link Trace to measure visits and reading activity. Full IP, region, browser information, language, viewport size, UTC offset and a page-specific visitor hash are kept for 90 days. The publisher can view your IP and visit record.",
   "stats.older": "Load earlier visit details",
@@ -35093,7 +35091,6 @@ var DEFAULT_SETTINGS = {
   cosDomain: "",
   pageLinkLength: 3,
   analyticsProvider: "off",
-  visitDetails: false,
   language: "zh"
 };
 var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
@@ -35189,24 +35186,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
               }));
             }
           },
-          ...analytics ? [logSettings(this.plugin, (open) => this.showLogSettings(open)), {
-            name: t("settings.analytics.details"),
-            desc: t("settings.analytics.detailsDesc"),
-            render: (setting) => {
-              setting.addToggle((toggle) => toggle.setValue(this.plugin.settings.visitDetails).onChange(async (enabled) => {
-                toggle.setDisabled(true);
-                const previous = this.plugin.settings.visitDetails;
-                this.plugin.settings.visitDetails = enabled;
-                try {
-                  await this.plugin.saveSettings();
-                } catch (e) {
-                  this.plugin.settings.visitDetails = previous;
-                  new import_obsidian9.Notice(t("stats.saveFailed"));
-                }
-                this.update();
-              }));
-            }
-          }] : []
+          ...analytics ? [logSettings(this.plugin, (open) => this.showLogSettings(open))] : []
         ]
       }
     ];
@@ -35767,16 +35747,16 @@ async function enroll(storage) {
     pending.delete(storage);
   }
 }
-async function registerPage(storage, link, details = false) {
+async function registerPage(storage, link) {
   const token = await enroll(storage);
   const id = pageId(token, link);
-  const support = await api(storage, "pages/" + id + (details ? "?details=true" : ""), "PUT", token);
+  const support = await api(storage, "pages/" + id + "?details=true", "PUT", token);
   const path = "/v1/collect/" + id;
   return {
     collectUrl: ORIGIN + path,
     fallbackUrl: FALLBACK && FALLBACK + path,
     reading: support.reading,
-    details: details && support.reading && support.details
+    details: support.reading && support.details
   };
 }
 function isCount(n) {
@@ -38225,6 +38205,7 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
       analyticsEnabled,
       goatcounterEndpoint,
       goatcounterApiToken: _oldToken,
+      visitDetails,
       ...saved
     } = rawSettings != null ? rawSettings : {};
     this.settings = Object.assign({}, DEFAULT_SETTINGS, saved);
@@ -38240,8 +38221,11 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     }
     setLanguage(this.settings.language);
     this.ledger = normalizeLedger(wrapped ? raw["ledger"] : null);
-    if (legacy || goatcounterEndpoint !== void 0 || _oldToken !== void 0) {
+    if (legacy || goatcounterEndpoint !== void 0 || _oldToken !== void 0 || visitDetails !== void 0) {
       if (wasEnabled) new import_obsidian18.Notice(t(useBuiltIn ? "stats.migrated" : "stats.customDisabled"), 1e4);
+      else if (visitDetails === false && this.settings.analyticsProvider === "link-trace") {
+        new import_obsidian18.Notice(t("stats.detailsMigrated"), 1e4);
+      }
       try {
         await this.persist();
       } catch (e) {
@@ -38531,9 +38515,8 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
         try {
           const store = getStore(this.settings);
           const link = store.publicUrl(`${store.prefix}/${name}`);
-          const details = this.settings.visitDetails === true;
-          const config = await registerPage(this.app.secretStorage, link, details);
-          if (details && !config.details && !warnedDetails) {
+          const config = await registerPage(this.app.secretStorage, link);
+          if (!config.details && !warnedDetails) {
             warnedDetails = true;
             new import_obsidian18.Notice(t("stats.detailsUnavailable"));
           }

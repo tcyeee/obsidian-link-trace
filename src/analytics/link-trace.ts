@@ -95,16 +95,16 @@ async function enroll(storage: SecretStorage): Promise<string> {
 	}
 }
 
-export async function registerPage(storage: SecretStorage, link: string, details = false): Promise<AnalyticsInjectConfig> {
+export async function registerPage(storage: SecretStorage, link: string): Promise<AnalyticsInjectConfig> {
 	const token = await enroll(storage);
 	const id = pageId(token, link);
-	const support = await api(storage, "pages/" + id + (details ? "?details=true" : ""), "PUT", token) as {
+	const support = await api(storage, "pages/" + id + "?details=true", "PUT", token) as {
 		reading: boolean; details: boolean;
 	};
 	const path = "/v1/collect/" + id;
 	return {
 		collectUrl: ORIGIN + path, fallbackUrl: FALLBACK && FALLBACK + path, reading: support.reading,
-		details: details && support.reading && support.details,
+		details: support.reading && support.details,
 	};
 }
 
