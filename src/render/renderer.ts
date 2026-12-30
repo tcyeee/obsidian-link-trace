@@ -1,7 +1,9 @@
-import { App, TFile, type Vault, MarkdownRenderer, Component, FileSystemAdapter, arrayBufferToBase64, normalizePath } from "obsidian";
+import { App, TFile, type Vault, MarkdownRenderer, Component, arrayBufferToBase64, normalizePath } from "obsidian";
 import { renderBaseAsTable, renderInlineBaseAsTable, resolveBaseEmbeds, resolveBaseFile } from "./base-renderer";
-import { resolveDataviewBlocks, runDataviewQuery } from "./dataview-renderer";
-import { registerImage, processImgsBlocks } from "./imgs-renderer";
+import { runDataviewQuery } from "./dataview-renderer";
+import { PLUGIN_LANG_PREFIX, protectPluginCodeBlocks } from "./fences";
+import { mediaMime } from "../core/media";
+import { registerImage, processImgsBlocks, resolveVaultMedia, embedSourcePath } from "./imgs-renderer";
 import { stripFrontmatter } from "../core/note-hash";
 import { readNoteStyles, type NoteStyles } from "./note-styles";
 
@@ -16,7 +18,7 @@ function extractMath(content: string): { processed: string; entries: MathEntry[]
   const codes: string[] = [];
 
   // Protect fenced code blocks and inline code from math extraction
-  let processed = content.replace(/```[\s\S]*?```|`[^`\n]+`/g, (m) => {
+  let processed = content.replace(/```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]+`/g, (m) => {
     codes.push(m);
     return `C${codes.length - 1}`;
   });
@@ -42,51 +44,32 @@ function extractMath(content: string): { processed: string; entries: MathEntry[]
 
 /* ── Image collection helpers ───────────────────────────────────────────── */
 
-/**
- * Scan the rendered DOM for images, collect the originating TFiles,
- * and rewrite every img[src] to a relative `images/{name}` path.
- * Pass a pre-populated `images` map to share it with processImgsBlocks.
- */
-function collectImages(
-  app: App,
-  sourceFile: TFile,
-  el: HTMLElement,
-  images = new Map<string, TFile>()
-): Map<string, TFile> {
-  const vaultBasePath =
-    app.vault.adapter instanceof FileSystemAdapter
-      ? app.vault.adapter.getBasePath()
-      : "";
-
-  // ── 1. Obsidian wiki-style embeds: .internal-embed[src] wrapping an <img> ──
-  el.querySelectorAll<HTMLElement>(".internal-embed").forEach((embed) => {
-    const imgEl = embed.querySelector<HTMLImageElement>("img");
-    if (!imgEl) return;
-    const src = embed.getAttribute("src") ?? "";
-    const imgFile = app.metadataCache.getFirstLinkpathDest(src, sourceFile.path);
-    if (!imgFile) return;
-    const name = registerImage(imgFile, images);
-    imgEl.setAttribute("src", `images/${name}`);
-    imgEl.removeAttribute("srcset");
-  });
-
-  // ── 2. Standalone <img> with app://local/... src (markdown-style images) ──
+// Resolve each image from its own resource or image wrapper. An outer
+// .internal-embed may represent an entire Markdown note, never its first image.
+export function collectImages(app: App, sourceFile: TFile, el: HTMLElement, images: Map<string, TFile>): void {
   el.querySelectorAll<HTMLImageElement>("img").forEach(img => {
-    const src = img.getAttribute("src") ?? "";
-    if (!src.startsWith("app://local") || !vaultBasePath) return;
-    try {
-      const absPath = decodeURIComponent(src.replace(/^app:\/\/local/, ""));
-      if (!absPath.startsWith(vaultBasePath)) return;
-      const relPath = absPath.slice(vaultBasePath.length).replace(/^[/\\]/, "");
-      const imgFile = app.vault.getAbstractFileByPath(relPath);
-      if (!(imgFile instanceof TFile)) return;
-      const name = registerImage(imgFile, images);
-      img.setAttribute("src", `images/${name}`);
+    const src = img.getAttribute("src")?.trim() ?? "";
+    if (/^(?:https?:|data:|\/\/)/i.test(src) || img.closest(".imgs-gallery, .base-card-banner")) return;
+    const source = embedSourcePath(app, img, sourceFile.path);
+    const link = img.closest(".image-embed[src]")?.getAttribute("src");
+    const file = resolveVaultMedia(app, src, source) ?? (link && resolveVaultMedia(app, link, source));
+    if (!file || !mediaMime(file.extension)?.startsWith("image/")) return;
+    const url = registerImage(file, images);
+    if (url) {
+      img.setAttribute("src", url);
       img.removeAttribute("srcset");
-    } catch { /* external or malformed URL — leave as-is */ }
+    }
   });
+}
 
-  return images;
+/** Never serialize unresolved device paths, including plugin caches and alternate sources. */
+export function removeLocalResources(el: HTMLElement): void {
+  el.querySelectorAll("[src], [srcset], [poster]").forEach(node => {
+    for (const attr of ["src", "srcset", "poster"]) {
+      const value = node.getAttribute(attr);
+      if (value && /(?:^|[\s,])(?:app|file):/i.test(value)) node.removeAttribute(attr);
+    }
+  });
 }
 
 export async function prepareBookmarkIcons(vault: Vault, el: HTMLElement): Promise<void> {
@@ -220,66 +203,6 @@ function resolveSelfEmbeds(app: App, file: TFile, content: string, raw: string):
   });
 }
 
-/* ── Inline base code blocks ───────────────────────────────────────────────
-   Obsidian 1.9+ lets a note carry a base query inline as a ```base fenced
-   code block (no `.base` file). The core Bases plugin renders it into a
-   scroll-virtualized table widget that can't be snapshotted from the detached
-   renderer — same failure mode as native `.base` table embeds. So we pull the
-   block out here (before MarkdownRenderer runs) and swap it for a placeholder
-   div carrying the block's YAML; renderNote turns that into a static table via
-   the hand-written engine, exactly like the `![[X.base]]` embed path.
-──────────────────────────────────────────────────────────────────────── */
-
-/** Replace ```base fenced code blocks with data-base-inline placeholder markers. */
-export function resolveInlineBases(content: string): string {
-  return content.replace(
-    /^(`{3,})base[ \t]*\r?\n([\s\S]*?)\r?\n\1[ \t]*$/gm,
-    (_m, _fence, yaml: string) =>
-      `\n\n<div data-base-inline="${encodeURIComponent(yaml)}"></div>\n\n`
-  );
-}
-
-/* ── Plugin code-block protection ──────────────────────────────────────── */
-
-/**
- * Languages whose code blocks are rendered by Obsidian plugins and cannot
- * display correctly in a static HTML export.
- * Add more plugin languages here as needed.
- */
-const PLUGIN_CODE_LANGS = new Set([
-  "base",                             // inline Bases block that resolveInlineBases missed
-  // "dataview" is deliberately absent: resolveDataviewBlocks() intercepts those
-  // fences earlier (before this protection runs) and renders them via the real
-  // Dataview API — see renderNote's data-dataview-query placeholder resolution.
-  "dataviewjs",                       // Dataview JS → shown as plain code block
-  "imgs",                             // image-cluster
-  "tasks",                            // Tasks
-  "chart",                            // Obsidian Charts
-  "ad", "ad-note", "ad-tip",
-  "ad-warning", "ad-danger",          // Admonition (legacy)
-]);
-
-/**
- * Prefix prepended to plugin language names so Obsidian finds no registered
- * processor and renders a plain <pre><code> block instead.
- */
-const PLUGIN_LANG_PREFIX = "export-raw-";
-
-/**
- * In the markdown content, rename plugin code block languages to a prefixed
- * variant that no plugin handles — e.g. ```dataview → ```export-raw-dataview.
- * The prefix is stripped back from the DOM after MarkdownRenderer runs.
- */
-function protectPluginCodeBlocks(content: string): string {
-  return content.replace(
-    /^(`{3,})([\w][\w-]*)[ \t]*$/gm,
-    (match: string, fence: string, lang: string) => {
-      if (!PLUGIN_CODE_LANGS.has(lang.toLowerCase())) return match;
-      return `${fence}${PLUGIN_LANG_PREFIX}${lang}`;
-    }
-  );
-}
-
 /** Restore the original language names in the rendered DOM. */
 function restorePluginCodeLangs(el: HTMLElement): void {
   el.querySelectorAll<HTMLElement>("code[class]").forEach(code => {
@@ -300,8 +223,6 @@ export async function renderNote(
   let content = stripFrontmatter(rawContent);
   content = resolveSelfEmbeds(app, file, content, rawContent);
   content = resolveBaseEmbeds(content);
-  content = resolveInlineBases(content);
-  content = resolveDataviewBlocks(content);
   content = protectPluginCodeBlocks(content);
   const { processed, entries } = extractMath(content);
 
@@ -430,6 +351,7 @@ export async function renderNote(
   collectImages(app, file, el, images);
 
   await prepareBookmarkIcons(app.vault, el);
+  removeLocalResources(el);
 
   // Defer off-screen image loading so the first screen paints without waiting
   // on every image (covers vault, gallery and any external <img>).

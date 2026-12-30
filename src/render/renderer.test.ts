@@ -1,6 +1,40 @@
 import { describe, it, expect, vi } from "vitest";
 import type { Vault } from "obsidian";
-import { extractSubpathContent, prepareBookmarkIcons, resolveInlineBases } from "./renderer";
+import { extractSubpathContent, prepareBookmarkIcons } from "./renderer";
+import { protectPluginCodeBlocks, inlineBaseBlocks } from "./fences";
+import { parseImgsBlock } from "./imgs-renderer";
+
+describe("Image Cluster galleries", () => {
+  it("protects imgs fences without changing the surrounding callout or its contents", () => {
+    const md = [
+      "> [!success] Screenshots",
+      "> ```imgs",
+      "> ![[assets/example.png|440]]",
+      "> ```",
+    ].join("\r\n");
+    expect(protectPluginCodeBlocks(md)).toBe(md.replace("```imgs", "```export-raw-imgs"));
+  });
+
+  it("preserves nested quote markers and leaves ordinary code alone", () => {
+    const md = "> > ```` imgs\n> > ````\n> ```js\n> ```\n    ```imgs";
+    expect(protectPluginCodeBlocks(md)).toBe(md.replace(" imgs", " export-raw-imgs"));
+  });
+
+  it("resolves wiki embed paths alongside Markdown images and bare paths", () => {
+    const raw = [
+      "size=150&shadow=true&border=false;;",
+      "![[assets/example.png|440]]",
+      "![[/assets/two words.png]]",
+      "![[clip.mp4|Preview]]",
+      "![440](/assets/example.webp)",
+      "/assets/plain.jpg",
+    ].join("\n");
+    expect(parseImgsBlock(raw)).toEqual({
+      config: { border: false, shadow: true },
+      paths: ["assets/example.png", "assets/two words.png", "clip.mp4", "assets/example.webp", "assets/plain.jpg"],
+    });
+  });
+});
 
 describe("bookmark icons", () => {
   const path = ".custom/plugins/better-link-display/favicon-cache/logos-lg/example.org.png";
@@ -110,7 +144,7 @@ describe("extractSubpathContent", () => {
   });
 });
 
-describe("resolveInlineBases", () => {
+describe("protectPluginCodeBlocks", () => {
   it("swaps a ```base fenced block for a data-base-inline placeholder", () => {
     const md = [
       "intro",
@@ -122,7 +156,7 @@ describe("resolveInlineBases", () => {
       "",
       "outro",
     ].join("\n");
-    const out = resolveInlineBases(md);
+    const out = protectPluginCodeBlocks(md);
     expect(out).not.toContain("```base");
     const m = out.match(/data-base-inline="([^"]+)"/);
     expect(m).not.toBeNull();
@@ -133,13 +167,40 @@ describe("resolveInlineBases", () => {
 
   it("handles multiple blocks and longer fences", () => {
     const md = "````base\na\n````\n\ntext\n\n```base\nb\n```";
-    const out = resolveInlineBases(md);
+    const out = protectPluginCodeBlocks(md);
     const all = [...out.matchAll(/data-base-inline="([^"]+)"/g)].map(x => decodeURIComponent(x[1]));
     expect(all).toEqual(["a", "b"]);
   });
 
   it("leaves non-base fenced blocks untouched", () => {
     const md = "```js\nconst base = 1;\n```";
-    expect(resolveInlineBases(md)).toBe(md);
+    expect(protectPluginCodeBlocks(md)).toBe(md);
+  });
+});
+
+describe("nested plugin fences", () => {
+  it.each([
+    "- entry\n  - sub\n\n    ```imgs\n    a.png\n    ```",
+    "1. ```imgs\n   a.png\n   ```",
+    "- entry\n\n\t```imgs\n\ta.png\n\t```",
+    "> ~~~ imgs extra\n> a.png\n> ~~~~",
+  ])("keeps the original container around %s", md => {
+    expect(protectPluginCodeBlocks(md)).toBe(md.replace("imgs", "export-raw-imgs"));
+  });
+
+  it("uses the same de-indented YAML in a nested callout and in sub-page discovery", () => {
+    const md = "> [!note]\n> - ~~~base\n>   views:\n>     - type: cards\n>   ~~~\n> next";
+    const out = protectPluginCodeBlocks(md);
+    expect(out).toContain("> - <div data-base-inline=");
+    expect(out).toContain("> next");
+    const yaml = decodeURIComponent(out.match(/data-base-inline="([^"]+)"/)![1]);
+    expect(yaml).toBe("views:\n  - type: cards");
+    expect([...inlineBaseBlocks(md)]).toEqual([yaml]);
+  });
+
+  it("ignores example queries and galleries inside literal code, and never collects incomplete Bases", () => {
+    const md = "````md\n```base\nviews: []\n```\n~~~imgs\na.png\n~~~\n````";
+    expect(protectPluginCodeBlocks(md)).toBe(md);
+    expect([...inlineBaseBlocks(md + "\n\n> ```base\n> views: []")]).toEqual([]);
   });
 });

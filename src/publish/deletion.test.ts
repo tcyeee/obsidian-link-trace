@@ -320,8 +320,19 @@ describe("storage errors", () => {
 		expect(entry.live).toBe(true);
 	});
 
-	it("does not publish HTML if an image was deleted during upload", async () => {
+	it("rejects note sources even when the export filename looks like an image", async () => {
 		const { plugin, file } = fixture();
+		const readBinary = vi.fn();
+		Object.assign(plugin.app.vault, { readBinary });
+		await expect(uploadPage(plugin.settings, plugin.app.vault, "abc", "html", new Map([["image.png", file]])))
+			.rejects.toThrow("Unsupported media type");
+		expect(readBinary).not.toHaveBeenCalled();
+		expect(cloud.put).not.toHaveBeenCalled();
+	});
+
+	it("does not publish HTML if an image was deleted during upload", async () => {
+		const { plugin } = fixture();
+		const file = Object.assign(new TFile(), { path: "image.png", extension: "png" });
 		Object.assign(plugin.app.vault, { readBinary: vi.fn().mockRejectedValue(new Error("missing image")) });
 		await expect(uploadPage(plugin.settings, plugin.app.vault, "abc", "html", new Map([["image", file]])))
 			.rejects.toThrow("missing image");

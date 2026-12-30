@@ -34,27 +34,6 @@ function getDataviewApi(app: App): DataviewApi | null {
 }
 
 /**
- * Matches a fenced ```dataview code block. Capture group 1 is the fence
- * (backtick run, so a closing fence of the same length is required); group 2
- * is the raw query source. Mirrors INLINE_BASE_RE in base-renderer.ts.
- */
-const DATAVIEW_RE = /^(`{3,})dataview[ \t]*\r?\n([\s\S]*?)\r?\n\1[ \t]*$/gim;
-
-/**
- * Replace every ```dataview code block with a data-dataview-query placeholder
- * carrying the base64-encoded query source. Running the query needs the real
- * (async) Dataview API, so it's resolved later via DOM post-processing in
- * renderNote — mirrors the ```base inline-block placeholder pattern in
- * base-renderer.ts's resolveInlineBaseBlocks.
- */
-export function resolveDataviewBlocks(content: string): string {
-  return content.replace(DATAVIEW_RE, (_match, _fence: string, source: string) => {
-    const encoded = Buffer.from(source, "utf-8").toString("base64");
-    return `\n\n<div data-dataview-query="${encoded}"></div>\n\n`;
-  });
-}
-
-/**
  * Run a Dataview query and return its result as markdown text, via the
  * plugin's own `queryMarkdown` so tables/lists/tasks match Dataview's real
  * formatting. Returns null when the Dataview plugin isn't installed/enabled;
