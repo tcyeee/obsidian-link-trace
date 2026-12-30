@@ -339,7 +339,8 @@ describe("analytics publication boundaries", () => {
 			await plugin.updateFromUi(file);
 			const calls = vi.mocked(uploadPage).mock.calls;
 			const html = calls[calls.length - 1][3];
-			expect(html.includes('<aside class="link-trace-notice">')).toBe(enabled);
+			expect(html).toContain(`(url,body,randomId,post,${enabled})`);
+			expect(html).not.toContain("link-trace-notice");
 		}
 	});
 
