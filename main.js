@@ -11,8 +11,8 @@ var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __commonJS = (cb, mod) => function __require() {
   try {
     return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
-  } catch (e) {
-    throw mod = 0, e;
+  } catch (e2) {
+    throw mod = 0, e2;
   }
 };
 var __export = (target, all) => {
@@ -46,13 +46,13 @@ var require_unesc = __commonJS({
     function gobbleHex(str) {
       var lower = str.toLowerCase();
       var hex = "";
-      for (var i2 = 0; i2 < 6 && lower[i2] !== void 0; i2++) {
-        var code = lower.charCodeAt(i2);
+      for (var i3 = 0; i3 < 6 && lower[i3] !== void 0; i3++) {
+        var code = lower.charCodeAt(i3);
         var valid = code >= 97 && code <= 102 || code >= 48 && code <= 57;
         if (!valid) {
           break;
         }
-        hex += lower[i2];
+        hex += lower[i3];
       }
       if (hex.length === 0) {
         return void 0;
@@ -76,25 +76,25 @@ var require_unesc = __commonJS({
         return str;
       }
       var ret = "";
-      for (var i2 = 0; i2 < str.length; i2++) {
-        if (str[i2] === "\\") {
-          var gobbled = gobbleHex(str.slice(i2 + 1, i2 + 9));
+      for (var i3 = 0; i3 < str.length; i3++) {
+        if (str[i3] === "\\") {
+          var gobbled = gobbleHex(str.slice(i3 + 1, i3 + 9));
           if (gobbled !== void 0) {
             ret += gobbled[0];
-            i2 += gobbled[1];
+            i3 += gobbled[1];
             continue;
           }
-          if (str[i2 + 1] === "\\") {
+          if (str[i3 + 1] === "\\") {
             ret += "\\";
-            i2++;
+            i3++;
             continue;
           }
-          if (str.length === i2 + 1) {
-            ret += str[i2];
+          if (str.length === i3 + 1) {
+            ret += str[i3];
           }
           continue;
         }
-        ret += str[i2];
+        ret += str[i3];
       }
       return ret;
     }
@@ -153,20 +153,20 @@ var require_stripComments = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = stripComments;
     function stripComments(str) {
-      var s = "";
+      var s2 = "";
       var commentStart = str.indexOf("/*");
       var lastEnd = 0;
       while (commentStart >= 0) {
-        s = s + str.slice(lastEnd, commentStart);
+        s2 = s2 + str.slice(lastEnd, commentStart);
         var commentEnd = str.indexOf("*/", commentStart + 2);
         if (commentEnd < 0) {
-          return s;
+          return s2;
         }
         lastEnd = commentEnd + 2;
         commentStart = str.indexOf("/*", lastEnd);
       }
-      s = s + str.slice(lastEnd);
-      return s;
+      s2 = s2 + str.slice(lastEnd);
+      return s2;
     }
   }
 });
@@ -259,22 +259,22 @@ var require_node = __commonJS({
         return obj;
       }
       var cloned = new obj.constructor();
-      for (var i2 in obj) {
-        if (!obj.hasOwnProperty(i2)) {
+      for (var i3 in obj) {
+        if (!obj.hasOwnProperty(i3)) {
           continue;
         }
-        var value = obj[i2];
+        var value = obj[i3];
         var type = typeof value;
-        if (i2 === "parent" && type === "object") {
+        if (i3 === "parent" && type === "object") {
           if (parent) {
-            cloned[i2] = parent;
+            cloned[i3] = parent;
           }
         } else if (value instanceof Array) {
-          cloned[i2] = value.map(function(j) {
-            return cloneNode(j, cloned, depth + 1);
+          cloned[i3] = value.map(function(j2) {
+            return cloneNode(j2, cloned, depth + 1);
           });
         } else {
-          cloned[i2] = cloneNode(value, cloned, depth + 1);
+          cloned[i3] = cloneNode(value, cloned, depth + 1);
         }
       }
       return cloned;
@@ -442,97 +442,97 @@ var require_container = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/container.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      var desc = Object.getOwnPropertyDescriptor(m2, k2);
+      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m[k];
+          return m2[k2];
         } };
       }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
+      Object.defineProperty(o2, k22, desc);
+    }) : (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      o2[k22] = m2[k2];
     }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o2, v2) {
+      Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+    }) : function(o2, v2) {
+      o2["default"] = v2;
     });
     var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
+      var ownKeys = function(o2) {
+        ownKeys = Object.getOwnPropertyNames || function(o3) {
+          var ar2 = [];
+          for (var k2 in o3) if (Object.prototype.hasOwnProperty.call(o3, k2)) ar2[ar2.length] = k2;
+          return ar2;
         };
-        return ownKeys(o);
+        return ownKeys(o2);
       };
       return function(mod) {
         if (mod && mod.__esModule) return mod;
         var result = {};
         if (mod != null) {
-          for (var k = ownKeys(mod), i2 = 0; i2 < k.length; i2++) if (k[i2] !== "default") __createBinding(result, mod, k[i2]);
+          for (var k2 = ownKeys(mod), i3 = 0; i3 < k2.length; i3++) if (k2[i3] !== "default") __createBinding(result, mod, k2[i3]);
         }
         __setModuleDefault(result, mod);
         return result;
       };
     })();
-    var __values = exports2 && exports2.__values || function(o) {
-      var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i2 = 0;
-      if (m) return m.call(o);
-      if (o && typeof o.length === "number") return {
+    var __values = exports2 && exports2.__values || function(o2) {
+      var s2 = typeof Symbol === "function" && Symbol.iterator, m2 = s2 && o2[s2], i3 = 0;
+      if (m2) return m2.call(o2);
+      if (o2 && typeof o2.length === "number") return {
         next: function() {
-          if (o && i2 >= o.length) o = void 0;
-          return { value: o && o[i2++], done: !o };
+          if (o2 && i3 >= o2.length) o2 = void 0;
+          return { value: o2 && o2[i3++], done: !o2 };
         }
       };
-      throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+      throw new TypeError(s2 ? "Object is not iterable." : "Symbol.iterator is not defined.");
     };
-    var __read = exports2 && exports2.__read || function(o, n) {
-      var m = typeof Symbol === "function" && o[Symbol.iterator];
-      if (!m) return o;
-      var i2 = m.call(o), r, ar = [], e;
+    var __read = exports2 && exports2.__read || function(o2, n2) {
+      var m2 = typeof Symbol === "function" && o2[Symbol.iterator];
+      if (!m2) return o2;
+      var i3 = m2.call(o2), r2, ar2 = [], e2;
       try {
-        while ((n === void 0 || n-- > 0) && !(r = i2.next()).done) ar.push(r.value);
+        while ((n2 === void 0 || n2-- > 0) && !(r2 = i3.next()).done) ar2.push(r2.value);
       } catch (error) {
-        e = { error };
+        e2 = { error };
       } finally {
         try {
-          if (r && !r.done && (m = i2["return"])) m.call(i2);
+          if (r2 && !r2.done && (m2 = i3["return"])) m2.call(i3);
         } finally {
-          if (e) throw e.error;
+          if (e2) throw e2.error;
         }
       }
-      return ar;
+      return ar2;
     };
     var __spreadArray = exports2 && exports2.__spreadArray || function(to, from, pack) {
-      if (pack || arguments.length === 2) for (var i2 = 0, l = from.length, ar; i2 < l; i2++) {
-        if (ar || !(i2 in from)) {
-          if (!ar) ar = Array.prototype.slice.call(from, 0, i2);
-          ar[i2] = from[i2];
+      if (pack || arguments.length === 2) for (var i3 = 0, l2 = from.length, ar2; i3 < l2; i3++) {
+        if (ar2 || !(i3 in from)) {
+          if (!ar2) ar2 = Array.prototype.slice.call(from, 0, i3);
+          ar2[i3] = from[i3];
         }
       }
-      return to.concat(ar || Array.prototype.slice.call(from));
+      return to.concat(ar2 || Array.prototype.slice.call(from));
     };
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -635,9 +635,9 @@ var require_container = __commonJS({
           newNode.parent = this;
           var oldIndex = this.index(oldNode);
           var resetNode = [];
-          for (var i2 = 2; i2 < arguments.length; i2++) {
-            arguments[i2].parent = this;
-            resetNode.push(arguments[i2]);
+          for (var i3 = 2; i3 < arguments.length; i3++) {
+            arguments[i3].parent = this;
+            resetNode.push(arguments[i3]);
           }
           (_a2 = this.nodes).splice.apply(_a2, __spreadArray([oldIndex + 1, 0, newNode], __read(resetNode), false));
           newNode.parent = this;
@@ -655,9 +655,9 @@ var require_container = __commonJS({
           newNode.parent = this;
           var oldIndex = this.index(oldNode);
           var resetNode = [];
-          for (var i2 = 2; i2 < arguments.length; i2++) {
-            arguments[i2].parent = this;
-            resetNode.push(arguments[i2]);
+          for (var i3 = 2; i3 < arguments.length; i3++) {
+            arguments[i3].parent = this;
+            resetNode.push(arguments[i3]);
           }
           (_a2 = this.nodes).splice.apply(_a2, __spreadArray([oldIndex, 0, newNode], __read(resetNode), false));
           newNode.parent = this;
@@ -734,8 +734,8 @@ var require_container = __commonJS({
           if (depth > util_1.MAX_NESTING_DEPTH) {
             throw new Error("Cannot walk selector: nesting depth exceeds the maximum of ".concat(util_1.MAX_NESTING_DEPTH, "."));
           }
-          return this.each(function(node, i2) {
-            var result = callback(node, i2);
+          return this.each(function(node, i3) {
+            var result = callback(node, i3);
             if (result !== false && node.length) {
               result = node.walk(callback, depth + 1);
             }
@@ -877,22 +877,22 @@ var require_root = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/root.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -947,22 +947,22 @@ var require_selector = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/selector.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -1024,13 +1024,13 @@ var require_cssesc = __commonJS({
       var length = output.length;
       var result = "";
       var copied = 0;
-      var i2 = 0;
-      while (i2 < length) {
-        if (output.charCodeAt(i2) !== BACKSLASH) {
-          i2++;
+      var i3 = 0;
+      while (i3 < length) {
+        if (output.charCodeAt(i3) !== BACKSLASH) {
+          i3++;
           continue;
         }
-        var runEnd = i2 + 1;
+        var runEnd = i3 + 1;
         while (runEnd < length && output.charCodeAt(runEnd) === BACKSLASH) {
           runEnd++;
         }
@@ -1040,13 +1040,13 @@ var require_cssesc = __commonJS({
         }
         var hexLength = hexEnd - runEnd;
         if (hexLength >= 1 && hexLength <= 6 && output.charCodeAt(hexEnd) === SPACE && !isHexOrSpace(output.charCodeAt(hexEnd + 1))) {
-          if ((runEnd - i2 - 1) % 2 === 0) {
+          if ((runEnd - i3 - 1) % 2 === 0) {
             result += output.slice(copied, hexEnd);
             copied = hexEnd + 1;
           }
-          i2 = hexEnd + 1;
+          i3 = hexEnd + 1;
         } else {
-          i2 = runEnd;
+          i3 = runEnd;
         }
       }
       return copied === 0 ? output : result + output.slice(copied);
@@ -1112,22 +1112,22 @@ var require_className = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/className.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -1152,17 +1152,17 @@ var require_className = __commonJS({
           get: function() {
             return this._value;
           },
-          set: function(v) {
+          set: function(v2) {
             if (this._constructed) {
-              var escaped = (0, cssesc_1.default)(v, { isIdentifier: true });
-              if (escaped !== v) {
+              var escaped = (0, cssesc_1.default)(v2, { isIdentifier: true });
+              if (escaped !== v2) {
                 (0, util_1.ensureObject)(this, "raws");
                 this.raws.value = escaped;
               } else if (this.raws) {
                 delete this.raws.value;
               }
             }
-            this._value = v;
+            this._value = v2;
           },
           enumerable: false,
           configurable: true
@@ -1182,22 +1182,22 @@ var require_comment = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/comment.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -1227,22 +1227,22 @@ var require_id = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/id.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -1275,22 +1275,22 @@ var require_namespace = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/namespace.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -1379,22 +1379,22 @@ var require_tag = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/tag.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -1424,22 +1424,22 @@ var require_string = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/string.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String2(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String2(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -1469,22 +1469,22 @@ var require_pseudo = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/pseudo.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -1531,22 +1531,22 @@ var require_attribute = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/attribute.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -1571,10 +1571,10 @@ var require_attribute = __commonJS({
       var deprecatedUsage = false;
       var quoteMark = null;
       var unescaped = value;
-      var m = unescaped.match(WRAPPED_IN_QUOTES);
-      if (m) {
-        quoteMark = m[1];
-        unescaped = m[2];
+      var m2 = unescaped.match(WRAPPED_IN_QUOTES);
+      if (m2) {
+        quoteMark = m2[1];
+        unescaped = m2[2];
       }
       unescaped = (0, unesc_1.default)(unescaped);
       if (unescaped !== value) {
@@ -1648,19 +1648,19 @@ var require_attribute = __commonJS({
           this._syncRawValue();
         };
         Attribute2.prototype.smartQuoteMark = function(options) {
-          var v = this.value;
-          var numSingleQuotes = v.replace(/[^']/g, "").length;
-          var numDoubleQuotes = v.replace(/[^"]/g, "").length;
+          var v2 = this.value;
+          var numSingleQuotes = v2.replace(/[^']/g, "").length;
+          var numDoubleQuotes = v2.replace(/[^"]/g, "").length;
           if (numSingleQuotes + numDoubleQuotes === 0) {
-            var escaped = (0, cssesc_1.default)(v, { isIdentifier: true });
-            if (escaped === v) {
+            var escaped = (0, cssesc_1.default)(v2, { isIdentifier: true });
+            if (escaped === v2) {
               return Attribute2.NO_QUOTE;
             } else {
               var pref = this.preferredQuoteMark(options);
               if (pref === Attribute2.NO_QUOTE) {
                 var quote = this.quoteMark || options.quoteMark || Attribute2.DOUBLE_QUOTE;
                 var opts = CSSESC_QUOTE_OPTIONS[quote];
-                var quoteValue = (0, cssesc_1.default)(v, opts);
+                var quoteValue = (0, cssesc_1.default)(v2, opts);
                 if (quoteValue.length < escaped.length) {
                   return quote;
                 }
@@ -1773,9 +1773,9 @@ var require_attribute = __commonJS({
            * Instead, you should call `attr.setValue(newValue, opts)` and pass options that describe
            * how the new value is quoted.
            */
-          set: function(v) {
+          set: function(v2) {
             if (this._constructed) {
-              var _a3 = unescapeValue(v), deprecatedUsage = _a3.deprecatedUsage, unescaped = _a3.unescaped, quoteMark = _a3.quoteMark;
+              var _a3 = unescapeValue(v2), deprecatedUsage = _a3.deprecatedUsage, unescaped = _a3.unescaped, quoteMark = _a3.quoteMark;
               if (deprecatedUsage) {
                 warnOfDeprecatedValueAssignment();
               }
@@ -1786,7 +1786,7 @@ var require_attribute = __commonJS({
               this._quoteMark = quoteMark;
               this._syncRawValue();
             } else {
-              this._value = v;
+              this._value = v2;
             }
           },
           enumerable: false,
@@ -1965,22 +1965,22 @@ var require_universal = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/universal.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -2011,22 +2011,22 @@ var require_combinator = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/combinator.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -2070,22 +2070,22 @@ var require_nesting = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/nesting.js"(exports2) {
     "use strict";
     var __extends = exports2 && exports2.__extends || /* @__PURE__ */ (function() {
-      var extendStatics = function(d, b) {
-        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d2, b2) {
-          d2.__proto__ = b2;
-        } || function(d2, b2) {
-          for (var p in b2) if (Object.prototype.hasOwnProperty.call(b2, p)) d2[p] = b2[p];
+      var extendStatics = function(d2, b2) {
+        extendStatics = Object.setPrototypeOf || { __proto__: [] } instanceof Array && function(d3, b3) {
+          d3.__proto__ = b3;
+        } || function(d3, b3) {
+          for (var p2 in b3) if (Object.prototype.hasOwnProperty.call(b3, p2)) d3[p2] = b3[p2];
         };
-        return extendStatics(d, b);
+        return extendStatics(d2, b2);
       };
-      return function(d, b) {
-        if (typeof b !== "function" && b !== null)
-          throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
+      return function(d2, b2) {
+        if (typeof b2 !== "function" && b2 !== null)
+          throw new TypeError("Class extends value " + String(b2) + " is not a constructor or null");
+        extendStatics(d2, b2);
         function __() {
-          this.constructor = d;
+          this.constructor = d2;
         }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+        d2.prototype = b2 === null ? Object.create(b2) : (__.prototype = b2.prototype, new __());
       };
     })();
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
@@ -2118,8 +2118,8 @@ var require_sortAscending = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.default = sortAscending;
     function sortAscending(list) {
-      return list.sort(function(a, b) {
-        return a - b;
+      return list.sort(function(a2, b2) {
+        return a2 - b2;
       });
     }
   }
@@ -2169,38 +2169,38 @@ var require_tokenTypes = __commonJS({
 var require_tokenize = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/tokenize.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      var desc = Object.getOwnPropertyDescriptor(m2, k2);
+      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m[k];
+          return m2[k2];
         } };
       }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
+      Object.defineProperty(o2, k22, desc);
+    }) : (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      o2[k22] = m2[k2];
     }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o2, v2) {
+      Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+    }) : function(o2, v2) {
+      o2["default"] = v2;
     });
     var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
+      var ownKeys = function(o2) {
+        ownKeys = Object.getOwnPropertyNames || function(o3) {
+          var ar2 = [];
+          for (var k2 in o3) if (Object.prototype.hasOwnProperty.call(o3, k2)) ar2[ar2.length] = k2;
+          return ar2;
         };
-        return ownKeys(o);
+        return ownKeys(o2);
       };
       return function(mod) {
         if (mod && mod.__esModule) return mod;
         var result = {};
         if (mod != null) {
-          for (var k = ownKeys(mod), i3 = 0; i3 < k.length; i3++) if (k[i3] !== "default") __createBinding(result, mod, k[i3]);
+          for (var k2 = ownKeys(mod), i4 = 0; i4 < k2.length; i4++) if (k2[i4] !== "default") __createBinding(result, mod, k2[i4]);
         }
         __setModuleDefault(result, mod);
         return result;
@@ -2211,15 +2211,15 @@ var require_tokenize = __commonJS({
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.FIELDS = void 0;
     exports2.default = tokenize;
-    var t2 = __importStar(require_tokenTypes());
-    var unescapable = (_a2 = {}, _a2[t2.tab] = true, _a2[t2.newline] = true, _a2[t2.cr] = true, _a2[t2.feed] = true, _a2);
-    var wordDelimiters = (_b2 = {}, _b2[t2.space] = true, _b2[t2.tab] = true, _b2[t2.newline] = true, _b2[t2.cr] = true, _b2[t2.feed] = true, _b2[t2.ampersand] = true, _b2[t2.asterisk] = true, _b2[t2.bang] = true, _b2[t2.comma] = true, _b2[t2.colon] = true, _b2[t2.semicolon] = true, _b2[t2.openParenthesis] = true, _b2[t2.closeParenthesis] = true, _b2[t2.openSquare] = true, _b2[t2.closeSquare] = true, _b2[t2.singleQuote] = true, _b2[t2.doubleQuote] = true, _b2[t2.plus] = true, _b2[t2.pipe] = true, _b2[t2.tilde] = true, _b2[t2.greaterThan] = true, _b2[t2.equals] = true, _b2[t2.dollar] = true, _b2[t2.caret] = true, _b2[t2.slash] = true, _b2);
+    var t3 = __importStar(require_tokenTypes());
+    var unescapable = (_a2 = {}, _a2[t3.tab] = true, _a2[t3.newline] = true, _a2[t3.cr] = true, _a2[t3.feed] = true, _a2);
+    var wordDelimiters = (_b2 = {}, _b2[t3.space] = true, _b2[t3.tab] = true, _b2[t3.newline] = true, _b2[t3.cr] = true, _b2[t3.feed] = true, _b2[t3.ampersand] = true, _b2[t3.asterisk] = true, _b2[t3.bang] = true, _b2[t3.comma] = true, _b2[t3.colon] = true, _b2[t3.semicolon] = true, _b2[t3.openParenthesis] = true, _b2[t3.closeParenthesis] = true, _b2[t3.openSquare] = true, _b2[t3.closeSquare] = true, _b2[t3.singleQuote] = true, _b2[t3.doubleQuote] = true, _b2[t3.plus] = true, _b2[t3.pipe] = true, _b2[t3.tilde] = true, _b2[t3.greaterThan] = true, _b2[t3.equals] = true, _b2[t3.dollar] = true, _b2[t3.caret] = true, _b2[t3.slash] = true, _b2);
     var hex = {};
     var hexChars = "0123456789abcdefABCDEF";
-    for (i2 = 0; i2 < hexChars.length; i2++) {
-      hex[hexChars.charCodeAt(i2)] = true;
+    for (i3 = 0; i3 < hexChars.length; i3++) {
+      hex[hexChars.charCodeAt(i3)] = true;
     }
-    var i2;
+    var i3;
     function consumeWord(css, start) {
       var next = start;
       var code;
@@ -2227,7 +2227,7 @@ var require_tokenize = __commonJS({
         code = css.charCodeAt(next);
         if (wordDelimiters[code]) {
           return next - 1;
-        } else if (code === t2.backslash) {
+        } else if (code === t3.backslash) {
           next = consumeEscape(css, next) + 1;
         } else {
           next++;
@@ -2246,7 +2246,7 @@ var require_tokenize = __commonJS({
           hexDigits++;
           code = css.charCodeAt(next + 1);
         } while (hex[code] && hexDigits < 6);
-        if (hexDigits < 6 && code === t2.space) {
+        if (hexDigits < 6 && code === t3.space) {
           next++;
         }
       } else {
@@ -2282,67 +2282,67 @@ var require_tokenize = __commonJS({
       }
       while (start < length) {
         code = css.charCodeAt(start);
-        if (code === t2.newline) {
+        if (code === t3.newline) {
           offset = start;
           line += 1;
         }
         switch (code) {
-          case t2.space:
-          case t2.tab:
-          case t2.newline:
-          case t2.cr:
-          case t2.feed:
+          case t3.space:
+          case t3.tab:
+          case t3.newline:
+          case t3.cr:
+          case t3.feed:
             next = start;
             do {
               next += 1;
               code = css.charCodeAt(next);
-              if (code === t2.newline) {
+              if (code === t3.newline) {
                 offset = next;
                 line += 1;
               }
-            } while (code === t2.space || code === t2.newline || code === t2.tab || code === t2.cr || code === t2.feed);
-            tokenType = t2.space;
+            } while (code === t3.space || code === t3.newline || code === t3.tab || code === t3.cr || code === t3.feed);
+            tokenType = t3.space;
             endLine = line;
             endColumn = next - offset - 1;
             end = next;
             break;
-          case t2.plus:
-          case t2.greaterThan:
-          case t2.tilde:
-          case t2.pipe:
+          case t3.plus:
+          case t3.greaterThan:
+          case t3.tilde:
+          case t3.pipe:
             next = start;
             do {
               next += 1;
               code = css.charCodeAt(next);
-            } while (code === t2.plus || code === t2.greaterThan || code === t2.tilde || code === t2.pipe);
-            tokenType = t2.combinator;
+            } while (code === t3.plus || code === t3.greaterThan || code === t3.tilde || code === t3.pipe);
+            tokenType = t3.combinator;
             endLine = line;
             endColumn = start - offset;
             end = next;
             break;
           // Consume these characters as single tokens.
-          case t2.asterisk:
-          case t2.ampersand:
-          case t2.bang:
-          case t2.comma:
-          case t2.equals:
-          case t2.dollar:
-          case t2.caret:
-          case t2.openSquare:
-          case t2.closeSquare:
-          case t2.colon:
-          case t2.semicolon:
-          case t2.openParenthesis:
-          case t2.closeParenthesis:
+          case t3.asterisk:
+          case t3.ampersand:
+          case t3.bang:
+          case t3.comma:
+          case t3.equals:
+          case t3.dollar:
+          case t3.caret:
+          case t3.openSquare:
+          case t3.closeSquare:
+          case t3.colon:
+          case t3.semicolon:
+          case t3.openParenthesis:
+          case t3.closeParenthesis:
             next = start;
             tokenType = code;
             endLine = line;
             endColumn = start - offset;
             end = next + 1;
             break;
-          case t2.singleQuote:
-          case t2.doubleQuote:
-            quote = code === t2.singleQuote ? "'" : '"';
+          case t3.singleQuote:
+          case t3.doubleQuote:
+            quote = code === t3.singleQuote ? "'" : '"';
             next = start;
             do {
               escaped = false;
@@ -2351,18 +2351,18 @@ var require_tokenize = __commonJS({
                 unclosed("quote", quote);
               }
               escapePos = next;
-              while (css.charCodeAt(escapePos - 1) === t2.backslash) {
+              while (css.charCodeAt(escapePos - 1) === t3.backslash) {
                 escapePos -= 1;
                 escaped = !escaped;
               }
             } while (escaped);
-            tokenType = t2.str;
+            tokenType = t3.str;
             endLine = line;
             endColumn = start - offset;
             end = next + 1;
             break;
           default:
-            if (code === t2.slash && css.charCodeAt(start + 1) === t2.asterisk) {
+            if (code === t3.slash && css.charCodeAt(start + 1) === t3.asterisk) {
               next = css.indexOf("*/", start + 2) + 1;
               if (next === 0) {
                 unclosed("comment", "*/");
@@ -2377,11 +2377,11 @@ var require_tokenize = __commonJS({
                 nextLine = line;
                 nextOffset = offset;
               }
-              tokenType = t2.comment;
+              tokenType = t3.comment;
               line = nextLine;
               endLine = nextLine;
               endColumn = next - nextOffset;
-            } else if (code === t2.slash) {
+            } else if (code === t3.slash) {
               next = start;
               tokenType = code;
               endLine = line;
@@ -2389,7 +2389,7 @@ var require_tokenize = __commonJS({
               end = next + 1;
             } else {
               next = consumeWord(css, start);
-              tokenType = t2.word;
+              tokenType = t3.word;
               endLine = line;
               endColumn = next - offset;
             }
@@ -2428,78 +2428,78 @@ var require_parser = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/parser.js"(exports2) {
     "use strict";
     var __assign = exports2 && exports2.__assign || function() {
-      __assign = Object.assign || function(t2) {
-        for (var s, i2 = 1, n = arguments.length; i2 < n; i2++) {
-          s = arguments[i2];
-          for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-            t2[p] = s[p];
+      __assign = Object.assign || function(t3) {
+        for (var s2, i3 = 1, n2 = arguments.length; i3 < n2; i3++) {
+          s2 = arguments[i3];
+          for (var p2 in s2) if (Object.prototype.hasOwnProperty.call(s2, p2))
+            t3[p2] = s2[p2];
         }
-        return t2;
+        return t3;
       };
       return __assign.apply(this, arguments);
     };
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      var desc = Object.getOwnPropertyDescriptor(m2, k2);
+      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m[k];
+          return m2[k2];
         } };
       }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
+      Object.defineProperty(o2, k22, desc);
+    }) : (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      o2[k22] = m2[k2];
     }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o2, v2) {
+      Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+    }) : function(o2, v2) {
+      o2["default"] = v2;
     });
     var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
+      var ownKeys = function(o2) {
+        ownKeys = Object.getOwnPropertyNames || function(o3) {
+          var ar2 = [];
+          for (var k2 in o3) if (Object.prototype.hasOwnProperty.call(o3, k2)) ar2[ar2.length] = k2;
+          return ar2;
         };
-        return ownKeys(o);
+        return ownKeys(o2);
       };
       return function(mod) {
         if (mod && mod.__esModule) return mod;
         var result = {};
         if (mod != null) {
-          for (var k = ownKeys(mod), i2 = 0; i2 < k.length; i2++) if (k[i2] !== "default") __createBinding(result, mod, k[i2]);
+          for (var k2 = ownKeys(mod), i3 = 0; i3 < k2.length; i3++) if (k2[i3] !== "default") __createBinding(result, mod, k2[i3]);
         }
         __setModuleDefault(result, mod);
         return result;
       };
     })();
-    var __read = exports2 && exports2.__read || function(o, n) {
-      var m = typeof Symbol === "function" && o[Symbol.iterator];
-      if (!m) return o;
-      var i2 = m.call(o), r, ar = [], e;
+    var __read = exports2 && exports2.__read || function(o2, n2) {
+      var m2 = typeof Symbol === "function" && o2[Symbol.iterator];
+      if (!m2) return o2;
+      var i3 = m2.call(o2), r2, ar2 = [], e2;
       try {
-        while ((n === void 0 || n-- > 0) && !(r = i2.next()).done) ar.push(r.value);
+        while ((n2 === void 0 || n2-- > 0) && !(r2 = i3.next()).done) ar2.push(r2.value);
       } catch (error) {
-        e = { error };
+        e2 = { error };
       } finally {
         try {
-          if (r && !r.done && (m = i2["return"])) m.call(i2);
+          if (r2 && !r2.done && (m2 = i3["return"])) m2.call(i3);
         } finally {
-          if (e) throw e.error;
+          if (e2) throw e2.error;
         }
       }
-      return ar;
+      return ar2;
     };
     var __spreadArray = exports2 && exports2.__spreadArray || function(to, from, pack) {
-      if (pack || arguments.length === 2) for (var i2 = 0, l = from.length, ar; i2 < l; i2++) {
-        if (ar || !(i2 in from)) {
-          if (!ar) ar = Array.prototype.slice.call(from, 0, i2);
-          ar[i2] = from[i2];
+      if (pack || arguments.length === 2) for (var i3 = 0, l2 = from.length, ar2; i3 < l2; i3++) {
+        if (ar2 || !(i3 in from)) {
+          if (!ar2) ar2 = Array.prototype.slice.call(from, 0, i3);
+          ar2[i3] = from[i3];
         }
       }
-      return to.concat(ar || Array.prototype.slice.call(from));
+      return to.concat(ar2 || Array.prototype.slice.call(from));
     };
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -2574,10 +2574,10 @@ var require_parser = __commonJS({
       return node;
     }
     function indexesOf(array, item) {
-      var i2 = -1;
+      var i3 = -1;
       var indexes = [];
-      while ((i2 = array.indexOf(item, i2 + 1)) !== -1) {
-        indexes.push(i2);
+      while ((i3 = array.indexOf(item, i3 + 1)) !== -1) {
+        indexes.push(i3);
       }
       return indexes;
     }
@@ -2974,11 +2974,11 @@ var require_parser = __commonJS({
           }
           var space = "";
           var rawSpace = "";
-          nodes.forEach(function(n) {
-            var spaceBefore = _this.lossySpace(n.spaces.before, requiredSpace);
-            var rawSpaceBefore = _this.lossySpace(n.rawSpaceBefore, requiredSpace);
-            space += spaceBefore + _this.lossySpace(n.spaces.after, requiredSpace && spaceBefore.length === 0);
-            rawSpace += spaceBefore + n.value + _this.lossySpace(n.rawSpaceAfter, requiredSpace && rawSpaceBefore.length === 0);
+          nodes.forEach(function(n2) {
+            var spaceBefore = _this.lossySpace(n2.spaces.before, requiredSpace);
+            var rawSpaceBefore = _this.lossySpace(n2.rawSpaceBefore, requiredSpace);
+            space += spaceBefore + _this.lossySpace(n2.spaces.after, requiredSpace && spaceBefore.length === 0);
+            rawSpace += spaceBefore + n2.value + _this.lossySpace(n2.rawSpaceAfter, requiredSpace && rawSpaceBefore.length === 0);
           });
           if (rawSpace === space) {
             rawSpace = void 0;
@@ -3029,8 +3029,8 @@ var require_parser = __commonJS({
                 }
                 last.spaces.after += space;
               } else {
-                nodes.forEach(function(n) {
-                  return _this.newNode(n);
+                nodes.forEach(function(n2) {
+                  return _this.newNode(n2);
                 });
               }
             }
@@ -3353,11 +3353,11 @@ var require_parser = __commonJS({
             nextToken = this.nextToken;
           }
           var isKeyframesPercent = /^\d+\.\d+%$/.test(word);
-          var hasClass = isKeyframesPercent ? [] : indexesOf(word, ".").filter(function(i2) {
-            return !isEscaped(word, i2);
+          var hasClass = isKeyframesPercent ? [] : indexesOf(word, ".").filter(function(i3) {
+            return !isEscaped(word, i3);
           });
-          var hasId = indexesOf(word, "#").filter(function(i2) {
-            return !isEscaped(word, i2);
+          var hasId = indexesOf(word, "#").filter(function(i3) {
+            return !isEscaped(word, i3);
           });
           var interpolations = indexesOf(word, "#{");
           if (interpolations.length) {
@@ -3369,15 +3369,15 @@ var require_parser = __commonJS({
           var classIndexes = new Set(hasClass);
           var idIndexes = new Set(hasId);
           var indices = (0, sortAscending_1.default)(uniqs(__spreadArray(__spreadArray([0], __read(hasClass), false), __read(hasId), false)));
-          indices.forEach(function(ind, i2) {
-            var index = indices[i2 + 1] || word.length;
+          indices.forEach(function(ind, i3) {
+            var index = indices[i3 + 1] || word.length;
             var value = word.slice(ind, index);
-            if (i2 === 0 && firstCallback) {
+            if (i3 === 0 && firstCallback) {
               return firstCallback.call(_this, value, indices.length);
             }
             var node;
             var current2 = _this.currToken;
-            var sourceIndex = current2[tokenize_1.FIELDS.START_POS] + indices[i2];
+            var sourceIndex = current2[tokenize_1.FIELDS.START_POS] + indices[i3];
             var source = getSource(current2[1], current2[2] + ind, current2[3], current2[2] + (index - 1));
             if (classIndexes.has(ind)) {
               var classNameOpts = {
@@ -3481,11 +3481,11 @@ var require_parser = __commonJS({
             var last = description.pop();
             description = "".concat(description.join(", "), " or ").concat(last);
           }
-          var an = /^[aeiou]/.test(description[0]) ? "an" : "a";
+          var an2 = /^[aeiou]/.test(description[0]) ? "an" : "a";
           if (!found) {
-            return this.error("Expected ".concat(an, " ").concat(description, "."), { index });
+            return this.error("Expected ".concat(an2, " ").concat(description, "."), { index });
           }
-          return this.error("Expected ".concat(an, " ").concat(description, ', found "').concat(found, '" instead.'), { index });
+          return this.error("Expected ".concat(an2, " ").concat(description, ', found "').concat(found, '" instead.'), { index });
         };
         Parser2.prototype.requiredSpace = function(space) {
           return this.options.lossy ? " " : space;
@@ -3578,16 +3578,16 @@ var require_parser = __commonJS({
 var require_processor = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/processor.js"(exports2) {
     "use strict";
-    var __values = exports2 && exports2.__values || function(o) {
-      var s = typeof Symbol === "function" && Symbol.iterator, m = s && o[s], i2 = 0;
-      if (m) return m.call(o);
-      if (o && typeof o.length === "number") return {
+    var __values = exports2 && exports2.__values || function(o2) {
+      var s2 = typeof Symbol === "function" && Symbol.iterator, m2 = s2 && o2[s2], i3 = 0;
+      if (m2) return m2.call(o2);
+      if (o2 && typeof o2.length === "number") return {
         next: function() {
-          if (o && i2 >= o.length) o = void 0;
-          return { value: o && o[i2++], done: !o };
+          if (o2 && i3 >= o2.length) o2 = void 0;
+          return { value: o2 && o2[i3++], done: !o2 };
         }
       };
-      throw new TypeError(s ? "Object is not iterable." : "Symbol.iterator is not defined.");
+      throw new TypeError(s2 ? "Object is not iterable." : "Symbol.iterator is not defined.");
     };
     var __importDefault = exports2 && exports2.__importDefault || function(mod) {
       return mod && mod.__esModule ? mod : { "default": mod };
@@ -3678,8 +3678,8 @@ var require_processor = __commonJS({
                 }
                 return { transform, root: root_1, string };
               }).then(resolve, reject);
-            } catch (e) {
-              reject(e);
+            } catch (e2) {
+              reject(e2);
               return;
             }
           });
@@ -3856,21 +3856,21 @@ var require_guards = __commonJS({
 var require_selectors = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/selectors/index.js"(exports2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      var desc = Object.getOwnPropertyDescriptor(m2, k2);
+      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m[k];
+          return m2[k2];
         } };
       }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
+      Object.defineProperty(o2, k22, desc);
+    }) : (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      o2[k22] = m2[k2];
     }));
-    var __exportStar = exports2 && exports2.__exportStar || function(m, exports3) {
-      for (var p in m) if (p !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p)) __createBinding(exports3, m, p);
+    var __exportStar = exports2 && exports2.__exportStar || function(m2, exports3) {
+      for (var p2 in m2) if (p2 !== "default" && !Object.prototype.hasOwnProperty.call(exports3, p2)) __createBinding(exports3, m2, p2);
     };
     Object.defineProperty(exports2, "__esModule", { value: true });
     __exportStar(require_types(), exports2);
@@ -3883,38 +3883,38 @@ var require_selectors = __commonJS({
 var require_dist = __commonJS({
   "node_modules/.pnpm/postcss-selector-parser@7.2.1/node_modules/postcss-selector-parser/dist/index.js"(exports2, module2) {
     "use strict";
-    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      var desc = Object.getOwnPropertyDescriptor(m, k);
-      if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
+    var __createBinding = exports2 && exports2.__createBinding || (Object.create ? (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      var desc = Object.getOwnPropertyDescriptor(m2, k2);
+      if (!desc || ("get" in desc ? !m2.__esModule : desc.writable || desc.configurable)) {
         desc = { enumerable: true, get: function() {
-          return m[k];
+          return m2[k2];
         } };
       }
-      Object.defineProperty(o, k2, desc);
-    }) : (function(o, m, k, k2) {
-      if (k2 === void 0) k2 = k;
-      o[k2] = m[k];
+      Object.defineProperty(o2, k22, desc);
+    }) : (function(o2, m2, k2, k22) {
+      if (k22 === void 0) k22 = k2;
+      o2[k22] = m2[k2];
     }));
-    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o, v) {
-      Object.defineProperty(o, "default", { enumerable: true, value: v });
-    }) : function(o, v) {
-      o["default"] = v;
+    var __setModuleDefault = exports2 && exports2.__setModuleDefault || (Object.create ? (function(o2, v2) {
+      Object.defineProperty(o2, "default", { enumerable: true, value: v2 });
+    }) : function(o2, v2) {
+      o2["default"] = v2;
     });
     var __importStar = exports2 && exports2.__importStar || /* @__PURE__ */ (function() {
-      var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function(o2) {
-          var ar = [];
-          for (var k in o2) if (Object.prototype.hasOwnProperty.call(o2, k)) ar[ar.length] = k;
-          return ar;
+      var ownKeys = function(o2) {
+        ownKeys = Object.getOwnPropertyNames || function(o3) {
+          var ar2 = [];
+          for (var k2 in o3) if (Object.prototype.hasOwnProperty.call(o3, k2)) ar2[ar2.length] = k2;
+          return ar2;
         };
-        return ownKeys(o);
+        return ownKeys(o2);
       };
       return function(mod) {
         if (mod && mod.__esModule) return mod;
         var result = {};
         if (mod != null) {
-          for (var k = ownKeys(mod), i2 = 0; i2 < k.length; i2++) if (k[i2] !== "default") __createBinding(result, mod, k[i2]);
+          for (var k2 = ownKeys(mod), i3 = 0; i3 < k2.length; i3++) if (k2[i3] !== "default") __createBinding(result, mod, k2[i3]);
         }
         __setModuleDefault(result, mod);
         return result;
@@ -3937,12 +3937,12 @@ var require_dist = __commonJS({
 // node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js
 var require_ms = __commonJS({
   "node_modules/.pnpm/ms@2.1.3/node_modules/ms/index.js"(exports2, module2) {
-    var s = 1e3;
-    var m = s * 60;
-    var h = m * 60;
-    var d = h * 24;
-    var w = d * 7;
-    var y = d * 365.25;
+    var s2 = 1e3;
+    var m2 = s2 * 60;
+    var h2 = m2 * 60;
+    var d2 = h2 * 24;
+    var w2 = d2 * 7;
+    var y2 = d2 * 365.25;
     module2.exports = function(val, options) {
       options = options || {};
       var type = typeof val;
@@ -3966,7 +3966,7 @@ var require_ms = __commonJS({
       if (!match) {
         return;
       }
-      var n = parseFloat(match[1]);
+      var n2 = parseFloat(match[1]);
       var type = (match[2] || "ms").toLowerCase();
       switch (type) {
         case "years":
@@ -3974,78 +3974,78 @@ var require_ms = __commonJS({
         case "yrs":
         case "yr":
         case "y":
-          return n * y;
+          return n2 * y2;
         case "weeks":
         case "week":
         case "w":
-          return n * w;
+          return n2 * w2;
         case "days":
         case "day":
         case "d":
-          return n * d;
+          return n2 * d2;
         case "hours":
         case "hour":
         case "hrs":
         case "hr":
         case "h":
-          return n * h;
+          return n2 * h2;
         case "minutes":
         case "minute":
         case "mins":
         case "min":
         case "m":
-          return n * m;
+          return n2 * m2;
         case "seconds":
         case "second":
         case "secs":
         case "sec":
         case "s":
-          return n * s;
+          return n2 * s2;
         case "milliseconds":
         case "millisecond":
         case "msecs":
         case "msec":
         case "ms":
-          return n;
+          return n2;
         default:
           return void 0;
       }
     }
     function fmtShort(ms) {
       var msAbs = Math.abs(ms);
-      if (msAbs >= d) {
-        return Math.round(ms / d) + "d";
+      if (msAbs >= d2) {
+        return Math.round(ms / d2) + "d";
       }
-      if (msAbs >= h) {
-        return Math.round(ms / h) + "h";
+      if (msAbs >= h2) {
+        return Math.round(ms / h2) + "h";
       }
-      if (msAbs >= m) {
-        return Math.round(ms / m) + "m";
+      if (msAbs >= m2) {
+        return Math.round(ms / m2) + "m";
       }
-      if (msAbs >= s) {
-        return Math.round(ms / s) + "s";
+      if (msAbs >= s2) {
+        return Math.round(ms / s2) + "s";
       }
       return ms + "ms";
     }
     function fmtLong(ms) {
       var msAbs = Math.abs(ms);
-      if (msAbs >= d) {
-        return plural(ms, msAbs, d, "day");
+      if (msAbs >= d2) {
+        return plural(ms, msAbs, d2, "day");
       }
-      if (msAbs >= h) {
-        return plural(ms, msAbs, h, "hour");
+      if (msAbs >= h2) {
+        return plural(ms, msAbs, h2, "hour");
       }
-      if (msAbs >= m) {
-        return plural(ms, msAbs, m, "minute");
+      if (msAbs >= m2) {
+        return plural(ms, msAbs, m2, "minute");
       }
-      if (msAbs >= s) {
-        return plural(ms, msAbs, s, "second");
+      if (msAbs >= s2) {
+        return plural(ms, msAbs, s2, "second");
       }
       return ms + " ms";
     }
-    function plural(ms, msAbs, n, name) {
-      var isPlural = msAbs >= n * 1.5;
-      return Math.round(ms / n) + " " + name + (isPlural ? "s" : "");
+    function plural(ms, msAbs, n2, name) {
+      var isPlural = msAbs >= n2 * 1.5;
+      return Math.round(ms / n2) + " " + name + (isPlural ? "s" : "");
     }
   }
 });
@@ -4070,8 +4070,8 @@ var require_common = __commonJS({
       createDebug.formatters = {};
       function selectColor(namespace) {
         let hash = 0;
-        for (let i2 = 0; i2 < namespace.length; i2++) {
-          hash = (hash << 5) - hash + namespace.charCodeAt(i2);
+        for (let i3 = 0; i3 < namespace.length; i3++) {
+          hash = (hash << 5) - hash + namespace.charCodeAt(i3);
           hash |= 0;
         }
         return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
@@ -4134,8 +4134,8 @@ var require_common = __commonJS({
             }
             return enabledCache;
           },
-          set: (v) => {
-            enableOverride = v;
+          set: (v2) => {
+            enableOverride = v2;
           }
         });
         if (typeof createDebug.init === "function") {
@@ -4329,11 +4329,11 @@ var require_browser = __commonJS({
       if (typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/(edge|trident)\/(\d+)/)) {
         return false;
       }
-      let m;
+      let m2;
       return typeof document !== "undefined" && document.documentElement && document.documentElement.style && document.documentElement.style.WebkitAppearance || // Is firebug? http://stackoverflow.com/a/398120/376773
       typeof window !== "undefined" && window.console && (window.console.firebug || window.console.exception && window.console.table) || // Is firefox >= v31?
       // https://developer.mozilla.org/en-US/docs/Tools/Web_Console#Styling_messages
-      typeof navigator !== "undefined" && navigator.userAgent && (m = navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/)) && parseInt(m[1], 10) >= 31 || // Double check webkit in userAgent just in case we are in a worker
+      typeof navigator !== "undefined" && navigator.userAgent && (m2 = navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/)) && parseInt(m2[1], 10) >= 31 || // Double check webkit in userAgent just in case we are in a worker
       typeof navigator !== "undefined" && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
     }
     function formatArgs(args) {
@@ -4341,8 +4341,8 @@ var require_browser = __commonJS({
       if (!this.useColors) {
         return;
       }
-      const c = "color: " + this.color;
-      args.splice(1, 0, c, "color: inherit");
+      const c2 = "color: " + this.color;
+      args.splice(1, 0, c2, "color: inherit");
       let index = 0;
       let lastC = 0;
       args[0].replace(/%[a-zA-Z%]/g, (match) => {
@@ -4354,7 +4354,7 @@ var require_browser = __commonJS({
           lastC = index;
         }
       });
-      args.splice(lastC, 0, c);
+      args.splice(lastC, 0, c2);
     }
     exports2.log = console.debug || console.log || (() => {
     });
@@ -4369,15 +4369,15 @@ var require_browser = __commonJS({
       }
     }
     function load() {
-      let r;
+      let r2;
       try {
-        r = exports2.storage.getItem("debug") || exports2.storage.getItem("DEBUG");
+        r2 = exports2.storage.getItem("debug") || exports2.storage.getItem("DEBUG");
       } catch (error) {
       }
-      if (!r && typeof process !== "undefined" && "env" in process) {
-        r = process.env.DEBUG;
+      if (!r2 && typeof process !== "undefined" && "env" in process) {
+        r2 = process.env.DEBUG;
       }
-      return r;
+      return r2;
     }
     function localstorage() {
       try {
@@ -4387,9 +4387,9 @@ var require_browser = __commonJS({
     }
     module2.exports = require_common()(exports2);
     var { formatters } = module2.exports;
-    formatters.j = function(v) {
+    formatters.j = function(v2) {
       try {
-        return JSON.stringify(v);
+        return JSON.stringify(v2);
       } catch (error) {
         return "[UnexpectedJSONParseError]: " + error.message;
       }
@@ -4501,8 +4501,8 @@ var require_node3 = __commonJS({
     exports2.inspectOpts = Object.keys(process.env).filter((key) => {
       return /^debug_/i.test(key);
     }).reduce((obj, key) => {
-      const prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_, k) => {
-        return k.toUpperCase();
+      const prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, (_2, k2) => {
+        return k2.toUpperCase();
       });
       let val = process.env[key];
       if (/^(yes|on|true|enabled)$/i.test(val)) {
@@ -4523,8 +4523,8 @@ var require_node3 = __commonJS({
     function formatArgs(args) {
       const { namespace: name, useColors: useColors2 } = this;
       if (useColors2) {
-        const c = this.color;
-        const colorCode = "\x1B[3" + (c < 8 ? c : "8;5;" + c);
+        const c2 = this.color;
+        const colorCode = "\x1B[3" + (c2 < 8 ? c2 : "8;5;" + c2);
         const prefix = `  ${colorCode};1m${name} \x1B[0m`;
         args[0] = prefix + args[0].split("\n").join("\n" + prefix);
         args.push(colorCode + "m+" + module2.exports.humanize(this.diff) + "\x1B[0m");
@@ -4554,19 +4554,19 @@ var require_node3 = __commonJS({
     function init(debug) {
       debug.inspectOpts = {};
       const keys = Object.keys(exports2.inspectOpts);
-      for (let i2 = 0; i2 < keys.length; i2++) {
-        debug.inspectOpts[keys[i2]] = exports2.inspectOpts[keys[i2]];
+      for (let i3 = 0; i3 < keys.length; i3++) {
+        debug.inspectOpts[keys[i3]] = exports2.inspectOpts[keys[i3]];
       }
     }
     module2.exports = require_common()(exports2);
     var { formatters } = module2.exports;
-    formatters.o = function(v) {
+    formatters.o = function(v2) {
       this.inspectOpts.colors = this.useColors;
-      return util.inspect(v, this.inspectOpts).split("\n").map((str) => str.trim()).join(" ");
+      return util.inspect(v2, this.inspectOpts).split("\n").map((str) => str.trim()).join(" ");
     };
-    formatters.O = function(v) {
+    formatters.O = function(v2) {
       this.inspectOpts.colors = this.useColors;
-      return util.inspect(v, this.inspectOpts);
+      return util.inspect(v2, this.inspectOpts);
     };
   }
 });
@@ -4706,13 +4706,13 @@ var require_Utility = __commonJS({
     (function() {
       var assign, getValue, isArray, isEmpty, isFunction, isObject, isPlainObject, slice = [].slice, hasProp = {}.hasOwnProperty;
       assign = function() {
-        var i2, key, len, source, sources, target;
+        var i3, key, len, source, sources, target;
         target = arguments[0], sources = 2 <= arguments.length ? slice.call(arguments, 1) : [];
         if (isFunction(Object.assign)) {
           Object.assign.apply(null, arguments);
         } else {
-          for (i2 = 0, len = sources.length; i2 < len; i2++) {
-            source = sources[i2];
+          for (i3 = 0, len = sources.length; i3 < len; i3++) {
+            source = sources[i3];
             if (source != null) {
               for (key in source) {
                 if (!hasProp.call(source, key)) continue;
@@ -5099,7 +5099,7 @@ var require_XMLElement = __commonJS({
       module2.exports = XMLElement = (function(superClass) {
         extend(XMLElement2, superClass);
         function XMLElement2(parent, name, attributes) {
-          var child, j, len, ref1;
+          var child, j2, len, ref1;
           XMLElement2.__super__.constructor.call(this, parent);
           if (name == null) {
             throw new Error("Missing element name. " + this.debugInfo());
@@ -5117,8 +5117,8 @@ var require_XMLElement = __commonJS({
             parent.rootObject = this;
             if (parent.children) {
               ref1 = parent.children;
-              for (j = 0, len = ref1.length; j < len; j++) {
-                child = ref1[j];
+              for (j2 = 0, len = ref1.length; j2 < len; j2++) {
+                child = ref1[j2];
                 if (child.type === NodeType.DocType) {
                   child.name = this.name;
                   break;
@@ -5216,14 +5216,14 @@ var require_XMLElement = __commonJS({
           return this;
         };
         XMLElement2.prototype.removeAttribute = function(name) {
-          var attName, j, len;
+          var attName, j2, len;
           if (name == null) {
             throw new Error("Missing attribute name. " + this.debugInfo());
           }
           name = getValue(name);
           if (Array.isArray(name)) {
-            for (j = 0, len = name.length; j < len; j++) {
-              attName = name[j];
+            for (j2 = 0, len = name.length; j2 < len; j2++) {
+              attName = name[j2];
               delete this.attribs[attName];
             }
           } else {
@@ -5313,7 +5313,7 @@ var require_XMLElement = __commonJS({
           throw new Error("This DOM method is not implemented." + this.debugInfo());
         };
         XMLElement2.prototype.isEqualNode = function(node) {
-          var i2, j, ref1;
+          var i3, j2, ref1;
           if (!XMLElement2.__super__.isEqualNode.apply(this, arguments).isEqualNode(node)) {
             return false;
           }
@@ -5329,8 +5329,8 @@ var require_XMLElement = __commonJS({
           if (node.attribs.length !== this.attribs.length) {
             return false;
           }
-          for (i2 = j = 0, ref1 = this.attribs.length - 1; 0 <= ref1 ? j <= ref1 : j >= ref1; i2 = 0 <= ref1 ? ++j : --j) {
-            if (!this.attribs[i2].isEqualNode(node.attribs[i2])) {
+          for (i3 = j2 = 0, ref1 = this.attribs.length - 1; 0 <= ref1 ? j2 <= ref1 : j2 >= ref1; i3 = 0 <= ref1 ? ++j2 : --j2) {
+            if (!this.attribs[i3].isEqualNode(node.attribs[i3])) {
               return false;
             }
           }
@@ -5631,7 +5631,7 @@ var require_XMLDTDEntity = __commonJS({
       NodeType = require_NodeType();
       module2.exports = XMLDTDEntity = (function(superClass) {
         extend(XMLDTDEntity2, superClass);
-        function XMLDTDEntity2(parent, pe, name, value) {
+        function XMLDTDEntity2(parent, pe2, name, value) {
           XMLDTDEntity2.__super__.constructor.call(this, parent);
           if (name == null) {
             throw new Error("Missing DTD entity name. " + this.debugInfo(name));
@@ -5639,7 +5639,7 @@ var require_XMLDTDEntity = __commonJS({
           if (value == null) {
             throw new Error("Missing DTD entity value. " + this.debugInfo(name));
           }
-          this.pe = !!pe;
+          this.pe = !!pe2;
           this.name = this.stringify.name(name);
           this.type = NodeType.EntityDeclaration;
           if (!isObject(value)) {
@@ -5833,13 +5833,13 @@ var require_XMLDocType = __commonJS({
       module2.exports = XMLDocType = (function(superClass) {
         extend(XMLDocType2, superClass);
         function XMLDocType2(parent, pubID, sysID) {
-          var child, i2, len, ref, ref1, ref2;
+          var child, i3, len, ref, ref1, ref2;
           XMLDocType2.__super__.constructor.call(this, parent);
           this.type = NodeType.DocType;
           if (parent.children) {
             ref = parent.children;
-            for (i2 = 0, len = ref.length; i2 < len; i2++) {
-              child = ref[i2];
+            for (i3 = 0, len = ref.length; i3 < len; i3++) {
+              child = ref[i3];
               if (child.type === NodeType.Element) {
                 this.name = child.name;
                 break;
@@ -5862,11 +5862,11 @@ var require_XMLDocType = __commonJS({
         }
         Object.defineProperty(XMLDocType2.prototype, "entities", {
           get: function() {
-            var child, i2, len, nodes, ref;
+            var child, i3, len, nodes, ref;
             nodes = {};
             ref = this.children;
-            for (i2 = 0, len = ref.length; i2 < len; i2++) {
-              child = ref[i2];
+            for (i3 = 0, len = ref.length; i3 < len; i3++) {
+              child = ref[i3];
               if (child.type === NodeType.EntityDeclaration && !child.pe) {
                 nodes[child.name] = child;
               }
@@ -5876,11 +5876,11 @@ var require_XMLDocType = __commonJS({
         });
         Object.defineProperty(XMLDocType2.prototype, "notations", {
           get: function() {
-            var child, i2, len, nodes, ref;
+            var child, i3, len, nodes, ref;
             nodes = {};
             ref = this.children;
-            for (i2 = 0, len = ref.length; i2 < len; i2++) {
-              child = ref[i2];
+            for (i3 = 0, len = ref.length; i3 < len; i3++) {
+              child = ref[i3];
               if (child.type === NodeType.NotationDeclaration) {
                 nodes[child.name] = child;
               }
@@ -6301,16 +6301,16 @@ var require_XMLNode = __commonJS({
         });
         Object.defineProperty(XMLNode2.prototype, "previousSibling", {
           get: function() {
-            var i2;
-            i2 = this.parent.children.indexOf(this);
-            return this.parent.children[i2 - 1] || null;
+            var i3;
+            i3 = this.parent.children.indexOf(this);
+            return this.parent.children[i3 - 1] || null;
           }
         });
         Object.defineProperty(XMLNode2.prototype, "nextSibling", {
           get: function() {
-            var i2;
-            i2 = this.parent.children.indexOf(this);
-            return this.parent.children[i2 + 1] || null;
+            var i3;
+            i3 = this.parent.children.indexOf(this);
+            return this.parent.children[i3 + 1] || null;
           }
         });
         Object.defineProperty(XMLNode2.prototype, "ownerDocument", {
@@ -6320,12 +6320,12 @@ var require_XMLNode = __commonJS({
         });
         Object.defineProperty(XMLNode2.prototype, "textContent", {
           get: function() {
-            var child, j, len, ref2, str;
+            var child, j2, len, ref2, str;
             if (this.nodeType === NodeType.Element || this.nodeType === NodeType.DocumentFragment) {
               str = "";
               ref2 = this.children;
-              for (j = 0, len = ref2.length; j < len; j++) {
-                child = ref2[j];
+              for (j2 = 0, len = ref2.length; j2 < len; j2++) {
+                child = ref2[j2];
                 if (child.textContent) {
                   str += child.textContent;
                 }
@@ -6340,7 +6340,7 @@ var require_XMLNode = __commonJS({
           }
         });
         XMLNode2.prototype.setParent = function(parent) {
-          var child, j, len, ref2, results;
+          var child, j2, len, ref2, results;
           this.parent = parent;
           if (parent) {
             this.options = parent.options;
@@ -6348,14 +6348,14 @@ var require_XMLNode = __commonJS({
           }
           ref2 = this.children;
           results = [];
-          for (j = 0, len = ref2.length; j < len; j++) {
-            child = ref2[j];
+          for (j2 = 0, len = ref2.length; j2 < len; j2++) {
+            child = ref2[j2];
             results.push(child.setParent(this));
           }
           return results;
         };
         XMLNode2.prototype.element = function(name, attributes, text) {
-          var childNode, item, j, k, key, lastChild, len, len1, ref2, ref3, val;
+          var childNode, item, j2, k2, key, lastChild, len, len1, ref2, ref3, val;
           lastChild = null;
           if (attributes === null && text == null) {
             ref2 = [{}, null], attributes = ref2[0], text = ref2[1];
@@ -6371,8 +6371,8 @@ var require_XMLNode = __commonJS({
             name = getValue(name);
           }
           if (Array.isArray(name)) {
-            for (j = 0, len = name.length; j < len; j++) {
-              item = name[j];
+            for (j2 = 0, len = name.length; j2 < len; j2++) {
+              item = name[j2];
               lastChild = this.element(item);
             }
           } else if (isFunction(name)) {
@@ -6393,8 +6393,8 @@ var require_XMLNode = __commonJS({
               } else if (!this.options.keepNullNodes && val == null) {
                 lastChild = this.dummy();
               } else if (!this.options.separateArrayItems && Array.isArray(val)) {
-                for (k = 0, len1 = val.length; k < len1; k++) {
-                  item = val[k];
+                for (k2 = 0, len1 = val.length; k2 < len1; k2++) {
+                  item = val[k2];
                   childNode = {};
                   childNode[key] = item;
                   lastChild = this.element(childNode);
@@ -6433,14 +6433,14 @@ var require_XMLNode = __commonJS({
           return lastChild;
         };
         XMLNode2.prototype.insertBefore = function(name, attributes, text) {
-          var child, i2, newChild, refChild, removed;
+          var child, i3, newChild, refChild, removed;
           if (name != null ? name.type : void 0) {
             newChild = name;
             refChild = attributes;
             newChild.setParent(this);
             if (refChild) {
-              i2 = children.indexOf(refChild);
-              removed = children.splice(i2);
+              i3 = children.indexOf(refChild);
+              removed = children.splice(i3);
               children.push(newChild);
               Array.prototype.push.apply(children, removed);
             } else {
@@ -6451,31 +6451,31 @@ var require_XMLNode = __commonJS({
             if (this.isRoot) {
               throw new Error("Cannot insert elements at root level. " + this.debugInfo(name));
             }
-            i2 = this.parent.children.indexOf(this);
-            removed = this.parent.children.splice(i2);
+            i3 = this.parent.children.indexOf(this);
+            removed = this.parent.children.splice(i3);
             child = this.parent.element(name, attributes, text);
             Array.prototype.push.apply(this.parent.children, removed);
             return child;
           }
         };
         XMLNode2.prototype.insertAfter = function(name, attributes, text) {
-          var child, i2, removed;
+          var child, i3, removed;
           if (this.isRoot) {
             throw new Error("Cannot insert elements at root level. " + this.debugInfo(name));
           }
-          i2 = this.parent.children.indexOf(this);
-          removed = this.parent.children.splice(i2 + 1);
+          i3 = this.parent.children.indexOf(this);
+          removed = this.parent.children.splice(i3 + 1);
           child = this.parent.element(name, attributes, text);
           Array.prototype.push.apply(this.parent.children, removed);
           return child;
         };
         XMLNode2.prototype.remove = function() {
-          var i2, ref2;
+          var i3, ref2;
           if (this.isRoot) {
             throw new Error("Cannot remove the root element. " + this.debugInfo());
           }
-          i2 = this.parent.children.indexOf(this);
-          [].splice.apply(this.parent.children, [i2, i2 - i2 + 1].concat(ref2 = [])), ref2;
+          i3 = this.parent.children.indexOf(this);
+          [].splice.apply(this.parent.children, [i3, i3 - i3 + 1].concat(ref2 = [])), ref2;
           return this.parent;
         };
         XMLNode2.prototype.node = function(name, attributes, text) {
@@ -6517,17 +6517,17 @@ var require_XMLNode = __commonJS({
           return this;
         };
         XMLNode2.prototype.commentBefore = function(value) {
-          var child, i2, removed;
-          i2 = this.parent.children.indexOf(this);
-          removed = this.parent.children.splice(i2);
+          var child, i3, removed;
+          i3 = this.parent.children.indexOf(this);
+          removed = this.parent.children.splice(i3);
           child = this.parent.comment(value);
           Array.prototype.push.apply(this.parent.children, removed);
           return this;
         };
         XMLNode2.prototype.commentAfter = function(value) {
-          var child, i2, removed;
-          i2 = this.parent.children.indexOf(this);
-          removed = this.parent.children.splice(i2 + 1);
+          var child, i3, removed;
+          i3 = this.parent.children.indexOf(this);
+          removed = this.parent.children.splice(i3 + 1);
           child = this.parent.comment(value);
           Array.prototype.push.apply(this.parent.children, removed);
           return this;
@@ -6544,7 +6544,7 @@ var require_XMLNode = __commonJS({
           return child;
         };
         XMLNode2.prototype.instruction = function(target, value) {
-          var insTarget, insValue, instruction, j, len;
+          var insTarget, insValue, instruction, j2, len;
           if (target != null) {
             target = getValue(target);
           }
@@ -6552,8 +6552,8 @@ var require_XMLNode = __commonJS({
             value = getValue(value);
           }
           if (Array.isArray(target)) {
-            for (j = 0, len = target.length; j < len; j++) {
-              insTarget = target[j];
+            for (j2 = 0, len = target.length; j2 < len; j2++) {
+              insTarget = target[j2];
               this.instruction(insTarget);
             }
           } else if (isObject(target)) {
@@ -6572,17 +6572,17 @@ var require_XMLNode = __commonJS({
           return this;
         };
         XMLNode2.prototype.instructionBefore = function(target, value) {
-          var child, i2, removed;
-          i2 = this.parent.children.indexOf(this);
-          removed = this.parent.children.splice(i2);
+          var child, i3, removed;
+          i3 = this.parent.children.indexOf(this);
+          removed = this.parent.children.splice(i3);
           child = this.parent.instruction(target, value);
           Array.prototype.push.apply(this.parent.children, removed);
           return this;
         };
         XMLNode2.prototype.instructionAfter = function(target, value) {
-          var child, i2, removed;
-          i2 = this.parent.children.indexOf(this);
-          removed = this.parent.children.splice(i2 + 1);
+          var child, i3, removed;
+          i3 = this.parent.children.indexOf(this);
+          removed = this.parent.children.splice(i3 + 1);
           child = this.parent.instruction(target, value);
           Array.prototype.push.apply(this.parent.children, removed);
           return this;
@@ -6601,22 +6601,22 @@ var require_XMLNode = __commonJS({
           return doc.root() || doc;
         };
         XMLNode2.prototype.dtd = function(pubID, sysID) {
-          var child, doc, doctype, i2, j, k, len, len1, ref2, ref3;
+          var child, doc, doctype, i3, j2, k2, len, len1, ref2, ref3;
           doc = this.document();
           doctype = new XMLDocType(doc, pubID, sysID);
           ref2 = doc.children;
-          for (i2 = j = 0, len = ref2.length; j < len; i2 = ++j) {
-            child = ref2[i2];
+          for (i3 = j2 = 0, len = ref2.length; j2 < len; i3 = ++j2) {
+            child = ref2[i3];
             if (child.type === NodeType.DocType) {
-              doc.children[i2] = doctype;
+              doc.children[i3] = doctype;
               return doctype;
             }
           }
           ref3 = doc.children;
-          for (i2 = k = 0, len1 = ref3.length; k < len1; i2 = ++k) {
-            child = ref3[i2];
+          for (i3 = k2 = 0, len1 = ref3.length; k2 < len1; i3 = ++k2) {
+            child = ref3[i3];
             if (child.isRoot) {
-              doc.children.splice(i2, 0, doctype);
+              doc.children.splice(i3, 0, doctype);
               return doctype;
             }
           }
@@ -6657,20 +6657,20 @@ var require_XMLNode = __commonJS({
           return this.document().end(options);
         };
         XMLNode2.prototype.prev = function() {
-          var i2;
-          i2 = this.parent.children.indexOf(this);
-          if (i2 < 1) {
+          var i3;
+          i3 = this.parent.children.indexOf(this);
+          if (i3 < 1) {
             throw new Error("Already at the first node. " + this.debugInfo());
           }
-          return this.parent.children[i2 - 1];
+          return this.parent.children[i3 - 1];
         };
         XMLNode2.prototype.next = function() {
-          var i2;
-          i2 = this.parent.children.indexOf(this);
-          if (i2 === -1 || i2 === this.parent.children.length - 1) {
+          var i3;
+          i3 = this.parent.children.indexOf(this);
+          if (i3 === -1 || i3 === this.parent.children.length - 1) {
             throw new Error("Already at the last node. " + this.debugInfo());
           }
-          return this.parent.children[i2 + 1];
+          return this.parent.children[i3 + 1];
         };
         XMLNode2.prototype.importDocument = function(doc) {
           var clonedRoot;
@@ -6804,15 +6804,15 @@ var require_XMLNode = __commonJS({
           throw new Error("This DOM method is not implemented." + this.debugInfo());
         };
         XMLNode2.prototype.isEqualNode = function(node) {
-          var i2, j, ref2;
+          var i3, j2, ref2;
           if (node.nodeType !== this.nodeType) {
             return false;
           }
           if (node.children.length !== this.children.length) {
             return false;
           }
-          for (i2 = j = 0, ref2 = this.children.length - 1; 0 <= ref2 ? j <= ref2 : j >= ref2; i2 = 0 <= ref2 ? ++j : --j) {
-            if (!this.children[i2].isEqualNode(node.children[i2])) {
+          for (i3 = j2 = 0, ref2 = this.children.length - 1; 0 <= ref2 ? j2 <= ref2 : j2 >= ref2; i3 = 0 <= ref2 ? ++j2 : --j2) {
+            if (!this.children[i3].isEqualNode(node.children[i3])) {
               return false;
             }
           }
@@ -6834,10 +6834,10 @@ var require_XMLNode = __commonJS({
           return other === this || this.isDescendant(other);
         };
         XMLNode2.prototype.isDescendant = function(node) {
-          var child, isDescendantChild, j, len, ref2;
+          var child, isDescendantChild, j2, len, ref2;
           ref2 = this.children;
-          for (j = 0, len = ref2.length; j < len; j++) {
-            child = ref2[j];
+          for (j2 = 0, len = ref2.length; j2 < len; j2++) {
+            child = ref2[j2];
             if (node === child) {
               return true;
             }
@@ -6888,11 +6888,11 @@ var require_XMLNode = __commonJS({
           }
         };
         XMLNode2.prototype.foreachTreeNode = function(node, func) {
-          var child, j, len, ref2, res;
+          var child, j2, len, ref2, res;
           node || (node = this.document());
           ref2 = node.children;
-          for (j = 0, len = ref2.length; j < len; j++) {
-            child = ref2[j];
+          for (j2 = 0, len = ref2.length; j2 < len; j2++) {
+            child = ref2[j2];
             if (res = func(child)) {
               return res;
             } else {
@@ -6913,9 +6913,9 @@ var require_XMLNode = __commonJS({
 var require_XMLStringifier = __commonJS({
   "node_modules/.pnpm/xmlbuilder@11.0.1/node_modules/xmlbuilder/lib/XMLStringifier.js"(exports2, module2) {
     (function() {
-      var XMLStringifier, bind = function(fn, me) {
+      var XMLStringifier, bind = function(fn2, me2) {
         return function() {
-          return fn.apply(me, arguments);
+          return fn2.apply(me2, arguments);
         };
       }, hasProp = {}.hasOwnProperty;
       module2.exports = XMLStringifier = (function() {
@@ -7214,131 +7214,131 @@ var require_XMLWriterBase = __commonJS({
           }
         };
         XMLWriterBase2.prototype.attribute = function(att, options, level) {
-          var r;
+          var r2;
           this.openAttribute(att, options, level);
-          r = " " + att.name + '="' + att.value + '"';
+          r2 = " " + att.name + '="' + att.value + '"';
           this.closeAttribute(att, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.cdata = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level) + "<![CDATA[";
+          r2 = this.indent(node, options, level) + "<![CDATA[";
           options.state = WriterState.InsideTag;
-          r += node.value;
+          r2 += node.value;
           options.state = WriterState.CloseTag;
-          r += "]]>" + this.endline(node, options, level);
+          r2 += "]]>" + this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.comment = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level) + "<!-- ";
+          r2 = this.indent(node, options, level) + "<!-- ";
           options.state = WriterState.InsideTag;
-          r += node.value;
+          r2 += node.value;
           options.state = WriterState.CloseTag;
-          r += " -->" + this.endline(node, options, level);
+          r2 += " -->" + this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.declaration = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level) + "<?xml";
+          r2 = this.indent(node, options, level) + "<?xml";
           options.state = WriterState.InsideTag;
-          r += ' version="' + node.version + '"';
+          r2 += ' version="' + node.version + '"';
           if (node.encoding != null) {
-            r += ' encoding="' + node.encoding + '"';
+            r2 += ' encoding="' + node.encoding + '"';
           }
           if (node.standalone != null) {
-            r += ' standalone="' + node.standalone + '"';
+            r2 += ' standalone="' + node.standalone + '"';
           }
           options.state = WriterState.CloseTag;
-          r += options.spaceBeforeSlash + "?>";
-          r += this.endline(node, options, level);
+          r2 += options.spaceBeforeSlash + "?>";
+          r2 += this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.docType = function(node, options, level) {
-          var child, i2, len, r, ref;
+          var child, i3, len, r2, ref;
           level || (level = 0);
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level);
-          r += "<!DOCTYPE " + node.root().name;
+          r2 = this.indent(node, options, level);
+          r2 += "<!DOCTYPE " + node.root().name;
           if (node.pubID && node.sysID) {
-            r += ' PUBLIC "' + node.pubID + '" "' + node.sysID + '"';
+            r2 += ' PUBLIC "' + node.pubID + '" "' + node.sysID + '"';
           } else if (node.sysID) {
-            r += ' SYSTEM "' + node.sysID + '"';
+            r2 += ' SYSTEM "' + node.sysID + '"';
           }
           if (node.children.length > 0) {
-            r += " [";
-            r += this.endline(node, options, level);
+            r2 += " [";
+            r2 += this.endline(node, options, level);
             options.state = WriterState.InsideTag;
             ref = node.children;
-            for (i2 = 0, len = ref.length; i2 < len; i2++) {
-              child = ref[i2];
-              r += this.writeChildNode(child, options, level + 1);
+            for (i3 = 0, len = ref.length; i3 < len; i3++) {
+              child = ref[i3];
+              r2 += this.writeChildNode(child, options, level + 1);
             }
             options.state = WriterState.CloseTag;
-            r += "]";
+            r2 += "]";
           }
           options.state = WriterState.CloseTag;
-          r += options.spaceBeforeSlash + ">";
-          r += this.endline(node, options, level);
+          r2 += options.spaceBeforeSlash + ">";
+          r2 += this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.element = function(node, options, level) {
-          var att, child, childNodeCount, firstChildNode, i2, j, len, len1, name, prettySuppressed, r, ref, ref1, ref2;
+          var att, child, childNodeCount, firstChildNode, i3, j2, len, len1, name, prettySuppressed, r2, ref, ref1, ref2;
           level || (level = 0);
           prettySuppressed = false;
-          r = "";
+          r2 = "";
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r += this.indent(node, options, level) + "<" + node.name;
+          r2 += this.indent(node, options, level) + "<" + node.name;
           ref = node.attribs;
           for (name in ref) {
             if (!hasProp.call(ref, name)) continue;
             att = ref[name];
-            r += this.attribute(att, options, level);
+            r2 += this.attribute(att, options, level);
           }
           childNodeCount = node.children.length;
           firstChildNode = childNodeCount === 0 ? null : node.children[0];
-          if (childNodeCount === 0 || node.children.every(function(e) {
-            return (e.type === NodeType.Text || e.type === NodeType.Raw) && e.value === "";
+          if (childNodeCount === 0 || node.children.every(function(e2) {
+            return (e2.type === NodeType.Text || e2.type === NodeType.Raw) && e2.value === "";
           })) {
             if (options.allowEmpty) {
-              r += ">";
+              r2 += ">";
               options.state = WriterState.CloseTag;
-              r += "</" + node.name + ">" + this.endline(node, options, level);
+              r2 += "</" + node.name + ">" + this.endline(node, options, level);
             } else {
               options.state = WriterState.CloseTag;
-              r += options.spaceBeforeSlash + "/>" + this.endline(node, options, level);
+              r2 += options.spaceBeforeSlash + "/>" + this.endline(node, options, level);
             }
           } else if (options.pretty && childNodeCount === 1 && (firstChildNode.type === NodeType.Text || firstChildNode.type === NodeType.Raw) && firstChildNode.value != null) {
-            r += ">";
+            r2 += ">";
             options.state = WriterState.InsideTag;
             options.suppressPrettyCount++;
             prettySuppressed = true;
-            r += this.writeChildNode(firstChildNode, options, level + 1);
+            r2 += this.writeChildNode(firstChildNode, options, level + 1);
             options.suppressPrettyCount--;
             prettySuppressed = false;
             options.state = WriterState.CloseTag;
-            r += "</" + node.name + ">" + this.endline(node, options, level);
+            r2 += "</" + node.name + ">" + this.endline(node, options, level);
           } else {
             if (options.dontPrettyTextNodes) {
               ref1 = node.children;
-              for (i2 = 0, len = ref1.length; i2 < len; i2++) {
-                child = ref1[i2];
+              for (i3 = 0, len = ref1.length; i3 < len; i3++) {
+                child = ref1[i3];
                 if ((child.type === NodeType.Text || child.type === NodeType.Raw) && child.value != null) {
                   options.suppressPrettyCount++;
                   prettySuppressed = true;
@@ -7346,23 +7346,23 @@ var require_XMLWriterBase = __commonJS({
                 }
               }
             }
-            r += ">" + this.endline(node, options, level);
+            r2 += ">" + this.endline(node, options, level);
             options.state = WriterState.InsideTag;
             ref2 = node.children;
-            for (j = 0, len1 = ref2.length; j < len1; j++) {
-              child = ref2[j];
-              r += this.writeChildNode(child, options, level + 1);
+            for (j2 = 0, len1 = ref2.length; j2 < len1; j2++) {
+              child = ref2[j2];
+              r2 += this.writeChildNode(child, options, level + 1);
             }
             options.state = WriterState.CloseTag;
-            r += this.indent(node, options, level) + "</" + node.name + ">";
+            r2 += this.indent(node, options, level) + "</" + node.name + ">";
             if (prettySuppressed) {
               options.suppressPrettyCount--;
             }
-            r += this.endline(node, options, level);
+            r2 += this.endline(node, options, level);
             options.state = WriterState.None;
           }
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.writeChildNode = function(node, options, level) {
           switch (node.type) {
@@ -7397,127 +7397,127 @@ var require_XMLWriterBase = __commonJS({
           }
         };
         XMLWriterBase2.prototype.processingInstruction = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level) + "<?";
+          r2 = this.indent(node, options, level) + "<?";
           options.state = WriterState.InsideTag;
-          r += node.target;
+          r2 += node.target;
           if (node.value) {
-            r += " " + node.value;
+            r2 += " " + node.value;
           }
           options.state = WriterState.CloseTag;
-          r += options.spaceBeforeSlash + "?>";
-          r += this.endline(node, options, level);
+          r2 += options.spaceBeforeSlash + "?>";
+          r2 += this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.raw = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level);
+          r2 = this.indent(node, options, level);
           options.state = WriterState.InsideTag;
-          r += node.value;
+          r2 += node.value;
           options.state = WriterState.CloseTag;
-          r += this.endline(node, options, level);
+          r2 += this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.text = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level);
+          r2 = this.indent(node, options, level);
           options.state = WriterState.InsideTag;
-          r += node.value;
+          r2 += node.value;
           options.state = WriterState.CloseTag;
-          r += this.endline(node, options, level);
+          r2 += this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.dtdAttList = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level) + "<!ATTLIST";
+          r2 = this.indent(node, options, level) + "<!ATTLIST";
           options.state = WriterState.InsideTag;
-          r += " " + node.elementName + " " + node.attributeName + " " + node.attributeType;
+          r2 += " " + node.elementName + " " + node.attributeName + " " + node.attributeType;
           if (node.defaultValueType !== "#DEFAULT") {
-            r += " " + node.defaultValueType;
+            r2 += " " + node.defaultValueType;
           }
           if (node.defaultValue) {
-            r += ' "' + node.defaultValue + '"';
+            r2 += ' "' + node.defaultValue + '"';
           }
           options.state = WriterState.CloseTag;
-          r += options.spaceBeforeSlash + ">" + this.endline(node, options, level);
+          r2 += options.spaceBeforeSlash + ">" + this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.dtdElement = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level) + "<!ELEMENT";
+          r2 = this.indent(node, options, level) + "<!ELEMENT";
           options.state = WriterState.InsideTag;
-          r += " " + node.name + " " + node.value;
+          r2 += " " + node.name + " " + node.value;
           options.state = WriterState.CloseTag;
-          r += options.spaceBeforeSlash + ">" + this.endline(node, options, level);
+          r2 += options.spaceBeforeSlash + ">" + this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.dtdEntity = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level) + "<!ENTITY";
+          r2 = this.indent(node, options, level) + "<!ENTITY";
           options.state = WriterState.InsideTag;
           if (node.pe) {
-            r += " %";
+            r2 += " %";
           }
-          r += " " + node.name;
+          r2 += " " + node.name;
           if (node.value) {
-            r += ' "' + node.value + '"';
+            r2 += ' "' + node.value + '"';
           } else {
             if (node.pubID && node.sysID) {
-              r += ' PUBLIC "' + node.pubID + '" "' + node.sysID + '"';
+              r2 += ' PUBLIC "' + node.pubID + '" "' + node.sysID + '"';
             } else if (node.sysID) {
-              r += ' SYSTEM "' + node.sysID + '"';
+              r2 += ' SYSTEM "' + node.sysID + '"';
             }
             if (node.nData) {
-              r += " NDATA " + node.nData;
+              r2 += " NDATA " + node.nData;
             }
           }
           options.state = WriterState.CloseTag;
-          r += options.spaceBeforeSlash + ">" + this.endline(node, options, level);
+          r2 += options.spaceBeforeSlash + ">" + this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.dtdNotation = function(node, options, level) {
-          var r;
+          var r2;
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
-          r = this.indent(node, options, level) + "<!NOTATION";
+          r2 = this.indent(node, options, level) + "<!NOTATION";
           options.state = WriterState.InsideTag;
-          r += " " + node.name;
+          r2 += " " + node.name;
           if (node.pubID && node.sysID) {
-            r += ' PUBLIC "' + node.pubID + '" "' + node.sysID + '"';
+            r2 += ' PUBLIC "' + node.pubID + '" "' + node.sysID + '"';
           } else if (node.pubID) {
-            r += ' PUBLIC "' + node.pubID + '"';
+            r2 += ' PUBLIC "' + node.pubID + '"';
           } else if (node.sysID) {
-            r += ' SYSTEM "' + node.sysID + '"';
+            r2 += ' SYSTEM "' + node.sysID + '"';
           }
           options.state = WriterState.CloseTag;
-          r += options.spaceBeforeSlash + ">" + this.endline(node, options, level);
+          r2 += options.spaceBeforeSlash + ">" + this.endline(node, options, level);
           options.state = WriterState.None;
           this.closeNode(node, options, level);
-          return r;
+          return r2;
         };
         XMLWriterBase2.prototype.openNode = function(node, options, level) {
         };
@@ -7556,18 +7556,18 @@ var require_XMLStringWriter = __commonJS({
           XMLStringWriter2.__super__.constructor.call(this, options);
         }
         XMLStringWriter2.prototype.document = function(doc, options) {
-          var child, i2, len, r, ref;
+          var child, i3, len, r2, ref;
           options = this.filterOptions(options);
-          r = "";
+          r2 = "";
           ref = doc.children;
-          for (i2 = 0, len = ref.length; i2 < len; i2++) {
-            child = ref[i2];
-            r += this.writeChildNode(child, options, 0);
+          for (i3 = 0, len = ref.length; i3 < len; i3++) {
+            child = ref[i3];
+            r2 += this.writeChildNode(child, options, 0);
           }
-          if (options.pretty && r.slice(-options.newline.length) === options.newline) {
-            r = r.slice(0, -options.newline.length);
+          if (options.pretty && r2.slice(-options.newline.length) === options.newline) {
+            r2 = r2.slice(0, -options.newline.length);
           }
-          return r;
+          return r2;
         };
         return XMLStringWriter2;
       })(XMLWriterBase);
@@ -7618,10 +7618,10 @@ var require_XMLDocument = __commonJS({
         });
         Object.defineProperty(XMLDocument2.prototype, "doctype", {
           get: function() {
-            var child, i2, len, ref;
+            var child, i3, len, ref;
             ref = this.children;
-            for (i2 = 0, len = ref.length; i2 < len; i2++) {
-              child = ref[i2];
+            for (i3 = 0, len = ref.length; i3 < len; i3++) {
+              child = ref[i3];
               if (child.type === NodeType.DocType) {
                 return child;
               }
@@ -7835,7 +7835,7 @@ var require_XMLDocumentCB = __commonJS({
           this.root = null;
         }
         XMLDocumentCB2.prototype.createChildNode = function(node) {
-          var att, attName, attributes, child, i2, len, ref1, ref2;
+          var att, attName, attributes, child, i3, len, ref1, ref2;
           switch (node.type) {
             case NodeType.CData:
               this.cdata(node.value);
@@ -7869,8 +7869,8 @@ var require_XMLDocumentCB = __commonJS({
               throw new Error("This XML node type is not supported in a JS object: " + node.constructor.name);
           }
           ref2 = node.children;
-          for (i2 = 0, len = ref2.length; i2 < len; i2++) {
-            child = ref2[i2];
+          for (i3 = 0, len = ref2.length; i3 < len; i3++) {
+            child = ref2[i3];
             this.createChildNode(child);
             if (child.type === NodeType.Element) {
               this.up();
@@ -7908,7 +7908,7 @@ var require_XMLDocumentCB = __commonJS({
           return this;
         };
         XMLDocumentCB2.prototype.element = function(name, attributes, text) {
-          var child, i2, len, oldValidationFlag, ref1, root;
+          var child, i3, len, oldValidationFlag, ref1, root;
           if (this.currentNode && this.currentNode.type === NodeType.DocType) {
             this.dtdElement.apply(this, arguments);
           } else {
@@ -7919,8 +7919,8 @@ var require_XMLDocumentCB = __commonJS({
               root.element(name);
               this.options.noValidation = oldValidationFlag;
               ref1 = root.children;
-              for (i2 = 0, len = ref1.length; i2 < len; i2++) {
-                child = ref1[i2];
+              for (i3 = 0, len = ref1.length; i3 < len; i3++) {
+                child = ref1[i3];
                 this.createChildNode(child);
                 if (child.type === NodeType.Element) {
                   this.up();
@@ -7987,7 +7987,7 @@ var require_XMLDocumentCB = __commonJS({
           return this;
         };
         XMLDocumentCB2.prototype.instruction = function(target, value) {
-          var i2, insTarget, insValue, len, node;
+          var i3, insTarget, insValue, len, node;
           this.openCurrent();
           if (target != null) {
             target = getValue(target);
@@ -7996,8 +7996,8 @@ var require_XMLDocumentCB = __commonJS({
             value = getValue(value);
           }
           if (Array.isArray(target)) {
-            for (i2 = 0, len = target.length; i2 < len; i2++) {
-              insTarget = target[i2];
+            for (i3 = 0, len = target.length; i3 < len; i3++) {
+              insTarget = target[i3];
               this.instruction(insTarget);
             }
           } else if (isObject(target)) {
@@ -8281,17 +8281,17 @@ var require_XMLStreamWriter = __commonJS({
           }
         };
         XMLStreamWriter2.prototype.document = function(doc, options) {
-          var child, i2, j, k, len, len1, ref, ref1, results;
+          var child, i3, j2, k2, len, len1, ref, ref1, results;
           ref = doc.children;
-          for (i2 = j = 0, len = ref.length; j < len; i2 = ++j) {
-            child = ref[i2];
-            child.isLastRootNode = i2 === doc.children.length - 1;
+          for (i3 = j2 = 0, len = ref.length; j2 < len; i3 = ++j2) {
+            child = ref[i3];
+            child.isLastRootNode = i3 === doc.children.length - 1;
           }
           options = this.filterOptions(options);
           ref1 = doc.children;
           results = [];
-          for (k = 0, len1 = ref1.length; k < len1; k++) {
-            child = ref1[k];
+          for (k2 = 0, len1 = ref1.length; k2 < len1; k2++) {
+            child = ref1[k2];
             results.push(this.writeChildNode(child, options, 0));
           }
           return results;
@@ -8309,7 +8309,7 @@ var require_XMLStreamWriter = __commonJS({
           return this.stream.write(XMLStreamWriter2.__super__.declaration.call(this, node, options, level));
         };
         XMLStreamWriter2.prototype.docType = function(node, options, level) {
-          var child, j, len, ref;
+          var child, j2, len, ref;
           level || (level = 0);
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
@@ -8325,8 +8325,8 @@ var require_XMLStreamWriter = __commonJS({
             this.stream.write(this.endline(node, options, level));
             options.state = WriterState.InsideTag;
             ref = node.children;
-            for (j = 0, len = ref.length; j < len; j++) {
-              child = ref[j];
+            for (j2 = 0, len = ref.length; j2 < len; j2++) {
+              child = ref[j2];
               this.writeChildNode(child, options, level + 1);
             }
             options.state = WriterState.CloseTag;
@@ -8339,7 +8339,7 @@ var require_XMLStreamWriter = __commonJS({
           return this.closeNode(node, options, level);
         };
         XMLStreamWriter2.prototype.element = function(node, options, level) {
-          var att, child, childNodeCount, firstChildNode, j, len, name, prettySuppressed, ref, ref1;
+          var att, child, childNodeCount, firstChildNode, j2, len, name, prettySuppressed, ref, ref1;
           level || (level = 0);
           this.openNode(node, options, level);
           options.state = WriterState.OpenTag;
@@ -8352,8 +8352,8 @@ var require_XMLStreamWriter = __commonJS({
           }
           childNodeCount = node.children.length;
           firstChildNode = childNodeCount === 0 ? null : node.children[0];
-          if (childNodeCount === 0 || node.children.every(function(e) {
-            return (e.type === NodeType.Text || e.type === NodeType.Raw) && e.value === "";
+          if (childNodeCount === 0 || node.children.every(function(e2) {
+            return (e2.type === NodeType.Text || e2.type === NodeType.Raw) && e2.value === "";
           })) {
             if (options.allowEmpty) {
               this.stream.write(">");
@@ -8377,8 +8377,8 @@ var require_XMLStreamWriter = __commonJS({
             this.stream.write(">" + this.endline(node, options, level));
             options.state = WriterState.InsideTag;
             ref1 = node.children;
-            for (j = 0, len = ref1.length; j < len; j++) {
-              child = ref1[j];
+            for (j2 = 0, len = ref1.length; j2 < len; j2++) {
+              child = ref1[j2];
               this.writeChildNode(child, options, level + 1);
             }
             options.state = WriterState.CloseTag;
@@ -8655,7 +8655,7 @@ var require_sax = __commonJS({
         parser.tag = parser.error = null;
         parser.strict = !!strict;
         parser.noscript = !!(strict || parser.opt.noscript);
-        parser.state = S.BEGIN;
+        parser.state = S2.BEGIN;
         parser.strictEntities = parser.opt.strictEntities;
         parser.ENTITIES = parser.strictEntities ? Object.create(sax.XML_ENTITIES) : Object.create(sax.ENTITIES);
         parser.attribList = [];
@@ -8672,28 +8672,28 @@ var require_sax = __commonJS({
         emit(parser, "onready");
       }
       if (!Object.create) {
-        Object.create = function(o) {
-          function F() {
+        Object.create = function(o2) {
+          function F2() {
           }
-          F.prototype = o;
-          var newf = new F();
+          F2.prototype = o2;
+          var newf = new F2();
           return newf;
         };
       }
       if (!Object.keys) {
-        Object.keys = function(o) {
-          var a = [];
-          for (var i2 in o) if (o.hasOwnProperty(i2)) a.push(i2);
-          return a;
+        Object.keys = function(o2) {
+          var a2 = [];
+          for (var i3 in o2) if (o2.hasOwnProperty(i3)) a2.push(i3);
+          return a2;
         };
       }
       function checkBufferLength(parser) {
         var maxAllowed = Math.max(sax.MAX_BUFFER_LENGTH, 10);
         var maxActual = 0;
-        for (var i2 = 0, l = buffers.length; i2 < l; i2++) {
-          var len = parser[buffers[i2]].length;
+        for (var i3 = 0, l2 = buffers.length; i3 < l2; i3++) {
+          var len = parser[buffers[i3]].length;
           if (len > maxAllowed) {
-            switch (buffers[i2]) {
+            switch (buffers[i3]) {
               case "textNode":
                 closeText(parser);
                 break;
@@ -8706,17 +8706,17 @@ var require_sax = __commonJS({
                 parser.script = "";
                 break;
               default:
-                error(parser, "Max buffer length exceeded: " + buffers[i2]);
+                error(parser, "Max buffer length exceeded: " + buffers[i3]);
             }
           }
           maxActual = Math.max(maxActual, len);
         }
-        var m = sax.MAX_BUFFER_LENGTH - maxActual;
-        parser.bufferCheckPosition = m + parser.position;
+        var m2 = sax.MAX_BUFFER_LENGTH - maxActual;
+        parser.bufferCheckPosition = m2 + parser.position;
       }
       function clearBuffers(parser) {
-        for (var i2 = 0, l = buffers.length; i2 < l; i2++) {
-          parser[buffers[i2]] = "";
+        for (var i3 = 0, l2 = buffers.length; i3 < l2; i3++) {
+          parser[buffers[i3]] = "";
         }
       }
       function flushBuffers(parser) {
@@ -8792,28 +8792,28 @@ var require_sax = __commonJS({
         this._parser = new SAXParser(strict, opt);
         this.writable = true;
         this.readable = true;
-        var me = this;
+        var me2 = this;
         this._parser.onend = function() {
-          me.emit("end");
+          me2.emit("end");
         };
-        this._parser.onerror = function(er) {
-          me.emit("error", er);
-          me._parser.error = null;
+        this._parser.onerror = function(er2) {
+          me2.emit("error", er2);
+          me2._parser.error = null;
         };
         this._decoder = null;
         this._decoderBuffer = null;
         streamWraps.forEach(function(ev) {
-          Object.defineProperty(me, "on" + ev, {
+          Object.defineProperty(me2, "on" + ev, {
             get: function() {
-              return me._parser["on" + ev];
+              return me2._parser["on" + ev];
             },
-            set: function(h) {
-              if (!h) {
-                me.removeAllListeners(ev);
-                me._parser["on" + ev] = h;
-                return h;
+            set: function(h2) {
+              if (!h2) {
+                me2.removeAllListeners(ev);
+                me2._parser["on" + ev] = h2;
+                return h2;
               }
-              me.on(ev, h);
+              me2.on(ev, h2);
             },
             enumerable: true,
             configurable: false
@@ -8876,15 +8876,15 @@ var require_sax = __commonJS({
         return true;
       };
       SAXStream.prototype.on = function(ev, handler) {
-        var me = this;
-        if (!me._parser["on" + ev] && streamWraps.indexOf(ev) !== -1) {
-          me._parser["on" + ev] = function() {
+        var me2 = this;
+        if (!me2._parser["on" + ev] && streamWraps.indexOf(ev) !== -1) {
+          me2._parser["on" + ev] = function() {
             var args = arguments.length === 1 ? [arguments[0]] : Array.apply(null, arguments);
             args.splice(0, 0, ev);
-            me.emit.apply(me, args);
+            me2.emit.apply(me2, args);
           };
         }
-        return Stream.prototype.on.call(me, ev, handler);
+        return Stream.prototype.on.call(me2, ev, handler);
       };
       var CDATA = "[CDATA[";
       var DOCTYPE = "DOCTYPE";
@@ -8895,94 +8895,94 @@ var require_sax = __commonJS({
       var nameBody = /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/;
       var entityStart = /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/;
       var entityBody = /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/;
-      function isWhitespace(c) {
-        return c === " " || c === "\n" || c === "\r" || c === "	";
+      function isWhitespace(c2) {
+        return c2 === " " || c2 === "\n" || c2 === "\r" || c2 === "	";
       }
-      function isQuote(c) {
-        return c === '"' || c === "'";
+      function isQuote(c2) {
+        return c2 === '"' || c2 === "'";
       }
-      function isAttribEnd(c) {
-        return c === ">" || isWhitespace(c);
+      function isAttribEnd(c2) {
+        return c2 === ">" || isWhitespace(c2);
       }
-      function isMatch(regex, c) {
-        return regex.test(c);
+      function isMatch(regex, c2) {
+        return regex.test(c2);
       }
-      function notMatch(regex, c) {
-        return !isMatch(regex, c);
+      function notMatch(regex, c2) {
+        return !isMatch(regex, c2);
       }
-      var S = 0;
+      var S2 = 0;
       sax.STATE = {
-        BEGIN: S++,
+        BEGIN: S2++,
         // leading byte order mark or whitespace
-        BEGIN_WHITESPACE: S++,
+        BEGIN_WHITESPACE: S2++,
         // leading whitespace
-        TEXT: S++,
+        TEXT: S2++,
         // general stuff
-        TEXT_ENTITY: S++,
+        TEXT_ENTITY: S2++,
         // &amp and such.
-        OPEN_WAKA: S++,
+        OPEN_WAKA: S2++,
         // <
-        SGML_DECL: S++,
+        SGML_DECL: S2++,
         // <!BLARG
-        SGML_DECL_QUOTED: S++,
+        SGML_DECL_QUOTED: S2++,
         // <!BLARG foo "bar
-        DOCTYPE: S++,
+        DOCTYPE: S2++,
         // <!DOCTYPE
-        DOCTYPE_QUOTED: S++,
+        DOCTYPE_QUOTED: S2++,
         // <!DOCTYPE "//blah
-        DOCTYPE_DTD: S++,
+        DOCTYPE_DTD: S2++,
         // <!DOCTYPE "//blah" [ ...
-        DOCTYPE_DTD_QUOTED: S++,
+        DOCTYPE_DTD_QUOTED: S2++,
         // <!DOCTYPE "//blah" [ "foo
-        COMMENT_STARTING: S++,
+        COMMENT_STARTING: S2++,
         // <!-
-        COMMENT: S++,
+        COMMENT: S2++,
         // <!--
-        COMMENT_ENDING: S++,
+        COMMENT_ENDING: S2++,
         // <!-- blah -
-        COMMENT_ENDED: S++,
+        COMMENT_ENDED: S2++,
         // <!-- blah --
-        CDATA: S++,
+        CDATA: S2++,
         // <![CDATA[ something
-        CDATA_ENDING: S++,
+        CDATA_ENDING: S2++,
         // ]
-        CDATA_ENDING_2: S++,
+        CDATA_ENDING_2: S2++,
         // ]]
-        PROC_INST: S++,
+        PROC_INST: S2++,
         // <?hi
-        PROC_INST_BODY: S++,
+        PROC_INST_BODY: S2++,
         // <?hi there
-        PROC_INST_ENDING: S++,
+        PROC_INST_ENDING: S2++,
         // <?hi "there" ?
-        OPEN_TAG: S++,
+        OPEN_TAG: S2++,
         // <strong
-        OPEN_TAG_SLASH: S++,
+        OPEN_TAG_SLASH: S2++,
         // <strong /
-        ATTRIB: S++,
+        ATTRIB: S2++,
         // <a
-        ATTRIB_NAME: S++,
+        ATTRIB_NAME: S2++,
         // <a foo
-        ATTRIB_NAME_SAW_WHITE: S++,
+        ATTRIB_NAME_SAW_WHITE: S2++,
         // <a foo _
-        ATTRIB_VALUE: S++,
+        ATTRIB_VALUE: S2++,
         // <a foo=
-        ATTRIB_VALUE_QUOTED: S++,
+        ATTRIB_VALUE_QUOTED: S2++,
         // <a foo="bar
-        ATTRIB_VALUE_CLOSED: S++,
+        ATTRIB_VALUE_CLOSED: S2++,
         // <a foo="bar"
-        ATTRIB_VALUE_UNQUOTED: S++,
+        ATTRIB_VALUE_UNQUOTED: S2++,
         // <a foo=bar
-        ATTRIB_VALUE_ENTITY_Q: S++,
+        ATTRIB_VALUE_ENTITY_Q: S2++,
         // <foo bar="&quot;"
-        ATTRIB_VALUE_ENTITY_U: S++,
+        ATTRIB_VALUE_ENTITY_U: S2++,
         // <foo bar=&quot
-        CLOSE_TAG: S++,
+        CLOSE_TAG: S2++,
         // </a
-        CLOSE_TAG_SAW_WHITE: S++,
+        CLOSE_TAG_SAW_WHITE: S2++,
         // </a   >
-        SCRIPT: S++,
+        SCRIPT: S2++,
         // <script> ...
-        SCRIPT_ENDING: S++
+        SCRIPT_ENDING: S2++
         // <script> ... <
       };
       sax.XML_ENTITIES = {
@@ -9248,14 +9248,14 @@ var require_sax = __commonJS({
         diams: 9830
       };
       Object.keys(sax.ENTITIES).forEach(function(key) {
-        var e = sax.ENTITIES[key];
-        var s2 = typeof e === "number" ? String.fromCharCode(e) : e;
-        sax.ENTITIES[key] = s2;
+        var e2 = sax.ENTITIES[key];
+        var s3 = typeof e2 === "number" ? String.fromCharCode(e2) : e2;
+        sax.ENTITIES[key] = s3;
       });
-      for (var s in sax.STATE) {
-        sax.STATE[sax.STATE[s]] = s;
+      for (var s2 in sax.STATE) {
+        sax.STATE[sax.STATE[s2]] = s2;
       }
-      S = sax.STATE;
+      S2 = sax.STATE;
       function emit(parser, event, data) {
         parser[event] && parser[event](data);
       }
@@ -9306,20 +9306,20 @@ var require_sax = __commonJS({
         if (opt.normalize) text = text.replace(/\s+/g, " ");
         return text;
       }
-      function error(parser, er) {
+      function error(parser, er2) {
         closeText(parser);
         if (parser.trackPosition) {
-          er += "\nLine: " + parser.line + "\nColumn: " + parser.column + "\nChar: " + parser.c;
+          er2 += "\nLine: " + parser.line + "\nColumn: " + parser.column + "\nChar: " + parser.c;
         }
-        er = new Error(er);
-        parser.error = er;
-        emit(parser, "onerror", er);
+        er2 = new Error(er2);
+        parser.error = er2;
+        emit(parser, "onerror", er2);
         return parser;
       }
       function end(parser) {
         if (parser.sawRoot && !parser.closedRoot)
           strictFail(parser, "Unclosed root tag");
-        if (parser.state !== S.BEGIN && parser.state !== S.BEGIN_WHITESPACE && parser.state !== S.TEXT) {
+        if (parser.state !== S2.BEGIN && parser.state !== S2.BEGIN_WHITESPACE && parser.state !== S2.TEXT) {
           error(parser, "Unexpected end");
         }
         closeText(parser);
@@ -9348,8 +9348,8 @@ var require_sax = __commonJS({
         emitNode(parser, "onopentagstart", tag);
       }
       function qname(name, attribute) {
-        var i2 = name.indexOf(":");
-        var qualName = i2 < 0 ? ["", name] : name.split(":");
+        var i3 = name.indexOf(":");
+        var qualName = i3 < 0 ? ["", name] : name.split(":");
         var prefix = qualName[0];
         var local = qualName[1];
         if (attribute && name === "xmlns") {
@@ -9367,9 +9367,9 @@ var require_sax = __commonJS({
           return;
         }
         if (parser.opt.xmlns) {
-          var qn = qname(parser.attribName, true);
-          var prefix = qn.prefix;
-          var local = qn.local;
+          var qn2 = qname(parser.attribName, true);
+          var prefix = qn2.prefix;
+          var local = qn2.local;
           if (prefix === "xmlns") {
             if (local === "xml" && parser.attribValue !== XML_NAMESPACE) {
               strictFail(
@@ -9403,35 +9403,35 @@ var require_sax = __commonJS({
       function openTag(parser, selfClosing) {
         if (parser.opt.xmlns) {
           var tag = parser.tag;
-          var qn = qname(parser.tagName);
-          tag.prefix = qn.prefix;
-          tag.local = qn.local;
-          tag.uri = tag.ns[qn.prefix] || "";
+          var qn2 = qname(parser.tagName);
+          tag.prefix = qn2.prefix;
+          tag.local = qn2.local;
+          tag.uri = tag.ns[qn2.prefix] || "";
           if (tag.prefix && !tag.uri) {
             strictFail(
               parser,
               "Unbound namespace prefix: " + JSON.stringify(parser.tagName)
             );
-            tag.uri = qn.prefix;
+            tag.uri = qn2.prefix;
           }
           var parent = parser.tags[parser.tags.length - 1] || parser;
           if (tag.ns && parent.ns !== tag.ns) {
-            Object.keys(tag.ns).forEach(function(p) {
+            Object.keys(tag.ns).forEach(function(p2) {
               emitNode(parser, "onopennamespace", {
-                prefix: p,
-                uri: tag.ns[p]
+                prefix: p2,
+                uri: tag.ns[p2]
               });
             });
           }
-          for (var i2 = 0, l = parser.attribList.length; i2 < l; i2++) {
-            var nv = parser.attribList[i2];
+          for (var i3 = 0, l2 = parser.attribList.length; i3 < l2; i3++) {
+            var nv = parser.attribList[i3];
             var name = nv[0];
             var value = nv[1];
             var qualName = qname(name, true);
             var prefix = qualName.prefix;
             var local = qualName.local;
             var uri = prefix === "" ? "" : tag.ns[prefix] || "";
-            var a = {
+            var a2 = {
               name,
               value,
               prefix,
@@ -9443,10 +9443,10 @@ var require_sax = __commonJS({
                 parser,
                 "Unbound namespace prefix: " + JSON.stringify(prefix)
               );
-              a.uri = prefix;
+              a2.uri = prefix;
             }
-            parser.tag.attributes[name] = a;
-            emitNode(parser, "onattribute", a);
+            parser.tag.attributes[name] = a2;
+            emitNode(parser, "onattribute", a2);
           }
           parser.attribList.length = 0;
         }
@@ -9456,9 +9456,9 @@ var require_sax = __commonJS({
         emitNode(parser, "onopentag", parser.tag);
         if (!selfClosing) {
           if (!parser.noscript && parser.tagName.toLowerCase() === "script") {
-            parser.state = S.SCRIPT;
+            parser.state = S2.SCRIPT;
           } else {
-            parser.state = S.TEXT;
+            parser.state = S2.TEXT;
           }
           parser.tag = null;
           parser.tagName = "";
@@ -9470,61 +9470,61 @@ var require_sax = __commonJS({
         if (!parser.tagName) {
           strictFail(parser, "Weird empty close tag.");
           parser.textNode += "</>";
-          parser.state = S.TEXT;
+          parser.state = S2.TEXT;
           return;
         }
         if (parser.script) {
           if (parser.tagName !== "script") {
             parser.script += "</" + parser.tagName + ">";
             parser.tagName = "";
-            parser.state = S.SCRIPT;
+            parser.state = S2.SCRIPT;
             return;
           }
           emitNode(parser, "onscript", parser.script);
           parser.script = "";
         }
-        var t2 = parser.tags.length;
+        var t3 = parser.tags.length;
         var tagName = parser.tagName;
         if (!parser.strict) {
           tagName = tagName[parser.looseCase]();
         }
         var closeTo = tagName;
-        while (t2--) {
-          var close = parser.tags[t2];
+        while (t3--) {
+          var close = parser.tags[t3];
           if (close.name !== closeTo) {
             strictFail(parser, "Unexpected close tag");
           } else {
             break;
           }
         }
-        if (t2 < 0) {
+        if (t3 < 0) {
           strictFail(parser, "Unmatched closing tag: " + parser.tagName);
           parser.textNode += "</" + parser.tagName + ">";
-          parser.state = S.TEXT;
+          parser.state = S2.TEXT;
           return;
         }
         parser.tagName = tagName;
-        var s2 = parser.tags.length;
-        while (s2-- > t2) {
+        var s3 = parser.tags.length;
+        while (s3-- > t3) {
           var tag = parser.tag = parser.tags.pop();
           parser.tagName = parser.tag.name;
           emitNode(parser, "onclosetag", parser.tagName);
-          var x2 = {};
-          for (var i2 in tag.ns) {
-            x2[i2] = tag.ns[i2];
+          var x3 = {};
+          for (var i3 in tag.ns) {
+            x3[i3] = tag.ns[i3];
           }
           var parent = parser.tags[parser.tags.length - 1] || parser;
           if (parser.opt.xmlns && tag.ns !== parent.ns) {
-            Object.keys(tag.ns).forEach(function(p) {
-              var n = tag.ns[p];
-              emitNode(parser, "onclosenamespace", { prefix: p, uri: n });
+            Object.keys(tag.ns).forEach(function(p2) {
+              var n2 = tag.ns[p2];
+              emitNode(parser, "onclosenamespace", { prefix: p2, uri: n2 });
             });
           }
         }
-        if (t2 === 0) parser.closedRoot = true;
+        if (t3 === 0) parser.closedRoot = true;
         parser.tagName = parser.attribValue = parser.attribName = "";
         parser.attribList.length = 0;
-        parser.state = S.TEXT;
+        parser.state = S2.TEXT;
       }
       function parseEntity(parser) {
         var entity = parser.entity;
@@ -9556,20 +9556,20 @@ var require_sax = __commonJS({
         }
         return String.fromCodePoint(num);
       }
-      function beginWhiteSpace(parser, c) {
-        if (c === "<") {
-          parser.state = S.OPEN_WAKA;
+      function beginWhiteSpace(parser, c2) {
+        if (c2 === "<") {
+          parser.state = S2.OPEN_WAKA;
           parser.startTagPosition = parser.position;
-        } else if (!isWhitespace(c)) {
+        } else if (!isWhitespace(c2)) {
           strictFail(parser, "Non-whitespace before first tag.");
-          parser.textNode = c;
-          parser.state = S.TEXT;
+          parser.textNode = c2;
+          parser.state = S2.TEXT;
         }
       }
-      function charAt(chunk, i2) {
+      function charAt(chunk, i3) {
         var result = "";
-        if (i2 < chunk.length) {
-          result = chunk.charAt(i2);
+        if (i3 < chunk.length) {
+          result = chunk.charAt(i3);
         }
         return result;
       }
@@ -9590,17 +9590,17 @@ var require_sax = __commonJS({
         if (typeof chunk === "object") {
           chunk = chunk.toString();
         }
-        var i2 = 0;
-        var c = "";
+        var i3 = 0;
+        var c2 = "";
         while (true) {
-          c = charAt(chunk, i2++);
-          parser.c = c;
-          if (!c) {
+          c2 = charAt(chunk, i3++);
+          parser.c = c2;
+          if (!c2) {
             break;
           }
           if (parser.trackPosition) {
             parser.position++;
-            if (c === "\n") {
+            if (c2 === "\n") {
               parser.line++;
               parser.column = 0;
             } else {
@@ -9608,24 +9608,24 @@ var require_sax = __commonJS({
             }
           }
           switch (parser.state) {
-            case S.BEGIN:
-              parser.state = S.BEGIN_WHITESPACE;
-              if (c === "\uFEFF") {
+            case S2.BEGIN:
+              parser.state = S2.BEGIN_WHITESPACE;
+              if (c2 === "\uFEFF") {
                 continue;
               }
-              beginWhiteSpace(parser, c);
+              beginWhiteSpace(parser, c2);
               continue;
-            case S.BEGIN_WHITESPACE:
-              beginWhiteSpace(parser, c);
+            case S2.BEGIN_WHITESPACE:
+              beginWhiteSpace(parser, c2);
               continue;
-            case S.TEXT:
+            case S2.TEXT:
               if (parser.sawRoot && !parser.closedRoot) {
-                var starti = i2 - 1;
-                while (c && c !== "<" && c !== "&") {
-                  c = charAt(chunk, i2++);
-                  if (c && parser.trackPosition) {
+                var starti = i3 - 1;
+                while (c2 && c2 !== "<" && c2 !== "&") {
+                  c2 = charAt(chunk, i3++);
+                  if (c2 && parser.trackPosition) {
                     parser.position++;
-                    if (c === "\n") {
+                    if (c2 === "\n") {
                       parser.line++;
                       parser.column = 0;
                     } else {
@@ -9633,79 +9633,79 @@ var require_sax = __commonJS({
                     }
                   }
                 }
-                parser.textNode += chunk.substring(starti, i2 - 1);
+                parser.textNode += chunk.substring(starti, i3 - 1);
               }
-              if (c === "<" && !(parser.sawRoot && parser.closedRoot && !parser.strict)) {
-                parser.state = S.OPEN_WAKA;
+              if (c2 === "<" && !(parser.sawRoot && parser.closedRoot && !parser.strict)) {
+                parser.state = S2.OPEN_WAKA;
                 parser.startTagPosition = parser.position;
               } else {
-                if (!isWhitespace(c) && (!parser.sawRoot || parser.closedRoot)) {
+                if (!isWhitespace(c2) && (!parser.sawRoot || parser.closedRoot)) {
                   strictFail(parser, "Text data outside of root node.");
                 }
-                if (c === "&") {
-                  parser.state = S.TEXT_ENTITY;
+                if (c2 === "&") {
+                  parser.state = S2.TEXT_ENTITY;
                 } else {
-                  parser.textNode += c;
+                  parser.textNode += c2;
                 }
               }
               continue;
-            case S.SCRIPT:
-              if (c === "<") {
-                parser.state = S.SCRIPT_ENDING;
+            case S2.SCRIPT:
+              if (c2 === "<") {
+                parser.state = S2.SCRIPT_ENDING;
               } else {
-                parser.script += c;
+                parser.script += c2;
               }
               continue;
-            case S.SCRIPT_ENDING:
-              if (c === "/") {
-                parser.state = S.CLOSE_TAG;
+            case S2.SCRIPT_ENDING:
+              if (c2 === "/") {
+                parser.state = S2.CLOSE_TAG;
               } else {
-                parser.script += "<" + c;
-                parser.state = S.SCRIPT;
+                parser.script += "<" + c2;
+                parser.state = S2.SCRIPT;
               }
               continue;
-            case S.OPEN_WAKA:
-              if (c === "!") {
-                parser.state = S.SGML_DECL;
+            case S2.OPEN_WAKA:
+              if (c2 === "!") {
+                parser.state = S2.SGML_DECL;
                 parser.sgmlDecl = "";
-              } else if (isWhitespace(c)) {
-              } else if (isMatch(nameStart, c)) {
-                parser.state = S.OPEN_TAG;
-                parser.tagName = c;
-              } else if (c === "/") {
-                parser.state = S.CLOSE_TAG;
+              } else if (isWhitespace(c2)) {
+              } else if (isMatch(nameStart, c2)) {
+                parser.state = S2.OPEN_TAG;
+                parser.tagName = c2;
+              } else if (c2 === "/") {
+                parser.state = S2.CLOSE_TAG;
                 parser.tagName = "";
-              } else if (c === "?") {
-                parser.state = S.PROC_INST;
+              } else if (c2 === "?") {
+                parser.state = S2.PROC_INST;
                 parser.procInstName = parser.procInstBody = "";
               } else {
                 strictFail(parser, "Unencoded <");
                 if (parser.startTagPosition + 1 < parser.position) {
                   var pad = parser.position - parser.startTagPosition;
-                  c = new Array(pad).join(" ") + c;
+                  c2 = new Array(pad).join(" ") + c2;
                 }
-                parser.textNode += "<" + c;
-                parser.state = S.TEXT;
+                parser.textNode += "<" + c2;
+                parser.state = S2.TEXT;
               }
               continue;
-            case S.SGML_DECL:
-              if (parser.sgmlDecl + c === "--") {
-                parser.state = S.COMMENT;
+            case S2.SGML_DECL:
+              if (parser.sgmlDecl + c2 === "--") {
+                parser.state = S2.COMMENT;
                 parser.comment = "";
                 parser.sgmlDecl = "";
                 continue;
               }
               if (parser.doctype && parser.doctype !== true && parser.sgmlDecl) {
-                parser.state = S.DOCTYPE_DTD;
-                parser.doctype += "<!" + parser.sgmlDecl + c;
+                parser.state = S2.DOCTYPE_DTD;
+                parser.doctype += "<!" + parser.sgmlDecl + c2;
                 parser.sgmlDecl = "";
-              } else if ((parser.sgmlDecl + c).toUpperCase() === CDATA) {
+              } else if ((parser.sgmlDecl + c2).toUpperCase() === CDATA) {
                 emitNode(parser, "onopencdata");
-                parser.state = S.CDATA;
+                parser.state = S2.CDATA;
                 parser.sgmlDecl = "";
                 parser.cdata = "";
-              } else if ((parser.sgmlDecl + c).toUpperCase() === DOCTYPE) {
-                parser.state = S.DOCTYPE;
+              } else if ((parser.sgmlDecl + c2).toUpperCase() === DOCTYPE) {
+                parser.state = S2.DOCTYPE;
                 if (parser.doctype || parser.sawRoot) {
                   strictFail(
                     parser,
@@ -9714,106 +9714,106 @@ var require_sax = __commonJS({
                 }
                 parser.doctype = "";
                 parser.sgmlDecl = "";
-              } else if (c === ">") {
+              } else if (c2 === ">") {
                 emitNode(parser, "onsgmldeclaration", parser.sgmlDecl);
                 parser.sgmlDecl = "";
-                parser.state = S.TEXT;
-              } else if (isQuote(c)) {
-                parser.state = S.SGML_DECL_QUOTED;
-                parser.sgmlDecl += c;
+                parser.state = S2.TEXT;
+              } else if (isQuote(c2)) {
+                parser.state = S2.SGML_DECL_QUOTED;
+                parser.sgmlDecl += c2;
               } else {
-                parser.sgmlDecl += c;
+                parser.sgmlDecl += c2;
               }
               continue;
-            case S.SGML_DECL_QUOTED:
-              if (c === parser.q) {
-                parser.state = S.SGML_DECL;
+            case S2.SGML_DECL_QUOTED:
+              if (c2 === parser.q) {
+                parser.state = S2.SGML_DECL;
                 parser.q = "";
               }
-              parser.sgmlDecl += c;
+              parser.sgmlDecl += c2;
               continue;
-            case S.DOCTYPE:
-              if (c === ">") {
-                parser.state = S.TEXT;
+            case S2.DOCTYPE:
+              if (c2 === ">") {
+                parser.state = S2.TEXT;
                 emitNode(parser, "ondoctype", parser.doctype);
                 parser.doctype = true;
               } else {
-                parser.doctype += c;
-                if (c === "[") {
-                  parser.state = S.DOCTYPE_DTD;
-                } else if (isQuote(c)) {
-                  parser.state = S.DOCTYPE_QUOTED;
-                  parser.q = c;
+                parser.doctype += c2;
+                if (c2 === "[") {
+                  parser.state = S2.DOCTYPE_DTD;
+                } else if (isQuote(c2)) {
+                  parser.state = S2.DOCTYPE_QUOTED;
+                  parser.q = c2;
                 }
               }
               continue;
-            case S.DOCTYPE_QUOTED:
-              parser.doctype += c;
-              if (c === parser.q) {
+            case S2.DOCTYPE_QUOTED:
+              parser.doctype += c2;
+              if (c2 === parser.q) {
                 parser.q = "";
-                parser.state = S.DOCTYPE;
+                parser.state = S2.DOCTYPE;
               }
               continue;
-            case S.DOCTYPE_DTD:
-              if (c === "]") {
-                parser.doctype += c;
-                parser.state = S.DOCTYPE;
-              } else if (c === "<") {
-                parser.state = S.OPEN_WAKA;
+            case S2.DOCTYPE_DTD:
+              if (c2 === "]") {
+                parser.doctype += c2;
+                parser.state = S2.DOCTYPE;
+              } else if (c2 === "<") {
+                parser.state = S2.OPEN_WAKA;
                 parser.startTagPosition = parser.position;
-              } else if (isQuote(c)) {
-                parser.doctype += c;
-                parser.state = S.DOCTYPE_DTD_QUOTED;
-                parser.q = c;
+              } else if (isQuote(c2)) {
+                parser.doctype += c2;
+                parser.state = S2.DOCTYPE_DTD_QUOTED;
+                parser.q = c2;
               } else {
-                parser.doctype += c;
+                parser.doctype += c2;
               }
               continue;
-            case S.DOCTYPE_DTD_QUOTED:
-              parser.doctype += c;
-              if (c === parser.q) {
-                parser.state = S.DOCTYPE_DTD;
+            case S2.DOCTYPE_DTD_QUOTED:
+              parser.doctype += c2;
+              if (c2 === parser.q) {
+                parser.state = S2.DOCTYPE_DTD;
                 parser.q = "";
               }
               continue;
-            case S.COMMENT:
-              if (c === "-") {
-                parser.state = S.COMMENT_ENDING;
+            case S2.COMMENT:
+              if (c2 === "-") {
+                parser.state = S2.COMMENT_ENDING;
               } else {
-                parser.comment += c;
+                parser.comment += c2;
               }
               continue;
-            case S.COMMENT_ENDING:
-              if (c === "-") {
-                parser.state = S.COMMENT_ENDED;
+            case S2.COMMENT_ENDING:
+              if (c2 === "-") {
+                parser.state = S2.COMMENT_ENDED;
                 parser.comment = textopts(parser.opt, parser.comment);
                 if (parser.comment) {
                   emitNode(parser, "oncomment", parser.comment);
                 }
                 parser.comment = "";
               } else {
-                parser.comment += "-" + c;
-                parser.state = S.COMMENT;
+                parser.comment += "-" + c2;
+                parser.state = S2.COMMENT;
               }
               continue;
-            case S.COMMENT_ENDED:
-              if (c !== ">") {
+            case S2.COMMENT_ENDED:
+              if (c2 !== ">") {
                 strictFail(parser, "Malformed comment");
-                parser.comment += "--" + c;
-                parser.state = S.COMMENT;
+                parser.comment += "--" + c2;
+                parser.state = S2.COMMENT;
               } else if (parser.doctype && parser.doctype !== true) {
-                parser.state = S.DOCTYPE_DTD;
+                parser.state = S2.DOCTYPE_DTD;
               } else {
-                parser.state = S.TEXT;
+                parser.state = S2.TEXT;
               }
               continue;
-            case S.CDATA:
-              var starti = i2 - 1;
-              while (c && c !== "]") {
-                c = charAt(chunk, i2++);
-                if (c && parser.trackPosition) {
+            case S2.CDATA:
+              var starti = i3 - 1;
+              while (c2 && c2 !== "]") {
+                c2 = charAt(chunk, i3++);
+                if (c2 && parser.trackPosition) {
                   parser.position++;
-                  if (c === "\n") {
+                  if (c2 === "\n") {
                     parser.line++;
                     parser.column = 0;
                   } else {
@@ -9821,54 +9821,54 @@ var require_sax = __commonJS({
                   }
                 }
               }
-              parser.cdata += chunk.substring(starti, i2 - 1);
-              if (c === "]") {
-                parser.state = S.CDATA_ENDING;
+              parser.cdata += chunk.substring(starti, i3 - 1);
+              if (c2 === "]") {
+                parser.state = S2.CDATA_ENDING;
               }
               continue;
-            case S.CDATA_ENDING:
-              if (c === "]") {
-                parser.state = S.CDATA_ENDING_2;
+            case S2.CDATA_ENDING:
+              if (c2 === "]") {
+                parser.state = S2.CDATA_ENDING_2;
               } else {
-                parser.cdata += "]" + c;
-                parser.state = S.CDATA;
+                parser.cdata += "]" + c2;
+                parser.state = S2.CDATA;
               }
               continue;
-            case S.CDATA_ENDING_2:
-              if (c === ">") {
+            case S2.CDATA_ENDING_2:
+              if (c2 === ">") {
                 if (parser.cdata) {
                   emitNode(parser, "oncdata", parser.cdata);
                 }
                 emitNode(parser, "onclosecdata");
                 parser.cdata = "";
-                parser.state = S.TEXT;
-              } else if (c === "]") {
+                parser.state = S2.TEXT;
+              } else if (c2 === "]") {
                 parser.cdata += "]";
               } else {
-                parser.cdata += "]]" + c;
-                parser.state = S.CDATA;
+                parser.cdata += "]]" + c2;
+                parser.state = S2.CDATA;
               }
               continue;
-            case S.PROC_INST:
-              if (c === "?") {
-                parser.state = S.PROC_INST_ENDING;
-              } else if (isWhitespace(c)) {
-                parser.state = S.PROC_INST_BODY;
+            case S2.PROC_INST:
+              if (c2 === "?") {
+                parser.state = S2.PROC_INST_ENDING;
+              } else if (isWhitespace(c2)) {
+                parser.state = S2.PROC_INST_BODY;
               } else {
-                parser.procInstName += c;
+                parser.procInstName += c2;
               }
               continue;
-            case S.PROC_INST_BODY:
-              if (!parser.procInstBody && isWhitespace(c)) {
+            case S2.PROC_INST_BODY:
+              if (!parser.procInstBody && isWhitespace(c2)) {
                 continue;
-              } else if (c === "?") {
-                parser.state = S.PROC_INST_ENDING;
+              } else if (c2 === "?") {
+                parser.state = S2.PROC_INST_ENDING;
               } else {
-                parser.procInstBody += c;
+                parser.procInstBody += c2;
               }
               continue;
-            case S.PROC_INST_ENDING:
-              if (c === ">") {
+            case S2.PROC_INST_ENDING:
+              if (c2 === ">") {
                 const procInstEndData = {
                   name: parser.procInstName,
                   body: parser.procInstBody
@@ -9876,31 +9876,31 @@ var require_sax = __commonJS({
                 validateXmlDeclarationEncoding(parser, procInstEndData);
                 emitNode(parser, "onprocessinginstruction", procInstEndData);
                 parser.procInstName = parser.procInstBody = "";
-                parser.state = S.TEXT;
+                parser.state = S2.TEXT;
               } else {
-                parser.procInstBody += "?" + c;
-                parser.state = S.PROC_INST_BODY;
+                parser.procInstBody += "?" + c2;
+                parser.state = S2.PROC_INST_BODY;
               }
               continue;
-            case S.OPEN_TAG:
-              if (isMatch(nameBody, c)) {
-                parser.tagName += c;
+            case S2.OPEN_TAG:
+              if (isMatch(nameBody, c2)) {
+                parser.tagName += c2;
               } else {
                 newTag(parser);
-                if (c === ">") {
+                if (c2 === ">") {
                   openTag(parser);
-                } else if (c === "/") {
-                  parser.state = S.OPEN_TAG_SLASH;
+                } else if (c2 === "/") {
+                  parser.state = S2.OPEN_TAG_SLASH;
                 } else {
-                  if (!isWhitespace(c)) {
+                  if (!isWhitespace(c2)) {
                     strictFail(parser, "Invalid character in tag name");
                   }
-                  parser.state = S.ATTRIB;
+                  parser.state = S2.ATTRIB;
                 }
               }
               continue;
-            case S.OPEN_TAG_SLASH:
-              if (c === ">") {
+            case S2.OPEN_TAG_SLASH:
+              if (c2 === ">") {
                 openTag(parser, true);
                 closeTag(parser);
               } else {
@@ -9908,44 +9908,44 @@ var require_sax = __commonJS({
                   parser,
                   "Forward-slash in opening tag not followed by >"
                 );
-                parser.state = S.ATTRIB;
+                parser.state = S2.ATTRIB;
               }
               continue;
-            case S.ATTRIB:
-              if (isWhitespace(c)) {
+            case S2.ATTRIB:
+              if (isWhitespace(c2)) {
                 continue;
-              } else if (c === ">") {
+              } else if (c2 === ">") {
                 openTag(parser);
-              } else if (c === "/") {
-                parser.state = S.OPEN_TAG_SLASH;
-              } else if (isMatch(nameStart, c)) {
-                parser.attribName = c;
+              } else if (c2 === "/") {
+                parser.state = S2.OPEN_TAG_SLASH;
+              } else if (isMatch(nameStart, c2)) {
+                parser.attribName = c2;
                 parser.attribValue = "";
-                parser.state = S.ATTRIB_NAME;
+                parser.state = S2.ATTRIB_NAME;
               } else {
                 strictFail(parser, "Invalid attribute name");
               }
               continue;
-            case S.ATTRIB_NAME:
-              if (c === "=") {
-                parser.state = S.ATTRIB_VALUE;
-              } else if (c === ">") {
+            case S2.ATTRIB_NAME:
+              if (c2 === "=") {
+                parser.state = S2.ATTRIB_VALUE;
+              } else if (c2 === ">") {
                 strictFail(parser, "Attribute without value");
                 parser.attribValue = parser.attribName;
                 attrib(parser);
                 openTag(parser);
-              } else if (isWhitespace(c)) {
-                parser.state = S.ATTRIB_NAME_SAW_WHITE;
-              } else if (isMatch(nameBody, c)) {
-                parser.attribName += c;
+              } else if (isWhitespace(c2)) {
+                parser.state = S2.ATTRIB_NAME_SAW_WHITE;
+              } else if (isMatch(nameBody, c2)) {
+                parser.attribName += c2;
               } else {
                 strictFail(parser, "Invalid attribute name");
               }
               continue;
-            case S.ATTRIB_NAME_SAW_WHITE:
-              if (c === "=") {
-                parser.state = S.ATTRIB_VALUE;
-              } else if (isWhitespace(c)) {
+            case S2.ATTRIB_NAME_SAW_WHITE:
+              if (c2 === "=") {
+                parser.state = S2.ATTRIB_VALUE;
+              } else if (isWhitespace(c2)) {
                 continue;
               } else {
                 strictFail(parser, "Attribute without value");
@@ -9956,135 +9956,135 @@ var require_sax = __commonJS({
                   value: ""
                 });
                 parser.attribName = "";
-                if (c === ">") {
+                if (c2 === ">") {
                   openTag(parser);
-                } else if (isMatch(nameStart, c)) {
-                  parser.attribName = c;
-                  parser.state = S.ATTRIB_NAME;
+                } else if (isMatch(nameStart, c2)) {
+                  parser.attribName = c2;
+                  parser.state = S2.ATTRIB_NAME;
                 } else {
                   strictFail(parser, "Invalid attribute name");
-                  parser.state = S.ATTRIB;
+                  parser.state = S2.ATTRIB;
                 }
               }
               continue;
-            case S.ATTRIB_VALUE:
-              if (isWhitespace(c)) {
+            case S2.ATTRIB_VALUE:
+              if (isWhitespace(c2)) {
                 continue;
-              } else if (isQuote(c)) {
-                parser.q = c;
-                parser.state = S.ATTRIB_VALUE_QUOTED;
+              } else if (isQuote(c2)) {
+                parser.q = c2;
+                parser.state = S2.ATTRIB_VALUE_QUOTED;
               } else {
                 if (!parser.opt.unquotedAttributeValues) {
                   error(parser, "Unquoted attribute value");
                 }
-                parser.state = S.ATTRIB_VALUE_UNQUOTED;
-                parser.attribValue = c;
+                parser.state = S2.ATTRIB_VALUE_UNQUOTED;
+                parser.attribValue = c2;
               }
               continue;
-            case S.ATTRIB_VALUE_QUOTED:
-              if (c !== parser.q) {
-                if (c === "&") {
-                  parser.state = S.ATTRIB_VALUE_ENTITY_Q;
+            case S2.ATTRIB_VALUE_QUOTED:
+              if (c2 !== parser.q) {
+                if (c2 === "&") {
+                  parser.state = S2.ATTRIB_VALUE_ENTITY_Q;
                 } else {
-                  parser.attribValue += c;
+                  parser.attribValue += c2;
                 }
                 continue;
               }
               attrib(parser);
               parser.q = "";
-              parser.state = S.ATTRIB_VALUE_CLOSED;
+              parser.state = S2.ATTRIB_VALUE_CLOSED;
               continue;
-            case S.ATTRIB_VALUE_CLOSED:
-              if (isWhitespace(c)) {
-                parser.state = S.ATTRIB;
-              } else if (c === ">") {
+            case S2.ATTRIB_VALUE_CLOSED:
+              if (isWhitespace(c2)) {
+                parser.state = S2.ATTRIB;
+              } else if (c2 === ">") {
                 openTag(parser);
-              } else if (c === "/") {
-                parser.state = S.OPEN_TAG_SLASH;
-              } else if (isMatch(nameStart, c)) {
+              } else if (c2 === "/") {
+                parser.state = S2.OPEN_TAG_SLASH;
+              } else if (isMatch(nameStart, c2)) {
                 strictFail(parser, "No whitespace between attributes");
-                parser.attribName = c;
+                parser.attribName = c2;
                 parser.attribValue = "";
-                parser.state = S.ATTRIB_NAME;
+                parser.state = S2.ATTRIB_NAME;
               } else {
                 strictFail(parser, "Invalid attribute name");
               }
               continue;
-            case S.ATTRIB_VALUE_UNQUOTED:
-              if (!isAttribEnd(c)) {
-                if (c === "&") {
-                  parser.state = S.ATTRIB_VALUE_ENTITY_U;
+            case S2.ATTRIB_VALUE_UNQUOTED:
+              if (!isAttribEnd(c2)) {
+                if (c2 === "&") {
+                  parser.state = S2.ATTRIB_VALUE_ENTITY_U;
                 } else {
-                  parser.attribValue += c;
+                  parser.attribValue += c2;
                 }
                 continue;
               }
               attrib(parser);
-              if (c === ">") {
+              if (c2 === ">") {
                 openTag(parser);
               } else {
-                parser.state = S.ATTRIB;
+                parser.state = S2.ATTRIB;
               }
               continue;
-            case S.CLOSE_TAG:
+            case S2.CLOSE_TAG:
               if (!parser.tagName) {
-                if (isWhitespace(c)) {
+                if (isWhitespace(c2)) {
                   continue;
-                } else if (notMatch(nameStart, c)) {
+                } else if (notMatch(nameStart, c2)) {
                   if (parser.script) {
-                    parser.script += "</" + c;
-                    parser.state = S.SCRIPT;
+                    parser.script += "</" + c2;
+                    parser.state = S2.SCRIPT;
                   } else {
                     strictFail(parser, "Invalid tagname in closing tag.");
                   }
                 } else {
-                  parser.tagName = c;
+                  parser.tagName = c2;
                 }
-              } else if (c === ">") {
+              } else if (c2 === ">") {
                 closeTag(parser);
-              } else if (isMatch(nameBody, c)) {
-                parser.tagName += c;
+              } else if (isMatch(nameBody, c2)) {
+                parser.tagName += c2;
               } else if (parser.script) {
-                parser.script += "</" + parser.tagName + c;
+                parser.script += "</" + parser.tagName + c2;
                 parser.tagName = "";
-                parser.state = S.SCRIPT;
+                parser.state = S2.SCRIPT;
               } else {
-                if (!isWhitespace(c)) {
+                if (!isWhitespace(c2)) {
                   strictFail(parser, "Invalid tagname in closing tag");
                 }
-                parser.state = S.CLOSE_TAG_SAW_WHITE;
+                parser.state = S2.CLOSE_TAG_SAW_WHITE;
               }
               continue;
-            case S.CLOSE_TAG_SAW_WHITE:
-              if (isWhitespace(c)) {
+            case S2.CLOSE_TAG_SAW_WHITE:
+              if (isWhitespace(c2)) {
                 continue;
               }
-              if (c === ">") {
+              if (c2 === ">") {
                 closeTag(parser);
               } else {
                 strictFail(parser, "Invalid characters in closing tag");
               }
               continue;
-            case S.TEXT_ENTITY:
-            case S.ATTRIB_VALUE_ENTITY_Q:
-            case S.ATTRIB_VALUE_ENTITY_U:
+            case S2.TEXT_ENTITY:
+            case S2.ATTRIB_VALUE_ENTITY_Q:
+            case S2.ATTRIB_VALUE_ENTITY_U:
               var returnState;
               var buffer;
               switch (parser.state) {
-                case S.TEXT_ENTITY:
-                  returnState = S.TEXT;
+                case S2.TEXT_ENTITY:
+                  returnState = S2.TEXT;
                   buffer = "textNode";
                   break;
-                case S.ATTRIB_VALUE_ENTITY_Q:
-                  returnState = S.ATTRIB_VALUE_QUOTED;
+                case S2.ATTRIB_VALUE_ENTITY_Q:
+                  returnState = S2.ATTRIB_VALUE_QUOTED;
                   buffer = "attribValue";
                   break;
-                case S.ATTRIB_VALUE_ENTITY_U:
-                  returnState = S.ATTRIB_VALUE_UNQUOTED;
+                case S2.ATTRIB_VALUE_ENTITY_U:
+                  returnState = S2.ATTRIB_VALUE_UNQUOTED;
                   buffer = "attribValue";
                   break;
               }
-              if (c === ";") {
+              if (c2 === ";") {
                 var parsedEntity = parseEntity(parser);
                 if (parser.opt.unparsedEntities && !Object.values(sax.XML_ENTITIES).includes(parsedEntity)) {
                   if ((parser.entityCount += 1) > parser.opt.maxEntityCount) {
@@ -10108,11 +10108,11 @@ var require_sax = __commonJS({
                   parser.entity = "";
                   parser.state = returnState;
                 }
-              } else if (isMatch(parser.entity.length ? entityBody : entityStart, c)) {
-                parser.entity += c;
+              } else if (isMatch(parser.entity.length ? entityBody : entityStart, c2)) {
+                parser.entity += c2;
               } else {
                 strictFail(parser, "Invalid character in entity name");
-                parser[buffer] += "&" + parser.entity + c;
+                parser[buffer] += "&" + parser.entity + c2;
                 parser.entity = "";
                 parser.state = returnState;
               }
@@ -10234,9 +10234,9 @@ var require_parser2 = __commonJS({
   "node_modules/.pnpm/xml2js@0.6.2/node_modules/xml2js/lib/parser.js"(exports2) {
     (function() {
       "use strict";
-      var bom, defaults, defineProperty, events, isEmpty, processItem, processors, sax, setImmediate2, bind = function(fn, me) {
+      var bom, defaults, defineProperty, events, isEmpty, processItem, processors, sax, setImmediate2, bind = function(fn2, me2) {
         return function() {
-          return fn.apply(me, arguments);
+          return fn2.apply(me2, arguments);
         };
       }, extend = function(child, parent) {
         for (var key in parent) {
@@ -10260,9 +10260,9 @@ var require_parser2 = __commonJS({
         return typeof thing === "object" && thing != null && Object.keys(thing).length === 0;
       };
       processItem = function(processors2, item, key) {
-        var i2, len, process2;
-        for (i2 = 0, len = processors2.length; i2 < len; i2++) {
-          process2 = processors2[i2];
+        var i3, len, process2;
+        for (i3 = 0, len = processors2.length; i3 < len; i3++) {
+          process2 = processors2[i3];
           item = process2(item, key);
         }
         return item;
@@ -10412,7 +10412,7 @@ var require_parser2 = __commonJS({
           })(this);
           this.saxParser.onclosetag = /* @__PURE__ */ (function(_this) {
             return function() {
-              var cdata, emptyStr, key, node, nodeName, obj, objClone, old, s, xpath;
+              var cdata, emptyStr, key, node, nodeName, obj, objClone, old, s2, xpath;
               obj = stack.pop();
               nodeName = obj["#name"];
               if (!_this.options.explicitChildren || !_this.options.preserveChildrenOrder) {
@@ -10422,7 +10422,7 @@ var require_parser2 = __commonJS({
                 cdata = obj.cdata;
                 delete obj.cdata;
               }
-              s = stack[stack.length - 1];
+              s2 = stack[stack.length - 1];
               if (obj[charkey].match(/^\s*$/) && !cdata) {
                 emptyStr = obj[charkey];
                 delete obj[charkey];
@@ -10447,10 +10447,10 @@ var require_parser2 = __commonJS({
               }
               if (_this.options.validator != null) {
                 xpath = "/" + (function() {
-                  var i2, len, results;
+                  var i3, len, results;
                   results = [];
-                  for (i2 = 0, len = stack.length; i2 < len; i2++) {
-                    node = stack[i2];
+                  for (i3 = 0, len = stack.length; i3 < len; i3++) {
+                    node = stack[i3];
                     results.push(node["#name"]);
                   }
                   return results;
@@ -10458,7 +10458,7 @@ var require_parser2 = __commonJS({
                 (function() {
                   var err2;
                   try {
-                    return obj = _this.options.validator(xpath, s && s[nodeName], obj);
+                    return obj = _this.options.validator(xpath, s2 && s2[nodeName], obj);
                   } catch (error1) {
                     err2 = error1;
                     return _this.emit("error", err2);
@@ -10480,14 +10480,14 @@ var require_parser2 = __commonJS({
                     node[_this.options.childkey] = obj;
                   }
                   obj = node;
-                } else if (s) {
-                  s[_this.options.childkey] = s[_this.options.childkey] || [];
+                } else if (s2) {
+                  s2[_this.options.childkey] = s2[_this.options.childkey] || [];
                   objClone = {};
                   for (key in obj) {
                     if (!hasProp.call(obj, key)) continue;
                     defineProperty(objClone, key, obj[key]);
                   }
-                  s[_this.options.childkey].push(objClone);
+                  s2[_this.options.childkey].push(objClone);
                   delete obj["#name"];
                   if (Object.keys(obj).length === 1 && charkey in obj && !_this.EXPLICIT_CHARKEY) {
                     obj = obj[charkey];
@@ -10495,7 +10495,7 @@ var require_parser2 = __commonJS({
                 }
               }
               if (stack.length > 0) {
-                return _this.assignOrPush(s, nodeName, obj);
+                return _this.assignOrPush(s2, nodeName, obj);
               } else {
                 if (_this.options.explicitRoot) {
                   old = obj;
@@ -10510,12 +10510,12 @@ var require_parser2 = __commonJS({
           })(this);
           ontext = /* @__PURE__ */ (function(_this) {
             return function(text) {
-              var charChild, s;
-              s = stack[stack.length - 1];
-              if (s) {
-                s[charkey] += text;
+              var charChild, s2;
+              s2 = stack[stack.length - 1];
+              if (s2) {
+                s2[charkey] += text;
                 if (_this.options.explicitChildren && _this.options.preserveChildrenOrder && _this.options.charsAsChildren && (_this.options.includeWhiteChars || text.replace(/\\n/g, "").trim() !== "")) {
-                  s[_this.options.childkey] = s[_this.options.childkey] || [];
+                  s2[_this.options.childkey] = s2[_this.options.childkey] || [];
                   charChild = {
                     "#name": "__text__"
                   };
@@ -10523,19 +10523,19 @@ var require_parser2 = __commonJS({
                   if (_this.options.normalize) {
                     charChild[charkey] = charChild[charkey].replace(/\s{2,}/g, " ").trim();
                   }
-                  s[_this.options.childkey].push(charChild);
+                  s2[_this.options.childkey].push(charChild);
                 }
-                return s;
+                return s2;
               }
             };
           })(this);
           this.saxParser.ontext = ontext;
           return this.saxParser.oncdata = /* @__PURE__ */ (function(_this) {
             return function(text) {
-              var s;
-              s = ontext(text);
-              if (s) {
-                return s.cdata = true;
+              var s2;
+              s2 = ontext(text);
+              if (s2) {
+                return s2.cdata = true;
               }
             };
           })(this);
@@ -10590,28 +10590,28 @@ var require_parser2 = __commonJS({
         };
         return Parser;
       })(events);
-      exports2.parseString = function(str, a, b) {
+      exports2.parseString = function(str, a2, b2) {
         var cb, options, parser;
-        if (b != null) {
-          if (typeof b === "function") {
-            cb = b;
+        if (b2 != null) {
+          if (typeof b2 === "function") {
+            cb = b2;
           }
-          if (typeof a === "object") {
-            options = a;
+          if (typeof a2 === "object") {
+            options = a2;
           }
         } else {
-          if (typeof a === "function") {
-            cb = a;
+          if (typeof a2 === "function") {
+            cb = a2;
           }
           options = {};
         }
         parser = new exports2.Parser(options);
         return parser.parseString(str, cb);
       };
-      exports2.parseStringPromise = function(str, a) {
+      exports2.parseStringPromise = function(str, a2) {
         var options, parser;
-        if (typeof a === "object") {
-          options = a;
+        if (typeof a2 === "object") {
+          options = a2;
         }
         parser = new exports2.Parser(options);
         return parser.parseStringPromise(str);
@@ -10817,7 +10817,7 @@ var require_http_agent = __commonJS({
       if (newSocket) {
         oncreate(null, Object.assign(newSocket, { createdTime: Date.now() }));
       }
-      function oncreate(err2, s) {
+      function oncreate(err2, s2) {
         if (called)
           return;
         called = true;
@@ -10826,36 +10826,36 @@ var require_http_agent = __commonJS({
         if (!self2.sockets[name]) {
           self2.sockets[name] = [];
         }
-        self2.sockets[name].push(s);
+        self2.sockets[name].push(s2);
         debug("sockets", name, self2.sockets[name].length);
         function onFree() {
-          self2.emit("free", s, options);
+          self2.emit("free", s2, options);
         }
-        s.on("free", onFree);
+        s2.on("free", onFree);
         function onClose(err3) {
           debug("CLIENT socket onClose");
-          self2.removeSocket(s, options);
+          self2.removeSocket(s2, options);
           self2.emit("close");
         }
-        s.on("close", onClose);
+        s2.on("close", onClose);
         function onTimeout() {
           debug("CLIENT socket onTimeout");
-          s.destroy();
-          self2.removeSocket(s, options);
+          s2.destroy();
+          self2.removeSocket(s2, options);
           self2.emit("timeout");
         }
-        s.on("timeout", onTimeout);
-        s.setTimeout(self2.timeout);
+        s2.on("timeout", onTimeout);
+        s2.setTimeout(self2.timeout);
         function onRemove() {
           debug("CLIENT socket onRemove");
-          self2.removeSocket(s, options);
-          s.removeListener("close", onClose);
-          s.removeListener("free", onFree);
-          s.removeListener("agentRemove", onRemove);
-          s.setTimeout(0, onTimeout);
+          self2.removeSocket(s2, options);
+          s2.removeListener("close", onClose);
+          s2.removeListener("free", onFree);
+          s2.removeListener("agentRemove", onRemove);
+          s2.setTimeout(0, onTimeout);
         }
-        s.on("agentRemove", onRemove);
-        cb(null, s);
+        s2.on("agentRemove", onRemove);
+        cb(null, s2);
       }
     };
     function calculateServerName(options, req) {
@@ -10875,16 +10875,16 @@ var require_http_agent = __commonJS({
       }
       return servername;
     }
-    Agent.prototype.removeSocket = function removeSocket(s, options) {
+    Agent.prototype.removeSocket = function removeSocket(s2, options) {
       var name = this.getName(options);
-      debug("removeSocket", name, "writable:", s.writable);
+      debug("removeSocket", name, "writable:", s2.writable);
       var sets = [this.sockets];
-      if (!s.writable)
+      if (!s2.writable)
         sets.push(this.freeSockets);
       for (var sk = 0; sk < sets.length; sk++) {
         var sockets = sets[sk];
         if (sockets[name]) {
-          var index = sockets[name].indexOf(s);
+          var index = sockets[name].indexOf(s2);
           if (index !== -1) {
             sockets[name].splice(index, 1);
             if (sockets[name].length === 0)
@@ -10910,13 +10910,13 @@ var require_http_agent = __commonJS({
     };
     Agent.prototype.destroy = function destroy() {
       var sets = [this.freeSockets, this.sockets];
-      for (var s = 0; s < sets.length; s++) {
-        var set = sets[s];
+      for (var s2 = 0; s2 < sets.length; s2++) {
+        var set = sets[s2];
         var keys = Object.keys(set);
-        for (var v = 0; v < keys.length; v++) {
-          var setName = set[keys[v]];
-          for (var n = 0; n < setName.length; n++) {
-            setName[n].destroy();
+        for (var v2 = 0; v2 < keys.length; v2++) {
+          var setName = set[keys[v2]];
+          for (var n2 = 0; n2 < setName.length; n2++) {
+            setName[n2].destroy();
           }
         }
       }
@@ -10931,14 +10931,14 @@ var require_humanize_ms = __commonJS({
     "use strict";
     var util = require("util");
     var ms = require_ms();
-    module2.exports = function(t2) {
-      if (typeof t2 === "number") return t2;
-      var r = ms(t2);
-      if (r === void 0) {
-        var err2 = new Error(util.format("humanize-ms(%j) result undefined", t2));
+    module2.exports = function(t3) {
+      if (typeof t3 === "number") return t3;
+      var r2 = ms(t3);
+      if (r2 === void 0) {
+        var err2 = new Error(util.format("humanize-ms(%j) result undefined", t3));
         console.warn(err2.stack);
       }
-      return r;
+      return r2;
     };
   }
 });
@@ -10980,9 +10980,9 @@ var require_agent = __commonJS({
         this.requestCountLastCheck = 0;
         this.timeoutSocketCount = 0;
         this.timeoutSocketCountLastCheck = 0;
-        this.on("free", (s) => {
+        this.on("free", (s2) => {
           this.requestCount++;
-          s.lastFreeTime = Date.now();
+          s2.lastFreeTime = Date.now();
         });
         this.on("timeout", () => {
           this.timeoutSocketCount++;
@@ -11531,7 +11531,7 @@ var require_platform = __commonJS({
               try {
                 version = context.require("ringo/engine").version.join(".");
                 name = "RingoJS";
-              } catch (e) {
+              } catch (e2) {
                 if ((data = context.system) && data.global.system == context.system) {
                   name = "Narwhal";
                   os || (os = data[0].os || null);
@@ -11605,7 +11605,7 @@ var require_platform = __commonJS({
             if (context.external === null) {
               description.unshift("platform preview");
             }
-          } catch (e) {
+          } catch (e2) {
             description.unshift("embedded");
           }
         } else if ((/\bBlackBerry\b/.test(product) || /\bBB10\b/.test(ua)) && (data = (RegExp(product.replace(/ +/g, " *") + "/([.\\d]+)", "i").exec(ua) || 0)[1] || version)) {
@@ -11819,8 +11819,8 @@ var require_copy_to = __commonJS({
       this.src = src;
       this._withAccess = withAccess;
     }
-    Copy.prototype.withAccess = function(w) {
-      this._withAccess = w !== false;
+    Copy.prototype.withAccess = function(w2) {
+      this._withAccess = w2 !== false;
       return this;
     };
     Copy.prototype.pick = function(keys) {
@@ -11837,15 +11837,15 @@ var require_copy_to = __commonJS({
       if (!this.src) return to;
       var keys = this.keys || Object.keys(this.src);
       if (!this._withAccess) {
-        for (var i2 = 0; i2 < keys.length; i2++) {
-          key = keys[i2];
+        for (var i3 = 0; i3 < keys.length; i3++) {
+          key = keys[i3];
           if (to[key] !== void 0) continue;
           to[key] = this.src[key];
         }
         return to;
       }
-      for (var i2 = 0; i2 < keys.length; i2++) {
-        var key = keys[i2];
+      for (var i3 = 0; i3 < keys.length; i3++) {
+        var key = keys[i3];
         if (!notDefined(to, key)) continue;
         var getter = this.src.__lookupGetter__(key);
         var setter = this.src.__lookupSetter__(key);
@@ -11859,8 +11859,8 @@ var require_copy_to = __commonJS({
     };
     Copy.prototype.toCover = function(to) {
       var keys = this.keys || Object.keys(this.src);
-      for (var i2 = 0; i2 < keys.length; i2++) {
-        var key = keys[i2];
+      for (var i3 = 0; i3 < keys.length; i3++) {
+        var key = keys[i3];
         delete to[key];
         var getter = this.src.__lookupGetter__(key);
         var setter = this.src.__lookupSetter__(key);
@@ -11912,8 +11912,8 @@ var require_function = __commonJS({
 var require_polyfill = __commonJS({
   "node_modules/.pnpm/utility@1.18.0/node_modules/utility/polyfill.js"(exports2) {
     "use strict";
-    exports2.setImmediate = typeof setImmediate === "function" ? setImmediate : function(fn) {
-      process.nextTick(fn.bind.apply(fn, arguments));
+    exports2.setImmediate = typeof setImmediate === "function" ? setImmediate : function(fn2) {
+      process.nextTick(fn2.bind.apply(fn2, arguments));
     };
   }
 });
@@ -11922,13 +11922,13 @@ var require_polyfill = __commonJS({
 var require_optimize = __commonJS({
   "node_modules/.pnpm/utility@1.18.0/node_modules/utility/optimize.js"(exports2) {
     "use strict";
-    exports2.try = function(fn) {
+    exports2.try = function(fn2) {
       var res = {
         error: void 0,
         value: void 0
       };
       try {
-        res.value = fn();
+        res.value = fn2();
       } catch (err2) {
         res.error = err2 instanceof Error ? err2 : new Error(err2);
       }
@@ -11945,18 +11945,18 @@ var require_optimize = __commonJS({
         return obj;
       }
       var value = obj[arguments[1]];
-      for (var i2 = 2; i2 < arguments.length; i2++) {
+      for (var i3 = 2; i3 < arguments.length; i3++) {
         if (!value) {
           break;
         }
-        value = value[arguments[i2]];
+        value = value[arguments[i3]];
       }
       return value;
     };
     exports2.argumentsToArray = function(args) {
       var res = new Array(args.length);
-      for (var i2 = 0; i2 < args.length; i2++) {
-        res[i2] = args[i2];
+      for (var i3 = 0; i3 < args.length; i3++) {
+        res[i3] = args[i3];
       }
       return res;
     };
@@ -11968,23 +11968,23 @@ var require_crypto = __commonJS({
   "node_modules/.pnpm/utility@1.18.0/node_modules/utility/crypto.js"(exports2) {
     "use strict";
     var crypto3 = require("crypto");
-    exports2.hash = function hash(method, s, format) {
+    exports2.hash = function hash(method, s2, format) {
       var sum = crypto3.createHash(method);
-      var isBuffer = Buffer.isBuffer(s);
-      if (!isBuffer && typeof s === "object") {
-        s = JSON.stringify(sortObject(s));
+      var isBuffer = Buffer.isBuffer(s2);
+      if (!isBuffer && typeof s2 === "object") {
+        s2 = JSON.stringify(sortObject(s2));
       }
-      sum.update(s, isBuffer ? "binary" : "utf8");
+      sum.update(s2, isBuffer ? "binary" : "utf8");
       return sum.digest(format || "hex");
     };
-    exports2.md5 = function md5(s, format) {
-      return exports2.hash("md5", s, format);
+    exports2.md5 = function md5(s2, format) {
+      return exports2.hash("md5", s2, format);
     };
-    exports2.sha1 = function sha1(s, format) {
-      return exports2.hash("sha1", s, format);
+    exports2.sha1 = function sha1(s2, format) {
+      return exports2.hash("sha1", s2, format);
     };
-    exports2.sha256 = function sha256(s, format) {
-      return exports2.hash("sha256", s, format);
+    exports2.sha256 = function sha256(s2, format) {
+      return exports2.hash("sha256", s2, format);
     };
     exports2.hmac = function hmac(algorithm, key, data, encoding) {
       encoding = encoding || "base64";
@@ -11992,11 +11992,11 @@ var require_crypto = __commonJS({
       hmac2.update(data, Buffer.isBuffer(data) ? "binary" : "utf8");
       return hmac2.digest(encoding);
     };
-    exports2.base64encode = function base64encode(s, urlsafe) {
-      if (!Buffer.isBuffer(s)) {
-        s = typeof Buffer.from === "function" ? Buffer.from(s) : new Buffer(s);
+    exports2.base64encode = function base64encode(s2, urlsafe) {
+      if (!Buffer.isBuffer(s2)) {
+        s2 = typeof Buffer.from === "function" ? Buffer.from(s2) : new Buffer(s2);
       }
-      var encode = s.toString("base64");
+      var encode = s2.toString("base64");
       if (urlsafe) {
         encode = encode.replace(/\+/g, "-").replace(/\//g, "_");
       }
@@ -12012,16 +12012,16 @@ var require_crypto = __commonJS({
       }
       return buf.toString(encoding || "utf8");
     };
-    function sortObject(o) {
-      if (!o || Array.isArray(o) || typeof o !== "object") {
-        return o;
+    function sortObject(o2) {
+      if (!o2 || Array.isArray(o2) || typeof o2 !== "object") {
+        return o2;
       }
-      var keys = Object.keys(o);
+      var keys = Object.keys(o2);
       keys.sort();
       var values = [];
-      for (var i2 = 0; i2 < keys.length; i2++) {
-        var k = keys[i2];
-        values.push([k, sortObject(o[k])]);
+      for (var i3 = 0; i3 < keys.length; i3++) {
+        var k2 = keys[i3];
+        values.push([k2, sortObject(o2[k2])]);
       }
       return values;
     }
@@ -12036,20 +12036,20 @@ var require_number = __commonJS({
     exports2.MIN_SAFE_INTEGER = -exports2.MAX_SAFE_INTEGER;
     var MAX_SAFE_INTEGER_STR = exports2.MAX_SAFE_INTEGER_STR = String(exports2.MAX_SAFE_INTEGER);
     var MAX_SAFE_INTEGER_STR_LENGTH = MAX_SAFE_INTEGER_STR.length;
-    exports2.isSafeNumberString = function isSafeNumberString(s) {
-      if (s[0] === "-") {
-        s = s.substring(1);
+    exports2.isSafeNumberString = function isSafeNumberString(s2) {
+      if (s2[0] === "-") {
+        s2 = s2.substring(1);
       }
-      if (s.length < MAX_SAFE_INTEGER_STR_LENGTH || s.length === MAX_SAFE_INTEGER_STR_LENGTH && s <= MAX_SAFE_INTEGER_STR) {
+      if (s2.length < MAX_SAFE_INTEGER_STR_LENGTH || s2.length === MAX_SAFE_INTEGER_STR_LENGTH && s2 <= MAX_SAFE_INTEGER_STR) {
         return true;
       }
       return false;
     };
-    exports2.toSafeNumber = function toSafeNumber(s) {
-      if (typeof s === "number") {
-        return s;
+    exports2.toSafeNumber = function toSafeNumber(s2) {
+      if (typeof s2 === "number") {
+        return s2;
       }
-      return exports2.isSafeNumberString(s) ? Number(s) : s;
+      return exports2.isSafeNumberString(s2) ? Number(s2) : s2;
     };
     exports2.random = function random(lower, upper) {
       if (lower === void 0 && upper === void 0) {
@@ -12088,10 +12088,10 @@ var require_string2 = __commonJS({
       sep = sep || ",";
       var items = str.split(sep);
       var needs = [];
-      for (var i2 = 0; i2 < items.length; i2++) {
-        var s = items[i2].trim();
-        if (s.length > 0) {
-          needs.push(s);
+      for (var i3 = 0; i3 < items.length; i3++) {
+        var s2 = items[i3].trim();
+        if (s2.length > 0) {
+          needs.push(s2);
         }
       }
       return needs;
@@ -12107,10 +12107,10 @@ var require_string2 = __commonJS({
       }
       var items = str.split(sep);
       var needs = [];
-      for (var i2 = 0; i2 < items.length; i2++) {
-        var s = items[i2].trim();
-        if (s.length > 0) {
-          needs.push(s);
+      for (var i3 = 0; i3 < items.length; i3++) {
+        var s2 = items[i3].trim();
+        if (s2.length > 0) {
+          needs.push(s2);
         }
       }
       return needs;
@@ -12403,13 +12403,13 @@ var require_string2 = __commonJS({
       }
       var replacementType = typeof replacement;
       var chars;
-      for (var i2 = 0; i2 < val.length; ++i2) {
-        if (!validHdrChars[val.charCodeAt(i2)]) {
+      for (var i3 = 0; i3 < val.length; ++i3) {
+        if (!validHdrChars[val.charCodeAt(i3)]) {
           chars = chars || val.split("");
           if (replacementType === "function") {
-            chars[i2] = replacement(chars[i2]);
+            chars[i3] = replacement(chars[i3]);
           } else {
-            chars[i2] = replacement;
+            chars[i3] = replacement;
           }
         }
       }
@@ -12426,8 +12426,8 @@ var require_string2 = __commonJS({
       if (!val || typeof val !== "string") {
         return false;
       }
-      for (var i2 = 0; i2 < val.length; ++i2) {
-        if (!validHdrChars[val.charCodeAt(i2)]) {
+      for (var i3 = 0; i3 < val.length; ++i3) {
+        if (!validHdrChars[val.charCodeAt(i3)]) {
           return true;
         }
       }
@@ -12445,14 +12445,14 @@ var require_array = __commonJS({
         return arr.slice();
       }
       var index = Math.floor(Math.random() * arr.length);
-      var a = [];
-      for (var i2 = 0, j = index; i2 < num; i2++) {
-        a.push(arr[j++]);
-        if (j === arr.length) {
-          j = 0;
+      var a2 = [];
+      for (var i3 = 0, j2 = index; i3 < num; i3++) {
+        a2.push(arr[j2++]);
+        if (j2 === arr.length) {
+          j2 = 0;
         }
       }
-      return a;
+      return a2;
     };
     exports2.spliceOne = function spliceOne(arr, index) {
       if (index < 0) {
@@ -12464,8 +12464,8 @@ var require_array = __commonJS({
       if (index >= arr.length) {
         return arr;
       }
-      for (var i2 = index, k = i2 + 1, n = arr.length; k < n; i2 += 1, k += 1) {
-        arr[i2] = arr[k];
+      for (var i3 = index, k2 = i3 + 1, n2 = arr.length; k2 < n2; i3 += 1, k2 += 1) {
+        arr[i3] = arr[k2];
       }
       arr.pop();
       return arr;
@@ -12500,9 +12500,9 @@ var require_mkdirp = __commonJS({
     var fs = require_no_filesystem();
     var _0777 = parseInt("0777", 8);
     module2.exports = mkdirP.mkdirp = mkdirP.mkdirP = mkdirP;
-    function mkdirP(p, opts, f, made) {
+    function mkdirP(p2, opts, f2, made) {
       if (typeof opts === "function") {
-        f = opts;
+        f2 = opts;
         opts = {};
       } else if (!opts || typeof opts !== "object") {
         opts = { mode: opts };
@@ -12513,36 +12513,36 @@ var require_mkdirp = __commonJS({
         mode = _0777;
       }
       if (!made) made = null;
-      var cb = f || /* istanbul ignore next */
+      var cb = f2 || /* istanbul ignore next */
       function() {
       };
-      p = path.resolve(p);
-      xfs.mkdir(p, mode, function(er) {
-        if (!er) {
-          made = made || p;
+      p2 = path.resolve(p2);
+      xfs.mkdir(p2, mode, function(er2) {
+        if (!er2) {
+          made = made || p2;
           return cb(null, made);
         }
-        switch (er.code) {
+        switch (er2.code) {
           case "ENOENT":
-            if (path.dirname(p) === p) return cb(er);
-            mkdirP(path.dirname(p), opts, function(er2, made2) {
-              if (er2) cb(er2, made2);
-              else mkdirP(p, opts, cb, made2);
+            if (path.dirname(p2) === p2) return cb(er2);
+            mkdirP(path.dirname(p2), opts, function(er3, made2) {
+              if (er3) cb(er3, made2);
+              else mkdirP(p2, opts, cb, made2);
             });
             break;
           // In the case of any other error, just see if there's a dir
           // there already.  If so, then hooray!  If not, then something
           // is borked.
           default:
-            xfs.stat(p, function(er2, stat) {
-              if (er2 || !stat.isDirectory()) cb(er, made);
+            xfs.stat(p2, function(er22, stat) {
+              if (er22 || !stat.isDirectory()) cb(er2, made);
               else cb(null, made);
             });
             break;
         }
       });
     }
-    mkdirP.sync = function sync(p, opts, made) {
+    mkdirP.sync = function sync(p2, opts, made) {
       if (!opts || typeof opts !== "object") {
         opts = { mode: opts };
       }
@@ -12552,15 +12552,15 @@ var require_mkdirp = __commonJS({
         mode = _0777;
       }
       if (!made) made = null;
-      p = path.resolve(p);
+      p2 = path.resolve(p2);
       try {
-        xfs.mkdirSync(p, mode);
-        made = made || p;
+        xfs.mkdirSync(p2, mode);
+        made = made || p2;
       } catch (err0) {
         switch (err0.code) {
           case "ENOENT":
-            made = sync(path.dirname(p), opts, made);
-            sync(p, opts, made);
+            made = sync(path.dirname(p2), opts, made);
+            sync(p2, opts, made);
             break;
           // In the case of any other error, just see if there's a dir
           // there already.  If so, then hooray!  If not, then something
@@ -12568,7 +12568,7 @@ var require_mkdirp = __commonJS({
           default:
             var stat;
             try {
-              stat = xfs.statSync(p);
+              stat = xfs.statSync(p2);
             } catch (err1) {
               throw err0;
             }
@@ -12665,11 +12665,11 @@ var require_register = __commonJS({
         "lie",
         "vow"
       ];
-      var i2 = 0, len = libs.length;
-      for (; i2 < len; i2++) {
+      var i3 = 0, len = libs.length;
+      for (; i3 < len; i3++) {
         try {
-          return loadImplementation(libs[i2]);
-        } catch (e) {
+          return loadImplementation(libs[i3]);
+        } catch (e2) {
         }
       }
       return null;
@@ -12690,15 +12690,15 @@ var require_thenify = __commonJS({
     var Promise2 = require_any_promise();
     var assert = require("assert");
     module2.exports = thenify;
-    function thenify(fn, options) {
-      assert(typeof fn === "function");
-      return createWrapper(fn, options);
+    function thenify(fn2, options) {
+      assert(typeof fn2 === "function");
+      return createWrapper(fn2, options);
     }
-    thenify.withCallback = function(fn, options) {
-      assert(typeof fn === "function");
+    thenify.withCallback = function(fn2, options) {
+      assert(typeof fn2 === "function");
       options = options || {};
       options.withCallback = true;
-      return createWrapper(fn, options);
+      return createWrapper(fn2, options);
     };
     function createCallback(resolve, reject, multiArgs) {
       if (multiArgs === void 0) multiArgs = true;
@@ -12708,31 +12708,31 @@ var require_thenify = __commonJS({
         if (length <= 2 || !multiArgs) return resolve(value);
         if (Array.isArray(multiArgs)) {
           var values = {};
-          for (var i2 = 1; i2 < length; i2++) values[multiArgs[i2 - 1]] = arguments[i2];
+          for (var i3 = 1; i3 < length; i3++) values[multiArgs[i3 - 1]] = arguments[i3];
           return resolve(values);
         }
         var values = new Array(length - 1);
-        for (var i2 = 1; i2 < length; ++i2) values[i2 - 1] = arguments[i2];
+        for (var i3 = 1; i3 < length; ++i3) values[i3 - 1] = arguments[i3];
         resolve(values);
       };
     }
-    function createWrapper(fn, options) {
+    function createWrapper(fn2, options) {
       options = options || {};
-      var name = fn.name;
+      var name = fn2.name;
       name = (name || "").replace(/\s|bound(?!$)/g, "");
       var newFn = function() {
         var self2 = this;
         var len = arguments.length;
         if (options.withCallback) {
           var lastType = typeof arguments[len - 1];
-          if (lastType === "function") return fn.apply(self2, arguments);
+          if (lastType === "function") return fn2.apply(self2, arguments);
         }
         var args = new Array(len + 1);
-        for (var i2 = 0; i2 < len; ++i2) args[i2] = arguments[i2];
-        var lastIndex = i2;
+        for (var i3 = 0; i3 < len; ++i3) args[i3] = arguments[i3];
+        var lastIndex = i3;
         return new Promise2(function(resolve, reject) {
           args[lastIndex] = createCallback(resolve, reject, options.multiArgs);
-          fn.apply(self2, args);
+          fn2.apply(self2, args);
         });
       };
       Object.defineProperty(newFn, "name", { value: name });
@@ -12955,65 +12955,65 @@ var require_date = __commonJS({
       _hourOffset = "0" + _hourOffset;
     }
     TIMEZONE += _hourOffset + "00";
-    exports2.accessLogDate = function(d) {
-      d = d || /* @__PURE__ */ new Date();
-      var date = d.getDate();
+    exports2.accessLogDate = function(d2) {
+      d2 = d2 || /* @__PURE__ */ new Date();
+      var date = d2.getDate();
       if (date < 10) {
         date = "0" + date;
       }
-      var hours = d.getHours();
+      var hours = d2.getHours();
       if (hours < 10) {
         hours = "0" + hours;
       }
-      var mintues = d.getMinutes();
+      var mintues = d2.getMinutes();
       if (mintues < 10) {
         mintues = "0" + mintues;
       }
-      var seconds = d.getSeconds();
+      var seconds = d2.getSeconds();
       if (seconds < 10) {
         seconds = "0" + seconds;
       }
-      return date + "/" + MONTHS[d.getMonth()] + "/" + d.getFullYear() + ":" + hours + ":" + mintues + ":" + seconds + TIMEZONE;
+      return date + "/" + MONTHS[d2.getMonth()] + "/" + d2.getFullYear() + ":" + hours + ":" + mintues + ":" + seconds + TIMEZONE;
     };
-    exports2.logDate = exports2.YYYYMMDDHHmmssSSS = function(d, msSep) {
-      if (typeof d === "string") {
-        msSep = d;
-        d = /* @__PURE__ */ new Date();
+    exports2.logDate = exports2.YYYYMMDDHHmmssSSS = function(d2, msSep) {
+      if (typeof d2 === "string") {
+        msSep = d2;
+        d2 = /* @__PURE__ */ new Date();
       } else {
-        d = d || /* @__PURE__ */ new Date();
+        d2 = d2 || /* @__PURE__ */ new Date();
       }
-      var date = d.getDate();
+      var date = d2.getDate();
       if (date < 10) {
         date = "0" + date;
       }
-      var month = d.getMonth() + 1;
+      var month = d2.getMonth() + 1;
       if (month < 10) {
         month = "0" + month;
       }
-      var hours = d.getHours();
+      var hours = d2.getHours();
       if (hours < 10) {
         hours = "0" + hours;
       }
-      var mintues = d.getMinutes();
+      var mintues = d2.getMinutes();
       if (mintues < 10) {
         mintues = "0" + mintues;
       }
-      var seconds = d.getSeconds();
+      var seconds = d2.getSeconds();
       if (seconds < 10) {
         seconds = "0" + seconds;
       }
-      var milliseconds = d.getMilliseconds();
+      var milliseconds = d2.getMilliseconds();
       if (milliseconds < 10) {
         milliseconds = "00" + milliseconds;
       } else if (milliseconds < 100) {
         milliseconds = "0" + milliseconds;
       }
-      return d.getFullYear() + "-" + month + "-" + date + " " + hours + ":" + mintues + ":" + seconds + (msSep || ".") + milliseconds;
+      return d2.getFullYear() + "-" + month + "-" + date + " " + hours + ":" + mintues + ":" + seconds + (msSep || ".") + milliseconds;
     };
-    exports2.YYYYMMDDHHmmss = function(d, options) {
-      d = d || /* @__PURE__ */ new Date();
-      if (!(d instanceof Date)) {
-        d = new Date(d);
+    exports2.YYYYMMDDHHmmss = function(d2, options) {
+      d2 = d2 || /* @__PURE__ */ new Date();
+      if (!(d2 instanceof Date)) {
+        d2 = new Date(d2);
       }
       var dateSep = "-";
       var timeSep = ":";
@@ -13025,47 +13025,47 @@ var require_date = __commonJS({
           timeSep = options.timeSep;
         }
       }
-      var date = d.getDate();
+      var date = d2.getDate();
       if (date < 10) {
         date = "0" + date;
       }
-      var month = d.getMonth() + 1;
+      var month = d2.getMonth() + 1;
       if (month < 10) {
         month = "0" + month;
       }
-      var hours = d.getHours();
+      var hours = d2.getHours();
       if (hours < 10) {
         hours = "0" + hours;
       }
-      var mintues = d.getMinutes();
+      var mintues = d2.getMinutes();
       if (mintues < 10) {
         mintues = "0" + mintues;
       }
-      var seconds = d.getSeconds();
+      var seconds = d2.getSeconds();
       if (seconds < 10) {
         seconds = "0" + seconds;
       }
-      return d.getFullYear() + dateSep + month + dateSep + date + " " + hours + timeSep + mintues + timeSep + seconds;
+      return d2.getFullYear() + dateSep + month + dateSep + date + " " + hours + timeSep + mintues + timeSep + seconds;
     };
-    exports2.YYYYMMDD = function YYYYMMDD(d, sep) {
-      if (typeof d === "string") {
-        sep = d;
-        d = /* @__PURE__ */ new Date();
+    exports2.YYYYMMDD = function YYYYMMDD(d2, sep) {
+      if (typeof d2 === "string") {
+        sep = d2;
+        d2 = /* @__PURE__ */ new Date();
       } else {
-        d = d || /* @__PURE__ */ new Date();
+        d2 = d2 || /* @__PURE__ */ new Date();
         if (typeof sep !== "string") {
           sep = "-";
         }
       }
-      var date = d.getDate();
+      var date = d2.getDate();
       if (date < 10) {
         date = "0" + date;
       }
-      var month = d.getMonth() + 1;
+      var month = d2.getMonth() + 1;
       if (month < 10) {
         month = "0" + month;
       }
-      return d.getFullYear() + sep + month + sep + date;
+      return d2.getFullYear() + sep + month + sep + date;
     };
     exports2.datestruct = function(now) {
       now = now || /* @__PURE__ */ new Date();
@@ -13074,16 +13074,16 @@ var require_date = __commonJS({
         H: now.getHours()
       };
     };
-    exports2.timestamp = function timestamp(t2) {
-      if (t2) {
-        var v = t2;
-        if (typeof v === "string") {
-          v = Number(v);
+    exports2.timestamp = function timestamp(t3) {
+      if (t3) {
+        var v2 = t3;
+        if (typeof v2 === "string") {
+          v2 = Number(v2);
         }
-        if (String(t2).length === 10) {
-          v *= 1e3;
+        if (String(t3).length === 10) {
+          v2 *= 1e3;
         }
-        return new Date(v);
+        return new Date(v2);
       }
       return Math.round(Date.now() / 1e3);
     };
@@ -13098,12 +13098,12 @@ var require_object = __commonJS({
       if (!Array.isArray(objects)) {
         objects = [objects];
       }
-      for (var i2 = 0; i2 < objects.length; i2++) {
-        var obj = objects[i2];
+      for (var i3 = 0; i3 < objects.length; i3++) {
+        var obj = objects[i3];
         if (obj) {
           var keys = Object.keys(obj);
-          for (var j = 0; j < keys.length; j++) {
-            var key = keys[j];
+          for (var j2 = 0; j2 < keys.length; j2++) {
+            var key = keys[j2];
             target[key] = obj[key];
           }
         }
@@ -13205,23 +13205,23 @@ var require_extend_shallow = __commonJS({
   "node_modules/.pnpm/extend-shallow@2.0.1/node_modules/extend-shallow/index.js"(exports2, module2) {
     "use strict";
     var isObject = require_is_extendable();
-    module2.exports = function extend(o) {
-      if (!isObject(o)) {
-        o = {};
+    module2.exports = function extend(o2) {
+      if (!isObject(o2)) {
+        o2 = {};
       }
       var len = arguments.length;
-      for (var i2 = 1; i2 < len; i2++) {
-        var obj = arguments[i2];
+      for (var i3 = 1; i3 < len; i3++) {
+        var obj = arguments[i3];
         if (isObject(obj)) {
-          assign(o, obj);
+          assign(o2, obj);
         }
       }
-      return o;
+      return o2;
     };
-    function assign(a, b) {
-      for (var key in b) {
-        if (hasOwn(b, key)) {
-          a[key] = b[key];
+    function assign(a2, b2) {
+      for (var key in b2) {
+        if (hasOwn(b2, key)) {
+          a2[key] = b2[key];
         }
       }
     }
@@ -13275,8 +13275,8 @@ var require_unescape = __commonJS({
       if (!isString(str)) return "";
       var chars = charSets[type || "default"];
       var regex = toRegex(type, chars);
-      return str.replace(regex, function(m) {
-        return chars[m];
+      return str.replace(regex, function(m2) {
+        return chars[m2];
       });
     }
     function toRegex(type, chars) {
@@ -13311,14 +13311,14 @@ var require_web = __commonJS({
     exports2.encodeURIComponent = function encodeURIComponent_(text) {
       try {
         return encodeURIComponent(text);
-      } catch (e) {
+      } catch (e2) {
         return text;
       }
     };
     exports2.decodeURIComponent = function decodeURIComponent_(encodeText) {
       try {
         return decodeURIComponent(encodeText);
-      } catch (e) {
+      } catch (e2) {
         return encodeText;
       }
     };
@@ -13385,8 +13385,8 @@ var require_object_inspect = __commonJS({
     var hasShammedSymbols = typeof Symbol === "function" && typeof Symbol.iterator === "object";
     var toStringTag = typeof Symbol === "function" && Symbol.toStringTag && (typeof Symbol.toStringTag === hasShammedSymbols ? "object" : "symbol") ? Symbol.toStringTag : null;
     var isEnumerable = Object.prototype.propertyIsEnumerable;
-    var gPO = (typeof Reflect === "function" ? Reflect.getPrototypeOf : Object.getPrototypeOf) || ([].__proto__ === Array.prototype ? function(O) {
-      return O.__proto__;
+    var gPO = (typeof Reflect === "function" ? Reflect.getPrototypeOf : Object.getPrototypeOf) || ([].__proto__ === Array.prototype ? function(O2) {
+      return O2.__proto__;
     } : null);
     function addNumericSeparator(num, str) {
       if (num === Infinity || num === -Infinity || num !== num || num && num > -1e3 && num < 1e3 || $test.call(/e/, str)) {
@@ -13497,17 +13497,17 @@ var require_object_inspect = __commonJS({
         return typeof obj === "object" && !hasShammedSymbols ? markBoxed(symString) : symString;
       }
       if (isElement(obj)) {
-        var s = "<" + $toLowerCase.call(String(obj.nodeName));
+        var s2 = "<" + $toLowerCase.call(String(obj.nodeName));
         var attrs = obj.attributes || [];
-        for (var i2 = 0; i2 < attrs.length; i2++) {
-          s += " " + attrs[i2].name + "=" + wrapQuotes(quote(attrs[i2].value), "double", opts);
+        for (var i3 = 0; i3 < attrs.length; i3++) {
+          s2 += " " + attrs[i3].name + "=" + wrapQuotes(quote(attrs[i3].value), "double", opts);
         }
-        s += ">";
+        s2 += ">";
         if (obj.childNodes && obj.childNodes.length) {
-          s += "...";
+          s2 += "...";
         }
-        s += "</" + $toLowerCase.call(String(obj.nodeName)) + ">";
-        return s;
+        s2 += "</" + $toLowerCase.call(String(obj.nodeName)) + ">";
+        return s2;
       }
       if (isArray(obj)) {
         if (obj.length === 0) {
@@ -13598,13 +13598,13 @@ var require_object_inspect = __commonJS({
       }
       return String(obj);
     };
-    function wrapQuotes(s, defaultStyle, opts) {
+    function wrapQuotes(s2, defaultStyle, opts) {
       var style = opts.quoteStyle || defaultStyle;
       var quoteChar = quotes[style];
-      return quoteChar + s + quoteChar;
+      return quoteChar + s2 + quoteChar;
     }
-    function quote(s) {
-      return $replace.call(String(s), /"/g, "&quot;");
+    function quote(s2) {
+      return $replace.call(String(s2), /"/g, "&quot;");
     }
     function canTrustToString(obj) {
       return !toStringTag || !(typeof obj === "object" && (toStringTag in obj || typeof obj[toStringTag] !== "undefined"));
@@ -13643,7 +13643,7 @@ var require_object_inspect = __commonJS({
       try {
         symToString.call(obj);
         return true;
-      } catch (e) {
+      } catch (e2) {
       }
       return false;
     }
@@ -13654,7 +13654,7 @@ var require_object_inspect = __commonJS({
       try {
         bigIntValueOf.call(obj);
         return true;
-      } catch (e) {
+      } catch (e2) {
       }
       return false;
     }
@@ -13667,110 +13667,110 @@ var require_object_inspect = __commonJS({
     function toStr(obj) {
       return objectToString.call(obj);
     }
-    function nameOf(f) {
-      if (f.name) {
-        return f.name;
+    function nameOf(f2) {
+      if (f2.name) {
+        return f2.name;
       }
-      var m = $match.call(functionToString.call(f), /^function\s*([\w$]+)/);
-      if (m) {
-        return m[1];
+      var m2 = $match.call(functionToString.call(f2), /^function\s*([\w$]+)/);
+      if (m2) {
+        return m2[1];
       }
       return null;
     }
-    function indexOf(xs, x2) {
+    function indexOf(xs, x3) {
       if (xs.indexOf) {
-        return xs.indexOf(x2);
+        return xs.indexOf(x3);
       }
-      for (var i2 = 0, l = xs.length; i2 < l; i2++) {
-        if (xs[i2] === x2) {
-          return i2;
+      for (var i3 = 0, l2 = xs.length; i3 < l2; i3++) {
+        if (xs[i3] === x3) {
+          return i3;
         }
       }
       return -1;
     }
-    function isMap(x2) {
-      if (!mapSize || !x2 || typeof x2 !== "object") {
+    function isMap(x3) {
+      if (!mapSize || !x3 || typeof x3 !== "object") {
         return false;
       }
       try {
-        mapSize.call(x2);
+        mapSize.call(x3);
         try {
-          setSize.call(x2);
-        } catch (s) {
+          setSize.call(x3);
+        } catch (s2) {
           return true;
         }
-        return x2 instanceof Map;
-      } catch (e) {
+        return x3 instanceof Map;
+      } catch (e2) {
       }
       return false;
     }
-    function isWeakMap(x2) {
-      if (!weakMapHas || !x2 || typeof x2 !== "object") {
+    function isWeakMap(x3) {
+      if (!weakMapHas || !x3 || typeof x3 !== "object") {
         return false;
       }
       try {
-        weakMapHas.call(x2, weakMapHas);
+        weakMapHas.call(x3, weakMapHas);
         try {
-          weakSetHas.call(x2, weakSetHas);
-        } catch (s) {
+          weakSetHas.call(x3, weakSetHas);
+        } catch (s2) {
           return true;
         }
-        return x2 instanceof WeakMap;
-      } catch (e) {
+        return x3 instanceof WeakMap;
+      } catch (e2) {
       }
       return false;
     }
-    function isWeakRef(x2) {
-      if (!weakRefDeref || !x2 || typeof x2 !== "object") {
+    function isWeakRef(x3) {
+      if (!weakRefDeref || !x3 || typeof x3 !== "object") {
         return false;
       }
       try {
-        weakRefDeref.call(x2);
+        weakRefDeref.call(x3);
         return true;
-      } catch (e) {
+      } catch (e2) {
       }
       return false;
     }
-    function isSet(x2) {
-      if (!setSize || !x2 || typeof x2 !== "object") {
+    function isSet(x3) {
+      if (!setSize || !x3 || typeof x3 !== "object") {
         return false;
       }
       try {
-        setSize.call(x2);
+        setSize.call(x3);
         try {
-          mapSize.call(x2);
-        } catch (m) {
+          mapSize.call(x3);
+        } catch (m2) {
           return true;
         }
-        return x2 instanceof Set;
-      } catch (e) {
+        return x3 instanceof Set;
+      } catch (e2) {
       }
       return false;
     }
-    function isWeakSet(x2) {
-      if (!weakSetHas || !x2 || typeof x2 !== "object") {
+    function isWeakSet(x3) {
+      if (!weakSetHas || !x3 || typeof x3 !== "object") {
         return false;
       }
       try {
-        weakSetHas.call(x2, weakSetHas);
+        weakSetHas.call(x3, weakSetHas);
         try {
-          weakMapHas.call(x2, weakMapHas);
-        } catch (s) {
+          weakMapHas.call(x3, weakMapHas);
+        } catch (s2) {
           return true;
         }
-        return x2 instanceof WeakSet;
-      } catch (e) {
+        return x3 instanceof WeakSet;
+      } catch (e2) {
       }
       return false;
     }
-    function isElement(x2) {
-      if (!x2 || typeof x2 !== "object") {
+    function isElement(x3) {
+      if (!x3 || typeof x3 !== "object") {
         return false;
       }
-      if (typeof HTMLElement !== "undefined" && x2 instanceof HTMLElement) {
+      if (typeof HTMLElement !== "undefined" && x3 instanceof HTMLElement) {
         return true;
       }
-      return typeof x2.nodeName === "string" && typeof x2.getAttribute === "function";
+      return typeof x3.nodeName === "string" && typeof x3.getAttribute === "function";
     }
     function inspectString(str, opts) {
       if (str.length > opts.maxStringLength) {
@@ -13780,22 +13780,22 @@ var require_object_inspect = __commonJS({
       }
       var quoteRE = quoteREs[opts.quoteStyle || "single"];
       quoteRE.lastIndex = 0;
-      var s = $replace.call($replace.call(str, quoteRE, "\\$1"), /[\x00-\x1f]/g, lowbyte);
-      return wrapQuotes(s, "single", opts);
+      var s2 = $replace.call($replace.call(str, quoteRE, "\\$1"), /[\x00-\x1f]/g, lowbyte);
+      return wrapQuotes(s2, "single", opts);
     }
-    function lowbyte(c) {
-      var n = c.charCodeAt(0);
-      var x2 = {
+    function lowbyte(c2) {
+      var n2 = c2.charCodeAt(0);
+      var x3 = {
         8: "b",
         9: "t",
         10: "n",
         12: "f",
         13: "r"
-      }[n];
-      if (x2) {
-        return "\\" + x2;
+      }[n2];
+      if (x3) {
+        return "\\" + x3;
       }
-      return "\\x" + (n < 16 ? "0" : "") + $toUpperCase.call(n.toString(16));
+      return "\\x" + (n2 < 16 ? "0" : "") + $toUpperCase.call(n2.toString(16));
     }
     function markBoxed(str) {
       return "Object(" + str + ")";
@@ -13808,8 +13808,8 @@ var require_object_inspect = __commonJS({
       return type + " (" + size + ") {" + joinedEntries + "}";
     }
     function singleLineValues(xs) {
-      for (var i2 = 0; i2 < xs.length; i2++) {
-        if (indexOf(xs[i2], "\n") >= 0) {
+      for (var i3 = 0; i3 < xs.length; i3++) {
+        if (indexOf(xs[i3], "\n") >= 0) {
           return false;
         }
       }
@@ -13841,16 +13841,16 @@ var require_object_inspect = __commonJS({
       var xs = [];
       if (isArr) {
         xs.length = obj.length;
-        for (var i2 = 0; i2 < obj.length; i2++) {
-          xs[i2] = has(obj, i2) ? inspect(obj[i2], obj) : "";
+        for (var i3 = 0; i3 < obj.length; i3++) {
+          xs[i3] = has(obj, i3) ? inspect(obj[i3], obj) : "";
         }
       }
       var syms = typeof gOPS === "function" ? gOPS(obj) : [];
       var symMap;
       if (hasShammedSymbols) {
         symMap = {};
-        for (var k = 0; k < syms.length; k++) {
-          symMap["$" + syms[k]] = syms[k];
+        for (var k2 = 0; k2 < syms.length; k2++) {
+          symMap["$" + syms[k2]] = syms[k2];
         }
       }
       for (var key in obj) {
@@ -13869,9 +13869,9 @@ var require_object_inspect = __commonJS({
         }
       }
       if (typeof gOPS === "function") {
-        for (var j = 0; j < syms.length; j++) {
-          if (isEnumerable.call(obj, syms[j])) {
-            xs.push("[" + inspect(syms[j]) + "]: " + inspect(obj[syms[j]], obj));
+        for (var j2 = 0; j2 < syms.length; j2++) {
+          if (isEnumerable.call(obj, syms[j2])) {
+            xs.push("[" + inspect(syms[j2]) + "]: " + inspect(obj[syms[j2]], obj));
           }
         }
       }
@@ -14081,8 +14081,8 @@ var require_round = __commonJS({
 var require_isNaN = __commonJS({
   "node_modules/.pnpm/math-intrinsics@1.1.0/node_modules/math-intrinsics/isNaN.js"(exports2, module2) {
     "use strict";
-    module2.exports = Number.isNaN || function isNaN2(a) {
-      return a !== a;
+    module2.exports = Number.isNaN || function isNaN2(a2) {
+      return a2 !== a2;
     };
   }
 });
@@ -14117,7 +14117,7 @@ var require_gopd = __commonJS({
     if ($gOPD) {
       try {
         $gOPD([], "length");
-      } catch (e) {
+      } catch (e2) {
         $gOPD = null;
       }
     }
@@ -14133,7 +14133,7 @@ var require_es_define_property = __commonJS({
     if ($defineProperty) {
       try {
         $defineProperty({}, "a", { value: 1 });
-      } catch (e) {
+      } catch (e2) {
         $defineProperty = false;
       }
     }
@@ -14166,7 +14166,7 @@ var require_shams = __commonJS({
       }
       var symVal = 42;
       obj[sym] = symVal;
-      for (var _ in obj) {
+      for (var _2 in obj) {
         return false;
       }
       if (typeof Object.keys === "function" && Object.keys(obj).length !== 0) {
@@ -14245,28 +14245,28 @@ var require_implementation = __commonJS({
     var toStr = Object.prototype.toString;
     var max = Math.max;
     var funcType = "[object Function]";
-    var concatty = function concatty2(a, b) {
+    var concatty = function concatty2(a2, b2) {
       var arr = [];
-      for (var i2 = 0; i2 < a.length; i2 += 1) {
-        arr[i2] = a[i2];
+      for (var i3 = 0; i3 < a2.length; i3 += 1) {
+        arr[i3] = a2[i3];
       }
-      for (var j = 0; j < b.length; j += 1) {
-        arr[j + a.length] = b[j];
+      for (var j2 = 0; j2 < b2.length; j2 += 1) {
+        arr[j2 + a2.length] = b2[j2];
       }
       return arr;
     };
     var slicy = function slicy2(arrLike, offset) {
       var arr = [];
-      for (var i2 = offset || 0, j = 0; i2 < arrLike.length; i2 += 1, j += 1) {
-        arr[j] = arrLike[i2];
+      for (var i3 = offset || 0, j2 = 0; i3 < arrLike.length; i3 += 1, j2 += 1) {
+        arr[j2] = arrLike[i3];
       }
       return arr;
     };
     var joiny = function(arr, joiner) {
       var str = "";
-      for (var i2 = 0; i2 < arr.length; i2 += 1) {
-        str += arr[i2];
-        if (i2 + 1 < arr.length) {
+      for (var i3 = 0; i3 < arr.length; i3 += 1) {
+        str += arr[i3];
+        if (i3 + 1 < arr.length) {
           str += joiner;
         }
       }
@@ -14297,8 +14297,8 @@ var require_implementation = __commonJS({
       };
       var boundLength = max(0, target.length - args.length);
       var boundArgs = [];
-      for (var i2 = 0; i2 < boundLength; i2++) {
-        boundArgs[i2] = "$" + i2;
+      for (var i3 = 0; i3 < boundLength; i3++) {
+        boundArgs[i3] = "$" + i3;
       }
       bound = Function("binder", "return function (" + joiny(boundArgs, ",") + "){ return binder.apply(this,arguments); }")(binder);
       if (target.prototype) {
@@ -14385,9 +14385,9 @@ var require_get = __commonJS({
     try {
       hasProtoAccessor = /** @type {{ __proto__?: typeof Array.prototype }} */
       [].__proto__ === Array.prototype;
-    } catch (e) {
-      if (!e || typeof e !== "object" || !("code" in e) || e.code !== "ERR_PROTO_ACCESS") {
-        throw e;
+    } catch (e2) {
+      if (!e2 || typeof e2 !== "object" || !("code" in e2) || e2.code !== "ERR_PROTO_ACCESS") {
+        throw e2;
       }
     }
     var desc = !!hasProtoAccessor && gOPD && gOPD(
@@ -14413,15 +14413,15 @@ var require_get_proto = __commonJS({
     var reflectGetProto = require_Reflect_getPrototypeOf();
     var originalGetProto = require_Object_getPrototypeOf();
     var getDunderProto = require_get();
-    module2.exports = reflectGetProto ? function getProto(O) {
-      return reflectGetProto(O);
-    } : originalGetProto ? function getProto(O) {
-      if (!O || typeof O !== "object" && typeof O !== "function") {
+    module2.exports = reflectGetProto ? function getProto(O2) {
+      return reflectGetProto(O2);
+    } : originalGetProto ? function getProto(O2) {
+      if (!O2 || typeof O2 !== "object" && typeof O2 !== "function") {
         throw new TypeError("getProto: not an object");
       }
-      return originalGetProto(O);
-    } : getDunderProto ? function getProto(O) {
-      return getDunderProto(O);
+      return originalGetProto(O2);
+    } : getDunderProto ? function getProto(O2) {
+      return getDunderProto(O2);
     } : null;
   }
 });
@@ -14461,7 +14461,7 @@ var require_get_intrinsic = __commonJS({
     var getEvalledConstructor = function(expressionSyntax) {
       try {
         return $Function('"use strict"; return (' + expressionSyntax + ").constructor;")();
-      } catch (e) {
+      } catch (e2) {
       }
     };
     var $gOPD = require_gopd();
@@ -14576,8 +14576,8 @@ var require_get_intrinsic = __commonJS({
     if (getProto) {
       try {
         null.error;
-      } catch (e) {
-        errorProto = getProto(getProto(e));
+      } catch (e2) {
+        errorProto = getProto(getProto(e2));
         INTRINSICS["%Error.prototype%"] = errorProto;
       }
     }
@@ -14591,9 +14591,9 @@ var require_get_intrinsic = __commonJS({
       } else if (name === "%AsyncGeneratorFunction%") {
         value = getEvalledConstructor("async function* () {}");
       } else if (name === "%AsyncGenerator%") {
-        var fn = doEval2("%AsyncGeneratorFunction%");
-        if (fn) {
-          value = fn.prototype;
+        var fn2 = doEval2("%AsyncGeneratorFunction%");
+        if (fn2) {
+          value = fn2.prototype;
         }
       } else if (name === "%AsyncIteratorPrototype%") {
         var gen = doEval2("%AsyncGenerator%");
@@ -14725,8 +14725,8 @@ var require_get_intrinsic = __commonJS({
         intrinsicBaseName = alias[0];
         $spliceApply(parts, $concat([0, 1], alias));
       }
-      for (var i2 = 1, isOwn = true; i2 < parts.length; i2 += 1) {
-        var part = parts[i2];
+      for (var i3 = 1, isOwn = true; i3 < parts.length; i3 += 1) {
+        var part = parts[i3];
         var first = $strSlice(part, 0, 1);
         var last = $strSlice(part, -1);
         if ((first === '"' || first === "'" || first === "`" || (last === '"' || last === "'" || last === "`")) && first !== last) {
@@ -14746,7 +14746,7 @@ var require_get_intrinsic = __commonJS({
             }
             return void undefined2;
           }
-          if ($gOPD && i2 + 1 >= parts.length) {
+          if ($gOPD && i3 + 1 >= parts.length) {
             var desc = $gOPD(value, part);
             isOwn = !!desc;
             if (isOwn && "get" in desc && !("originalValue" in desc.get)) {
@@ -15022,8 +15022,8 @@ var require_utils = __commonJS({
     };
     var hexTable = (function() {
       var array = [];
-      for (var i2 = 0; i2 < 256; ++i2) {
-        array[array.length] = "%" + ((i2 < 16 ? "0" : "") + i2.toString(16)).toUpperCase();
+      for (var i3 = 0; i3 < 256; ++i3) {
+        array[array.length] = "%" + ((i3 < 16 ? "0" : "") + i3.toString(16)).toUpperCase();
       }
       return array;
     })();
@@ -15033,9 +15033,9 @@ var require_utils = __commonJS({
         var obj = item.obj[item.prop];
         if (isArray(obj)) {
           var compacted = [];
-          for (var j = 0; j < obj.length; ++j) {
-            if (typeof obj[j] !== "undefined") {
-              compacted[compacted.length] = obj[j];
+          for (var j2 = 0; j2 < obj.length; ++j2) {
+            if (typeof obj[j2] !== "undefined") {
+              compacted[compacted.length] = obj[j2];
             }
           }
           item.obj[item.prop] = compacted;
@@ -15044,9 +15044,9 @@ var require_utils = __commonJS({
     };
     var arrayToObject = function arrayToObject2(source, options) {
       var obj = options && options.plainObjects ? { __proto__: null } : {};
-      for (var i2 = 0; i2 < source.length; ++i2) {
-        if (typeof source[i2] !== "undefined") {
-          obj[i2] = source[i2];
+      for (var i3 = 0; i3 < source.length; ++i3) {
+        if (typeof source[i3] !== "undefined") {
+          obj[i3] = source[i3];
         }
       }
       return obj;
@@ -15066,9 +15066,9 @@ var require_utils = __commonJS({
     var maxNumericIndex = function maxNumericIndex2(obj, min) {
       var max = min;
       var keys = Object.keys(obj);
-      for (var i2 = 0; i2 < keys.length; ++i2) {
-        var num = parseInt(keys[i2], 10);
-        if (String(num) === keys[i2] && num > max) {
+      for (var i3 = 0; i3 < keys.length; ++i3) {
+        var num = parseInt(keys[i3], 10);
+        if (String(num) === keys[i3] && num > max) {
           max = num;
         }
       }
@@ -15125,9 +15125,9 @@ var require_utils = __commonJS({
         if (isOverflow(source)) {
           var sourceKeys = Object.keys(source);
           var result = options && options.plainObjects ? { __proto__: null, 0: target } : { 0: target };
-          for (var m = 0; m < sourceKeys.length; m++) {
-            var oldKey = parseInt(sourceKeys[m], 10);
-            result[oldKey + 1] = source[sourceKeys[m]];
+          for (var m2 = 0; m2 < sourceKeys.length; m2++) {
+            var oldKey = parseInt(sourceKeys[m2], 10);
+            result[oldKey + 1] = source[sourceKeys[m2]];
           }
           return markOverflow(result, getMaxIndex(source) + 1);
         }
@@ -15148,16 +15148,16 @@ var require_utils = __commonJS({
         }
       }
       if (isArray(target) && isArray(source)) {
-        source.forEach(function(item, i2) {
-          if (has.call(target, i2)) {
-            var targetItem = target[i2];
+        source.forEach(function(item, i3) {
+          if (has.call(target, i3)) {
+            var targetItem = target[i3];
             if (targetItem && typeof targetItem === "object" && item && typeof item === "object") {
-              target[i2] = merge2(targetItem, item, options);
+              target[i3] = merge2(targetItem, item, options);
             } else {
               target[target.length] = item;
             }
           } else {
-            target[i2] = item;
+            target[i3] = item;
           }
         });
         if (options && typeof options.arrayLimit === "number" && target.length > options.arrayLimit) {
@@ -15209,7 +15209,7 @@ var require_utils = __commonJS({
       }
       try {
         return decodeURIComponent(strWithoutPlus);
-      } catch (e) {
+      } catch (e2) {
         return strWithoutPlus;
       }
     };
@@ -15231,17 +15231,17 @@ var require_utils = __commonJS({
         }
         ancestors.set(value, true);
         var copy;
-        for (var i2 = 0; i2 < value.length; i2 += 1) {
-          var item = value[i2];
+        for (var i3 = 0; i3 < value.length; i3 += 1) {
+          var item = value[i3];
           var coerced = toCoercible2(item, ancestors);
           if (!copy && coerced !== item) {
             copy = [];
-            for (var j = 0; j < i2; j += 1) {
-              copy[j] = value[j];
+            for (var j2 = 0; j2 < i3; j2 += 1) {
+              copy[j2] = value[j2];
             }
           }
           if (copy) {
-            copy[i2] = coerced;
+            copy[i3] = coerced;
           }
         }
         ancestors["delete"](value);
@@ -15276,37 +15276,37 @@ var require_utils = __commonJS({
         }).replace(/\+/g, "%2B");
       }
       var out = "";
-      for (var j = 0; j < string.length; j += limit) {
-        var segment = string.length >= limit ? string.slice(j, j + limit) : string;
-        if (j + limit < string.length) {
+      for (var j2 = 0; j2 < string.length; j2 += limit) {
+        var segment = string.length >= limit ? string.slice(j2, j2 + limit) : string;
+        if (j2 + limit < string.length) {
           var last = segment.charCodeAt(segment.length - 1);
           if (last >= 55296 && last <= 56319) {
             segment = segment.slice(0, -1);
-            j -= 1;
+            j2 -= 1;
           }
         }
         var arr = [];
-        for (var i2 = 0; i2 < segment.length; ++i2) {
-          var c = segment.charCodeAt(i2);
-          if (c === 45 || c === 46 || c === 95 || c === 126 || c >= 48 && c <= 57 || c >= 65 && c <= 90 || c >= 97 && c <= 122 || format === formats.RFC1738 && (c === 40 || c === 41)) {
-            arr[arr.length] = segment.charAt(i2);
+        for (var i3 = 0; i3 < segment.length; ++i3) {
+          var c2 = segment.charCodeAt(i3);
+          if (c2 === 45 || c2 === 46 || c2 === 95 || c2 === 126 || c2 >= 48 && c2 <= 57 || c2 >= 65 && c2 <= 90 || c2 >= 97 && c2 <= 122 || format === formats.RFC1738 && (c2 === 40 || c2 === 41)) {
+            arr[arr.length] = segment.charAt(i3);
             continue;
           }
-          if (c < 128) {
-            arr[arr.length] = hexTable[c];
+          if (c2 < 128) {
+            arr[arr.length] = hexTable[c2];
             continue;
           }
-          if (c < 2048) {
-            arr[arr.length] = hexTable[192 | c >> 6] + hexTable[128 | c & 63];
+          if (c2 < 2048) {
+            arr[arr.length] = hexTable[192 | c2 >> 6] + hexTable[128 | c2 & 63];
             continue;
           }
-          if (c < 55296 || c >= 57344) {
-            arr[arr.length] = hexTable[224 | c >> 12] + hexTable[128 | c >> 6 & 63] + hexTable[128 | c & 63];
+          if (c2 < 55296 || c2 >= 57344) {
+            arr[arr.length] = hexTable[224 | c2 >> 12] + hexTable[128 | c2 >> 6 & 63] + hexTable[128 | c2 & 63];
             continue;
           }
-          i2 += 1;
-          c = 65536 + ((c & 1023) << 10 | segment.charCodeAt(i2) & 1023);
-          arr[arr.length] = hexTable[240 | c >> 18] + hexTable[128 | c >> 12 & 63] + hexTable[128 | c >> 6 & 63] + hexTable[128 | c & 63];
+          i3 += 1;
+          c2 = 65536 + ((c2 & 1023) << 10 | segment.charCodeAt(i3) & 1023);
+          arr[arr.length] = hexTable[240 | c2 >> 18] + hexTable[128 | c2 >> 12 & 63] + hexTable[128 | c2 >> 6 & 63] + hexTable[128 | c2 & 63];
         }
         out += arr.join("");
       }
@@ -15315,12 +15315,12 @@ var require_utils = __commonJS({
     var compact = function compact2(value) {
       var queue = [{ obj: { o: value }, prop: "o" }];
       var refs = getSideChannel();
-      for (var i2 = 0; i2 < queue.length; ++i2) {
-        var item = queue[i2];
+      for (var i3 = 0; i3 < queue.length; ++i3) {
+        var item = queue[i3];
         var obj = item.obj[item.prop];
         var keys = Object.keys(obj);
-        for (var j = 0; j < keys.length; ++j) {
-          var key = keys[j];
+        for (var j2 = 0; j2 < keys.length; ++j2) {
+          var key = keys[j2];
           var val = obj[key];
           if (typeof val === "object" && val !== null && !refs.has(val)) {
             queue[queue.length] = { obj, prop: key };
@@ -15340,21 +15340,21 @@ var require_utils = __commonJS({
       }
       return !!(obj.constructor && typeof obj.constructor.isBuffer === "function" && obj.constructor.isBuffer(obj));
     };
-    var combine = function combine2(a, b, arrayLimit, plainObjects, throwOnLimitExceeded) {
-      if (isOverflow(a)) {
+    var combine = function combine2(a2, b2, arrayLimit, plainObjects, throwOnLimitExceeded) {
+      if (isOverflow(a2)) {
         if (throwOnLimitExceeded) {
           throw new RangeError("Array limit exceeded. Only " + arrayLimit + " element" + (arrayLimit === 1 ? "" : "s") + " allowed in an array.");
         }
-        var bValues = isArray(b) ? b : [b];
-        var newIndex = getMaxIndex(a);
-        for (var i2 = 0; i2 < bValues.length; ++i2) {
+        var bValues = isArray(b2) ? b2 : [b2];
+        var newIndex = getMaxIndex(a2);
+        for (var i3 = 0; i3 < bValues.length; ++i3) {
           newIndex += 1;
-          a[newIndex] = bValues[i2];
+          a2[newIndex] = bValues[i3];
         }
-        setMaxIndex(a, newIndex);
-        return a;
+        setMaxIndex(a2, newIndex);
+        return a2;
       }
-      var result = [].concat(a, b);
+      var result = [].concat(a2, b2);
       if (result.length > arrayLimit) {
         if (throwOnLimitExceeded) {
           throw new RangeError("Array limit exceeded. Only " + arrayLimit + " element" + (arrayLimit === 1 ? "" : "s") + " allowed in an array.");
@@ -15363,15 +15363,15 @@ var require_utils = __commonJS({
       }
       return result;
     };
-    var maybeMap = function maybeMap2(val, fn) {
+    var maybeMap = function maybeMap2(val, fn2) {
       if (isArray(val)) {
         var mapped = [];
-        for (var i2 = 0; i2 < val.length; i2 += 1) {
-          mapped[mapped.length] = fn(val[i2]);
+        for (var i3 = 0; i3 < val.length; i3 += 1) {
+          mapped[mapped.length] = fn2(val[i3]);
         }
         return mapped;
       }
-      return fn(val);
+      return fn2(val);
     };
     module2.exports = {
       arrayToObject,
@@ -15443,8 +15443,8 @@ var require_stringify = __commonJS({
       skipNulls: false,
       strictNullHandling: false
     };
-    var isNonNullishPrimitive = function isNonNullishPrimitive2(v) {
-      return typeof v === "string" || typeof v === "number" || typeof v === "boolean" || typeof v === "symbol" || typeof v === "bigint";
+    var isNonNullishPrimitive = function isNonNullishPrimitive2(v2) {
+      return typeof v2 === "string" || typeof v2 === "number" || typeof v2 === "boolean" || typeof v2 === "symbol" || typeof v2 === "bigint";
     };
     var sentinel = {};
     var stringify = function stringify2(object, prefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, encoder, filter, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, sideChannel, depth, currentDepth) {
@@ -15500,8 +15500,8 @@ var require_stringify = __commonJS({
       var objKeys;
       if (generateArrayPrefix === "comma" && isArray(obj)) {
         if (encodeValuesOnly && encoder) {
-          obj = utils.maybeMap(obj, function(v) {
-            return v == null ? v : encoder(v, defaults.encoder, charset, "value", format);
+          obj = utils.maybeMap(obj, function(v2) {
+            return v2 == null ? v2 : encoder(v2, defaults.encoder, charset, "value", format);
           });
         }
         objKeys = [{ value: obj.length > 0 ? utils.toCoercible(obj).join(",") || null : void 0 }];
@@ -15516,8 +15516,8 @@ var require_stringify = __commonJS({
       if (allowEmptyArrays && isArray(obj) && obj.length === 0 && Object.keys(obj).length === 0) {
         return adjustedPrefix + "[]";
       }
-      for (var j = 0; j < objKeys.length; ++j) {
-        var key = objKeys[j];
+      for (var j2 = 0; j2 < objKeys.length; ++j2) {
+        var key = objKeys[j2];
         var value = typeof key === "object" && key && typeof key.value !== "undefined" ? key.value : obj[key];
         if (skipNulls && value === null) {
           continue;
@@ -15641,8 +15641,8 @@ var require_stringify = __commonJS({
         objKeys.sort(options.sort);
       }
       var sideChannel = getSideChannel();
-      for (var i2 = 0; i2 < objKeys.length; ++i2) {
-        var key = objKeys[i2];
+      for (var i3 = 0; i3 < objKeys.length; ++i3) {
+        var key = objKeys[i3];
         if (typeof key === "undefined" || key === null) {
           continue;
         }
@@ -15719,21 +15719,21 @@ var require_parse = __commonJS({
       var copies = getSideChannel();
       var result = {};
       var queue = [{ source: input, target: result }];
-      for (var i2 = 0; i2 < queue.length; ++i2) {
-        var source = queue[i2].source;
-        var target = queue[i2].target;
+      for (var i3 = 0; i3 < queue.length; ++i3) {
+        var source = queue[i3].source;
+        var target = queue[i3].target;
         var keys = Object.keys(source);
-        for (var j = 0; j < keys.length; ++j) {
-          var value = source[keys[j]];
+        for (var j2 = 0; j2 < keys.length; ++j2) {
+          var value = source[keys[j2]];
           if (isPlainContainer(value)) {
             if (!copies.has(value)) {
               var copy = emptyCopyOf(value);
               copies.set(value, copy);
               queue[queue.length] = { source: value, target: copy };
             }
-            target[keys[j]] = copies.get(value);
+            target[keys[j2]] = copies.get(value);
           } else {
-            target[keys[j]] = value;
+            target[keys[j2]] = value;
           }
         }
       }
@@ -15803,26 +15803,26 @@ var require_parse = __commonJS({
         throw new RangeError("Parameter limit exceeded. Only " + limit + " parameter" + (limit === 1 ? "" : "s") + " allowed.");
       }
       var skipIndex = -1;
-      var i2;
+      var i3;
       var charset = options.charset;
       if (options.charsetSentinel) {
-        for (i2 = 0; i2 < parts.length; ++i2) {
-          if (parts[i2].indexOf("utf8=") === 0) {
-            if (parts[i2] === charsetSentinel) {
+        for (i3 = 0; i3 < parts.length; ++i3) {
+          if (parts[i3].indexOf("utf8=") === 0) {
+            if (parts[i3] === charsetSentinel) {
               charset = "utf-8";
-            } else if (parts[i2] === isoSentinel) {
+            } else if (parts[i3] === isoSentinel) {
               charset = "iso-8859-1";
             }
-            skipIndex = i2;
-            i2 = parts.length;
+            skipIndex = i3;
+            i3 = parts.length;
           }
         }
       }
-      for (i2 = 0; i2 < parts.length; ++i2) {
-        if (i2 === skipIndex) {
+      for (i3 = 0; i3 < parts.length; ++i3) {
+        if (i3 === skipIndex) {
           continue;
         }
-        var part = parts[i2];
+        var part = parts[i3];
         var bracketEqualsPos = part.indexOf("]=");
         var pos = bracketEqualsPos === -1 ? part.indexOf("=") : bracketEqualsPos + 1;
         var isEmptyBracketKey = pos > 1 && part.slice(pos - 2, pos) === "[]";
@@ -15879,9 +15879,9 @@ var require_parse = __commonJS({
         currentArrayLength = Array.isArray(val) && val[parentKey] ? val[parentKey].length : 0;
       }
       var leaf = valuesParsed ? val : parseArrayValue(val, options, currentArrayLength);
-      for (var i2 = chain.length - 1; i2 >= 0; --i2) {
+      for (var i3 = chain.length - 1; i3 >= 0; --i3) {
         var obj;
-        var root = chain[i2];
+        var root = chain[i3];
         if (root === "[]" && options.parseArrays) {
           if (utils.isOverflow(leaf)) {
             obj = leaf;
@@ -15921,8 +15921,8 @@ var require_parse = __commonJS({
     var topLevelDotsToBrackets = function topLevelDotsToBrackets2(key) {
       var result = "";
       var depth = 0;
-      for (var i2 = 0; i2 < key.length; i2 += 1) {
-        var cu = key.charCodeAt(i2);
+      for (var i3 = 0; i3 < key.length; i3 += 1) {
+        var cu = key.charCodeAt(i3);
         if (cu === 91) {
           depth += 1;
           result += "[";
@@ -15931,16 +15931,16 @@ var require_parse = __commonJS({
             depth -= 1;
           }
           result += "]";
-        } else if (cu === 46 && depth === 0 && i2 + 1 < key.length && key.charCodeAt(i2 + 1) !== 46 && key.charCodeAt(i2 + 1) !== 91) {
-          var start = i2 + 1;
-          var j = start;
-          while (j < key.length && key.charCodeAt(j) !== 46 && key.charCodeAt(j) !== 91) {
-            j += 1;
+        } else if (cu === 46 && depth === 0 && i3 + 1 < key.length && key.charCodeAt(i3 + 1) !== 46 && key.charCodeAt(i3 + 1) !== 91) {
+          var start = i3 + 1;
+          var j2 = start;
+          while (j2 < key.length && key.charCodeAt(j2) !== 46 && key.charCodeAt(j2) !== 91) {
+            j2 += 1;
           }
-          result += "[" + key.slice(start, j) + "]";
-          i2 = j - 1;
+          result += "[" + key.slice(start, j2) + "]";
+          i3 = j2 - 1;
         } else {
-          result += key.charAt(i2);
+          result += key.charAt(i3);
         }
       }
       return result;
@@ -15966,24 +15966,24 @@ var require_parse = __commonJS({
         }
         segments[segments.length] = parent;
       }
-      var n = key.length;
+      var n2 = key.length;
       var open = first;
       var collected = 0;
       while (open >= 0 && collected < options.depth) {
         var level = 1;
-        var i2 = open + 1;
+        var i3 = open + 1;
         var close = -1;
-        while (i2 < n && close < 0) {
-          var cu = key.charCodeAt(i2);
+        while (i3 < n2 && close < 0) {
+          var cu = key.charCodeAt(i3);
           if (cu === 91) {
             level += 1;
           } else if (cu === 93) {
             level -= 1;
             if (level === 0) {
-              close = i2;
+              close = i3;
             }
           }
-          i2 += 1;
+          i3 += 1;
         }
         if (close < 0) {
           segments[segments.length] = "[" + key.slice(open) + "]";
@@ -16075,8 +16075,8 @@ var require_parse = __commonJS({
       var tempObj = typeof str === "string" ? parseValues(str, options) : copyInput(str);
       var obj = options.plainObjects ? { __proto__: null } : {};
       var keys = Object.keys(tempObj);
-      for (var i2 = 0; i2 < keys.length; ++i2) {
-        var key = keys[i2];
+      for (var i3 = 0; i3 < keys.length; ++i3) {
+        var key = keys[i3];
         var newObj = parseKeys(key, tempObj[key], options, typeof str === "string");
         obj = utils.merge(obj, newObj, options);
       }
@@ -16214,10 +16214,10 @@ var require_digest_header = __commonJS({
     function digestAuthHeader(method, uri, wwwAuthenticate, userpass) {
       const parts = wwwAuthenticate.split(",");
       const opts = {};
-      for (let i2 = 0; i2 < parts.length; i2++) {
-        const m = AUTH_KEY_VALUE_RE.exec(parts[i2]);
-        if (m) {
-          opts[m[1]] = m[2].replace(/["']/g, "");
+      for (let i3 = 0; i3 < parts.length; i3++) {
+        const m2 = AUTH_KEY_VALUE_RE.exec(parts[i3]);
+        if (m2) {
+          opts[m2[1]] = m2[2].replace(/["']/g, "");
         }
       }
       if (!opts.realm || !opts.nonce) {
@@ -16230,13 +16230,13 @@ var require_digest_header = __commonJS({
       const cnonce = crypto3.randomBytes(8).toString("hex");
       const ha1 = md5(userpass[0] + ":" + opts.realm + ":" + userpass[1]);
       const ha2 = md5(method.toUpperCase() + ":" + uri);
-      let s = ha1 + ":" + opts.nonce;
+      let s2 = ha1 + ":" + opts.nonce;
       if (qop) {
         qop = qop.split(",")[0];
-        s += ":" + nc + ":" + cnonce + ":" + qop;
+        s2 += ":" + nc + ":" + cnonce + ":" + qop;
       }
-      s += ":" + ha2;
-      const response = md5(s);
+      s2 += ":" + ha2;
+      const response = md5(s2);
       let authstring = 'Digest username="' + userpass[0] + '", realm="' + opts.realm + '", nonce="' + opts.nonce + '", uri="' + uri + '", response="' + response + '"';
       if (opts.opaque) {
         authstring += ', opaque="' + opts.opaque + '"';
@@ -16369,14 +16369,14 @@ var require_statuses = __commonJS({
       if (typeof code !== "string") {
         throw new TypeError("code must be a number or string");
       }
-      var n = parseInt(code, 10);
-      if (!isNaN(n)) {
-        if (!status[n]) throw new Error("invalid status code: " + n);
-        return n;
+      var n2 = parseInt(code, 10);
+      if (!isNaN(n2)) {
+        if (!status[n2]) throw new Error("invalid status code: " + n2);
+        return n2;
       }
-      n = status[code.toLowerCase()];
-      if (!n) throw new Error('invalid status message: "' + code + '"');
-      return n;
+      n2 = status[code.toLowerCase()];
+      if (!n2) throw new Error('invalid status message: "' + code + '"');
+      return n2;
     }
   }
 });
@@ -16406,8 +16406,8 @@ var require_content_type = __commonJS({
       if (parameters && typeof parameters === "object") {
         var param;
         var params = Object.keys(parameters).sort();
-        for (var i2 = 0; i2 < params.length; i2++) {
-          param = params[i2];
+        for (var i3 = 0; i3 < params.length; i3++) {
+          param = params[i3];
           if (!TOKEN_REGEXP.test(param)) {
             throw new TypeError("invalid parameter name");
           }
@@ -16494,19 +16494,19 @@ var require_ee_first = __commonJS({
       if (!Array.isArray(stuff))
         throw new TypeError("arg must be an array of [ee, events...] arrays");
       var cleanups = [];
-      for (var i2 = 0; i2 < stuff.length; i2++) {
-        var arr = stuff[i2];
+      for (var i3 = 0; i3 < stuff.length; i3++) {
+        var arr = stuff[i3];
         if (!Array.isArray(arr) || arr.length < 2)
           throw new TypeError("each array member must be [ee, events...]");
-        var ee = arr[0];
-        for (var j = 1; j < arr.length; j++) {
-          var event = arr[j];
-          var fn = listener(event, callback);
-          ee.on(event, fn);
+        var ee2 = arr[0];
+        for (var j2 = 1; j2 < arr.length; j2++) {
+          var event = arr[j2];
+          var fn2 = listener(event, callback);
+          ee2.on(event, fn2);
           cleanups.push({
-            ee,
+            ee: ee2,
             event,
-            fn
+            fn: fn2
           });
         }
       }
@@ -16515,14 +16515,14 @@ var require_ee_first = __commonJS({
         done.apply(null, arguments);
       }
       function cleanup() {
-        var x2;
-        for (var i3 = 0; i3 < cleanups.length; i3++) {
-          x2 = cleanups[i3];
-          x2.ee.removeListener(x2.event, x2.fn);
+        var x3;
+        for (var i4 = 0; i4 < cleanups.length; i4++) {
+          x3 = cleanups[i4];
+          x3.ee.removeListener(x3.event, x3.fn);
         }
       }
-      function thunk(fn2) {
-        done = fn2;
+      function thunk(fn3) {
+        done = fn3;
       }
       thunk.cancel = cleanup;
       return thunk;
@@ -16530,12 +16530,12 @@ var require_ee_first = __commonJS({
     function listener(event, done) {
       return function onevent(arg1) {
         var args = new Array(arguments.length);
-        var ee = this;
+        var ee2 = this;
         var err2 = event === "error" ? arg1 : null;
-        for (var i2 = 0; i2 < args.length; i2++) {
-          args[i2] = arguments[i2];
+        for (var i3 = 0; i3 < args.length; i3++) {
+          args[i3] = arguments[i3];
         }
-        done(err2, ee, event, args);
+        done(err2, ee2, event, args);
       };
     }
   }
@@ -16545,24 +16545,24 @@ var require_ee_first = __commonJS({
 var require_wrappy = __commonJS({
   "node_modules/.pnpm/wrappy@1.0.2/node_modules/wrappy/wrappy.js"(exports2, module2) {
     module2.exports = wrappy;
-    function wrappy(fn, cb) {
-      if (fn && cb) return wrappy(fn)(cb);
-      if (typeof fn !== "function")
+    function wrappy(fn2, cb) {
+      if (fn2 && cb) return wrappy(fn2)(cb);
+      if (typeof fn2 !== "function")
         throw new TypeError("need wrapper function");
-      Object.keys(fn).forEach(function(k) {
-        wrapper[k] = fn[k];
+      Object.keys(fn2).forEach(function(k2) {
+        wrapper[k2] = fn2[k2];
       });
       return wrapper;
       function wrapper() {
         var args = new Array(arguments.length);
-        for (var i2 = 0; i2 < args.length; i2++) {
-          args[i2] = arguments[i2];
+        for (var i3 = 0; i3 < args.length; i3++) {
+          args[i3] = arguments[i3];
         }
-        var ret = fn.apply(this, args);
+        var ret = fn2.apply(this, args);
         var cb2 = args[args.length - 1];
         if (typeof ret === "function" && ret !== cb2) {
-          Object.keys(cb2).forEach(function(k) {
-            ret[k] = cb2[k];
+          Object.keys(cb2).forEach(function(k2) {
+            ret[k2] = cb2[k2];
           });
         }
         return ret;
@@ -16591,26 +16591,26 @@ var require_once = __commonJS({
         configurable: true
       });
     });
-    function once(fn) {
-      var f = function() {
-        if (f.called) return f.value;
-        f.called = true;
-        return f.value = fn.apply(this, arguments);
+    function once(fn2) {
+      var f2 = function() {
+        if (f2.called) return f2.value;
+        f2.called = true;
+        return f2.value = fn2.apply(this, arguments);
       };
-      f.called = false;
-      return f;
+      f2.called = false;
+      return f2;
     }
-    function onceStrict(fn) {
-      var f = function() {
-        if (f.called)
-          throw new Error(f.onceError);
-        f.called = true;
-        return f.value = fn.apply(this, arguments);
+    function onceStrict(fn2) {
+      var f2 = function() {
+        if (f2.called)
+          throw new Error(f2.onceError);
+        f2.called = true;
+        return f2.value = fn2.apply(this, arguments);
       };
-      var name = fn.name || "Function wrapped with `once`";
-      f.onceError = name + " shouldn't be called more than once";
-      f.called = false;
-      return f;
+      var name = fn2.name || "Function wrapped with `once`";
+      f2.onceError = name + " shouldn't be called more than once";
+      f2.called = false;
+      return f2;
     }
   }
 });
@@ -16706,13 +16706,13 @@ var require_pump = __commonJS({
     var fs;
     try {
       fs = require_no_filesystem();
-    } catch (e) {
+    } catch (e2) {
     }
     var noop = function() {
     };
     var ancient = typeof process === "undefined" ? false : /^v?\.0/.test(process.version);
-    var isFn = function(fn) {
-      return typeof fn === "function";
+    var isFn = function(fn2) {
+      return typeof fn2 === "function";
     };
     var isFS = function(stream) {
       if (!ancient) return false;
@@ -16744,8 +16744,8 @@ var require_pump = __commonJS({
         callback(err2 || new Error("stream was destroyed"));
       };
     };
-    var call = function(fn) {
-      fn();
+    var call = function(fn2) {
+      fn2();
     };
     var pipe = function(from, to) {
       return from.pipe(to);
@@ -16756,9 +16756,9 @@ var require_pump = __commonJS({
       if (Array.isArray(streams[0])) streams = streams[0];
       if (streams.length < 2) throw new Error("pump requires two streams per minimum");
       var error;
-      var destroys = streams.map(function(stream, i2) {
-        var reading = i2 < streams.length - 1;
-        var writing = i2 > 0;
+      var destroys = streams.map(function(stream, i3) {
+        var reading = i3 < streams.length - 1;
+        var writing = i3 > 0;
         return destroyer(stream, reading, writing, function(err2) {
           if (!error) error = err2;
           if (err2) destroys.forEach(call);
@@ -16874,8 +16874,8 @@ var require_Mime = __commonJS({
     function Mime() {
       this._types = /* @__PURE__ */ Object.create(null);
       this._extensions = /* @__PURE__ */ Object.create(null);
-      for (let i2 = 0; i2 < arguments.length; i2++) {
-        this.define(arguments[i2]);
+      for (let i3 = 0; i3 < arguments.length; i3++) {
+        this.define(arguments[i3]);
       }
       this.define = this.define.bind(this);
       this.getType = this.getType.bind(this);
@@ -16883,12 +16883,12 @@ var require_Mime = __commonJS({
     }
     Mime.prototype.define = function(typeMap, force) {
       for (let type in typeMap) {
-        let extensions = typeMap[type].map(function(t2) {
-          return t2.toLowerCase();
+        let extensions = typeMap[type].map(function(t3) {
+          return t3.toLowerCase();
         });
         type = type.toLowerCase();
-        for (let i2 = 0; i2 < extensions.length; i2++) {
-          const ext = extensions[i2];
+        for (let i3 = 0; i3 < extensions.length; i3++) {
+          const ext = extensions[i3];
           if (ext[0] === "*") {
             continue;
           }
@@ -17035,42 +17035,42 @@ var require_destroy = __commonJS({
 var require_lib3 = __commonJS({
   "node_modules/.pnpm/node-hex@1.0.1/node_modules/node-hex/lib/index.js"(exports2, module2) {
     "use strict";
-    var zero = function(n, max) {
-      n = n.toString(16).toUpperCase();
-      while (n.length < max) {
-        n = "0" + n;
+    var zero = function(n2, max) {
+      n2 = n2.toString(16).toUpperCase();
+      while (n2.length < max) {
+        n2 = "0" + n2;
       }
-      return n;
+      return n2;
     };
     module2.exports = function(buffer) {
       var rows = Math.ceil(buffer.length / 16);
       var last = buffer.length % 16 || 16;
       var offsetLength = buffer.length.toString(16).length;
       if (offsetLength < 6) offsetLength = 6;
-      var i2;
+      var i3;
       var str = "";
-      var b = 0;
+      var b2 = 0;
       var lastBytes;
       var lastSpaces;
-      var v;
-      for (i2 = 0; i2 < rows; i2++) {
-        str += "\x1B[36m" + zero(b, offsetLength) + "\x1B[0m  ";
-        lastBytes = i2 === rows - 1 ? last : 16;
+      var v2;
+      for (i3 = 0; i3 < rows; i3++) {
+        str += "\x1B[36m" + zero(b2, offsetLength) + "\x1B[0m  ";
+        lastBytes = i3 === rows - 1 ? last : 16;
         lastSpaces = 16 - lastBytes;
-        var j;
-        for (j = 0; j < lastBytes; j++) {
-          str += " " + zero(buffer[b], 2);
-          b++;
+        var j2;
+        for (j2 = 0; j2 < lastBytes; j2++) {
+          str += " " + zero(buffer[b2], 2);
+          b2++;
         }
-        for (j = 0; j < lastSpaces; j++) {
+        for (j2 = 0; j2 < lastSpaces; j2++) {
           str += "   ";
         }
-        b -= lastBytes;
+        b2 -= lastBytes;
         str += "   ";
-        for (j = 0; j < lastBytes; j++) {
-          v = buffer[b];
-          str += v > 31 && v < 127 || v > 159 ? String.fromCharCode(v) : ".";
-          b++;
+        for (j2 = 0; j2 < lastBytes; j2++) {
+          v2 = buffer[b2];
+          str += v2 > 31 && v2 < 127 || v2 > 159 ? String.fromCharCode(v2) : ".";
+          b2++;
         }
         str += "\n";
       }
@@ -17122,8 +17122,8 @@ var require_formstream = __commonJS({
         return this;
       }
       size = size || 0;
-      for (var i2 = 0; i2 < this._streams.length; i2++) {
-        size += this._streams[i2][0].length;
+      for (var i3 = 0; i3 < this._streams.length; i3++) {
+        size += this._streams[i3][0].length;
         size += NEW_LINE_BUFFER.length;
       }
       this._knownStreamSize = size;
@@ -17141,8 +17141,8 @@ var require_formstream = __commonJS({
         headers["Content-Length"] = String(this._contentLength);
       }
       if (options) {
-        for (var k in options) {
-          headers[k] = options[k];
+        for (var k2 in options) {
+          headers[k2] = options[k2];
         }
       }
       debug("headers: %j", headers);
@@ -17230,8 +17230,8 @@ var require_formstream = __commonJS({
       var leading = [PADDING + this._boundary];
       var dispositions = [];
       if (disposition) {
-        for (var k in disposition) {
-          dispositions.push(k + '="' + disposition[k] + '"');
+        for (var k2 in disposition) {
+          dispositions.push(k2 + '="' + disposition[k2] + '"');
         }
       }
       leading.push("Content-Disposition: form-data; " + dispositions.join("; "));
@@ -17246,8 +17246,8 @@ var require_formstream = __commonJS({
       if (!this._buffers.length) {
         return;
       }
-      for (var i2 = 0; i2 < this._buffers.length; i2++) {
-        this.emit("data", this._buffers[i2]);
+      for (var i3 = 0; i3 < this._buffers.length; i3++) {
+        this.emit("data", this._buffers[i3]);
       }
       this._buffers = [];
     };
@@ -17629,7 +17629,7 @@ var require_safer = __commonJS({
     if (!safer.kStringMaxLength) {
       try {
         safer.kStringMaxLength = process.binding("buffer").kStringMaxLength;
-      } catch (e) {
+      } catch (e2) {
       }
     }
     if (!safer.constants) {
@@ -17763,8 +17763,8 @@ var require_internal = __commonJS({
     }
     InternalEncoderCesu8.prototype.write = function(str) {
       var buf = Buffer2.alloc(str.length * 3), bufIdx = 0;
-      for (var i2 = 0; i2 < str.length; i2++) {
-        var charCode = str.charCodeAt(i2);
+      for (var i3 = 0; i3 < str.length; i3++) {
+        var charCode = str.charCodeAt(i3);
         if (charCode < 128)
           buf[bufIdx++] = charCode;
         else if (charCode < 2048) {
@@ -17788,8 +17788,8 @@ var require_internal = __commonJS({
     }
     InternalDecoderCesu8.prototype.write = function(buf) {
       var acc = this.acc, contBytes = this.contBytes, accBytes = this.accBytes, res = "";
-      for (var i2 = 0; i2 < buf.length; i2++) {
-        var curByte = buf[i2];
+      for (var i3 = 0; i3 < buf.length; i3++) {
+        var curByte = buf[i3];
         if ((curByte & 192) !== 128) {
           if (contBytes > 0) {
             res += this.defaultCharUnicode;
@@ -17866,8 +17866,8 @@ var require_utf32 = __commonJS({
       var dst = Buffer2.alloc(src.length * 2);
       var write32 = this.isLE ? dst.writeUInt32LE : dst.writeUInt32BE;
       var offset = 0;
-      for (var i2 = 0; i2 < src.length; i2 += 2) {
-        var code = src.readUInt16LE(i2);
+      for (var i3 = 0; i3 < src.length; i3 += 2) {
+        var code = src.readUInt16LE(i3);
         var isHighSurrogate = 55296 <= code && code < 56320;
         var isLowSurrogate = 56320 <= code && code < 57344;
         if (this.highSurrogate) {
@@ -17913,7 +17913,7 @@ var require_utf32 = __commonJS({
     Utf32Decoder.prototype.write = function(src) {
       if (src.length === 0)
         return "";
-      var i2 = 0;
+      var i3 = 0;
       var codepoint = 0;
       var dst = Buffer2.alloc(src.length + 4);
       var offset = 0;
@@ -17921,28 +17921,28 @@ var require_utf32 = __commonJS({
       var overflow = this.overflow;
       var badChar = this.badChar;
       if (overflow.length > 0) {
-        for (; i2 < src.length && overflow.length < 4; i2++)
-          overflow.push(src[i2]);
+        for (; i3 < src.length && overflow.length < 4; i3++)
+          overflow.push(src[i3]);
         if (overflow.length === 4) {
           if (isLE) {
-            codepoint = overflow[i2] | overflow[i2 + 1] << 8 | overflow[i2 + 2] << 16 | overflow[i2 + 3] << 24;
+            codepoint = overflow[i3] | overflow[i3 + 1] << 8 | overflow[i3 + 2] << 16 | overflow[i3 + 3] << 24;
           } else {
-            codepoint = overflow[i2 + 3] | overflow[i2 + 2] << 8 | overflow[i2 + 1] << 16 | overflow[i2] << 24;
+            codepoint = overflow[i3 + 3] | overflow[i3 + 2] << 8 | overflow[i3 + 1] << 16 | overflow[i3] << 24;
           }
           overflow.length = 0;
           offset = _writeCodepoint(dst, offset, codepoint, badChar);
         }
       }
-      for (; i2 < src.length - 3; i2 += 4) {
+      for (; i3 < src.length - 3; i3 += 4) {
         if (isLE) {
-          codepoint = src[i2] | src[i2 + 1] << 8 | src[i2 + 2] << 16 | src[i2 + 3] << 24;
+          codepoint = src[i3] | src[i3 + 1] << 8 | src[i3 + 2] << 16 | src[i3 + 3] << 24;
         } else {
-          codepoint = src[i2 + 3] | src[i2 + 2] << 8 | src[i2 + 1] << 16 | src[i2] << 24;
+          codepoint = src[i3 + 3] | src[i3 + 2] << 8 | src[i3 + 1] << 16 | src[i3] << 24;
         }
         offset = _writeCodepoint(dst, offset, codepoint, badChar);
       }
-      for (; i2 < src.length; i2++) {
-        overflow.push(src[i2]);
+      for (; i3 < src.length; i3++) {
+        overflow.push(src[i3]);
       }
       return dst.slice(0, offset).toString("ucs2");
     };
@@ -17999,8 +17999,8 @@ var require_utf32 = __commonJS({
         var encoding = detectEncoding(this.initialBufs, this.options.defaultEncoding);
         this.decoder = this.iconv.getDecoder(encoding, this.options);
         var resStr = "";
-        for (var i2 = 0; i2 < this.initialBufs.length; i2++)
-          resStr += this.decoder.write(this.initialBufs[i2]);
+        for (var i3 = 0; i3 < this.initialBufs.length; i3++)
+          resStr += this.decoder.write(this.initialBufs[i3]);
         this.initialBufs.length = this.initialBufsLen = 0;
         return resStr;
       }
@@ -18011,8 +18011,8 @@ var require_utf32 = __commonJS({
         var encoding = detectEncoding(this.initialBufs, this.options.defaultEncoding);
         this.decoder = this.iconv.getDecoder(encoding, this.options);
         var resStr = "";
-        for (var i2 = 0; i2 < this.initialBufs.length; i2++)
-          resStr += this.decoder.write(this.initialBufs[i2]);
+        for (var i3 = 0; i3 < this.initialBufs.length; i3++)
+          resStr += this.decoder.write(this.initialBufs[i3]);
         var trail = this.decoder.end();
         if (trail)
           resStr += trail;
@@ -18022,29 +18022,29 @@ var require_utf32 = __commonJS({
       return this.decoder.end();
     };
     function detectEncoding(bufs, defaultEncoding) {
-      var b = [];
+      var b2 = [];
       var charsProcessed = 0;
       var invalidLE = 0, invalidBE = 0;
       var bmpCharsLE = 0, bmpCharsBE = 0;
       outer_loop:
-        for (var i2 = 0; i2 < bufs.length; i2++) {
-          var buf = bufs[i2];
-          for (var j = 0; j < buf.length; j++) {
-            b.push(buf[j]);
-            if (b.length === 4) {
+        for (var i3 = 0; i3 < bufs.length; i3++) {
+          var buf = bufs[i3];
+          for (var j2 = 0; j2 < buf.length; j2++) {
+            b2.push(buf[j2]);
+            if (b2.length === 4) {
               if (charsProcessed === 0) {
-                if (b[0] === 255 && b[1] === 254 && b[2] === 0 && b[3] === 0) {
+                if (b2[0] === 255 && b2[1] === 254 && b2[2] === 0 && b2[3] === 0) {
                   return "utf-32le";
                 }
-                if (b[0] === 0 && b[1] === 0 && b[2] === 254 && b[3] === 255) {
+                if (b2[0] === 0 && b2[1] === 0 && b2[2] === 254 && b2[3] === 255) {
                   return "utf-32be";
                 }
               }
-              if (b[0] !== 0 || b[1] > 16) invalidBE++;
-              if (b[3] !== 0 || b[2] > 16) invalidLE++;
-              if (b[0] === 0 && b[1] === 0 && (b[2] !== 0 || b[3] !== 0)) bmpCharsBE++;
-              if ((b[0] !== 0 || b[1] !== 0) && b[2] === 0 && b[3] === 0) bmpCharsLE++;
-              b.length = 0;
+              if (b2[0] !== 0 || b2[1] > 16) invalidBE++;
+              if (b2[3] !== 0 || b2[2] > 16) invalidLE++;
+              if (b2[0] === 0 && b2[1] === 0 && (b2[2] !== 0 || b2[3] !== 0)) bmpCharsBE++;
+              if ((b2[0] !== 0 || b2[1] !== 0) && b2[2] === 0 && b2[3] === 0) bmpCharsLE++;
+              b2.length = 0;
               charsProcessed++;
               if (charsProcessed >= 100) {
                 break outer_loop;
@@ -18074,10 +18074,10 @@ var require_utf16 = __commonJS({
     }
     Utf16BEEncoder.prototype.write = function(str) {
       var buf = Buffer2.from(str, "ucs2");
-      for (var i2 = 0; i2 < buf.length; i2 += 2) {
-        var tmp = buf[i2];
-        buf[i2] = buf[i2 + 1];
-        buf[i2 + 1] = tmp;
+      for (var i3 = 0; i3 < buf.length; i3 += 2) {
+        var tmp = buf[i3];
+        buf[i3] = buf[i3 + 1];
+        buf[i3 + 1] = tmp;
       }
       return buf;
     };
@@ -18089,19 +18089,19 @@ var require_utf16 = __commonJS({
     Utf16BEDecoder.prototype.write = function(buf) {
       if (buf.length == 0)
         return "";
-      var buf2 = Buffer2.alloc(buf.length + 1), i2 = 0, j = 0;
+      var buf2 = Buffer2.alloc(buf.length + 1), i3 = 0, j2 = 0;
       if (this.overflowByte !== -1) {
         buf2[0] = buf[0];
         buf2[1] = this.overflowByte;
-        i2 = 1;
-        j = 2;
+        i3 = 1;
+        j2 = 2;
       }
-      for (; i2 < buf.length - 1; i2 += 2, j += 2) {
-        buf2[j] = buf[i2 + 1];
-        buf2[j + 1] = buf[i2];
+      for (; i3 < buf.length - 1; i3 += 2, j2 += 2) {
+        buf2[j2] = buf[i3 + 1];
+        buf2[j2 + 1] = buf[i3];
       }
-      this.overflowByte = i2 == buf.length - 1 ? buf[buf.length - 1] : -1;
-      return buf2.slice(0, j).toString("ucs2");
+      this.overflowByte = i3 == buf.length - 1 ? buf[buf.length - 1] : -1;
+      return buf2.slice(0, j2).toString("ucs2");
     };
     Utf16BEDecoder.prototype.end = function() {
       this.overflowByte = -1;
@@ -18140,8 +18140,8 @@ var require_utf16 = __commonJS({
         var encoding = detectEncoding(this.initialBufs, this.options.defaultEncoding);
         this.decoder = this.iconv.getDecoder(encoding, this.options);
         var resStr = "";
-        for (var i2 = 0; i2 < this.initialBufs.length; i2++)
-          resStr += this.decoder.write(this.initialBufs[i2]);
+        for (var i3 = 0; i3 < this.initialBufs.length; i3++)
+          resStr += this.decoder.write(this.initialBufs[i3]);
         this.initialBufs.length = this.initialBufsLen = 0;
         return resStr;
       }
@@ -18152,8 +18152,8 @@ var require_utf16 = __commonJS({
         var encoding = detectEncoding(this.initialBufs, this.options.defaultEncoding);
         this.decoder = this.iconv.getDecoder(encoding, this.options);
         var resStr = "";
-        for (var i2 = 0; i2 < this.initialBufs.length; i2++)
-          resStr += this.decoder.write(this.initialBufs[i2]);
+        for (var i3 = 0; i3 < this.initialBufs.length; i3++)
+          resStr += this.decoder.write(this.initialBufs[i3]);
         var trail = this.decoder.end();
         if (trail)
           resStr += trail;
@@ -18163,22 +18163,22 @@ var require_utf16 = __commonJS({
       return this.decoder.end();
     };
     function detectEncoding(bufs, defaultEncoding) {
-      var b = [];
+      var b2 = [];
       var charsProcessed = 0;
       var asciiCharsLE = 0, asciiCharsBE = 0;
       outer_loop:
-        for (var i2 = 0; i2 < bufs.length; i2++) {
-          var buf = bufs[i2];
-          for (var j = 0; j < buf.length; j++) {
-            b.push(buf[j]);
-            if (b.length === 2) {
+        for (var i3 = 0; i3 < bufs.length; i3++) {
+          var buf = bufs[i3];
+          for (var j2 = 0; j2 < buf.length; j2++) {
+            b2.push(buf[j2]);
+            if (b2.length === 2) {
               if (charsProcessed === 0) {
-                if (b[0] === 255 && b[1] === 254) return "utf-16le";
-                if (b[0] === 254 && b[1] === 255) return "utf-16be";
+                if (b2[0] === 255 && b2[1] === 254) return "utf-16le";
+                if (b2[0] === 254 && b2[1] === 255) return "utf-16be";
               }
-              if (b[0] === 0 && b[1] !== 0) asciiCharsBE++;
-              if (b[0] !== 0 && b[1] === 0) asciiCharsLE++;
-              b.length = 0;
+              if (b2[0] === 0 && b2[1] !== 0) asciiCharsBE++;
+              if (b2[0] !== 0 && b2[1] === 0) asciiCharsLE++;
+              b2.length = 0;
               charsProcessed++;
               if (charsProcessed >= 100) {
                 break outer_loop;
@@ -18224,32 +18224,32 @@ var require_utf7 = __commonJS({
     }
     var base64Regex = /[A-Za-z0-9\/+]/;
     var base64Chars = [];
-    for (i2 = 0; i2 < 256; i2++)
-      base64Chars[i2] = base64Regex.test(String.fromCharCode(i2));
-    var i2;
+    for (i3 = 0; i3 < 256; i3++)
+      base64Chars[i3] = base64Regex.test(String.fromCharCode(i3));
+    var i3;
     var plusChar = "+".charCodeAt(0);
     var minusChar = "-".charCodeAt(0);
     var andChar = "&".charCodeAt(0);
     Utf7Decoder.prototype.write = function(buf) {
       var res = "", lastI = 0, inBase64 = this.inBase64, base64Accum = this.base64Accum;
-      for (var i3 = 0; i3 < buf.length; i3++) {
+      for (var i4 = 0; i4 < buf.length; i4++) {
         if (!inBase64) {
-          if (buf[i3] == plusChar) {
-            res += this.iconv.decode(buf.slice(lastI, i3), "ascii");
-            lastI = i3 + 1;
+          if (buf[i4] == plusChar) {
+            res += this.iconv.decode(buf.slice(lastI, i4), "ascii");
+            lastI = i4 + 1;
             inBase64 = true;
           }
         } else {
-          if (!base64Chars[buf[i3]]) {
-            if (i3 == lastI && buf[i3] == minusChar) {
+          if (!base64Chars[buf[i4]]) {
+            if (i4 == lastI && buf[i4] == minusChar) {
               res += "+";
             } else {
-              var b64str = base64Accum + this.iconv.decode(buf.slice(lastI, i3), "ascii");
+              var b64str = base64Accum + this.iconv.decode(buf.slice(lastI, i4), "ascii");
               res += this.iconv.decode(Buffer2.from(b64str, "base64"), "utf16-be");
             }
-            if (buf[i3] != minusChar)
-              i3--;
-            lastI = i3 + 1;
+            if (buf[i4] != minusChar)
+              i4--;
+            lastI = i4 + 1;
             inBase64 = false;
             base64Accum = "";
           }
@@ -18291,8 +18291,8 @@ var require_utf7 = __commonJS({
     }
     Utf7IMAPEncoder.prototype.write = function(str) {
       var inBase64 = this.inBase64, base64Accum = this.base64Accum, base64AccumIdx = this.base64AccumIdx, buf = Buffer2.alloc(str.length * 5 + 10), bufIdx = 0;
-      for (var i3 = 0; i3 < str.length; i3++) {
-        var uChar = str.charCodeAt(i3);
+      for (var i4 = 0; i4 < str.length; i4++) {
+        var uChar = str.charCodeAt(i4);
         if (32 <= uChar && uChar <= 126) {
           if (inBase64) {
             if (base64AccumIdx > 0) {
@@ -18347,24 +18347,24 @@ var require_utf7 = __commonJS({
     base64IMAPChars[",".charCodeAt(0)] = true;
     Utf7IMAPDecoder.prototype.write = function(buf) {
       var res = "", lastI = 0, inBase64 = this.inBase64, base64Accum = this.base64Accum;
-      for (var i3 = 0; i3 < buf.length; i3++) {
+      for (var i4 = 0; i4 < buf.length; i4++) {
         if (!inBase64) {
-          if (buf[i3] == andChar) {
-            res += this.iconv.decode(buf.slice(lastI, i3), "ascii");
-            lastI = i3 + 1;
+          if (buf[i4] == andChar) {
+            res += this.iconv.decode(buf.slice(lastI, i4), "ascii");
+            lastI = i4 + 1;
             inBase64 = true;
           }
         } else {
-          if (!base64IMAPChars[buf[i3]]) {
-            if (i3 == lastI && buf[i3] == minusChar) {
+          if (!base64IMAPChars[buf[i4]]) {
+            if (i4 == lastI && buf[i4] == minusChar) {
               res += "&";
             } else {
-              var b64str = base64Accum + this.iconv.decode(buf.slice(lastI, i3), "ascii").replace(/,/g, "/");
+              var b64str = base64Accum + this.iconv.decode(buf.slice(lastI, i4), "ascii").replace(/,/g, "/");
               res += this.iconv.decode(Buffer2.from(b64str, "base64"), "utf16-be");
             }
-            if (buf[i3] != minusChar)
-              i3--;
-            lastI = i3 + 1;
+            if (buf[i4] != minusChar)
+              i4--;
+            lastI = i4 + 1;
             inBase64 = false;
             base64Accum = "";
           }
@@ -18407,14 +18407,14 @@ var require_sbcs_codec = __commonJS({
         throw new Error("Encoding '" + codecOptions.type + "' has incorrect 'chars' (must be of len 128 or 256)");
       if (codecOptions.chars.length === 128) {
         var asciiString = "";
-        for (var i2 = 0; i2 < 128; i2++)
-          asciiString += String.fromCharCode(i2);
+        for (var i3 = 0; i3 < 128; i3++)
+          asciiString += String.fromCharCode(i3);
         codecOptions.chars = asciiString + codecOptions.chars;
       }
       this.decodeBuf = Buffer2.from(codecOptions.chars, "ucs2");
       var encodeBuf = Buffer2.alloc(65536, iconv.defaultCharSingleByte.charCodeAt(0));
-      for (var i2 = 0; i2 < codecOptions.chars.length; i2++)
-        encodeBuf[codecOptions.chars.charCodeAt(i2)] = i2;
+      for (var i3 = 0; i3 < codecOptions.chars.length; i3++)
+        encodeBuf[codecOptions.chars.charCodeAt(i3)] = i3;
       this.encodeBuf = encodeBuf;
     }
     SBCSCodec.prototype.encoder = SBCSEncoder;
@@ -18424,8 +18424,8 @@ var require_sbcs_codec = __commonJS({
     }
     SBCSEncoder.prototype.write = function(str) {
       var buf = Buffer2.alloc(str.length);
-      for (var i2 = 0; i2 < str.length; i2++)
-        buf[i2] = this.encodeBuf[str.charCodeAt(i2)];
+      for (var i3 = 0; i3 < str.length; i3++)
+        buf[i3] = this.encodeBuf[str.charCodeAt(i3)];
       return buf;
     };
     SBCSEncoder.prototype.end = function() {
@@ -18437,9 +18437,9 @@ var require_sbcs_codec = __commonJS({
       var decodeBuf = this.decodeBuf;
       var newBuf = Buffer2.alloc(buf.length * 2);
       var idx1 = 0, idx2 = 0;
-      for (var i2 = 0; i2 < buf.length; i2++) {
-        idx1 = buf[i2] * 2;
-        idx2 = i2 * 2;
+      for (var i3 = 0; i3 < buf.length; i3++) {
+        idx1 = buf[i3] * 2;
+        idx2 = i3 * 2;
         newBuf[idx2] = decodeBuf[idx1];
         newBuf[idx2 + 1] = decodeBuf[idx1 + 1];
       }
@@ -19070,9 +19070,9 @@ var require_dbcs_codec = __commonJS({
     var NODE_START = -1e3;
     var UNASSIGNED_NODE = new Array(256);
     var DEF_CHAR = -1;
-    for (i2 = 0; i2 < 256; i2++)
-      UNASSIGNED_NODE[i2] = UNASSIGNED;
-    var i2;
+    for (i3 = 0; i3 < 256; i3++)
+      UNASSIGNED_NODE[i3] = UNASSIGNED;
+    var i3;
     function DBCSCodec(codecOptions, iconv) {
       this.encodingName = codecOptions.encodingName;
       if (!codecOptions)
@@ -19083,8 +19083,8 @@ var require_dbcs_codec = __commonJS({
       this.decodeTables = [];
       this.decodeTables[0] = UNASSIGNED_NODE.slice(0);
       this.decodeTableSeq = [];
-      for (var i3 = 0; i3 < mappingTable.length; i3++)
-        this._addDecodeChunk(mappingTable[i3]);
+      for (var i4 = 0; i4 < mappingTable.length; i4++)
+        this._addDecodeChunk(mappingTable[i4]);
       if (typeof codecOptions.gb18030 === "function") {
         this.gb18030 = codecOptions.gb18030();
         var commonThirdByteNodeIdx = this.decodeTables.length;
@@ -19092,27 +19092,27 @@ var require_dbcs_codec = __commonJS({
         var commonFourthByteNodeIdx = this.decodeTables.length;
         this.decodeTables.push(UNASSIGNED_NODE.slice(0));
         var firstByteNode = this.decodeTables[0];
-        for (var i3 = 129; i3 <= 254; i3++) {
-          var secondByteNode = this.decodeTables[NODE_START - firstByteNode[i3]];
-          for (var j = 48; j <= 57; j++) {
-            if (secondByteNode[j] === UNASSIGNED) {
-              secondByteNode[j] = NODE_START - commonThirdByteNodeIdx;
-            } else if (secondByteNode[j] > NODE_START) {
+        for (var i4 = 129; i4 <= 254; i4++) {
+          var secondByteNode = this.decodeTables[NODE_START - firstByteNode[i4]];
+          for (var j2 = 48; j2 <= 57; j2++) {
+            if (secondByteNode[j2] === UNASSIGNED) {
+              secondByteNode[j2] = NODE_START - commonThirdByteNodeIdx;
+            } else if (secondByteNode[j2] > NODE_START) {
               throw new Error("gb18030 decode tables conflict at byte 2");
             }
-            var thirdByteNode = this.decodeTables[NODE_START - secondByteNode[j]];
-            for (var k = 129; k <= 254; k++) {
-              if (thirdByteNode[k] === UNASSIGNED) {
-                thirdByteNode[k] = NODE_START - commonFourthByteNodeIdx;
-              } else if (thirdByteNode[k] === NODE_START - commonFourthByteNodeIdx) {
+            var thirdByteNode = this.decodeTables[NODE_START - secondByteNode[j2]];
+            for (var k2 = 129; k2 <= 254; k2++) {
+              if (thirdByteNode[k2] === UNASSIGNED) {
+                thirdByteNode[k2] = NODE_START - commonFourthByteNodeIdx;
+              } else if (thirdByteNode[k2] === NODE_START - commonFourthByteNodeIdx) {
                 continue;
-              } else if (thirdByteNode[k] > NODE_START) {
+              } else if (thirdByteNode[k2] > NODE_START) {
                 throw new Error("gb18030 decode tables conflict at byte 3");
               }
-              var fourthByteNode = this.decodeTables[NODE_START - thirdByteNode[k]];
-              for (var l = 48; l <= 57; l++) {
-                if (fourthByteNode[l] === UNASSIGNED)
-                  fourthByteNode[l] = GB18030_CODE;
+              var fourthByteNode = this.decodeTables[NODE_START - thirdByteNode[k2]];
+              for (var l2 = 48; l2 <= 57; l2++) {
+                if (fourthByteNode[l2] === UNASSIGNED)
+                  fourthByteNode[l2] = GB18030_CODE;
               }
             }
           }
@@ -19123,13 +19123,13 @@ var require_dbcs_codec = __commonJS({
       this.encodeTableSeq = [];
       var skipEncodeChars = {};
       if (codecOptions.encodeSkipVals)
-        for (var i3 = 0; i3 < codecOptions.encodeSkipVals.length; i3++) {
-          var val = codecOptions.encodeSkipVals[i3];
+        for (var i4 = 0; i4 < codecOptions.encodeSkipVals.length; i4++) {
+          var val = codecOptions.encodeSkipVals[i4];
           if (typeof val === "number")
             skipEncodeChars[val] = true;
           else
-            for (var j = val.from; j <= val.to; j++)
-              skipEncodeChars[j] = true;
+            for (var j2 = val.from; j2 <= val.to; j2++)
+              skipEncodeChars[j2] = true;
         }
       this._fillEncodeTable(0, 0, skipEncodeChars);
       if (codecOptions.encodeAdd) {
@@ -19150,10 +19150,10 @@ var require_dbcs_codec = __commonJS({
       if (bytes.length == 0)
         bytes.push(0);
       var node = this.decodeTables[0];
-      for (var i3 = bytes.length - 1; i3 > 0; i3--) {
-        var val = node[bytes[i3]];
+      for (var i4 = bytes.length - 1; i4 > 0; i4--) {
+        var val = node[bytes[i4]];
         if (val == UNASSIGNED) {
-          node[bytes[i3]] = NODE_START - this.decodeTables.length;
+          node[bytes[i4]] = NODE_START - this.decodeTables.length;
           this.decodeTables.push(node = UNASSIGNED_NODE.slice(0));
         } else if (val <= NODE_START) {
           node = this.decodeTables[NODE_START - val];
@@ -19166,13 +19166,13 @@ var require_dbcs_codec = __commonJS({
       var curAddr = parseInt(chunk[0], 16);
       var writeTable = this._getDecodeTrieNode(curAddr);
       curAddr = curAddr & 255;
-      for (var k = 1; k < chunk.length; k++) {
-        var part = chunk[k];
+      for (var k2 = 1; k2 < chunk.length; k2++) {
+        var part = chunk[k2];
         if (typeof part === "string") {
-          for (var l = 0; l < part.length; ) {
-            var code = part.charCodeAt(l++);
+          for (var l2 = 0; l2 < part.length; ) {
+            var code = part.charCodeAt(l2++);
             if (55296 <= code && code < 56320) {
-              var codeTrail = part.charCodeAt(l++);
+              var codeTrail = part.charCodeAt(l2++);
               if (56320 <= codeTrail && codeTrail < 57344)
                 writeTable[curAddr++] = 65536 + (code - 55296) * 1024 + (codeTrail - 56320);
               else
@@ -19180,8 +19180,8 @@ var require_dbcs_codec = __commonJS({
             } else if (4080 < code && code <= 4095) {
               var len = 4095 - code + 2;
               var seq = [];
-              for (var m = 0; m < len; m++)
-                seq.push(part.charCodeAt(l++));
+              for (var m2 = 0; m2 < len; m2++)
+                seq.push(part.charCodeAt(l2++));
               writeTable[curAddr++] = SEQ_START - this.decodeTableSeq.length;
               this.decodeTableSeq.push(seq);
             } else
@@ -19189,7 +19189,7 @@ var require_dbcs_codec = __commonJS({
           }
         } else if (typeof part === "number") {
           var charCode = writeTable[curAddr - 1] + 1;
-          for (var l = 0; l < part; l++)
+          for (var l2 = 0; l2 < part; l2++)
             writeTable[curAddr++] = charCode++;
         } else
           throw new Error("Incorrect type '" + typeof part + "' given in " + this.encodingName + " at chunk " + chunk[0]);
@@ -19224,7 +19224,7 @@ var require_dbcs_codec = __commonJS({
         bucket[low] = SEQ_START - this.encodeTableSeq.length;
         this.encodeTableSeq.push(node);
       }
-      for (var j = 1; j < seq.length - 1; j++) {
+      for (var j2 = 1; j2 < seq.length - 1; j2++) {
         var oldVal = node[uCode];
         if (typeof oldVal === "object")
           node = oldVal;
@@ -19241,9 +19241,9 @@ var require_dbcs_codec = __commonJS({
       var node = this.decodeTables[nodeIdx];
       var hasValues = false;
       var subNodeEmpty = {};
-      for (var i3 = 0; i3 < 256; i3++) {
-        var uCode = node[i3];
-        var mbCode = prefix + i3;
+      for (var i4 = 0; i4 < 256; i4++) {
+        var uCode = node[i4];
+        var mbCode = prefix + i4;
         if (skipEncodeChars[mbCode])
           continue;
         if (uCode >= 0) {
@@ -19274,11 +19274,11 @@ var require_dbcs_codec = __commonJS({
       this.gb18030 = codec.gb18030;
     }
     DBCSEncoder.prototype.write = function(str) {
-      var newBuf = Buffer2.alloc(str.length * (this.gb18030 ? 4 : 3)), leadSurrogate = this.leadSurrogate, seqObj = this.seqObj, nextChar = -1, i3 = 0, j = 0;
+      var newBuf = Buffer2.alloc(str.length * (this.gb18030 ? 4 : 3)), leadSurrogate = this.leadSurrogate, seqObj = this.seqObj, nextChar = -1, i4 = 0, j2 = 0;
       while (true) {
         if (nextChar === -1) {
-          if (i3 == str.length) break;
-          var uCode = str.charCodeAt(i3++);
+          if (i4 == str.length) break;
+          var uCode = str.charCodeAt(i4++);
         } else {
           var uCode = nextChar;
           nextChar = -1;
@@ -19334,13 +19334,13 @@ var require_dbcs_codec = __commonJS({
             var idx = findIdx(this.gb18030.uChars, uCode);
             if (idx != -1) {
               var dbcsCode = this.gb18030.gbChars[idx] + (uCode - this.gb18030.uChars[idx]);
-              newBuf[j++] = 129 + Math.floor(dbcsCode / 12600);
+              newBuf[j2++] = 129 + Math.floor(dbcsCode / 12600);
               dbcsCode = dbcsCode % 12600;
-              newBuf[j++] = 48 + Math.floor(dbcsCode / 1260);
+              newBuf[j2++] = 48 + Math.floor(dbcsCode / 1260);
               dbcsCode = dbcsCode % 1260;
-              newBuf[j++] = 129 + Math.floor(dbcsCode / 10);
+              newBuf[j2++] = 129 + Math.floor(dbcsCode / 10);
               dbcsCode = dbcsCode % 10;
-              newBuf[j++] = 48 + dbcsCode;
+              newBuf[j2++] = 48 + dbcsCode;
               continue;
             }
           }
@@ -19348,47 +19348,47 @@ var require_dbcs_codec = __commonJS({
         if (dbcsCode === UNASSIGNED)
           dbcsCode = this.defaultCharSingleByte;
         if (dbcsCode < 256) {
-          newBuf[j++] = dbcsCode;
+          newBuf[j2++] = dbcsCode;
         } else if (dbcsCode < 65536) {
-          newBuf[j++] = dbcsCode >> 8;
-          newBuf[j++] = dbcsCode & 255;
+          newBuf[j2++] = dbcsCode >> 8;
+          newBuf[j2++] = dbcsCode & 255;
         } else if (dbcsCode < 16777216) {
-          newBuf[j++] = dbcsCode >> 16;
-          newBuf[j++] = dbcsCode >> 8 & 255;
-          newBuf[j++] = dbcsCode & 255;
+          newBuf[j2++] = dbcsCode >> 16;
+          newBuf[j2++] = dbcsCode >> 8 & 255;
+          newBuf[j2++] = dbcsCode & 255;
         } else {
-          newBuf[j++] = dbcsCode >>> 24;
-          newBuf[j++] = dbcsCode >>> 16 & 255;
-          newBuf[j++] = dbcsCode >>> 8 & 255;
-          newBuf[j++] = dbcsCode & 255;
+          newBuf[j2++] = dbcsCode >>> 24;
+          newBuf[j2++] = dbcsCode >>> 16 & 255;
+          newBuf[j2++] = dbcsCode >>> 8 & 255;
+          newBuf[j2++] = dbcsCode & 255;
         }
       }
       this.seqObj = seqObj;
       this.leadSurrogate = leadSurrogate;
-      return newBuf.slice(0, j);
+      return newBuf.slice(0, j2);
     };
     DBCSEncoder.prototype.end = function() {
       if (this.leadSurrogate === -1 && this.seqObj === void 0)
         return;
-      var newBuf = Buffer2.alloc(10), j = 0;
+      var newBuf = Buffer2.alloc(10), j2 = 0;
       if (this.seqObj) {
         var dbcsCode = this.seqObj[DEF_CHAR];
         if (dbcsCode !== void 0) {
           if (dbcsCode < 256) {
-            newBuf[j++] = dbcsCode;
+            newBuf[j2++] = dbcsCode;
           } else {
-            newBuf[j++] = dbcsCode >> 8;
-            newBuf[j++] = dbcsCode & 255;
+            newBuf[j2++] = dbcsCode >> 8;
+            newBuf[j2++] = dbcsCode & 255;
           }
         } else {
         }
         this.seqObj = void 0;
       }
       if (this.leadSurrogate !== -1) {
-        newBuf[j++] = this.defaultCharSingleByte;
+        newBuf[j2++] = this.defaultCharSingleByte;
         this.leadSurrogate = -1;
       }
-      return newBuf.slice(0, j);
+      return newBuf.slice(0, j2);
     };
     DBCSEncoder.prototype.findIdx = findIdx;
     function DBCSDecoder(options, codec) {
@@ -19401,18 +19401,18 @@ var require_dbcs_codec = __commonJS({
     }
     DBCSDecoder.prototype.write = function(buf) {
       var newBuf = Buffer2.alloc(buf.length * 2), nodeIdx = this.nodeIdx, prevBytes = this.prevBytes, prevOffset = this.prevBytes.length, seqStart = -this.prevBytes.length, uCode;
-      for (var i3 = 0, j = 0; i3 < buf.length; i3++) {
-        var curByte = i3 >= 0 ? buf[i3] : prevBytes[i3 + prevOffset];
+      for (var i4 = 0, j2 = 0; i4 < buf.length; i4++) {
+        var curByte = i4 >= 0 ? buf[i4] : prevBytes[i4 + prevOffset];
         var uCode = this.decodeTables[nodeIdx][curByte];
         if (uCode >= 0) {
         } else if (uCode === UNASSIGNED) {
           uCode = this.defaultCharUnicode.charCodeAt(0);
-          i3 = seqStart;
+          i4 = seqStart;
         } else if (uCode === GB18030_CODE) {
-          if (i3 >= 3) {
-            var ptr = (buf[i3 - 3] - 129) * 12600 + (buf[i3 - 2] - 48) * 1260 + (buf[i3 - 1] - 129) * 10 + (curByte - 48);
+          if (i4 >= 3) {
+            var ptr = (buf[i4 - 3] - 129) * 12600 + (buf[i4 - 2] - 48) * 1260 + (buf[i4 - 1] - 129) * 10 + (curByte - 48);
           } else {
-            var ptr = (prevBytes[i3 - 3 + prevOffset] - 129) * 12600 + ((i3 - 2 >= 0 ? buf[i3 - 2] : prevBytes[i3 - 2 + prevOffset]) - 48) * 1260 + ((i3 - 1 >= 0 ? buf[i3 - 1] : prevBytes[i3 - 1 + prevOffset]) - 129) * 10 + (curByte - 48);
+            var ptr = (prevBytes[i4 - 3 + prevOffset] - 129) * 12600 + ((i4 - 2 >= 0 ? buf[i4 - 2] : prevBytes[i4 - 2 + prevOffset]) - 48) * 1260 + ((i4 - 1 >= 0 ? buf[i4 - 1] : prevBytes[i4 - 1 + prevOffset]) - 129) * 10 + (curByte - 48);
           }
           var idx = findIdx(this.gb18030.gbChars, ptr);
           uCode = this.gb18030.uChars[idx] + ptr - this.gb18030.gbChars[idx];
@@ -19421,10 +19421,10 @@ var require_dbcs_codec = __commonJS({
           continue;
         } else if (uCode <= SEQ_START) {
           var seq = this.decodeTableSeq[SEQ_START - uCode];
-          for (var k = 0; k < seq.length - 1; k++) {
-            uCode = seq[k];
-            newBuf[j++] = uCode & 255;
-            newBuf[j++] = uCode >> 8;
+          for (var k2 = 0; k2 < seq.length - 1; k2++) {
+            uCode = seq[k2];
+            newBuf[j2++] = uCode & 255;
+            newBuf[j2++] = uCode >> 8;
           }
           uCode = seq[seq.length - 1];
         } else
@@ -19432,18 +19432,18 @@ var require_dbcs_codec = __commonJS({
         if (uCode >= 65536) {
           uCode -= 65536;
           var uCodeLead = 55296 | uCode >> 10;
-          newBuf[j++] = uCodeLead & 255;
-          newBuf[j++] = uCodeLead >> 8;
+          newBuf[j2++] = uCodeLead & 255;
+          newBuf[j2++] = uCodeLead >> 8;
           uCode = 56320 | uCode & 1023;
         }
-        newBuf[j++] = uCode & 255;
-        newBuf[j++] = uCode >> 8;
+        newBuf[j2++] = uCode & 255;
+        newBuf[j2++] = uCode >> 8;
         nodeIdx = 0;
-        seqStart = i3 + 1;
+        seqStart = i4 + 1;
       }
       this.nodeIdx = nodeIdx;
       this.prevBytes = seqStart >= 0 ? Array.prototype.slice.call(buf, seqStart) : prevBytes.slice(seqStart + prevOffset).concat(Array.prototype.slice.call(buf));
-      return newBuf.slice(0, j).toString("ucs2");
+      return newBuf.slice(0, j2).toString("ucs2");
     };
     DBCSDecoder.prototype.end = function() {
       var ret = "";
@@ -19462,15 +19462,15 @@ var require_dbcs_codec = __commonJS({
     function findIdx(table, val) {
       if (table[0] > val)
         return -1;
-      var l = 0, r = table.length;
-      while (l < r - 1) {
-        var mid = l + (r - l + 1 >> 1);
+      var l2 = 0, r2 = table.length;
+      while (l2 < r2 - 1) {
+        var mid = l2 + (r2 - l2 + 1 >> 1);
         if (table[mid] <= val)
-          l = mid;
+          l2 = mid;
         else
-          r = mid;
+          r2 = mid;
       }
-      return l;
+      return l2;
     }
   }
 });
@@ -20985,15 +20985,15 @@ var require_encodings = __commonJS({
       require_dbcs_codec(),
       require_dbcs_data()
     ];
-    for (i2 = 0; i2 < modules.length; i2++) {
-      module2 = modules[i2];
+    for (i3 = 0; i3 < modules.length; i3++) {
+      module2 = modules[i3];
       for (enc in module2)
         if (Object.prototype.hasOwnProperty.call(module2, enc))
           exports2[enc] = module2[enc];
     }
     var module2;
     var enc;
-    var i2;
+    var i3;
   }
 });
 
@@ -21020,8 +21020,8 @@ var require_streams = __commonJS({
           var res = this.conv.write(chunk);
           if (res && res.length) this.push(res);
           done();
-        } catch (e) {
-          done(e);
+        } catch (e2) {
+          done(e2);
         }
       };
       IconvLiteEncoderStream.prototype._flush = function(done) {
@@ -21029,8 +21029,8 @@ var require_streams = __commonJS({
           var res = this.conv.end();
           if (res && res.length) this.push(res);
           done();
-        } catch (e) {
-          done(e);
+        } catch (e2) {
+          done(e2);
         }
       };
       IconvLiteEncoderStream.prototype.collect = function(cb) {
@@ -21060,8 +21060,8 @@ var require_streams = __commonJS({
           var res = this.conv.write(chunk);
           if (res && res.length) this.push(res, this.encoding);
           done();
-        } catch (e) {
-          done(e);
+        } catch (e2) {
+          done(e2);
         }
       };
       IconvLiteDecoderStream.prototype._flush = function(done) {
@@ -21069,8 +21069,8 @@ var require_streams = __commonJS({
           var res = this.conv.end();
           if (res && res.length) this.push(res, this.encoding);
           done();
-        } catch (e) {
-          done(e);
+        } catch (e2) {
+          done(e2);
         }
       };
       IconvLiteDecoderStream.prototype.collect = function(cb) {
@@ -21126,7 +21126,7 @@ var require_lib4 = __commonJS({
       try {
         iconv.getCodec(enc);
         return true;
-      } catch (e) {
+      } catch (e2) {
         return false;
       }
     };
@@ -21197,7 +21197,7 @@ var require_lib4 = __commonJS({
     var stream_module;
     try {
       stream_module = require("stream");
-    } catch (e) {
+    } catch (e2) {
     }
     if (stream_module && stream_module.Transform) {
       iconv.enableStreamingAPI(stream_module);
@@ -21300,8 +21300,8 @@ var require_urllib = __commonJS({
       var cleaned = {};
       if (headers) {
         var names = utility.getOwnEnumerables(headers, true);
-        for (var i2 = 0; i2 < names.length; i2++) {
-          var name = names[i2];
+        for (var i3 = 0; i3 < names.length; i3++) {
+          var name = names[i3];
           if (list.indexOf(name.toLowerCase()) === -1) {
             cleaned[name] = headers[name];
           }
@@ -21447,8 +21447,8 @@ var require_urllib = __commonJS({
       var originHeaderKeys = {};
       if (args.headers) {
         var names = utility.getOwnEnumerables(args.headers, true);
-        for (var i2 = 0; i2 < names.length; i2++) {
-          var name = names[i2];
+        for (var i3 = 0; i3 < names.length; i3++) {
+          var name = names[i3];
           var key = name.toLowerCase();
           if (key !== name) {
             originHeaderKeys[key] = name;
@@ -21470,8 +21470,8 @@ var require_urllib = __commonJS({
         "secureProtocol",
         "secureOptions"
       ];
-      for (var i2 = 0; i2 < sslNames.length; i2++) {
-        var name = sslNames[i2];
+      for (var i3 = 0; i3 < sslNames.length; i3++) {
+        var name = sslNames[i3];
         if (args.hasOwnProperty(name)) {
           options[name] = args[name];
         }
@@ -21494,9 +21494,9 @@ var require_urllib = __commonJS({
         var files = args.files;
         var uploadFiles = [];
         if (Array.isArray(files)) {
-          for (var i2 = 0; i2 < files.length; i2++) {
-            var field = "file" + (i2 === 0 ? "" : i2);
-            uploadFiles.push([field, files[i2]]);
+          for (var i3 = 0; i3 < files.length; i3++) {
+            var field = "file" + (i3 === 0 ? "" : i3);
+            uploadFiles.push([field, files[i3]]);
           }
         } else {
           if (Buffer.isBuffer(files) || typeof files.pipe === "function" || typeof files === "string") {
@@ -21513,12 +21513,12 @@ var require_urllib = __commonJS({
             form.field(fieldName, args.data[fieldName]);
           }
         }
-        for (var i2 = 0; i2 < uploadFiles.length; i2++) {
-          var item = uploadFiles[i2];
+        for (var i3 = 0; i3 < uploadFiles.length; i3++) {
+          var item = uploadFiles[i3];
           if (Buffer.isBuffer(item[1])) {
-            form.buffer(item[0], item[1], "bufferfile" + i2);
+            form.buffer(item[0], item[1], "bufferfile" + i3);
           } else if (typeof item[1].pipe === "function") {
-            var filename = item[1].path || "streamfile" + i2;
+            var filename = item[1].path || "streamfile" + i3;
             filename = path.basename(filename);
             form.stream(item[0], item[1], filename);
           } else {
@@ -21527,8 +21527,8 @@ var require_urllib = __commonJS({
         }
         var formHeaders = form.headers();
         var formHeaderNames = utility.getOwnEnumerables(formHeaders, true);
-        for (var i2 = 0; i2 < formHeaderNames.length; i2++) {
-          var name = formHeaderNames[i2];
+        for (var i3 = 0; i3 < formHeaderNames.length; i3++) {
+          var name = formHeaderNames[i3];
           options.headers[name.toLowerCase()] = formHeaders[name];
         }
         debug("set multipart headers: %j, method: %s", formHeaders, options.method);
@@ -21689,9 +21689,9 @@ var require_urllib = __commonJS({
         }
         var freeSocketTimeout = agent && (agent.options && agent.options.freeSocketTimeout || agent.freeSocketKeepAliveTimeout);
         if (agent && agent.keepAlive && freeSocketTimeout > 0 && statusCode >= 200 && headers.connection === "keep-alive" && headers["keep-alive"]) {
-          var m = KEEP_ALIVE_RE.exec(headers["keep-alive"]);
-          if (m) {
-            var seconds = parseInt(m[1]);
+          var m2 = KEEP_ALIVE_RE.exec(headers["keep-alive"]);
+          if (m2) {
+            var seconds = parseInt(m2[1]);
             if (seconds > 0) {
               var serverSocketTimeout = seconds * 1e3 - 500;
               if (serverSocketTimeout < freeSocketTimeout) {
@@ -21952,7 +21952,7 @@ var require_urllib = __commonJS({
             first([
               [writeStream, "close"],
               [res, "aborted"]
-            ], function(_, stream, event) {
+            ], function(_2, stream, event) {
               debug("Request#%d %s: writeStream or res %s event emitted", reqId, url, event);
               done(__err || null, null, res);
             });
@@ -22022,19 +22022,19 @@ var require_urllib = __commonJS({
             if (!encoding && TEXT_DATA_TYPES.indexOf(args.dataType) >= 0) {
               try {
                 data = decodeBodyByCharset(data, res);
-              } catch (e) {
-                debug("decodeBodyByCharset error: %s", e);
+              } catch (e2) {
+                debug("decodeBodyByCharset error: %s", e2);
                 return done(null, data, res);
               }
               if (args.dataType === "json") {
                 if (responseSize === 0) {
                   data = null;
                 } else {
-                  var r = parseJSON(data, fixJSONCtlChars);
-                  if (r.error) {
-                    err3 = r.error;
+                  var r2 = parseJSON(data, fixJSONCtlChars);
+                  if (r2.error) {
+                    err3 = r2.error;
                   } else {
-                    data = r.data;
+                    data = r2.data;
                   }
                 }
               }
@@ -22116,8 +22116,8 @@ var require_urllib = __commonJS({
           if (originKeys.length) {
             var finalHeaders = {};
             var names = utility.getOwnEnumerables(options.headers, true);
-            for (var i2 = 0; i2 < names.length; i2++) {
-              var name = names[i2];
+            for (var i3 = 0; i3 < names.length; i3++) {
+              var name = names[i3];
               finalHeaders[originHeaderKeys[name] || name] = options.headers[name];
             }
             finalOptions = Object.assign({}, options);
@@ -22265,8 +22265,8 @@ var require_urllib = __commonJS({
       // \u0009
     };
     var JSONCtlCharsRE = /[\u0000-\u001F\u005C]/g;
-    function _replaceOneChar(c) {
-      return JSONCtlCharsMap[c] || "\\u" + (c.charCodeAt(0) + 65536).toString(16).substr(1);
+    function _replaceOneChar(c2) {
+      return JSONCtlCharsMap[c2] || "\\u" + (c2.charCodeAt(0) + 65536).toString(16).substr(1);
     }
     function replaceJSONCtlChars(str) {
       return str.replace(JSONCtlCharsRE, _replaceOneChar);
@@ -22694,7 +22694,7 @@ var require_bowser = __commonJS({
       else if (typeof define == "function" && define.amd) define(name, definition);
       else root[name] = definition();
     })(exports2, "bowser", function() {
-      var t2 = true;
+      var t3 = true;
       function detect(ua) {
         function getFirstMatch(regex) {
           var match = ua.match(regex);
@@ -22708,213 +22708,213 @@ var require_bowser = __commonJS({
         if (/opera/i.test(ua)) {
           result = {
             name: "Opera",
-            opera: t2,
+            opera: t3,
             version: versionIdentifier || getFirstMatch(/(?:opera|opr|opios)[\s\/](\d+(\.\d+)?)/i)
           };
         } else if (/opr\/|opios/i.test(ua)) {
           result = {
             name: "Opera",
-            opera: t2,
+            opera: t3,
             version: getFirstMatch(/(?:opr|opios)[\s\/](\d+(\.\d+)?)/i) || versionIdentifier
           };
         } else if (/SamsungBrowser/i.test(ua)) {
           result = {
             name: "Samsung Internet for Android",
-            samsungBrowser: t2,
+            samsungBrowser: t3,
             version: versionIdentifier || getFirstMatch(/(?:SamsungBrowser)[\s\/](\d+(\.\d+)?)/i)
           };
         } else if (/Whale/i.test(ua)) {
           result = {
             name: "NAVER Whale browser",
-            whale: t2,
+            whale: t3,
             version: getFirstMatch(/(?:whale)[\s\/](\d+(?:\.\d+)+)/i)
           };
         } else if (/MZBrowser/i.test(ua)) {
           result = {
             name: "MZ Browser",
-            mzbrowser: t2,
+            mzbrowser: t3,
             version: getFirstMatch(/(?:MZBrowser)[\s\/](\d+(?:\.\d+)+)/i)
           };
         } else if (/coast/i.test(ua)) {
           result = {
             name: "Opera Coast",
-            coast: t2,
+            coast: t3,
             version: versionIdentifier || getFirstMatch(/(?:coast)[\s\/](\d+(\.\d+)?)/i)
           };
         } else if (/focus/i.test(ua)) {
           result = {
             name: "Focus",
-            focus: t2,
+            focus: t3,
             version: getFirstMatch(/(?:focus)[\s\/](\d+(?:\.\d+)+)/i)
           };
         } else if (/yabrowser/i.test(ua)) {
           result = {
             name: "Yandex Browser",
-            yandexbrowser: t2,
+            yandexbrowser: t3,
             version: versionIdentifier || getFirstMatch(/(?:yabrowser)[\s\/](\d+(\.\d+)?)/i)
           };
         } else if (/ucbrowser/i.test(ua)) {
           result = {
             name: "UC Browser",
-            ucbrowser: t2,
+            ucbrowser: t3,
             version: getFirstMatch(/(?:ucbrowser)[\s\/](\d+(?:\.\d+)+)/i)
           };
         } else if (/mxios/i.test(ua)) {
           result = {
             name: "Maxthon",
-            maxthon: t2,
+            maxthon: t3,
             version: getFirstMatch(/(?:mxios)[\s\/](\d+(?:\.\d+)+)/i)
           };
         } else if (/epiphany/i.test(ua)) {
           result = {
             name: "Epiphany",
-            epiphany: t2,
+            epiphany: t3,
             version: getFirstMatch(/(?:epiphany)[\s\/](\d+(?:\.\d+)+)/i)
           };
         } else if (/puffin/i.test(ua)) {
           result = {
             name: "Puffin",
-            puffin: t2,
+            puffin: t3,
             version: getFirstMatch(/(?:puffin)[\s\/](\d+(?:\.\d+)?)/i)
           };
         } else if (/sleipnir/i.test(ua)) {
           result = {
             name: "Sleipnir",
-            sleipnir: t2,
+            sleipnir: t3,
             version: getFirstMatch(/(?:sleipnir)[\s\/](\d+(?:\.\d+)+)/i)
           };
         } else if (/k-meleon/i.test(ua)) {
           result = {
             name: "K-Meleon",
-            kMeleon: t2,
+            kMeleon: t3,
             version: getFirstMatch(/(?:k-meleon)[\s\/](\d+(?:\.\d+)+)/i)
           };
         } else if (windowsphone) {
           result = {
             name: "Windows Phone",
             osname: "Windows Phone",
-            windowsphone: t2
+            windowsphone: t3
           };
           if (edgeVersion) {
-            result.msedge = t2;
+            result.msedge = t3;
             result.version = edgeVersion;
           } else {
-            result.msie = t2;
+            result.msie = t3;
             result.version = getFirstMatch(/iemobile\/(\d+(\.\d+)?)/i);
           }
         } else if (/msie|trident/i.test(ua)) {
           result = {
             name: "Internet Explorer",
-            msie: t2,
+            msie: t3,
             version: getFirstMatch(/(?:msie |rv:)(\d+(\.\d+)?)/i)
           };
         } else if (chromeos) {
           result = {
             name: "Chrome",
             osname: "Chrome OS",
-            chromeos: t2,
-            chromeBook: t2,
-            chrome: t2,
+            chromeos: t3,
+            chromeBook: t3,
+            chrome: t3,
             version: getFirstMatch(/(?:chrome|crios|crmo)\/(\d+(\.\d+)?)/i)
           };
         } else if (/edg([ea]|ios)/i.test(ua)) {
           result = {
             name: "Microsoft Edge",
-            msedge: t2,
+            msedge: t3,
             version: edgeVersion
           };
         } else if (/vivaldi/i.test(ua)) {
           result = {
             name: "Vivaldi",
-            vivaldi: t2,
+            vivaldi: t3,
             version: getFirstMatch(/vivaldi\/(\d+(\.\d+)?)/i) || versionIdentifier
           };
         } else if (sailfish) {
           result = {
             name: "Sailfish",
             osname: "Sailfish OS",
-            sailfish: t2,
+            sailfish: t3,
             version: getFirstMatch(/sailfish\s?browser\/(\d+(\.\d+)?)/i)
           };
         } else if (/seamonkey\//i.test(ua)) {
           result = {
             name: "SeaMonkey",
-            seamonkey: t2,
+            seamonkey: t3,
             version: getFirstMatch(/seamonkey\/(\d+(\.\d+)?)/i)
           };
         } else if (/firefox|iceweasel|fxios/i.test(ua)) {
           result = {
             name: "Firefox",
-            firefox: t2,
+            firefox: t3,
             version: getFirstMatch(/(?:firefox|iceweasel|fxios)[ \/](\d+(\.\d+)?)/i)
           };
           if (/\((mobile|tablet);[^\)]*rv:[\d\.]+\)/i.test(ua)) {
-            result.firefoxos = t2;
+            result.firefoxos = t3;
             result.osname = "Firefox OS";
           }
         } else if (silk) {
           result = {
             name: "Amazon Silk",
-            silk: t2,
+            silk: t3,
             version: getFirstMatch(/silk\/(\d+(\.\d+)?)/i)
           };
         } else if (/phantom/i.test(ua)) {
           result = {
             name: "PhantomJS",
-            phantom: t2,
+            phantom: t3,
             version: getFirstMatch(/phantomjs\/(\d+(\.\d+)?)/i)
           };
         } else if (/slimerjs/i.test(ua)) {
           result = {
             name: "SlimerJS",
-            slimer: t2,
+            slimer: t3,
             version: getFirstMatch(/slimerjs\/(\d+(\.\d+)?)/i)
           };
         } else if (/blackberry|\bbb\d+/i.test(ua) || /rim\stablet/i.test(ua)) {
           result = {
             name: "BlackBerry",
             osname: "BlackBerry OS",
-            blackberry: t2,
+            blackberry: t3,
             version: versionIdentifier || getFirstMatch(/blackberry[\d]+\/(\d+(\.\d+)?)/i)
           };
         } else if (webos) {
           result = {
             name: "WebOS",
             osname: "WebOS",
-            webos: t2,
+            webos: t3,
             version: versionIdentifier || getFirstMatch(/w(?:eb)?osbrowser\/(\d+(\.\d+)?)/i)
           };
-          /touchpad\//i.test(ua) && (result.touchpad = t2);
+          /touchpad\//i.test(ua) && (result.touchpad = t3);
         } else if (/bada/i.test(ua)) {
           result = {
             name: "Bada",
             osname: "Bada",
-            bada: t2,
+            bada: t3,
             version: getFirstMatch(/dolfin\/(\d+(\.\d+)?)/i)
           };
         } else if (tizen) {
           result = {
             name: "Tizen",
             osname: "Tizen",
-            tizen: t2,
+            tizen: t3,
             version: getFirstMatch(/(?:tizen\s?)?browser\/(\d+(\.\d+)?)/i) || versionIdentifier
           };
         } else if (/qupzilla/i.test(ua)) {
           result = {
             name: "QupZilla",
-            qupzilla: t2,
+            qupzilla: t3,
             version: getFirstMatch(/(?:qupzilla)[\s\/](\d+(?:\.\d+)+)/i) || versionIdentifier
           };
         } else if (/chromium/i.test(ua)) {
           result = {
             name: "Chromium",
-            chromium: t2,
+            chromium: t3,
             version: getFirstMatch(/(?:chromium)[\s\/](\d+(?:\.\d+)?)/i) || versionIdentifier
           };
         } else if (/chrome|crios|crmo/i.test(ua)) {
           result = {
             name: "Chrome",
-            chrome: t2,
+            chrome: t3,
             version: getFirstMatch(/(?:chrome|crios|crmo)\/(\d+(\.\d+)?)/i)
           };
         } else if (android) {
@@ -22925,7 +22925,7 @@ var require_bowser = __commonJS({
         } else if (/safari|applewebkit/i.test(ua)) {
           result = {
             name: "Safari",
-            safari: t2
+            safari: t3
           };
           if (versionIdentifier) {
             result.version = versionIdentifier;
@@ -22940,7 +22940,7 @@ var require_bowser = __commonJS({
         } else if (/googlebot/i.test(ua)) {
           result = {
             name: "Googlebot",
-            googlebot: t2,
+            googlebot: t3,
             version: getFirstMatch(/googlebot\/(\d+(\.\d+))/i) || versionIdentifier
           };
         } else {
@@ -22952,41 +22952,41 @@ var require_bowser = __commonJS({
         if (!result.msedge && /(apple)?webkit/i.test(ua)) {
           if (/(apple)?webkit\/537\.36/i.test(ua)) {
             result.name = result.name || "Blink";
-            result.blink = t2;
+            result.blink = t3;
           } else {
             result.name = result.name || "Webkit";
-            result.webkit = t2;
+            result.webkit = t3;
           }
           if (!result.version && versionIdentifier) {
             result.version = versionIdentifier;
           }
         } else if (!result.opera && /gecko\//i.test(ua)) {
           result.name = result.name || "Gecko";
-          result.gecko = t2;
+          result.gecko = t3;
           result.version = result.version || getFirstMatch(/gecko\/(\d+(\.\d+)?)/i);
         }
         if (!result.windowsphone && (android || result.silk)) {
-          result.android = t2;
+          result.android = t3;
           result.osname = "Android";
         } else if (!result.windowsphone && iosdevice) {
-          result[iosdevice] = t2;
-          result.ios = t2;
+          result[iosdevice] = t3;
+          result.ios = t3;
           result.osname = "iOS";
         } else if (mac) {
-          result.mac = t2;
+          result.mac = t3;
           result.osname = "macOS";
         } else if (xbox) {
-          result.xbox = t2;
+          result.xbox = t3;
           result.osname = "Xbox";
         } else if (windows) {
-          result.windows = t2;
+          result.windows = t3;
           result.osname = "Windows";
         } else if (linux) {
-          result.linux = t2;
+          result.linux = t3;
           result.osname = "Linux";
         }
-        function getWindowsVersion(s) {
-          switch (s) {
+        function getWindowsVersion(s2) {
+          switch (s2) {
             case "NT":
               return "NT";
             case "XP":
@@ -23038,21 +23038,21 @@ var require_bowser = __commonJS({
         }
         var osMajorVersion = !result.windows && osVersion.split(".")[0];
         if (tablet || nexusTablet || iosdevice == "ipad" || android && (osMajorVersion == 3 || osMajorVersion >= 4 && !mobile) || result.silk) {
-          result.tablet = t2;
+          result.tablet = t3;
         } else if (mobile || iosdevice == "iphone" || iosdevice == "ipod" || android || nexusMobile || result.blackberry || result.webos || result.bada) {
-          result.mobile = t2;
+          result.mobile = t3;
         }
         if (result.msedge || result.msie && result.version >= 10 || result.yandexbrowser && result.version >= 15 || result.vivaldi && result.version >= 1 || result.chrome && result.version >= 20 || result.samsungBrowser && result.version >= 4 || result.whale && compareVersions([result.version, "1.0"]) === 1 || result.mzbrowser && compareVersions([result.version, "6.0"]) === 1 || result.focus && compareVersions([result.version, "1.0"]) === 1 || result.firefox && result.version >= 20 || result.safari && result.version >= 6 || result.opera && result.version >= 10 || result.ios && result.osversion && result.osversion.split(".")[0] >= 6 || result.blackberry && result.version >= 10.1 || result.chromium && result.version >= 20) {
-          result.a = t2;
+          result.a = t3;
         } else if (result.msie && result.version < 10 || result.chrome && result.version < 20 || result.firefox && result.version < 20 || result.safari && result.version < 6 || result.opera && result.version < 10 || result.ios && result.osversion && result.osversion.split(".")[0] < 6 || result.chromium && result.version < 20) {
-          result.c = t2;
-        } else result.x = t2;
+          result.c = t3;
+        } else result.x = t3;
         return result;
       }
       var bowser = detect(typeof navigator !== "undefined" ? navigator.userAgent || "" : "");
       bowser.test = function(browserList) {
-        for (var i2 = 0; i2 < browserList.length; ++i2) {
-          var browserItem = browserList[i2];
+        for (var i3 = 0; i3 < browserList.length; ++i3) {
+          var browserItem = browserList[i3];
           if (typeof browserItem === "string") {
             if (browserItem in bowser) {
               return true;
@@ -23065,12 +23065,12 @@ var require_bowser = __commonJS({
         return version.split(".").length;
       }
       function map(arr, iterator) {
-        var result = [], i2;
+        var result = [], i3;
         if (Array.prototype.map) {
           return Array.prototype.map.call(arr, iterator);
         }
-        for (i2 = 0; i2 < arr.length; i2++) {
-          result.push(iterator(arr[i2]));
+        for (i3 = 0; i3 < arr.length; i3++) {
+          result.push(iterator(arr[i3]));
         }
         return result;
       }
@@ -23171,20 +23171,20 @@ var require_util2 = __commonJS({
       return arg === void 0;
     }
     exports2.isUndefined = isUndefined;
-    function isRegExp(re) {
-      return objectToString(re) === "[object RegExp]";
+    function isRegExp(re2) {
+      return objectToString(re2) === "[object RegExp]";
     }
     exports2.isRegExp = isRegExp;
     function isObject(arg) {
       return typeof arg === "object" && arg !== null;
     }
     exports2.isObject = isObject;
-    function isDate(d) {
-      return objectToString(d) === "[object Date]";
+    function isDate(d2) {
+      return objectToString(d2) === "[object Date]";
     }
     exports2.isDate = isDate;
-    function isError(e) {
-      return objectToString(e) === "[object Error]" || e instanceof Error;
+    function isError(e2) {
+      return objectToString(e2) === "[object Error]" || e2 instanceof Error;
     }
     exports2.isError = isError;
     function isFunction(arg) {
@@ -23197,8 +23197,8 @@ var require_util2 = __commonJS({
     }
     exports2.isPrimitive = isPrimitive;
     exports2.isBuffer = require("buffer").Buffer.isBuffer;
-    function objectToString(o) {
-      return Object.prototype.toString.call(o);
+    function objectToString(o2) {
+      return Object.prototype.toString.call(o2);
     }
   }
 });
@@ -23231,11 +23231,11 @@ var require_is_class = __commonJS({
   "node_modules/.pnpm/is-class-hotfix@0.0.6/node_modules/is-class-hotfix/is-class.js"(exports2, module2) {
     (function(root) {
       var toString = Function.prototype.toString;
-      function fnBody(fn) {
-        return toString.call(fn).replace(/^[^{]*{\s*/, "").replace(/\s*}[^}]*$/, "");
+      function fnBody(fn2) {
+        return toString.call(fn2).replace(/^[^{]*{\s*/, "").replace(/\s*}[^}]*$/, "");
       }
-      function isClass(fn) {
-        return typeof fn === "function" && (/^class(?:\s|{)/.test(toString.call(fn)) || /^.*classCallCheck\(/.test(fnBody(fn)));
+      function isClass(fn2) {
+        return typeof fn2 === "function" && (/^class(?:\s|{)/.test(toString.call(fn2)) || /^.*classCallCheck\(/.test(fnBody(fn2)));
       }
       if (typeof exports2 !== "undefined") {
         if (typeof module2 !== "undefined" && module2.exports) {
@@ -23313,8 +23313,8 @@ var require_is_type_of = __commonJS({
       return obj instanceof Error;
     };
     exports2.array = Array.isArray;
-    function transform(m) {
-      var name = m.slice(2);
+    function transform(m2) {
+      var name = m2.slice(2);
       name = name[0].toLowerCase() + name.slice(1);
       return name;
     }
@@ -23415,7 +23415,7 @@ var require_getRawTag = __commonJS({
       try {
         value[symToStringTag] = void 0;
         var unmasked = true;
-      } catch (e) {
+      } catch (e2) {
       }
       var result = nativeObjectToString.call(value);
       if (unmasked) {
@@ -23535,7 +23535,7 @@ var require_encodeString = __commonJS({
     var toString_1 = __importDefault(require_toString());
     function encodeString(str) {
       const tempStr = toString_1.default(str);
-      return encodeURIComponent(tempStr).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+      return encodeURIComponent(tempStr).replace(/[!'()*]/g, (c2) => `%${c2.charCodeAt(0).toString(16).toUpperCase()}`);
     }
     exports2.encodeString = encodeString;
   }
@@ -23614,8 +23614,8 @@ var require_signUtils = __commonJS({
         return [];
       }
       const OSS_PREFIX = "x-oss-";
-      return [...new Set(additionalHeaders.map((v) => v.toLowerCase()))].filter((v) => {
-        return v !== "content-type" && v !== "content-md5" && !v.startsWith(OSS_PREFIX);
+      return [...new Set(additionalHeaders.map((v2) => v2.toLowerCase()))].filter((v2) => {
+        return v2 !== "content-type" && v2 !== "content-md5" && !v2.startsWith(OSS_PREFIX);
       }).sort();
     };
     exports2.getCanonicalRequest = function getCanonicalRequest(method, request, bucketName, objectName, additionalHeaders) {
@@ -23634,24 +23634,24 @@ var require_signUtils = __commonJS({
       signContent.push(
         qs.stringify(queries, {
           encoder: encodeString,
-          sort: (a, b) => a.localeCompare(b),
+          sort: (a2, b2) => a2.localeCompare(b2),
           strictNullHandling: true
         })
       );
       if (additionalHeaders) {
-        additionalHeaders.forEach((v) => {
-          if (!Object.prototype.hasOwnProperty.call(headers, v)) {
-            throw Error(`Can't find additional header ${v} in request headers.`);
+        additionalHeaders.forEach((v2) => {
+          if (!Object.prototype.hasOwnProperty.call(headers, v2)) {
+            throw Error(`Can't find additional header ${v2} in request headers.`);
           }
         });
       }
       const tempHeaders = new Set(additionalHeaders);
-      Object.keys(headers).forEach((v) => {
-        if (v === "content-type" || v === "content-md5" || v.startsWith(OSS_PREFIX)) {
-          tempHeaders.add(v);
+      Object.keys(headers).forEach((v2) => {
+        if (v2 === "content-type" || v2 === "content-md5" || v2.startsWith(OSS_PREFIX)) {
+          tempHeaders.add(v2);
         }
       });
-      const canonicalHeaders = `${[...tempHeaders].sort().map((v) => `${v}:${is.string(headers[v]) ? headers[v].trim() : headers[v]}
+      const canonicalHeaders = `${[...tempHeaders].sort().map((v2) => `${v2}:${is.string(headers[v2]) ? headers[v2].trim() : headers[v2]}
 `).join("")}`;
       signContent.push(canonicalHeaders);
       if (additionalHeaders && additionalHeaders.length > 0) {
@@ -23693,8 +23693,8 @@ var require_signUtils = __commonJS({
       const product = this.getProduct(cloudBoxId);
       const fixedAdditionalHeaders = this.fixAdditionalHeaders(additionalHeaders);
       const fixedHeaders = {};
-      Object.entries(request.headers).forEach((v) => {
-        fixedHeaders[v[0]] = is.string(v[1]) ? Buffer.from(v[1], headerEncoding).toString() : v[1];
+      Object.entries(request.headers).forEach((v2) => {
+        fixedHeaders[v2[0]] = is.string(v2[1]) ? Buffer.from(v2[1], headerEncoding).toString() : v2[1];
       });
       const date = fixedHeaders["x-oss-date"] || request.queries && request.queries["x-oss-date"];
       const canonicalRequest = this.getCanonicalRequest(
@@ -23725,9 +23725,9 @@ var require_signUtils = __commonJS({
         subResource[trafficLimitKey] = options.trafficLimit;
       }
       if (options.response) {
-        Object.keys(options.response).forEach((k) => {
-          const key = `response-${k.toLowerCase()}`;
-          subResource[key] = options.response[k];
+        Object.keys(options.response).forEach((k2) => {
+          const key = `response-${k2.toLowerCase()}`;
+          subResource[key] = options.response[k2];
         });
       }
       Object.keys(options).forEach((key) => {
@@ -23982,48 +23982,48 @@ var require_dateformat = __commonJS({
               gmt = true;
             }
           }
-          var _ = utc ? "getUTC" : "get";
-          var d = date[_ + "Date"]();
-          var D = date[_ + "Day"]();
-          var m = date[_ + "Month"]();
-          var y = date[_ + "FullYear"]();
-          var H = date[_ + "Hours"]();
-          var M = date[_ + "Minutes"]();
-          var s = date[_ + "Seconds"]();
-          var L = date[_ + "Milliseconds"]();
-          var o = utc ? 0 : date.getTimezoneOffset();
-          var W = getWeek(date);
-          var N = getDayOfWeek(date);
+          var _2 = utc ? "getUTC" : "get";
+          var d2 = date[_2 + "Date"]();
+          var D2 = date[_2 + "Day"]();
+          var m2 = date[_2 + "Month"]();
+          var y2 = date[_2 + "FullYear"]();
+          var H2 = date[_2 + "Hours"]();
+          var M2 = date[_2 + "Minutes"]();
+          var s2 = date[_2 + "Seconds"]();
+          var L2 = date[_2 + "Milliseconds"]();
+          var o2 = utc ? 0 : date.getTimezoneOffset();
+          var W2 = getWeek(date);
+          var N2 = getDayOfWeek(date);
           var flags = {
-            d,
-            dd: pad(d),
-            ddd: dateFormat.i18n.dayNames[D],
-            dddd: dateFormat.i18n.dayNames[D + 7],
-            m: m + 1,
-            mm: pad(m + 1),
-            mmm: dateFormat.i18n.monthNames[m],
-            mmmm: dateFormat.i18n.monthNames[m + 12],
-            yy: String(y).slice(2),
-            yyyy: y,
-            h: H % 12 || 12,
-            hh: pad(H % 12 || 12),
-            H,
-            HH: pad(H),
-            M,
-            MM: pad(M),
-            s,
-            ss: pad(s),
-            l: pad(L, 3),
-            L: pad(Math.round(L / 10)),
-            t: H < 12 ? "a" : "p",
-            tt: H < 12 ? "am" : "pm",
-            T: H < 12 ? "A" : "P",
-            TT: H < 12 ? "AM" : "PM",
+            d: d2,
+            dd: pad(d2),
+            ddd: dateFormat.i18n.dayNames[D2],
+            dddd: dateFormat.i18n.dayNames[D2 + 7],
+            m: m2 + 1,
+            mm: pad(m2 + 1),
+            mmm: dateFormat.i18n.monthNames[m2],
+            mmmm: dateFormat.i18n.monthNames[m2 + 12],
+            yy: String(y2).slice(2),
+            yyyy: y2,
+            h: H2 % 12 || 12,
+            hh: pad(H2 % 12 || 12),
+            H: H2,
+            HH: pad(H2),
+            M: M2,
+            MM: pad(M2),
+            s: s2,
+            ss: pad(s2),
+            l: pad(L2, 3),
+            L: pad(Math.round(L2 / 10)),
+            t: H2 < 12 ? "a" : "p",
+            tt: H2 < 12 ? "am" : "pm",
+            T: H2 < 12 ? "A" : "P",
+            TT: H2 < 12 ? "AM" : "PM",
             Z: gmt ? "GMT" : utc ? "UTC" : (String(date).match(timezone) || [""]).pop().replace(timezoneClip, ""),
-            o: (o > 0 ? "-" : "+") + pad(Math.floor(Math.abs(o) / 60) * 100 + Math.abs(o) % 60, 4),
-            S: ["th", "st", "nd", "rd"][d % 10 > 3 ? 0 : (d % 100 - d % 10 != 10) * d % 10],
-            W,
-            N
+            o: (o2 > 0 ? "-" : "+") + pad(Math.floor(Math.abs(o2) / 60) * 100 + Math.abs(o2) % 60, 4),
+            S: ["th", "st", "nd", "rd"][d2 % 10 > 3 ? 0 : (d2 % 100 - d2 % 10 != 10) * d2 % 10],
+            W: W2,
+            N: N2
           };
           return mask.replace(token, function(match) {
             if (match in flags) {
@@ -24215,8 +24215,8 @@ var require_getReqUrl = __commonJS({
         if (is_type_of_1.default.string(params.subres)) {
           subresAsQuery[params.subres] = "";
         } else if (is_type_of_1.default.array(params.subres)) {
-          params.subres.forEach((k) => {
-            subresAsQuery[k] = "";
+          params.subres.forEach((k2) => {
+            subresAsQuery[k2] = "";
           });
         } else {
           subresAsQuery = params.subres;
@@ -24322,26 +24322,26 @@ var require_createRequest = __commonJS({
         }
       }
       const { hasOwnProperty } = Object.prototype;
-      for (const k in headers) {
-        if (headers[k] && hasOwnProperty.call(headers, k)) {
-          headers[k] = encoder(String(headers[k]), this.options.headerEncoding);
+      for (const k2 in headers) {
+        if (headers[k2] && hasOwnProperty.call(headers, k2)) {
+          headers[k2] = encoder(String(headers[k2]), this.options.headerEncoding);
         }
       }
       const queries = {};
       if (_isString(params.subres)) {
         queries[params.subres] = null;
       } else if (_isArray(params.subres)) {
-        params.subres.forEach((v) => {
-          queries[v] = null;
+        params.subres.forEach((v2) => {
+          queries[v2] = null;
         });
       } else if (_isObject(params.subres)) {
-        Object.entries(params.subres).forEach((v) => {
-          queries[v[0]] = v[1] === "" ? null : v[1];
+        Object.entries(params.subres).forEach((v2) => {
+          queries[v2[0]] = v2[1] === "" ? null : v2[1];
         });
       }
       if (_isObject(params.query)) {
-        Object.entries(params.query).forEach((v) => {
-          queries[v[0]] = v[1];
+        Object.entries(params.query).forEach((v2) => {
+          queries[v2[0]] = v2[1];
         });
       }
       headers.authorization = this.options.authorizationV4 ? this.authorizationV4(params.method, {
@@ -24393,28 +24393,28 @@ var require_formatObjKey = __commonJS({
       if (obj === null || typeof obj !== "object") {
         return obj;
       }
-      let o;
+      let o2;
       if (Array.isArray(obj)) {
-        o = [];
-        for (let i2 = 0; i2 < obj.length; i2++) {
-          o.push(formatObjKey(obj[i2], type, options));
+        o2 = [];
+        for (let i3 = 0; i3 < obj.length; i3++) {
+          o2.push(formatObjKey(obj[i3], type, options));
         }
       } else {
-        o = {};
+        o2 = {};
         Object.keys(obj).forEach((key) => {
-          o[handelFormat(key, type, options)] = formatObjKey(obj[key], type, options);
+          o2[handelFormat(key, type, options)] = formatObjKey(obj[key], type, options);
         });
       }
-      return o;
+      return o2;
     }
     exports2.formatObjKey = formatObjKey;
     function handelFormat(key, type, options) {
       if (options && options.exclude && options.exclude.includes(key))
         return key;
       if (type === "firstUpperCase") {
-        key = key.replace(/^./, (_) => _.toUpperCase());
+        key = key.replace(/^./, (_2) => _2.toUpperCase());
       } else if (type === "firstLowerCase") {
-        key = key.replace(/^./, (_) => _.toLowerCase());
+        key = key.replace(/^./, (_2) => _2.toLowerCase());
       }
       return key;
     }
@@ -24452,9 +24452,9 @@ var require_setSTSToken = __commonJS({
     function checkCredentials(obj) {
       const stsTokenKey = ["accessKeySecret", "accessKeyId", "stsToken"];
       const objKeys = Object.keys(obj);
-      stsTokenKey.forEach((_) => {
-        if (!objKeys.find((key) => key === _)) {
-          throw Error(`refreshSTSToken must return contains ${_}`);
+      stsTokenKey.forEach((_2) => {
+        if (!objKeys.find((key) => key === _2)) {
+          throw Error(`refreshSTSToken must return contains ${_2}`);
         }
       });
     }
@@ -24501,8 +24501,8 @@ var require_isFunction = __commonJS({
     "use strict";
     Object.defineProperty(exports2, "__esModule", { value: true });
     exports2.isFunction = void 0;
-    exports2.isFunction = (v) => {
-      return typeof v === "function";
+    exports2.isFunction = (v2) => {
+      return typeof v2 === "function";
     };
   }
 });
@@ -24614,7 +24614,7 @@ var require_copyObject = __commonJS({
       Object.keys(options.headers).forEach((key) => {
         options.headers[`x-oss-copy-source-${key.toLowerCase()}`] = options.headers[key];
       });
-      if (options.meta || Object.keys(options.headers).find((_) => REPLACE_HEDERS.includes(_.toLowerCase()))) {
+      if (options.meta || Object.keys(options.headers).find((_2) => REPLACE_HEDERS.includes(_2.toLowerCase()))) {
         options.headers["x-oss-metadata-directive"] = "REPLACE";
       }
       this._convertMetaToHeaders(options.meta, options.headers);
@@ -24752,9 +24752,9 @@ var require_obj2xml = __commonJS({
       return Object.prototype.toString.call(params).replace(/(.*? |])/g, "").toLowerCase();
     }
     function obj2xml(obj, options) {
-      let s = "";
+      let s2 = "";
       if (options && options.headers) {
-        s = '<?xml version="1.0" encoding="UTF-8"?>\n';
+        s2 = '<?xml version="1.0" encoding="UTF-8"?>\n';
       }
       if (options && options.firstUpperCase) {
         obj = formatObjKey_1.formatObjKey(obj, "firstUpperCase");
@@ -24763,20 +24763,20 @@ var require_obj2xml = __commonJS({
         Object.keys(obj).forEach((key) => {
           if (type(obj[key]) !== "undefined" && type(obj[key]) !== "null") {
             if (type(obj[key]) === "string" || type(obj[key]) === "number") {
-              s += `<${key}>${obj[key]}</${key}>`;
+              s2 += `<${key}>${obj[key]}</${key}>`;
             } else if (type(obj[key]) === "object") {
-              s += `<${key}>${obj2xml(obj[key])}</${key}>`;
+              s2 += `<${key}>${obj2xml(obj[key])}</${key}>`;
             } else if (type(obj[key]) === "array") {
-              s += obj[key].map((keyChild) => `<${key}>${obj2xml(keyChild)}</${key}>`).join("");
+              s2 += obj[key].map((keyChild) => `<${key}>${obj2xml(keyChild)}</${key}>`).join("");
             } else {
-              s += `<${key}>${obj[key].toString()}</${key}>`;
+              s2 += `<${key}>${obj[key].toString()}</${key}>`;
             }
           }
         });
       } else {
-        s += obj.toString();
+        s2 += obj.toString();
       }
-      return s;
+      return s2;
     }
     exports2.obj2xml = obj2xml;
   }
@@ -25058,12 +25058,12 @@ var require_deleteMulti = __commonJS({
       if (!names || !names.length) {
         throw new Error("names is required");
       }
-      for (let i2 = 0; i2 < names.length; i2++) {
+      for (let i3 = 0; i3 < names.length; i3++) {
         const object = {};
-        if (typeof names[i2] === "string") {
-          object.Key = utility.escape(this._objectName(names[i2]));
+        if (typeof names[i3] === "string") {
+          object.Key = utility.escape(this._objectName(names[i3]));
         } else {
-          const { key, versionId } = names[i2];
+          const { key, versionId } = names[i3];
           object.Key = utility.escape(this._objectName(key));
           object.VersionId = versionId;
         }
@@ -25088,8 +25088,8 @@ var require_deleteMulti = __commonJS({
       params.xmlResponse = true;
       params.successStatuses = [200];
       const result = await this.request(params);
-      const r = result.data;
-      let deleted = r && r.Deleted || null;
+      const r2 = result.data;
+      let deleted = r2 && r2.Deleted || null;
       if (deleted) {
         if (!Array.isArray(deleted)) {
           deleted = [deleted];
@@ -25189,12 +25189,12 @@ var require_head = __commonJS({
         status: result.status
       };
       if (result.status === 200) {
-        Object.keys(result.headers).forEach((k) => {
-          if (k.indexOf("x-oss-meta-") === 0) {
+        Object.keys(result.headers).forEach((k2) => {
+          if (k2.indexOf("x-oss-meta-") === 0) {
             if (!data.meta) {
               data.meta = {};
             }
-            data.meta[k.substring(11)] = result.headers[k];
+            data.meta[k2.substring(11)] = result.headers[k2];
           }
         });
       }
@@ -25950,8 +25950,8 @@ var require_object3 = __commonJS({
       if (!meta) {
         return;
       }
-      Object.keys(meta).forEach((k) => {
-        headers[`x-oss-meta-${k}`] = meta[k];
+      Object.keys(meta).forEach((k2) => {
+        headers[`x-oss-meta-${k2}`] = meta[k2];
       });
     };
     proto._deleteFileSafe = function(filepath) {
@@ -25985,23 +25985,23 @@ var require_base64 = __commonJS({
       var version = "2.6.4";
       var b64chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
       var b64tab = (function(bin) {
-        var t2 = {};
-        for (var i2 = 0, l = bin.length; i2 < l; i2++) t2[bin.charAt(i2)] = i2;
-        return t2;
+        var t3 = {};
+        for (var i3 = 0, l2 = bin.length; i3 < l2; i3++) t3[bin.charAt(i3)] = i3;
+        return t3;
       })(b64chars);
       var fromCharCode = String.fromCharCode;
-      var cb_utob = function(c) {
-        if (c.length < 2) {
-          var cc = c.charCodeAt(0);
-          return cc < 128 ? c : cc < 2048 ? fromCharCode(192 | cc >>> 6) + fromCharCode(128 | cc & 63) : fromCharCode(224 | cc >>> 12 & 15) + fromCharCode(128 | cc >>> 6 & 63) + fromCharCode(128 | cc & 63);
+      var cb_utob = function(c2) {
+        if (c2.length < 2) {
+          var cc = c2.charCodeAt(0);
+          return cc < 128 ? c2 : cc < 2048 ? fromCharCode(192 | cc >>> 6) + fromCharCode(128 | cc & 63) : fromCharCode(224 | cc >>> 12 & 15) + fromCharCode(128 | cc >>> 6 & 63) + fromCharCode(128 | cc & 63);
         } else {
-          var cc = 65536 + (c.charCodeAt(0) - 55296) * 1024 + (c.charCodeAt(1) - 56320);
+          var cc = 65536 + (c2.charCodeAt(0) - 55296) * 1024 + (c2.charCodeAt(1) - 56320);
           return fromCharCode(240 | cc >>> 18 & 7) + fromCharCode(128 | cc >>> 12 & 63) + fromCharCode(128 | cc >>> 6 & 63) + fromCharCode(128 | cc & 63);
         }
       };
       var re_utob = /[\uD800-\uDBFF][\uDC00-\uDFFFF]|[^\x00-\x7F]/g;
-      var utob = function(u) {
-        return u.replace(re_utob, cb_utob);
+      var utob = function(u2) {
+        return u2.replace(re_utob, cb_utob);
       };
       var cb_encode = function(ccc) {
         var padlen = [0, 2, 1][ccc.length % 3], ord = ccc.charCodeAt(0) << 16 | (ccc.length > 1 ? ccc.charCodeAt(1) : 0) << 8 | (ccc.length > 2 ? ccc.charCodeAt(2) : 0), chars = [
@@ -26012,35 +26012,35 @@ var require_base64 = __commonJS({
         ];
         return chars.join("");
       };
-      var btoa = global2.btoa && typeof global2.btoa == "function" ? function(b) {
-        return global2.btoa(b);
-      } : function(b) {
-        if (b.match(/[^\x00-\xFF]/)) throw new RangeError(
+      var btoa = global2.btoa && typeof global2.btoa == "function" ? function(b2) {
+        return global2.btoa(b2);
+      } : function(b2) {
+        if (b2.match(/[^\x00-\xFF]/)) throw new RangeError(
           "The string contains invalid characters."
         );
-        return b.replace(/[\s\S]{1,3}/g, cb_encode);
+        return b2.replace(/[\s\S]{1,3}/g, cb_encode);
       };
-      var _encode = function(u) {
-        return btoa(utob(String(u)));
+      var _encode = function(u2) {
+        return btoa(utob(String(u2)));
       };
       var mkUriSafe = function(b64) {
         return b64.replace(/[+\/]/g, function(m0) {
           return m0 == "+" ? "-" : "_";
         }).replace(/=/g, "");
       };
-      var encode = function(u, urisafe) {
-        return urisafe ? mkUriSafe(_encode(u)) : _encode(u);
+      var encode = function(u2, urisafe) {
+        return urisafe ? mkUriSafe(_encode(u2)) : _encode(u2);
       };
-      var encodeURI2 = function(u) {
-        return encode(u, true);
+      var encodeURI2 = function(u2) {
+        return encode(u2, true);
       };
       var fromUint8Array;
-      if (global2.Uint8Array) fromUint8Array = function(a, urisafe) {
+      if (global2.Uint8Array) fromUint8Array = function(a2, urisafe) {
         var b64 = "";
-        for (var i2 = 0, l = a.length; i2 < l; i2 += 3) {
-          var a0 = a[i2], a1 = a[i2 + 1], a2 = a[i2 + 2];
-          var ord = a0 << 16 | a1 << 8 | a2;
-          b64 += b64chars.charAt(ord >>> 18) + b64chars.charAt(ord >>> 12 & 63) + (typeof a1 != "undefined" ? b64chars.charAt(ord >>> 6 & 63) : "=") + (typeof a2 != "undefined" ? b64chars.charAt(ord & 63) : "=");
+        for (var i3 = 0, l2 = a2.length; i3 < l2; i3 += 3) {
+          var a0 = a2[i3], a1 = a2[i3 + 1], a22 = a2[i3 + 2];
+          var ord = a0 << 16 | a1 << 8 | a22;
+          b64 += b64chars.charAt(ord >>> 18) + b64chars.charAt(ord >>> 12 & 63) + (typeof a1 != "undefined" ? b64chars.charAt(ord >>> 6 & 63) : "=") + (typeof a22 != "undefined" ? b64chars.charAt(ord & 63) : "=");
         }
         return urisafe ? mkUriSafe(b64) : b64;
       };
@@ -26060,41 +26060,41 @@ var require_base64 = __commonJS({
             );
         }
       };
-      var btou = function(b) {
-        return b.replace(re_btou, cb_btou);
+      var btou = function(b2) {
+        return b2.replace(re_btou, cb_btou);
       };
       var cb_decode = function(cccc) {
-        var len = cccc.length, padlen = len % 4, n = (len > 0 ? b64tab[cccc.charAt(0)] << 18 : 0) | (len > 1 ? b64tab[cccc.charAt(1)] << 12 : 0) | (len > 2 ? b64tab[cccc.charAt(2)] << 6 : 0) | (len > 3 ? b64tab[cccc.charAt(3)] : 0), chars = [
-          fromCharCode(n >>> 16),
-          fromCharCode(n >>> 8 & 255),
-          fromCharCode(n & 255)
+        var len = cccc.length, padlen = len % 4, n2 = (len > 0 ? b64tab[cccc.charAt(0)] << 18 : 0) | (len > 1 ? b64tab[cccc.charAt(1)] << 12 : 0) | (len > 2 ? b64tab[cccc.charAt(2)] << 6 : 0) | (len > 3 ? b64tab[cccc.charAt(3)] : 0), chars = [
+          fromCharCode(n2 >>> 16),
+          fromCharCode(n2 >>> 8 & 255),
+          fromCharCode(n2 & 255)
         ];
         chars.length -= [0, 0, 2, 1][padlen];
         return chars.join("");
       };
-      var _atob = global2.atob && typeof global2.atob == "function" ? function(a) {
-        return global2.atob(a);
-      } : function(a) {
-        return a.replace(/\S{1,4}/g, cb_decode);
+      var _atob = global2.atob && typeof global2.atob == "function" ? function(a2) {
+        return global2.atob(a2);
+      } : function(a2) {
+        return a2.replace(/\S{1,4}/g, cb_decode);
       };
-      var atob = function(a) {
-        return _atob(String(a).replace(/[^A-Za-z0-9\+\/]/g, ""));
+      var atob = function(a2) {
+        return _atob(String(a2).replace(/[^A-Za-z0-9\+\/]/g, ""));
       };
-      var _decode = function(a) {
-        return btou(_atob(a));
+      var _decode = function(a2) {
+        return btou(_atob(a2));
       };
-      var _fromURI = function(a) {
-        return String(a).replace(/[-_]/g, function(m0) {
+      var _fromURI = function(a2) {
+        return String(a2).replace(/[-_]/g, function(m0) {
           return m0 == "-" ? "+" : "/";
         }).replace(/[^A-Za-z0-9\+\/]/g, "");
       };
-      var decode2 = function(a) {
-        return _decode(_fromURI(a));
+      var decode2 = function(a2) {
+        return _decode(_fromURI(a2));
       };
       var toUint8Array;
-      if (global2.Uint8Array) toUint8Array = function(a) {
-        return Uint8Array.from(atob(_fromURI(a)), function(c) {
-          return c.charCodeAt(0);
+      if (global2.Uint8Array) toUint8Array = function(a2) {
+        return Uint8Array.from(atob(_fromURI(a2)), function(c2) {
+          return c2.charCodeAt(0);
         });
       };
       var noConflict = function() {
@@ -26118,8 +26118,8 @@ var require_base64 = __commonJS({
         toUint8Array
       };
       if (typeof Object.defineProperty === "function") {
-        var noEnum = function(v) {
-          return { value: v, enumerable: false, writable: true, configurable: true };
+        var noEnum = function(v2) {
+          return { value: v2, enumerable: false, writable: true, configurable: true };
         };
         global2.Base64.extendString = function() {
           Object.defineProperty(
@@ -26647,15 +26647,15 @@ var require_getBucketLifecycle = __commonJS({
         if (!isArray(rules)) {
           rules = [rules];
         }
-        rules = rules.map((_) => {
-          if (_.ID) {
-            _.id = _.ID;
-            delete _.ID;
+        rules = rules.map((_2) => {
+          if (_2.ID) {
+            _2.id = _2.ID;
+            delete _2.ID;
           }
-          if (_.Tag && !isArray(_.Tag)) {
-            _.Tag = [_.Tag];
+          if (_2.Tag && !isArray(_2.Tag)) {
+            _2.Tag = [_2.Tag];
           }
-          return formatObjKey(_, "firstLowerCase");
+          return formatObjKey(_2, "firstLowerCase");
         });
       }
       return {
@@ -26698,8 +26698,8 @@ var require_deepCopy = __commonJS({
           return value.slice();
         }
         const copy = Array.isArray(value) ? [] : {};
-        Object.keys(value).forEach((k) => {
-          copy[k] = deepCopyWithHelper(value[k], k, value);
+        Object.keys(value).forEach((k2) => {
+          copy[k2] = deepCopyWithHelper(value[k2], k2, value);
         });
         return copy;
       }
@@ -26720,9 +26720,9 @@ var require_getStrBytesCount = __commonJS({
     exports2.getStrBytesCount = void 0;
     function getStrBytesCount(str) {
       let bytesCount = 0;
-      for (let i2 = 0; i2 < str.length; i2++) {
-        const c = str.charAt(i2);
-        if (/^[\u00-\uff]$/.test(c)) {
+      for (let i3 = 0; i3 < str.length; i3++) {
+        const c2 = str.charAt(i3);
+        if (/^[\u00-\uff]$/.test(c2)) {
           bytesCount += 1;
         } else {
           bytesCount += 2;
@@ -26757,14 +26757,14 @@ var require_putBucketLifecycle = __commonJS({
           Rule
         }
       };
-      rules.forEach((_) => {
-        defaultDaysAndDate2Expiration(_);
-        checkRule(_);
-        if (_.id) {
-          _.ID = _.id;
-          delete _.id;
+      rules.forEach((_2) => {
+        defaultDaysAndDate2Expiration(_2);
+        checkRule(_2);
+        if (_2.id) {
+          _2.ID = _2.id;
+          delete _2.id;
         }
-        Rule.push(_);
+        Rule.push(_2);
       });
       const paramXML = obj2xml(paramXMLObj, {
         headers: true,
@@ -26815,8 +26815,8 @@ var require_putBucketLifecycle = __commonJS({
       tag = isObject(tag) ? [tag] : tag;
       const tagObj = {};
       const tagClone = deepCopy(tag);
-      tagClone.forEach((v) => {
-        tagObj[v.key] = v.value;
+      tagClone.forEach((v2) => {
+        tagObj[v2.key] = v2.value;
       });
       checkObjectTag(tagObj);
     }
@@ -27006,34 +27006,34 @@ var require_dataFix = __commonJS({
     var isObject_1 = require_isObject();
     var TRUE = ["true", "TRUE", "1", 1];
     var FALSE = ["false", "FALSE", "0", 0];
-    function dataFix(o, conf, finalKill) {
-      if (!isObject_1.isObject(o))
+    function dataFix(o2, conf, finalKill) {
+      if (!isObject_1.isObject(o2))
         return;
       const { remove = [], rename = {}, camel = [], bool = [], lowerFirst = false } = conf;
-      remove.forEach((v) => delete o[v]);
-      Object.entries(rename).forEach((v) => {
-        if (!o[v[0]])
+      remove.forEach((v2) => delete o2[v2]);
+      Object.entries(rename).forEach((v2) => {
+        if (!o2[v2[0]])
           return;
-        if (o[v[1]])
+        if (o2[v2[1]])
           return;
-        o[v[1]] = o[v[0]];
-        delete o[v[0]];
+        o2[v2[1]] = o2[v2[0]];
+        delete o2[v2[0]];
       });
-      camel.forEach((v) => {
-        if (!o[v])
+      camel.forEach((v2) => {
+        if (!o2[v2])
           return;
-        const afterKey = v.replace(/^(.)/, ($0) => $0.toLowerCase()).replace(/-(\w)/g, (_, $1) => $1.toUpperCase());
-        if (o[afterKey])
+        const afterKey = v2.replace(/^(.)/, ($0) => $0.toLowerCase()).replace(/-(\w)/g, (_2, $1) => $1.toUpperCase());
+        if (o2[afterKey])
           return;
-        o[afterKey] = o[v];
+        o2[afterKey] = o2[v2];
       });
-      bool.forEach((v) => {
-        o[v] = fixBool(o[v]);
+      bool.forEach((v2) => {
+        o2[v2] = fixBool(o2[v2]);
       });
       if (typeof finalKill === "function") {
-        finalKill(o);
+        finalKill(o2);
       }
-      fixLowerFirst(o, lowerFirst);
+      fixLowerFirst(o2, lowerFirst);
       return dataFix;
     }
     exports2.dataFix = dataFix;
@@ -27044,13 +27044,13 @@ var require_dataFix = __commonJS({
         return true;
       return FALSE.includes(value) ? false : value;
     }
-    function fixLowerFirst(o, lowerFirst) {
+    function fixLowerFirst(o2, lowerFirst) {
       if (lowerFirst) {
-        Object.keys(o).forEach((key) => {
+        Object.keys(o2).forEach((key) => {
           const lowerK = key.replace(/^\w/, (match) => match.toLowerCase());
-          if (typeof o[lowerK] === "undefined") {
-            o[lowerK] = o[key];
-            delete o[key];
+          if (typeof o2[lowerK] === "undefined") {
+            o2[lowerK] = o2[key];
+            delete o2[key];
           }
         });
       }
@@ -27079,8 +27079,8 @@ var require_formatInventoryConfig = __commonJS({
       return inventoryConfig;
     }
     exports2.formatInventoryConfig = formatInventoryConfig;
-    function formatFn(_) {
-      dataFix_1.dataFix(_, { bool: ["IsEnabled"] }, (conf) => {
+    function formatFn(_2) {
+      dataFix_1.dataFix(_2, { bool: ["IsEnabled"] }, (conf) => {
         var _a2, _b2;
         conf.prefix = conf.Filter.Prefix;
         delete conf.Filter;
@@ -27095,8 +27095,8 @@ var require_formatInventoryConfig = __commonJS({
         if (((_a2 = conf === null || conf === void 0 ? void 0 : conf.OptionalFields) === null || _a2 === void 0 ? void 0 : _a2.Field) && !isArray_1.isArray((_b2 = conf.OptionalFields) === null || _b2 === void 0 ? void 0 : _b2.Field))
           conf.OptionalFields.Field = [conf.OptionalFields.Field];
       });
-      _ = formatObjKey_1.formatObjKey(_, "firstLowerCase", { exclude: ["OSSBucketDestination", "SSE-OSS", "SSE-KMS"] });
-      return _;
+      _2 = formatObjKey_1.formatObjKey(_2, "firstLowerCase", { exclude: ["OSSBucketDestination", "SSE-OSS", "SSE-KMS"] });
+      return _2;
     }
   }
 });
@@ -27614,8 +27614,8 @@ var require_bucket2 = __commonJS({
       const parseExposeHeader = (val) => {
         xml += `<ExposeHeader>${val}</ExposeHeader>`;
       };
-      for (let i2 = 0, l = rules.length; i2 < l; i2++) {
-        const rule = rules[i2];
+      for (let i3 = 0, l2 = rules.length; i3 < l2; i3++) {
+        const rule = rules[i3];
         xml += "<CORSRule>";
         toArray(rule.allowedOrigin).forEach(parseOrigin);
         toArray(rule.allowedMethod).forEach(parseMethod);
@@ -27646,11 +27646,11 @@ var require_bucket2 = __commonJS({
         let { CORSRule } = result.data;
         if (!isArray(CORSRule)) CORSRule = [CORSRule];
         CORSRule.forEach((rule) => {
-          const r = {};
+          const r2 = {};
           Object.keys(rule).forEach((key) => {
-            r[key.slice(0, 1).toLowerCase() + key.slice(1, key.length)] = rule[key];
+            r2[key.slice(0, 1).toLowerCase() + key.slice(1, key.length)] = rule[key];
           });
-          rules.push(r);
+          rules.push(r2);
         });
       }
       return {
@@ -27675,8 +27675,8 @@ var require_bucket2 = __commonJS({
 `;
       if (referers && referers.length > 0) {
         xml += "  <RefererList>\n";
-        for (let i2 = 0; i2 < referers.length; i2++) {
-          xml += `    <Referer>${referers[i2]}</Referer>
+        for (let i3 = 0; i3 < referers.length; i3++) {
+          xml += `    <Referer>${referers[i3]}</Referer>
 `;
         }
         xml += "  </RefererList>\n";
@@ -27886,17 +27886,17 @@ var require_managed_upload = __commonJS({
           }
         }
       );
-      const all = Array.from(new Array(numParts), (x2, i2) => i2 + 1);
-      const done = doneParts.map((p) => p.number);
-      const todo = all.filter((p) => done.indexOf(p) < 0);
+      const all = Array.from(new Array(numParts), (x3, i3) => i3 + 1);
+      const done = doneParts.map((p2) => p2.number);
+      const todo = all.filter((p2) => done.indexOf(p2) < 0);
       const defaultParallel = 5;
       const parallel = options.parallel || defaultParallel;
       if (this.checkBrowserAndVersion("Internet Explorer", "10") || parallel === 1) {
-        for (let i2 = 0; i2 < todo.length; i2++) {
+        for (let i3 = 0; i3 < todo.length; i3++) {
           if (this.isCancel()) {
             throw this._makeCancelEvent();
           }
-          await uploadPartJob(this, todo[i2]);
+          await uploadPartJob(this, todo[i3]);
         }
       } else {
         const jobErr = await this._parallel(todo, parallel, (value) => {
@@ -27967,17 +27967,17 @@ var require_managed_upload = __commonJS({
       const defaultReadSize = 16 * 1024;
       size = size || defaultReadSize;
       const that = this;
-      this.reader.onload = function(e) {
-        that.fileBuffer = Buffer.from(new Uint8Array(e.target.result));
+      this.reader.onload = function(e2) {
+        that.fileBuffer = Buffer.from(new Uint8Array(e2.target.result));
         that.file = null;
         that.readFileAndPush(size);
       };
-      this.reader.onerror = function onload(e) {
-        const error = e.srcElement && e.srcElement.error;
+      this.reader.onerror = function onload(e2) {
+        const error = e2.srcElement && e2.srcElement.error;
         if (error) {
           throw error;
         }
-        throw e;
+        throw e2;
       };
       if (this.start === 0) {
         this.reader.readAsArrayBuffer(this.file);
@@ -28022,8 +28022,8 @@ var require_managed_upload = __commonJS({
     proto._divideParts = function _divideParts(fileSize, partSize) {
       const numParts = Math.ceil(fileSize / partSize);
       const partOffs = [];
-      for (let i2 = 0; i2 < numParts; i2++) {
-        const start = partSize * i2;
+      for (let i3 = 0; i3 < numParts; i3++) {
+        const start = partSize * i3;
         const end = Math.min(start + partSize, fileSize);
         partOffs.push({
           start,
@@ -28062,13 +28062,13 @@ var require_jstoxml = __commonJS({
       function _nonIterableSpread() {
         throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method.");
       }
-      function _unsupportedIterableToArray(o, minLen) {
-        if (!o) return;
-        if (typeof o === "string") return _arrayLikeToArray(o, minLen);
-        var n = Object.prototype.toString.call(o).slice(8, -1);
-        if (n === "Object" && o.constructor) n = o.constructor.name;
-        if (n === "Map" || n === "Set") return Array.from(o);
-        if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen);
+      function _unsupportedIterableToArray(o2, minLen) {
+        if (!o2) return;
+        if (typeof o2 === "string") return _arrayLikeToArray(o2, minLen);
+        var n2 = Object.prototype.toString.call(o2).slice(8, -1);
+        if (n2 === "Object" && o2.constructor) n2 = o2.constructor.name;
+        if (n2 === "Map" || n2 === "Set") return Array.from(o2);
+        if (n2 === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n2)) return _arrayLikeToArray(o2, minLen);
       }
       function _iterableToArray(iter) {
         if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter);
@@ -28078,8 +28078,8 @@ var require_jstoxml = __commonJS({
       }
       function _arrayLikeToArray(arr, len) {
         if (len == null || len > arr.length) len = arr.length;
-        for (var i2 = 0, arr2 = new Array(len); i2 < len; i2++) {
-          arr2[i2] = arr[i2];
+        for (var i3 = 0, arr2 = new Array(len); i3 < len; i3++) {
+          arr2[i3] = arr[i3];
         }
         return arr2;
       }
@@ -28094,9 +28094,9 @@ var require_jstoxml = __commonJS({
         return keys;
       }
       function _objectSpread(target) {
-        for (var i2 = 1; i2 < arguments.length; i2++) {
-          var source = null != arguments[i2] ? arguments[i2] : {};
-          i2 % 2 ? ownKeys(Object(source), true).forEach(function(key) {
+        for (var i3 = 1; i3 < arguments.length; i3++) {
+          var source = null != arguments[i3] ? arguments[i3] : {};
+          i3 % 2 ? ownKeys(Object(source), true).forEach(function(key) {
             _defineProperty(target, key, source[key]);
           }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(target, Object.getOwnPropertyDescriptors(source)) : ownKeys(Object(source)).forEach(function(key) {
             Object.defineProperty(target, key, Object.getOwnPropertyDescriptor(source, key));
@@ -28241,10 +28241,10 @@ var require_jstoxml = __commonJS({
             }
             var isArrayOfPrimitives = Array.isArray(_content) && _content.every(isPrimitive);
             if (isArrayOfPrimitives) {
-              var primitives = _content.map(function(a) {
+              var primitives = _content.map(function(a2) {
                 return toXML2({
                   _name,
-                  _content: a
+                  _content: a2
                 }, _objectSpread(_objectSpread({}, config), {}, {
                   depth,
                   _isOutputStart: false
@@ -28438,16 +28438,16 @@ var require_rtmp = __commonJS({
       if (!Array.isArray(channels)) {
         channels = [channels];
       }
-      channels = channels.map((x2) => {
-        x2.PublishUrls = x2.PublishUrls.Url;
-        if (!Array.isArray(x2.PublishUrls)) {
-          x2.PublishUrls = [x2.PublishUrls];
+      channels = channels.map((x3) => {
+        x3.PublishUrls = x3.PublishUrls.Url;
+        if (!Array.isArray(x3.PublishUrls)) {
+          x3.PublishUrls = [x3.PublishUrls];
         }
-        x2.PlayUrls = x2.PlayUrls.Url;
-        if (!Array.isArray(x2.PlayUrls)) {
-          x2.PlayUrls = [x2.PlayUrls];
+        x3.PlayUrls = x3.PlayUrls.Url;
+        if (!Array.isArray(x3.PlayUrls)) {
+          x3.PlayUrls = [x3.PlayUrls];
         }
-        return x2;
+        return x3;
       });
       return {
         channels,
@@ -28498,7 +28498,7 @@ var require_rtmp = __commonJS({
       };
       const resource2 = `/${res.bucket}/${channelId}`;
       options.params = options.params || {};
-      const query = Object.keys(options.params).sort().map((x2) => `${x2}:${options.params[x2]}
+      const query = Object.keys(options.params).sort().map((x3) => `${x3}:${options.params[x3]}
 `).join("");
       const stringToSign = `${expires}
 ${query}${resource2}`;
@@ -28639,17 +28639,17 @@ var require_multipart_copy = __commonJS({
           }
         });
       };
-      const all = Array.from(new Array(numParts), (x2, i2) => i2 + 1);
-      const done = doneParts.map((p) => p.number);
-      const todo = all.filter((p) => done.indexOf(p) < 0);
+      const all = Array.from(new Array(numParts), (x3, i3) => i3 + 1);
+      const done = doneParts.map((p2) => p2.number);
+      const todo = all.filter((p2) => done.indexOf(p2) < 0);
       const defaultParallel = 5;
       const parallel = options.parallel || defaultParallel;
       if (this.checkBrowserAndVersion("Internet Explorer", "10") || parallel === 1) {
-        for (let i2 = 0; i2 < todo.length; i2++) {
+        for (let i3 = 0; i3 < todo.length; i3++) {
           if (this.isCancel()) {
             throw this._makeCancelEvent();
           }
-          await uploadPartJob(this, todo[i2], sourceData);
+          await uploadPartJob(this, todo[i3], sourceData);
         }
       } else {
         const errors = await this._parallelNode(todo, parallel, uploadPartJob, sourceData);
@@ -28669,8 +28669,8 @@ var require_multipart_copy = __commonJS({
     proto._divideMultipartCopyParts = function _divideMultipartCopyParts(fileSize, partSize, startOffset) {
       const numParts = Math.ceil(fileSize / partSize);
       const partOffs = [];
-      for (let i2 = 0; i2 < numParts; i2++) {
-        const start = partSize * i2 + startOffset;
+      for (let i3 = 0; i3 < numParts; i3++) {
+        const start = partSize * i3 + startOffset;
         const end = Math.min(start + partSize, fileSize + startOffset);
         partOffs.push({
           start,
@@ -28694,7 +28694,7 @@ var require_parallel = __commonJS({
   "node_modules/.pnpm/ali-oss@6.23.0/node_modules/ali-oss/lib/common/parallel.js"(exports2) {
     var { isArray } = require_isArray2();
     var proto = exports2;
-    proto._parallelNode = async function _parallelNode(todo, parallel, fn, sourceData) {
+    proto._parallelNode = async function _parallelNode(todo, parallel, fn2, sourceData) {
       const that = this;
       const jobErr = [];
       let jobs = [];
@@ -28702,16 +28702,16 @@ var require_parallel = __commonJS({
       const remainder = todo.length % parallel;
       const batch = remainder === 0 ? tempBatch : (todo.length - remainder) / parallel + 1;
       let taskIndex = 1;
-      for (let i2 = 0; i2 < todo.length; i2++) {
+      for (let i3 = 0; i3 < todo.length; i3++) {
         if (that.isCancel()) {
           break;
         }
         if (sourceData) {
-          jobs.push(fn(that, todo[i2], sourceData));
+          jobs.push(fn2(that, todo[i3], sourceData));
         } else {
-          jobs.push(fn(that, todo[i2]));
+          jobs.push(fn2(that, todo[i3]));
         }
-        if (jobs.length === parallel || taskIndex === batch && i2 === todo.length - 1) {
+        if (jobs.length === parallel || taskIndex === batch && i3 === todo.length - 1) {
           try {
             taskIndex += 1;
             await Promise.all(jobs);
@@ -28731,19 +28731,19 @@ var require_parallel = __commonJS({
           resolve(_jobErr);
           return;
         }
-        function onlyOnce(fn) {
+        function onlyOnce(fn2) {
           return function(...args) {
-            if (fn === null) throw new Error("Callback was already called.");
-            const callFn = fn;
-            fn = null;
+            if (fn2 === null) throw new Error("Callback was already called.");
+            const callFn = fn2;
+            fn2 = null;
             callFn.apply(this, args);
           };
         }
         function createArrayIterator(coll) {
-          let i2 = -1;
+          let i3 = -1;
           const len = coll.length;
           return function next() {
-            return ++i2 < len && !that.isCancel() ? { value: coll[i2], key: i2 } : null;
+            return ++i3 < len && !that.isCancel() ? { value: coll[i3], key: i3 } : null;
           };
         }
         const nextElem = createArrayIterator(todo);
@@ -28796,13 +28796,13 @@ var require_parallel = __commonJS({
     proto.cancel = function cancel(abort) {
       this.options.cancelFlag = true;
       if (isArray(this.multipartUploadStreams)) {
-        this.multipartUploadStreams.forEach((_) => {
-          if (_.destroyed === false) {
+        this.multipartUploadStreams.forEach((_2) => {
+          if (_2.destroyed === false) {
             const err2 = {
               name: "cancel",
               message: "cancel"
             };
-            _.destroy(err2);
+            _2.destroy(err2);
           }
         });
       }
@@ -28957,22 +28957,22 @@ var require_multipart = __commonJS({
       return await this._uploadPart(name, uploadId, partNo, data, options);
     };
     proto.completeMultipartUpload = async function completeMultipartUpload(name, uploadId, parts, options) {
-      const completeParts = parts.concat().sort((a, b) => a.number - b.number).filter((item, index, arr) => !index || item.number !== arr[index - 1].number);
+      const completeParts = parts.concat().sort((a2, b2) => a2.number - b2.number).filter((item, index, arr) => !index || item.number !== arr[index - 1].number);
       let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<CompleteMultipartUpload>\n';
-      for (let i2 = 0; i2 < completeParts.length; i2++) {
-        const p = completeParts[i2];
+      for (let i3 = 0; i3 < completeParts.length; i3++) {
+        const p2 = completeParts[i3];
         xml += "<Part>\n";
-        xml += `<PartNumber>${p.number}</PartNumber>
+        xml += `<PartNumber>${p2.number}</PartNumber>
 `;
-        xml += `<ETag>${p.etag}</ETag>
+        xml += `<ETag>${p2.etag}</ETag>
 `;
         xml += "</Part>\n";
       }
       xml += "</CompleteMultipartUpload>";
       options = options || {};
       let opt = {};
-      opt = deepCopyWith(options, (_) => {
-        if (isBuffer(_)) return null;
+      opt = deepCopyWith(options, (_2) => {
+        if (isBuffer(_2)) return null;
       });
       opt.subres = { uploadId };
       opt.headers = omit(opt.headers, ["x-oss-server-side-encryption", "x-oss-storage-class"]);
@@ -29269,11 +29269,11 @@ var require_cluster = __commonJS({
         Base.call(this);
         this.clients = [];
         this.availables = {};
-        for (let i2 = 0; i2 < options.cluster.length; i2++) {
-          const opt = options.cluster[i2];
+        for (let i3 = 0; i3 < options.cluster.length; i3++) {
+          const opt = options.cluster[i3];
           copy(options).pick("timeout", "agent", "urllib").to(opt);
           this.clients.push(new OssClient(opt));
-          this.availables[i2] = true;
+          this.availables[i3] = true;
         }
         this.schedule = options.schedule || RR;
         this.masterOnly = !!options.masterOnly;
@@ -29301,11 +29301,11 @@ var require_cluster = __commonJS({
             }
             lastError = err2;
           }
-          for (let i2 = 0; i2 < this.clients.length; i2++) {
-            const c = this.clients[i2];
-            if (c !== client) {
+          for (let i3 = 0; i3 < this.clients.length; i3++) {
+            const c2 = this.clients[i3];
+            if (c2 !== client) {
               try {
-                return await c[method].apply(client, args);
+                return await c2[method].apply(client, args);
               } catch (err2) {
                 if (err2.status && err2.status >= 200 && err2.status < 500) {
                   throw err2;
@@ -29351,8 +29351,8 @@ var require_cluster = __commonJS({
         }
         this._checkAvailableLock = true;
         const downStatusFiles = [];
-        for (let i2 = 0; i2 < this.clients.length; i2++) {
-          const client = this.clients[i2];
+        for (let i3 = 0; i3 < this.clients.length; i3++) {
+          const client = this.clients[i3];
           let available = await this._checkStatus(client, name);
           if (!available) {
             available = await this._checkStatus(client, name);
@@ -29363,7 +29363,7 @@ var require_cluster = __commonJS({
               downStatusFiles.push(client._objectUrl(name));
             }
           }
-          this.availables[i2] = available;
+          this.availables[i3] = available;
         }
         this._checkAvailableLock = false;
         if (downStatusFiles.length > 0) {
@@ -29390,20 +29390,20 @@ var require_cluster = __commonJS({
           if (this.masterOnly) {
             return this.clients[0];
           }
-          for (let i2 = 0; i2 < this.clients.length; i2++) {
-            if (this.availables[i2]) {
-              return this.clients[i2];
+          for (let i3 = 0; i3 < this.clients.length; i3++) {
+            if (this.availables[i3]) {
+              return this.clients[i3];
             }
           }
           return this.clients[0];
         }
-        let n = this.clients.length;
-        while (n > 0) {
-          const i2 = this._nextRRIndex();
-          if (this.availables[i2]) {
-            return this.clients[i2];
+        let n2 = this.clients.length;
+        while (n2 > 0) {
+          const i3 = this._nextRRIndex();
+          if (this.availables[i3]) {
+            return this.clients[i3];
           }
-          n--;
+          n2--;
         }
         return this.clients[0];
       };
@@ -29536,14 +29536,14 @@ var require_sts = __commonJS({
         err2.code = resp.Code;
         err2.message = `${resp.Code}: ${resp.Message}`;
         err2.requestId = resp.RequestId;
-      } catch (e) {
+      } catch (e2) {
         err2.message = `UnknownError: ${String(result.data)}`;
       }
       return err2;
     };
     proto._getSignature = function _getSignature(method, params, key) {
       const that = this;
-      const canoQuery = Object.keys(params).sort().map((k) => `${that._escape(k)}=${that._escape(params[k])}`).join("&");
+      const canoQuery = Object.keys(params).sort().map((k2) => `${that._escape(k2)}=${that._escape(params[k2])}`).join("&");
       const stringToSign = `${method.toUpperCase()}&${this._escape("/")}&${this._escape(canoQuery)}`;
       debug("string to sign: %s", stringToSign);
       let signature = crypto3.createHmac("sha1", `${key}&`);
@@ -29840,7 +29840,3339 @@ __export(main_exports, {
   default: () => ShareOnlinePlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian18 = require("obsidian");
+var import_obsidian17 = require("obsidian");
+
+// node_modules/.pnpm/markdown-it@15.2.2/node_modules/markdown-it/dist/browser/markdown-it.esm.min.mjs
+var e = Object.defineProperty;
+var t = (t3, n2) => {
+  let r2 = Object.setPrototypeOf({}, null);
+  for (var i3 in t3) e(r2, i3, {
+    get: t3[i3],
+    enumerable: true
+  });
+  return n2 & 1 || e(r2, Symbol.toStringTag, { value: "Module" }), n2 & 2 ? r2 : Object.preventExtensions(r2);
+};
+var n = {};
+function r(e2) {
+  let t3 = n[e2];
+  if (t3) return t3;
+  t3 = n[e2] = [];
+  for (let e3 = 0; e3 < 128; e3++) {
+    let n2 = String.fromCharCode(e3);
+    t3.push(n2);
+  }
+  for (let n2 = 0; n2 < e2.length; n2++) {
+    let r2 = e2.charCodeAt(n2);
+    t3[r2] = "%" + ("0" + r2.toString(16).toUpperCase()).slice(-2);
+  }
+  return t3;
+}
+function i(e2, t3) {
+  typeof t3 != "string" && (t3 = i.defaultChars);
+  let n2 = r(t3);
+  return e2.replace(/(%[a-f0-9]{2})+/gi, function(e3) {
+    let t4 = "";
+    for (let r2 = 0, i3 = e3.length; r2 < i3; r2 += 3) {
+      let a2 = parseInt(e3.slice(r2 + 1, r2 + 3), 16);
+      if (a2 < 128) t4 += n2[a2];
+      else {
+        if ((a2 & 224) == 192 && r2 + 3 < i3) {
+          let n3 = parseInt(e3.slice(r2 + 4, r2 + 6), 16);
+          if ((n3 & 192) == 128) {
+            let e4 = a2 << 6 & 1984 | n3 & 63;
+            t4 += e4 < 128 ? "\uFFFD\uFFFD" : String.fromCharCode(e4), r2 += 3;
+            continue;
+          }
+        }
+        if ((a2 & 240) == 224 && r2 + 6 < i3) {
+          let n3 = parseInt(e3.slice(r2 + 4, r2 + 6), 16), i4 = parseInt(e3.slice(r2 + 7, r2 + 9), 16);
+          if ((n3 & 192) == 128 && (i4 & 192) == 128) {
+            let e4 = a2 << 12 & 61440 | n3 << 6 & 4032 | i4 & 63;
+            t4 += e4 < 2048 || e4 >= 55296 && e4 <= 57343 ? "\uFFFD\uFFFD\uFFFD" : String.fromCharCode(e4), r2 += 6;
+            continue;
+          }
+        }
+        if ((a2 & 248) == 240 && r2 + 9 < i3) {
+          let n3 = parseInt(e3.slice(r2 + 4, r2 + 6), 16), i4 = parseInt(e3.slice(r2 + 7, r2 + 9), 16), o2 = parseInt(e3.slice(r2 + 10, r2 + 12), 16);
+          if ((n3 & 192) == 128 && (i4 & 192) == 128 && (o2 & 192) == 128) {
+            let e4 = a2 << 18 & 1835008 | n3 << 12 & 258048 | i4 << 6 & 4032 | o2 & 63;
+            e4 < 65536 || e4 > 1114111 ? t4 += "\uFFFD\uFFFD\uFFFD\uFFFD" : (e4 -= 65536, t4 += String.fromCharCode(55296 + (e4 >> 10), 56320 + (e4 & 1023))), r2 += 9;
+            continue;
+          }
+        }
+        t4 += "\uFFFD";
+      }
+    }
+    return t4;
+  });
+}
+i.defaultChars = ";/?:@&=+$,#", i.componentChars = "";
+var a = {};
+function o(e2) {
+  let t3 = a[e2];
+  if (t3) return t3;
+  t3 = a[e2] = [];
+  for (let e3 = 0; e3 < 128; e3++) {
+    let n2 = String.fromCharCode(e3);
+    /^[0-9a-z]$/i.test(n2) ? t3.push(n2) : t3.push("%" + ("0" + e3.toString(16).toUpperCase()).slice(-2));
+  }
+  for (let n2 = 0; n2 < e2.length; n2++) t3[e2.charCodeAt(n2)] = e2[n2];
+  return t3;
+}
+function s(e2, t3, n2) {
+  typeof t3 != "string" && (n2 = t3, t3 = s.defaultChars), n2 === void 0 && (n2 = true);
+  let r2 = o(t3), i3 = "";
+  for (let t4 = 0, a2 = e2.length; t4 < a2; t4++) {
+    let o2 = e2.charCodeAt(t4);
+    if (n2 && o2 === 37 && t4 + 2 < a2 && /^[0-9a-f]{2}$/i.test(e2.slice(t4 + 1, t4 + 3))) i3 += e2.slice(t4, t4 + 3), t4 += 2;
+    else if (o2 < 128) i3 += r2[o2];
+    else if (o2 >= 55296 && o2 <= 57343) {
+      if (o2 >= 55296 && o2 <= 56319 && t4 + 1 < a2) {
+        let n3 = e2.charCodeAt(t4 + 1);
+        if (n3 >= 56320 && n3 <= 57343) {
+          i3 += encodeURIComponent(e2[t4] + e2[t4 + 1]), t4++;
+          continue;
+        }
+      }
+      i3 += "%EF%BF%BD";
+    } else i3 += encodeURIComponent(e2[t4]);
+  }
+  return i3;
+}
+s.defaultChars = ";/?:@&=+$,-_.!~*'()#", s.componentChars = "-_.!~*'()";
+function c(e2) {
+  let t3 = "";
+  return t3 += e2.protocol || "", t3 += e2.slashes ? "//" : "", t3 += e2.auth ? e2.auth + "@" : "", e2.hostname && e2.hostname.indexOf(":") !== -1 ? t3 += "[" + e2.hostname + "]" : t3 += e2.hostname || "", t3 += e2.port ? ":" + e2.port : "", t3 += e2.pathname || "", t3 += e2.search || "", t3 += e2.hash || "";
+}
+function l() {
+  this.protocol = null, this.slashes = null, this.auth = null, this.port = null, this.hostname = null, this.hash = null, this.search = null, this.pathname = null;
+}
+var u = /^([a-z0-9.+-]+:)/i;
+var d = /:[0-9]*$/;
+var f = /^(\/\/?(?!\/)[^\?\s]*)(\?[^\s]*)?$/;
+var p = [
+  "%",
+  "/",
+  "?",
+  ";",
+  "#",
+  "'",
+  "{",
+  "}",
+  "|",
+  "\\",
+  "^",
+  "`",
+  "<",
+  ">",
+  '"',
+  "`",
+  " ",
+  "\r",
+  "\n",
+  "	"
+];
+var m = [
+  "/",
+  "?",
+  "#"
+];
+var h = 255;
+var g = /^[+a-z0-9A-Z_-]{0,63}$/;
+var _ = /^([+a-z0-9A-Z_-]{0,63})(.*)$/;
+var v = {
+  javascript: true,
+  "javascript:": true
+};
+var y = {
+  http: true,
+  https: true,
+  ftp: true,
+  gopher: true,
+  file: true,
+  "http:": true,
+  "https:": true,
+  "ftp:": true,
+  "gopher:": true,
+  "file:": true
+};
+function b(e2, t3) {
+  if (e2 && e2 instanceof l) return e2;
+  let n2 = new l();
+  return n2.parse(e2, t3), n2;
+}
+l.prototype.parse = function(e2, t3) {
+  let n2, r2, i3, a2 = e2;
+  if (a2 = a2.trim(), !t3 && e2.split("#").length === 1) {
+    let e3 = f.exec(a2);
+    if (e3) return this.pathname = e3[1], e3[2] && (this.search = e3[2]), this;
+  }
+  let o2 = u.exec(a2);
+  if (o2 && (o2 = o2[0], n2 = o2.toLowerCase(), this.protocol = o2, a2 = a2.substr(o2.length)), (t3 || o2 || a2.match(/^\/\/[^@\/]+@[^@\/]+/)) && (i3 = a2.substr(0, 2) === "//", i3 && !(o2 && v[o2]) && (a2 = a2.substr(2), this.slashes = true)), !v[o2] && (i3 || o2 && !y[o2])) {
+    let e3 = -1;
+    for (let t5 = 0; t5 < m.length; t5++) r2 = a2.indexOf(m[t5]), r2 !== -1 && (e3 === -1 || r2 < e3) && (e3 = r2);
+    let t4, n3;
+    n3 = e3 === -1 ? a2.lastIndexOf("@") : a2.lastIndexOf("@", e3), n3 !== -1 && (t4 = a2.slice(0, n3), a2 = a2.slice(n3 + 1), this.auth = t4), e3 = -1;
+    for (let t5 = 0; t5 < p.length; t5++) r2 = a2.indexOf(p[t5]), r2 !== -1 && (e3 === -1 || r2 < e3) && (e3 = r2);
+    e3 === -1 && (e3 = a2.length), a2[e3 - 1] === ":" && e3--;
+    let i4 = a2.slice(0, e3);
+    a2 = a2.slice(e3), this.parseHost(i4), this.hostname = this.hostname || "";
+    let o3 = this.hostname[0] === "[" && this.hostname[this.hostname.length - 1] === "]";
+    if (!o3) {
+      let e4 = this.hostname.split(/\./);
+      for (let t5 = 0, n4 = e4.length; t5 < n4; t5++) {
+        let n5 = e4[t5];
+        if (n5 && !n5.match(g)) {
+          let r3 = "";
+          for (let e5 = 0, t6 = n5.length; e5 < t6; e5++) n5.charCodeAt(e5) > 127 ? r3 += "x" : r3 += n5[e5];
+          if (!r3.match(g)) {
+            let r4 = e4.slice(0, t5), i5 = e4.slice(t5 + 1), o4 = n5.match(_);
+            o4 && (r4.push(o4[1]), i5.unshift(o4[2])), i5.length && (a2 = i5.join(".") + a2), this.hostname = r4.join(".");
+            break;
+          }
+        }
+      }
+    }
+    this.hostname.length > h && (this.hostname = ""), o3 && (this.hostname = this.hostname.substr(1, this.hostname.length - 2));
+  }
+  let s2 = a2.indexOf("#");
+  s2 !== -1 && (this.hash = a2.substr(s2), a2 = a2.slice(0, s2));
+  let c2 = a2.indexOf("?");
+  return c2 !== -1 && (this.search = a2.substr(c2), a2 = a2.slice(0, c2)), a2 && (this.pathname = a2), y[n2] && this.hostname && !this.pathname && (this.pathname = ""), this;
+}, l.prototype.parseHost = function(e2) {
+  let t3 = d.exec(e2);
+  t3 && (t3 = t3[0], t3 !== ":" && (this.port = t3.substr(1)), e2 = e2.substr(0, e2.length - t3.length)), e2 && (this.hostname = e2);
+};
+var x = /* @__PURE__ */ t({
+  decode: () => i,
+  encode: () => s,
+  format: () => c,
+  parse: () => b
+});
+var S = /* @__PURE__ */ t({
+  Any: () => C,
+  Cc: () => ee,
+  Cf: () => te,
+  P: () => ne,
+  S: () => re,
+  Z: () => ie
+});
+var C = /[\0-\uD7FF\uE000-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF]/;
+var ee = /[\0-\x1F\x7F-\x9F]/;
+var te = /[\xAD\u0600-\u0605\u061C\u06DD\u070F\u0890\u0891\u08E2\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u206F\uFEFF\uFFF9-\uFFFB]|\uD804[\uDCBD\uDCCD]|\uD80D[\uDC30-\uDC3F]|\uD82F[\uDCA0-\uDCA3]|\uD834[\uDD73-\uDD7A]|\uDB40[\uDC01\uDC20-\uDC7F]/;
+var ne = /[!-#%-\*,-\/:;\?@\[-\]_\{\}\xA1\xA7\xAB\xB6\xB7\xBB\xBF\u037E\u0387\u055A-\u055F\u0589\u058A\u05BE\u05C0\u05C3\u05C6\u05F3\u05F4\u0609\u060A\u060C\u060D\u061B\u061D-\u061F\u066A-\u066D\u06D4\u0700-\u070D\u07F7-\u07F9\u0830-\u083E\u085E\u0964\u0965\u0970\u09FD\u0A76\u0AF0\u0C77\u0C84\u0DF4\u0E4F\u0E5A\u0E5B\u0F04-\u0F12\u0F14\u0F3A-\u0F3D\u0F85\u0FD0-\u0FD4\u0FD9\u0FDA\u104A-\u104F\u10FB\u1360-\u1368\u1400\u166E\u169B\u169C\u16EB-\u16ED\u1735\u1736\u17D4-\u17D6\u17D8-\u17DA\u1800-\u180A\u1944\u1945\u1A1E\u1A1F\u1AA0-\u1AA6\u1AA8-\u1AAD\u1B4E\u1B4F\u1B5A-\u1B60\u1B7D-\u1B7F\u1BFC-\u1BFF\u1C3B-\u1C3F\u1C7E\u1C7F\u1CC0-\u1CC7\u1CD3\u2010-\u2027\u2030-\u2043\u2045-\u2051\u2053-\u205E\u207D\u207E\u208D\u208E\u2308-\u230B\u2329\u232A\u2768-\u2775\u27C5\u27C6\u27E6-\u27EF\u2983-\u2998\u29D8-\u29DB\u29FC\u29FD\u2CF9-\u2CFC\u2CFE\u2CFF\u2D70\u2E00-\u2E2E\u2E30-\u2E4F\u2E52-\u2E5D\u3001-\u3003\u3008-\u3011\u3014-\u301F\u3030\u303D\u30A0\u30FB\uA4FE\uA4FF\uA60D-\uA60F\uA673\uA67E\uA6F2-\uA6F7\uA874-\uA877\uA8CE\uA8CF\uA8F8-\uA8FA\uA8FC\uA92E\uA92F\uA95F\uA9C1-\uA9CD\uA9DE\uA9DF\uAA5C-\uAA5F\uAADE\uAADF\uAAF0\uAAF1\uABEB\uFD3E\uFD3F\uFE10-\uFE19\uFE30-\uFE52\uFE54-\uFE61\uFE63\uFE68\uFE6A\uFE6B\uFF01-\uFF03\uFF05-\uFF0A\uFF0C-\uFF0F\uFF1A\uFF1B\uFF1F\uFF20\uFF3B-\uFF3D\uFF3F\uFF5B\uFF5D\uFF5F-\uFF65]|\uD800[\uDD00-\uDD02\uDF9F\uDFD0]|\uD801\uDD6F|\uD802[\uDC57\uDD1F\uDD3F\uDE50-\uDE58\uDE7F\uDEF0-\uDEF6\uDF39-\uDF3F\uDF99-\uDF9C]|\uD803[\uDD6E\uDEAD\uDED0\uDF55-\uDF59\uDF86-\uDF89]|\uD804[\uDC47-\uDC4D\uDCBB\uDCBC\uDCBE-\uDCC1\uDD40-\uDD43\uDD74\uDD75\uDDC5-\uDDC8\uDDCD\uDDDB\uDDDD-\uDDDF\uDE38-\uDE3D\uDEA9\uDFD4\uDFD5\uDFD7\uDFD8]|\uD805[\uDC4B-\uDC4F\uDC5A\uDC5B\uDC5D\uDCC6\uDDC1-\uDDD7\uDE41-\uDE43\uDE60-\uDE6C\uDEB9\uDF3C-\uDF3E]|\uD806[\uDC3B\uDD44-\uDD46\uDDE2\uDE3F-\uDE46\uDE9A-\uDE9C\uDE9E-\uDEA2\uDF00-\uDF09\uDFE1]|\uD807[\uDC41-\uDC45\uDC70\uDC71\uDEF7\uDEF8\uDF43-\uDF4F\uDFFF]|\uD809[\uDC70-\uDC74]|\uD80B[\uDFF1\uDFF2]|\uD81A[\uDE6E\uDE6F\uDEF5\uDF37-\uDF3B\uDF44]|\uD81B[\uDD6D-\uDD6F\uDE97-\uDE9A\uDFE2]|\uD82F\uDC9F|\uD836[\uDE87-\uDE8B]|\uD839\uDDFF|\uD83A[\uDD5E\uDD5F]/;
+var re = /[\$\+<->\^`\|~\xA2-\xA6\xA8\xA9\xAC\xAE-\xB1\xB4\xB8\xD7\xF7\u02C2-\u02C5\u02D2-\u02DF\u02E5-\u02EB\u02ED\u02EF-\u02FF\u0375\u0384\u0385\u03F6\u0482\u058D-\u058F\u0606-\u0608\u060B\u060E\u060F\u06DE\u06E9\u06FD\u06FE\u07F6\u07FE\u07FF\u0888\u09F2\u09F3\u09FA\u09FB\u0AF1\u0B70\u0BF3-\u0BFA\u0C7F\u0D4F\u0D79\u0E3F\u0F01-\u0F03\u0F13\u0F15-\u0F17\u0F1A-\u0F1F\u0F34\u0F36\u0F38\u0FBE-\u0FC5\u0FC7-\u0FCC\u0FCE\u0FCF\u0FD5-\u0FD8\u109E\u109F\u1390-\u1399\u166D\u17DB\u1940\u19DE-\u19FF\u1B61-\u1B6A\u1B74-\u1B7C\u1FBD\u1FBF-\u1FC1\u1FCD-\u1FCF\u1FDD-\u1FDF\u1FED-\u1FEF\u1FFD\u1FFE\u2044\u2052\u207A-\u207C\u208A-\u208C\u20A0-\u20C1\u2100\u2101\u2103-\u2106\u2108\u2109\u2114\u2116-\u2118\u211E-\u2123\u2125\u2127\u2129\u212E\u213A\u213B\u2140-\u2144\u214A-\u214D\u214F\u218A\u218B\u2190-\u2307\u230C-\u2328\u232B-\u2429\u2440-\u244A\u249C-\u24E9\u2500-\u2767\u2794-\u27C4\u27C7-\u27E5\u27F0-\u2982\u2999-\u29D7\u29DC-\u29FB\u29FE-\u2B73\u2B76-\u2BFF\u2CE5-\u2CEA\u2E50\u2E51\u2E80-\u2E99\u2E9B-\u2EF3\u2F00-\u2FD5\u2FF0-\u2FFF\u3004\u3012\u3013\u3020\u3036\u3037\u303E\u303F\u309B\u309C\u3190\u3191\u3196-\u319F\u31C0-\u31E5\u31EF\u3200-\u321E\u322A-\u3247\u3250\u3260-\u327F\u328A-\u32B0\u32C0-\u33FF\u4DC0-\u4DFF\uA490-\uA4C6\uA700-\uA716\uA720\uA721\uA789\uA78A\uA828-\uA82B\uA836-\uA839\uAA77-\uAA79\uAB5B\uAB6A\uAB6B\uFB29\uFBB2-\uFBD2\uFD40-\uFD4F\uFD90\uFD91\uFDC8-\uFDCF\uFDFC-\uFDFF\uFE62\uFE64-\uFE66\uFE69\uFF04\uFF0B\uFF1C-\uFF1E\uFF3E\uFF40\uFF5C\uFF5E\uFFE0-\uFFE6\uFFE8-\uFFEE\uFFFC\uFFFD]|\uD800[\uDD37-\uDD3F\uDD79-\uDD89\uDD8C-\uDD8E\uDD90-\uDD9C\uDDA0\uDDD0-\uDDFC]|\uD802[\uDC77\uDC78\uDEC8]|\uD803[\uDD8E\uDD8F\uDED1-\uDED8]|\uD805\uDF3F|\uD807[\uDFD5-\uDFF1]|\uD81A[\uDF3C-\uDF3F\uDF45]|\uD82F\uDC9C|\uD833[\uDC00-\uDCEF\uDCFA-\uDCFC\uDD00-\uDEB3\uDEBA-\uDED0\uDEE0-\uDEF0\uDF50-\uDFC3]|\uD834[\uDC00-\uDCF5\uDD00-\uDD26\uDD29-\uDD64\uDD6A-\uDD6C\uDD83\uDD84\uDD8C-\uDDA9\uDDAE-\uDDEA\uDE00-\uDE41\uDE45\uDF00-\uDF56]|\uD835[\uDEC1\uDEDB\uDEFB\uDF15\uDF35\uDF4F\uDF6F\uDF89\uDFA9\uDFC3]|\uD836[\uDC00-\uDDFF\uDE37-\uDE3A\uDE6D-\uDE74\uDE76-\uDE83\uDE85\uDE86]|\uD838[\uDD4F\uDEFF]|\uD83B[\uDCAC\uDCB0\uDD2E\uDEF0\uDEF1]|\uD83C[\uDC00-\uDC2B\uDC30-\uDC93\uDCA0-\uDCAE\uDCB1-\uDCBF\uDCC1-\uDCCF\uDCD1-\uDCF5\uDD0D-\uDDAD\uDDE6-\uDE02\uDE10-\uDE3B\uDE40-\uDE48\uDE50\uDE51\uDE60-\uDE65\uDF00-\uDFFF]|\uD83D[\uDC00-\uDED8\uDEDC-\uDEEC\uDEF0-\uDEFC\uDF00-\uDFD9\uDFE0-\uDFEB\uDFF0]|\uD83E[\uDC00-\uDC0B\uDC10-\uDC47\uDC50-\uDC59\uDC60-\uDC87\uDC90-\uDCAD\uDCB0-\uDCBB\uDCC0\uDCC1\uDCD0-\uDCD8\uDD00-\uDE57\uDE60-\uDE6D\uDE70-\uDE7C\uDE80-\uDE8A\uDE8E-\uDEC6\uDEC8\uDECD-\uDEDC\uDEDF-\uDEEA\uDEEF-\uDEF8\uDF00-\uDF92\uDF94-\uDFEF\uDFFA]/;
+var ie = /[ \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]/;
+var ae = [
+  8364,
+  0,
+  8218,
+  402,
+  8222,
+  8230,
+  8224,
+  8225,
+  710,
+  8240,
+  352,
+  8249,
+  338,
+  0,
+  381,
+  0,
+  0,
+  8216,
+  8217,
+  8220,
+  8221,
+  8226,
+  8211,
+  8212,
+  732,
+  8482,
+  353,
+  8250,
+  339,
+  0,
+  382,
+  376
+];
+function oe(e2) {
+  return e2 === 0 || e2 >= 55296 && e2 <= 57343 || e2 > 1114111;
+}
+function se(e2) {
+  return oe(e2) ? 65533 : e2 >= 128 && e2 <= 159 && ae[e2 - 128] || e2;
+}
+function ce(e2) {
+  return e2 - 1 >>> 0 < 127 || e2 - 160 >>> 0 < 55136 ? String.fromCharCode(e2) : String.fromCodePoint(se(e2));
+}
+var w = /* @__PURE__ */ (() => {
+  let e2 = /* @__PURE__ */ new Uint8Array(127), t3 = 0;
+  for (let n2 = 33; n2 <= 126; n2++) n2 !== 34 && n2 !== 36 && n2 !== 92 && (e2[n2] = t3++);
+  return e2;
+})();
+function le(e2, t3, n2, r2, i3, a2) {
+  let o2 = e2.length, s2 = a2 * 90, c2 = 0, l2 = () => {
+    let t4 = w[e2.charCodeAt(c2++)];
+    return t4 < a2 ? t4 : t4 * 91 - s2 + w[e2.charCodeAt(c2++)];
+  }, u2 = n2 - r2, d2 = n2 + i3, f2 = new Int32Array(d2);
+  f2.fill(-1, r2, a2), f2.fill(-1, a2 + u2, d2);
+  let p2 = new Int32Array(d2), m2 = new Int32Array(d2);
+  function h2(t4, n3) {
+    let r3 = 0, i4 = n3, a3 = n3 + t4;
+    for (; i4 < a3; ) {
+      let t5 = w[e2.charCodeAt(c2++)];
+      if (t5 < 89) r3 += t5, f2[i4++] = r3;
+      else if (t5 === 89) {
+        let t6 = w[e2.charCodeAt(c2++)] + 2;
+        for (; t6--; ) f2[i4++] = ++r3;
+      } else {
+        let t6 = w[e2.charCodeAt(c2++)];
+        r3 += 89 + (t6 < 90 ? t6 * 91 + w[e2.charCodeAt(c2++)] : w[e2.charCodeAt(c2++)] * 8281 + w[e2.charCodeAt(c2++)] * 91 + w[e2.charCodeAt(c2++)]), f2[i4++] = r3;
+      }
+    }
+  }
+  h2(r2, 0), h2(u2, a2);
+  let g2 = new Int32Array(i3 * 2), _2 = 0, v2 = 0;
+  function y2(e3, t4) {
+    for (let n3 = 0; n3 < e3; n3++) {
+      let e4 = t4 + n3, r3 = l2(), i4 = l2();
+      g2[v2 * 2] = r3, g2[v2 * 2 + 1] = i4, v2 += 1, p2[e4] = _2;
+      let a3 = (f2[r3] < 0 ? m2[r3] : 1) + (f2[i4] < 0 ? m2[i4] : 1);
+      m2[e4] = a3, _2 += a3;
+    }
+  }
+  y2(i3 - a2 + r2, a2 + u2), y2(a2 - r2, r2);
+  let b2 = new Uint16Array(_2), x3 = 0;
+  for (let e3 = 0; e3 < v2; e3++) for (let t4 = 0; t4 < 2; t4++) {
+    let n3 = g2[e3 * 2 + t4], r3 = f2[n3];
+    if (r3 < 0) {
+      let e4 = p2[n3], t5 = e4 + m2[n3];
+      for (; e4 < t5; ) b2[x3++] = b2[e4++];
+    } else b2[x3++] = r3;
+  }
+  let S2 = new Uint16Array(t3), C2 = 0;
+  for (; c2 < o2; ) {
+    let t4 = w[e2.charCodeAt(c2++)];
+    t4 >= a2 && (t4 = t4 * 91 - s2 + w[e2.charCodeAt(c2++)]);
+    let n3 = f2[t4];
+    if (n3 < 0) {
+      let e3 = p2[t4], n4 = e3 + m2[t4];
+      for (; e3 < n4; ) S2[C2++] = b2[e3++];
+    } else S2[C2++] = n3;
+  }
+  return S2;
+}
+var ue = /* @__PURE__ */ le("!}.&u%}'&}*'~!6*)%&,~!J~!J~%L~y<~!R,~~%Lu~~#GD~~#|)1#%}^%}2%+#.##%##%}&%##%'#%##&%#%#'%#&#%#&#'#%%#&#%##%#)%''%&%#%#'%#%%#%%}%%%#%#&(23#%%#&-%0%('1#(##%#'##+%'*.:1}#%#6-+(%'%%#%%%}#L'2351&('%}&/N'(0(/*-%(%%}#'+&T%7.2}#&%&#%#36/5##%&%%#&#%%#))2%%##%&&'0~!#*+&'%1~!%).'3q?&%'1~!.##%6(~!+%%%(Gw'rT~!E#<nA%#jZ~!H%(~!42##~!*31&~!G%U~#)5~#`3~!J~!Z~%]~%Y~%C~!q~!u~#kz~%#~!6'~!D~!U~!?~#T~!c%~!G#'~%7|~!G~!J~!G&~#pb~(Df}#%}*&}#%##%##%##&#-}&'#'&%#.++}%mI,#,@&(}*%}*'%&##&#%##%}&0}#.},U},%}+%}&%}#%##&}B%(}(%}+%)})%##%#&}&%##%&}<%}>%#%&}*%}(%}9%}/%})%}*%}*%}?&}&%}3%}&*#%})%#%#)}#&#-#+*%E%%'%'#%}#*V##&##I}#&&##%&%#&&Qf%%))w/0+&%#(#.%-''''++++7}>%4'',##1,#%#&%##&#'##&#*#9)%&%}#*}%,#+P(%A&%#'&##wSD',9E00#y#@}(+}&%&>~!#~!X}#*}(&&}(&}(,%}%&#+&}#&}I%#%}%)#(},'%#*}4%%#%}(''}#/##(##),%-##%%)#&}(.}&%#&}%%}*&#%},&&}&%}#%*'#%})%}D&}&%}-&}6&#&}-,%}#%})-(~+`~,=?~I9'9%~!,#%})%})%}@%}?%}(~!?~#<~#pP~#BG~#=1#%K+~#?#~%;)~#A~#mF1~#A'~'X%'~#lR~#N~'N~#r~#m#-~#i'?%#'%~#B%##%,%#~#_%#0%~#]732~,w~2+#:&#%&'0%&>%}#>##F+)#%&&#(+_}4&}-%}(&}@&}O7Fdf0@+/v4}&WU##&/0#&'('B#%}.%}'+#%}#%%&#&%#%##+#&#)#6#'#.},%}c%},%#%##%&#&%#&~#>'*-.%##%##%}#%%}%'~#)D1}#%*&~#_%%'(~#S2%'.}#~#=##*'*-%}&'%'##&&~'E%.#&~#M4}%%##&'%#~#O1##%&#'+~#<B%##%%'%+~#;#@%}#&%#&&%#(~#H1}'%'##&&~#?A}&'~#D#%32}'&&&&~#[}'(#%}'~#;C})&}%%#%~#=&%,3}%'(#%%~#^'#&&)#%'~#Y%-~#d-%'~#^%%&#&&&}#~#b~2t*&'~&(~&@~0%~e~3}%*''0})&}+~!9##-}#%-hD*)1fC#%/&/fB#40~!+#)*4~!+~!K'&:~!/*7~!.#~!H~!L':~%x&~!H#~!*~%1~!I#~!+A~#p'~!F~~#-#~,,(~.Z~!V~%;'B'mq-W~!N~%I%#&&#&}#%},%%}'%}+X#%}#&}(%}'%}<%}#%}%%'}'%}:~![)9@~%>~#UA%-%##&~!C%~!-.9:~!1~!-^2/:a~!y,D*J#-5)/4~%23,~#G~!L1~!0X3`~!2+~!!0-~&E~!W~!o,>Y&]~%cZx_&~#O*9#A#'#+I'%#)~!0B*-5A+-((F&*M#)(-7-5+'-3a5Vi~!Y~!?+[)%3),ERHm~!+:D,VG.+)?fB%%*(%)'(#&80%1'8`K8?`+'Z#&O&'H5#*9)A%%5&3))0%39+.*7#()&&*=4@**L)<'_&*+..;(#*+)./&0#3)%')-8(4ixD(&.}%,('aI:,)%,k2231T)I'#/-W7,/'Q#.'Y24+h')37</31&83##&0#),H(?'&?/1##%#&&#%''-%&&&#(&''&#.-'%#%%(,')*'&#&#'##%(%(#%('#&##%%%%('%#%#%%#%#&%##h>w+v<ayvyvcg.uuhKr}g/v|g>u9i[~>g5uI~=RvdwEg;v/g;uk!!TTSx]@RT!U!#!@VBRUU!'UTe-d0c`e&gSdicedFcrdTaqb.kYcAohdYd@a3e+d}dMdtd.aJ#bqcK`dle/e.e'dwdPdodddjbEb}ogd^ofdpduc6j?l%d{drdqc)d7bacOdQ%T#Y)X.sR[yH>6Vyv3[xwLu>vo'!*.[yBacahoj>6Rew3[xqdZa#!a&#^(X-[yG>6Vyu3[xvg3sEr|g.u/Ri9db0T#^(Xa)!-[y;>6Vylg4wKs{JwNZt3@3r=c4Z([xlg;wKt!cpq's@v7A'*a(a+!-a#[y<3Dt?3Dt'>6Vym3[xmg9rxsNJwLZt4~?r?db1T#`-!(Xa,!0[yS>6Vz%NuQs.g4wKtnJwNZtS@3r>c4Z([y%g;wKtrdga8!a(!#&T*Y-Xa#!a0<or[yc3Dtq>6Vz43[y3JwNZtf@3s!Ju}!%Dti:pm3c_%X#tjB5pkd6q!r]u?voC'*-a.a2!0a&a+[yI3DtI3Ds~3DtH>6Vyw3[xx;:s#~<5pKJwNZtE@3r~d`a)!a2T#a.(!+U.X1[yT3Dt`3Dtv>6Vz&3[y&g9rxwzcxstPu.<rAJwLZtT~?r@dZa%!a.&^*Za(/Reu[ya>6Vz23[y1g3sEr}wkg{NuQRg{ci(U#5@b`~,cg#U(2WnH5wugcRh7dX#T(Y,a'Ta!!a,[yZ<]mj>6Vz,3[y+Pv#5ReZKu+=,%!H}7ABwkaS?Rh:BcW(X#<]mrj:ubv/ARekdg%!(!a.*Ta(Y.X1!#sP>Rl*Dt6[y>>6Vyo3Wf*jOvuumvuRgRJuq*!:9<B@bX~3jVv&v@s@5Re[d/rQt{uAvo&a&a*)a2!,0Wf!3Dt0=Bs'>6Re}3[xy~<5s%JwJZt1~Gs)c;&!#2sJkNuXvzq7rxu,Re8dka4!a8(aEZ+a@Y.X1Xa)[yd=Bs(3DtP>6Vz53[y4cX#X&Re:avRe9~<5s&JwJZtQ~Gs*i^rzvdRg+Jv{%!2sbB@bX}kdga,!Za?&^*T1/!a'Dt+[y6>6Vyf3Wf%g/u;s4hGu6?Rh-JvZ,!c%#&RoX54Rivj7uyvf8RgTKvZB%*!2sGh<vu5Rgq<=C::9bb~#dZ#T&Ta6Y.X*Dt>[y93Wf)coZ(T,6VyifluvRgC@95@B@bX~/hFu34cC#T,k/unq8w8Q5RkUklwQuzunq8w8Q5Rk8d/rJu?v8w9)-&!a0a;a&aIWejg3sEr/h1s<DtDJvyZqY5aws3Jvy!&Wei~Hr1:au5@Bag>23E~5c:Z&bX};kKv?w&unuVu5Rjc;>bs)#~@:Rh.=ay<a]C;b`}Vd6s/t{uAvoaxa()!a,a7%-a#a2Dt,[yF2Wo[>6Vyt3[xuNuPRi&NuPwpi#RoWh?vf8Ri%Jv]!%Ri:KvxD!.'2WeAjZu`q9rxu,Re7woeAg-unLq(qA_/*2Wg_g3u5q^9:4E}/jTrxrzv=Wkkd~0UX#^^Xa-a1a5T&a=U1a'*aEa]!a*aPaA-adok[y54Rn>;:p3~Dp5g9rpsFNvZqjg3uJp4~<5p0Pw;5qlJwNZt*@3p1Pw:5p/Ou!5p2JvG'!6Vye=<qnJvh_[xhg3v,Rh3kOwOw-sDuev/Re^dha[a%!%!a+#Ta7)-5TaCaO!aka!a)sf[yb2>Rl!9ARiq5E}Qg=ucRkBE|oJrJ_@Wk~@Wk{JrJ_@Wk|@WkyJrJ_@Wk}@WkzJvO_[y2g-vMRmiKuYC!)&>Ri;>Ri<@3RkNc](X#@9Rk=g5vuRmhKvDB!+'=]meg3u4Rmgd)#Y'Vz3CARmfd`a+!%T'!+#Ta1Ta6TaM-sTDt9[yA9sYd'%Y#s[[xpj:ueunaXRgEjRq,v-vuqdd2'`#6Rev<32@5>:2<E}5xIo9a*X#Y(;5RePJvD_g>vyRgNj8w)v8<wggs:RgXiZt|vjx,hSq3ah!-(~@:Ro/Ou!5RhWj^v(pyw8unRhUdx-UY#^Ua.a3a70!)%UX1TaDa)'omRiRRhE[y:3Dsz=Br,>6Vyj3[xkg6ruwjcqsrPw;5r*Ku]D'Zt-@3r(~?r.i[vwv]dU1a--U#`a4(g/vsRhPOu!5RhLj:rmu9Wo!~@:wdh@g/vsRiTjXuvvNr}:RhBj^v(pyw8unRn]dz1UYa'a+^Y(!aETZalaRY.Ta?a4[yDJw1!#qLsW>6Vyrfzq-pLflpwRe|Js>%!Dt@3Dt&Jvy_[xs~HrnjMuwpsw'RecKu+D#'!t<~Grl~?rjg5u-x,gwp{ah!-(~@:Rg~Ou!5Rh'jXuvvNr}:Rh#cW#X/c;&!#2sLi[v7u7RgpJv)(!iLrxu,Re6j7v@s@5Se[e7d`aW!Za(a`T.a#!a3!&aDa-!9)Dt_=6s+3[x~~DR|h~DS6avhGun5RkZj3w)v-]mkKunB!&*]kb97R|i<ARk<c:Z(6Vy}Juh'!wziMRoS:F|vkLuauJv5vtvQRh1d='T+Y#VyO~DR|jcF#T'7R|g97R|kJv3'!ay<Rj,Jvh&!:ReXcsa6*a+#a#_aIRf9aLRf?c,Z&Rf5Rf7c.Z&Rf;Rf>cQ#%T'p-Rf8Rf=ct#%'(*!,p,Rf4p+Rf6Rf:Rf<d~'Ua%U*^UYa(!a,-!#a4YaTalaEX0a8a<Weo3Dt/3Dsx=Br93Wen~Dr;~<5p<JwNZt2@3p=Pw:5p;Ou!5r3c7&!#:p>3Ds}KvGB)_6Vyk2sM=<r7x'eovA(!hFu1ARf}cV#X&@r5j6rvwQa^Rf3c=Za'wkghJv__g;unRggA53B9=b^}%j6uduo5Jq;!(hIv%2Re`Ou4ARe_e%a#^^^Xa&!a*a2!&a6YaP!*ad!#a:aE/5Rn?[y@>6Vyp;:pE~DrY~<5pBJwNZt8@3pCh=rt3rWPw:5pAJup_[xoNuPpF9c!#'45pD5ARn)d8#X'X*3@rU72s]h>v<<sSjJpqvewOJq/(!hNw'5ReBk0s2u3w/w'5ReE5@Jq.!a+JQ!&WeU23d(#Y&RjG5]jBk!u7w&u0udARjEe#+^^^Ub#!a2/a`Z(agT1!a-a;|@TaG!aS[yV=Re~fow'RguNuPRe?bz#'>RoUWeL>:Cbb|?JwPZtVg6ruRmzJvD'!6Vz(g/vmRh~Jvy_[y(g9voRgyx*cy(#2>Ri2B9b]~9kIw9u7rluJu3Rg]dI#a%UY'@=p%CAx.gQZ&RhwwygtRm{x5g_Z'+ABqR9Woa=Bp&dV#^*Xa'!&@o{g4v]Rk;Jv{!%Rk[wkkiA5RkiwwfUB=x,fUuqC&*!>RfTg8v0RfV~ARfSd;rJsAuAv9wR'ae+/aO!a@aza/a#[yQ@Wg!2Wemg3sEr0JvB_g>uvReWg2v+Re=KupB_+[y!2AbY~-~Hr2AJwD!(h<~El>h<~El?Kun@+_:9b`}Kg-v/Ri3g;vtwyk_9]k_d=&T#*U.6qh@Ab`|K9:H|CJv[!&3Dtex'fDwC%!Rf[9WlMd[(^X,!a%Z06Vz!@WgBg=v~Rgvg,QRe@awd,#Y+jTv|Q~EfWj]uNr|~FRfXdy#Y&^Ua%!aO.!(a)Ua;=!a@aKap!a-,a!Ta]a[rSa]p?[y82sK=Bq~;:p:~<5p8Pw:5p7d'#Y'Wf(;RnRi[u4w&RgJJvG'!6Vyh=<r#ijuuv/sIKuYD'ZtG@3p9~Gr&d2#`(g<vtRgFj`u5w&rqpxRf2CJuY!+:wfnTOu!5Rg}jNs1ucv&RfwJvA!&3@q|BDcC#T,k/unq8w8Q5RkTklwQuzunq8w8Q5Rk9dga#!a'!a=#a0!:+Tb*b@aO.a4!aba8aFJv^}?!VyR~Dr<g;u%Rn.~<5p[x'e`wNZtR@3p]Pw:5pZhNvjBp.woe_g5u-r4JwF!%DtO3:ooc7&!#:p^3DtpLuGw(!+%)Dtk6Vz#2sd=<r8d'#Y([y#<x3gJt`w@!)%}MRiowzikRij=]ilxAf3,U(#B2Rf#g0v-Rm[ck{`U#]giKv3>)!&6Ri154s,KuGB_%@r68r:dJ|t`#X(9<E|u2@H|rx3gJu?w'!+'1Nu7Reg4=H~+9<wxgY95Rm]xLggZ-`(X}U2:Ri4h<uOawRmsJv__5@bb{jbV~3dka#a'a]!,#a+U=a>b6a3b%!/aKa/)!arwve^VyJ;:pR~DpTg3uJpS~<5pOPw;5qmPw:5pNOu!5pQJvG'!6Vyx=<qoJvA!{~Jup!%@qk7Rn/KvyD!}''[xz;>wkh'?Rh,x8gyt`w5D!&),(SgyccRgztJ@3pPB5p#d'(Y#<]mmifubw&RgoJvE&!82s^JvF&!8Rf,ADb]~;x=h'rNu]vK!,%'*0RnORh)4Rh*AqQg-vaRnNg;wHwkh'ba~4cE#Ta*x3gctyw@'!+%RnFRnD<4Rn@hFvK5RnCxWg[#`&a0Ua()`1Rm75Rg[c]%X#qi8Rg^NvdRj>BwzgZauwji7Rm6A4wgg]d1#&(*,.0a#Rm;Rm<Rm=Rm>Rm?Rm@RmARmBe%#^^^Xaea?aC/b+(,!a+a#!a/!>a&Ta<aKbD!2wphBRnk[yPw}hE|.=Br-3Dtm>6Vy~g6urRf.x,hPrNav!%'RnqRo%Ro#Nu;q[Pw;5r+JwNZtM@3r)d'#Y'Weh;xChL#`&RnmRnoKu}>%(!Rne~Bs-;2wjcussJv+'!aYSO}6@B<5?ba~8LrNvj!.%*ROwungw~ng~:9;Ri^>wtnig;wHRnixDh@|(UZ.x1h@|)!#:2<H|*xHn]#-UX'3Ro)z=iT}6ARns=Bwsn_wpnaRncw]aR(#UXa&Ua*a/=]iPd'#Y&Ro'WnXf{QRm2hNvj]nZd`'T~&1`{|`#9b]{}c:'!#Wl{>@=be}]?cl{{U#:5Abb}Jds#^YaF!a*b4a#a3aPa>&Tb!bH!*a_!Eau?/a&RjY<]gj>6Vz*;:pe~DrZg,QRj1JwNZtX@wihspcJvZ&!VyX9WmOJu|!|N2WmHJvh&!]ht~Bpbcn&T(!#RmQ<s7Nu;padH#X'`+WmJ@>RmKCARhnKup=!)&Wf+:RhqNuPpf9c!#'45pd5AwghpARn(Ls@w!%,)!RmP@Wfe<E|IJva!&WmNg8vsRmLd`*.`#Y'Xa!axRn*]hrA8Rhug5s@rXg8u!RmMd8#X'X*3@rV72smdI*#UY&RmICARho~GsgxVgd)Ta'U-Y&Xa!T#RnEWnA@Wffg1uDRi0hFvK5RnBxGnG&#`%owp)@wsf+bX}Ze-*1!a*^^^Ua|!#a.aq&Ya2!a>.a6!a:aO`aJDtL[y`@Wg#>6Vz12@wzoYRoZNuPRi!NuPRhzg=ucRi,@=b`{Yg=ucRi-ACJvB!&Sh[ebSh]ebi`wUuFRm4Jw2_[y0JvB!.<Ju(!&SoG}6Shd}6<Ju(!&SoH}6She}6Kur@._g5vHRieJvx!{L2G{Kx6gd'T#?Rh82Wi5cZ#X(g1w)Rm5dW-Y(Ta#!a)!#aYa=wnfE=su2>>bU{0j9udv:<svj8uQv-7RgHdE%#^'sq9sp=>Bb_{TJv`!&g/r|snj6v(us5d,#Y(56H}[978H}]Jw5!&g1rushJvB!+j;v{u5?zDhd}6}bj;v{u5?zDhe}6}ce*#`(^^^a[aea!=!a6a*aoXb1a.!aAbL!b>,b'aL!aV@Wf|2Wlg3[y/JwNZt^@3piPw:5pgJunZou3@rsJva&!Vy_g<v~Rm#JvG'!6Vz0=<r{Ju{%!:pj@WfsiXuJu3Rm:JvZ&!WfA~Bph@c4Z&Dtwax5rubx(#:awRk1@d,#Y&RfjRfid1#,Y(@Wfp2Wlrg5s@ryKu[@!,'=]ig9wlk?Rk>g5u-rqJvy'!@9RkQcH(T#=>Ri~@<wkj(Wj(KuZB*!&<7rw@9RkRcH(T#=>Ri}@<wkj)Wj)dg(Ta2Xa9X#`-!a*CARhg@@=I}d9x;c~#X%so=<sj>2@@=aybb}XjWv0Q~EfEj3vLv;<d,#Y(56H}`978H}_dgaPaFa'a/!#a3Y0a_a;a|!1(a7-[yE3[xt;:pJNvZrrg3uJrvJwNZt=@3pIh=rt3rxPw:5pGOu!5rpJvG'!6Vys=<rz@c4Z&Dt(ax5rtJvZ!&~BpH@wsfNg-vaRlNci*U#=<wei<F}a5@Jq.!a*JQ!%@qZ23d(#Y&RjH5]jCk!u7w&u0udARjFd/prq=tyvpaEa(a:.!a1aZ(@@=I}:9wpd%=<sX55w_h}@@=I{t=ay<aU@@=I}T=ay<2@@=I})?C9:9au@9Cb]}DP~=x-fAZ(2Wl1=ay<aU@@=I}>5@d##Y+jTv|vV~EfFj]uNpn~FRfGdgaK!Z2&!a8a-Tb({E!acTbM*!a(DtY[yYd'%Y#sl[y*hHvh>Re5x2c{Z}.j4uCvcawRiMd+#X+_x&d!},<5RkX;2Hzw@x,gavfB-!{CcF&T#Roe;RodwWbBg5urRgaKvHC*_6Vz+<4opieuew&Rmq@d]&Y)X,T#X0Rh}<BqP=4qS9:ReMg/ujReNJw0!/<Jui%!bd{kawwnemRelAxUa?a3#*.&UX(Ya+a/RhvRnQ<o}9Wmtd-#Y&RgSRmw9;Rmxay=Rmyg-vaRmuxEhSrNu,v-voC!%(aR.a(a7+1Ro1>Ro5CE{A9b]{@;5x#eO{:g;urRi+KrNA!%(Ro3>Ro79;Ri_Ku@>{;&!x%gX|{KunA_+g5QRj/g3u5Rj#g>uERj%wio/xRhS&!,!#^1U}wba{8>>@=be}qC@:D5ba{7Ku+A&!}x?ba}t>>@=be}se(aA^^^Uat!b0#{pa+awUazbGa#aLb9bgaWac'a5TbS=Br!d1#`%scp_Jvl!#rT>Re0JvX&!VyN=H{Fcm#U&:pY=ReaJv2&!]h0=]nUJvG'!6Vy|=<r%JrM_=]h2@Wlud'#)U'Wf'b]{i=]h/Jvh!&~BpWg=v]RnMx+ny#'Nu;pVwjnu=]nwxJnx,T#`&Reqwjnt=]nvieu9vrRjLLuYwP(#+!th@wih5pX~Gr'g5v/Rh4KunA'!-CARnP@wwiN:Rm_9x'cvw>!|l=<saKvAA!0&3@q}>w^e1bp#&Re2Re3BDx7gH#T|f5H|eKuZ>!%(:qNAH{]Jv6!+3B2B9=b^{X<5<B92:E{ZLvhwA(a;a%!igQuyRmad+#Y}m@3Rh5d8#X'X*:AqUAHzmaxwbh<aXRnVcF}RT#Nw&cj#U(BWnug/vsRntdka)(a3+.Zb7aYYan1!bVa@Xa}[y^@b[{G=H{+hFu73Rj&Pv#5ReQcK%T#sig1v{Rj'Ku+D#'!t]~Grm~?rkKuMB!01d5#`'Vy.ta3Dtu~Hroc8#'{^45s85AwZbP&!#Rn!wghxWn#KvEA!)&2RlA2RlBx:h|#(T,=]j09Wobz>x]z/@awRoTd+#Y(az]hFhCrm4d,#Y+jTv|Q~EfMj]uNr|~FRfOdCa!Xa9_X#@<plJvf!%b`{(9;Rgwc;.!#2x7cw#T|UDb]|T5Ju={(!=@E{&Jv)&!Ab`{'awJvf!~*>>@=be{#KuY>!+&4Ezyi[ugv&RjIdea+T)#UXa&T-T&a!Rh9auRmW=]kLg5vuRn+g3u4Rn-Ow6ARn,hHus5xNk?#UX(U~)/g8v0RkD~AwkkF?Ri.OuNBwkkA?Ri/d|a2`a*^UYa.!aBTZaTa'Xa;!(!2!-a#b2[yC>6Vyq3[xr2Wi?g1rusVh%s?DtF~<5rbJs;%!DtBfswKtCj[uvuSsEu3RgVx3o:u+wN'*Zt;@3rd~Grh~?rfg8w)Lq)qE&-a%!>bI|`jWv0vV~EfCjTv|vV~Ef@j]uNpn~FRfBcK#T']gWNu7x,k7q4ai(0!hHv8<RhmkMu9vrsBuev/RhlCJvB!,g<v{wchh~@:Rhji[vrv{wchi~@:RhkdS&a5UY#Ta!RgPwwiI5BwciI~@:Rh`x'iJvj'!5]iJPu8Bwch]~@:Rhach)U#h3rp]gLh@t|Ax,hTq3ah!-(~@:Ro0Ou!5RhXj^v(pyw8unRhVd|)`,^UYas!a?/a2Z'a^Ta{Tb7Ta(a#!a,Wf&9sZ3DtAadamov=Bqt3[xig8vsRm~>waiL2b`{QJv*_Ouv2qgj<v]v2BqfdR'X*X#Y-@3qr~Gqv~?p6hHv-]glPup5Lq+q?_%*b_{qF{n9b^{rOu4ARhpKvCD!+&~Bqp:5Dbb}nwoiKl&unuTuBv]v+ueunaXRf0=Jvh!0nKufu8v1w&w7q%w&uHrz:Rgnj5w,uxDJq/(!hNw'5ReCk0s2u3w/w'5ReFd>Za&!*UaA=<wkgsRnSJv^!%Refifw3vyRgOKu_B'!,<]gkiiu:w&Rh<=C@a^<B57@2F{[<B5@aW:=3away9A5aW=<B=C@a^<B57@2F{Ie-#`(^^^bCara.b8aza6!/bZ,!adTbnTbOb+aFaS!aAT9@Wf~2Wli3Dtl2@d,#Y&RfnRfmJwJZtN~GqyJva&!VyMg<v~Rm%iXuJu3Rm9Jv[_=]ih9wlkDRkCd1#`(@Wg>2Wls3cH#T(@<Rj*=>Ri|b~'#23s9h<~El.d'#Y&Dtxi^rzvdRl#d*#U%(o|B2s`hJwSaxRmDKv4B&!1:Rmdd5#`'Vx}to~Hq{x'f1v3(!BA5ba|bJv_&!Wfug1v]ReIdO+U/Y#&G}-8wze=Rh{g1v]ReHg/uQRf/by#)ibQwERl/cH#T(@<Rj+=>Ri{cNu+vlax-!(#a0qa9<Rii2;;bU{H;x<i=&X#Rk`<4wwi=C9H~8xAI(Y#<azRi@45wXI<B9;5bb~7dL(X#Xa(+!aL6Vy{g5QqOau:5au2@ay547EzbxOcU(UX-T#Ta#:Cbb|A?wjh/b_|SOw6ARgtihr}u7Rhy<d1#T)X1@@=I|~=ay<2@@=aybb}Sj3vLv;<d,#Y(56H}A978H}@dGpvs@uAu`vcw9*!aFa+ai%(b!aXa8.a?a[ozWey=sU2@G}Nch&U#Rf_WexKu+D#'!t:~Gr`~?r^j]uNr|~FRg*j^psurwJt|RmcKv)@&!)7Rkv~Br[@wxfO:Rl3co#U'6Rezj_q#vIuavjRltwzeyh@vr5JqD0!>aY?C9:9au@9Cb]}9cl#U*5;5<H||jbuus1ucv&Rfvg1v~d/pppzqFr^a--a~!aMat1(hFv;Wiz@@=Izoj5uuv-7Rix~Cw`fk2WlVcZ#X,k)u3vWs@u2]ktg;wEx'fBq(_2Wg/jTv|vV~EfoJv]!15x'hzqG!(P~EfU~CRl_j6v(us5x4i-#T(2WmZ?C2F|d>Kq<aj1!*jTqIsBv=Wl`~Cw`fi2WlWj`v0u*~>RlR=c>Z,k#u3vWs@u2]kr<c1Z+jTqIsBv=Wla~Cw`fm2WlXdmb3!a{(arZa`bkTa%TbQTa-a9+c'!aM!/[yL=Bqug.w'RifhFvyDRj.g>vgwyk^9]k^Jv3_@WfbAARkhJw2_[x|JvB_wkoIRoKwkoJRoLd'(Y#<]gm=<9<H|yd'%_X#skDtb3awwqkgNulRkgdB#^',9:p'hJwSaxRmEBwVb8@4=H|qLu+w50&!)@3qs~?pU>Awwn;;Rn=c:Z'ARn<=<qwKvC@!/&~BqqJv6!&]eVb^z^xRge'/a%+^`#Sge}6<4Rn3=]n0Pw2>Rn8Jw0!&>Rn:>Rn6cY#a7+!a&=<wkaNw~h3z_c5Z{=wjh#=]nLKv^D!&)Vyz=bW|swYb<WetcG#T(2wxa@qVx@gD#Y&b^|V5JwG&!5bb|pg/w&RgD@x=kHs=uAvn!a%%/'+RmSRh694Ro`g-vaRmRhHv-]mlxCcS#`&ba~.5cD#Ta)P~=d,#Y(56H{>978H{Dd_#{2^Y%_+qbbb{6g3sERhsbU{?dfa.,`a(Xa<!aiX#(55RiG54RiHcI#T'WiU3RiVNvdwtfcRlKNvdd,#Y&RlHRlExQgf.1*^T'X#Sgf}6Wn4=]hfPrk>Rn7Jw0!&>Rn5>Rn9Lunw?&a2!,5<oq@@wqfdRlJj5Q~=d,#Y(~ARfcOuN]fdDKw;ay(}i!547E}j?cI#T(@5bV}iCbV}hdv(^^Tb?a40,b##Tbo!a*bR!a<b|a/!aKai!aU[yK=]o^g:v>ReGJwPZtK<7Rh+h<~El,Pv#5ReR@awwxjCg,ulRjDJv6&!]j!z?aQeeg>w=Sh<eeJw;!&axEzOg,Qosc!#*:wkeJ]eJ>x'h-u(!%Ro.w~h.zPdNZ(X,Ya![x{;9ReY;wkgxRiF:x?ap#Y&RmUg<s2Rkod]+UY0TZ'!a&A9sw<=bczLNvuw{gqzNhJwSaxRmCKuLay!#&s_Rf-55b^{uJvZa!!c%#(55Ri654wmiu5RiuawLu,vp!+}^%b_}Y9;wkgxba}o>A9:=b^}zKuh=a''!3awRk3c*'!#aHRk6c+Z&Rk5Rk4Jv)&!awRjSawd9*`#0?C2@EzMj8u<uJ5RmbjQrquJu3x,k>uq@_+=ayb^|W~ARkEOuN]k@7dhzV^X/X&a-#zRzSb`zXcJzTT#2WkVKvDBzW!%FzY9;5bbzWjQrquJu3Jw3%!b`zU=ayb^zQd:#X(T-a!6Vyywxh}=b]{Jg=u1RiAdGp~qHtzv!w(wA+a+a;<!aJaYai'anasb(=azRmV:Cbb{MLq2vb!%')RjuRjrRjtRjqx3jnqCw3!%')Rk(Rk+Rk&Rk)Lq2vb!%')Rj{RjxRjzRjwLq2vb!%')RjsRjpRjfRjex3jcqCw3!%')Rk'Rk*RjkRjl9<CbbzfOu4ARhxLq2vb!%')RjyRjvRjhRjgx=joq*uKvb!%')+-Rk.Rk%Rj~Rk-Rk#Rj}x=jdq*uKvb!%')+-Rk,Rk!Rj|RjmRjjRjidAq&qKs@uAv8Aa.'*-a@a&0!aM@a5[y73Dsy3Ds|3Dt):wxgI2sHJwJZt.~Gqxwsf0ikrzt}Rl0Jvy_[xj~HqzKv_A|D!&WfP8axRoVcf,U#k(v]v+ueunaXRf1Ju}'!g8u#Ri=jQw!sCunLprq>!,')~<5qeGzq9F{W=c##%s5au:5aU3CBE|;d4#X(D!a&6Vygx(b;#(=]ed?C2F{N<capoq2r[a&!aPa9,'Pw;5s:@@=I|,55w_h|@@=IzcP~=x'fCqB_2Wl2>aU@@=I|1OuNBc1Z+jTqIsBv=Wlc~Cw`fl2WlZ~AcTa%!Z+jTqIsBv=Wlb~Cw`fh2WlYk+uNqJsBv=WlSg,u3dca3#UXaMYa)TaB-=cM|7T#<bI}l5@B932:aV2G{BOuNBJq:|M!5Ezt=<B=C@a^<B57@2F{v>cB{/T#=ay<bI{3Jv6!a.6BKq0ah&+!5E}HP~Ef{978BaU@@=Iza<7d#.Y#978BaU@@=IzH~AJq0!(@@=IzG978BaU@@=IzFe,aU*Y&^^^bvJb,b:bFad!a,c2Ta>aL.bo6!a#CbTa'T#Re{2Wlh2@G{yg6t~Ro_NvdRfticuRQRllJv3&!x&c|zs@Jw3!%RflwpfkRlpKuL;%(!Re<@G|C2GzdhIvuBwgjAg-u0RjAKQB%!(GzZ@G|5NuuRl7d='T+Y#Vy[g<v~Rm!==G|>JvA!)@wma=]m1ifuaw&RmnLs@vT'!|/+[y,g:v>ReTJw1!#qX=x!eC{bLu+wT&)ZtZauq_~Graci&U#F|89:r_Lupvq!.)&2RlG8RfaC=x!eF{_h?rpWlmd&'!#X|&]k::xJey#`'T|+<E|&2@H|%dE#(^,g;u.RiEg6vjRiC9xCkA{O|zY#g=ucRmXKs0@!&*@G|m@awRknJuh!,3d(}gY}eJvj!%Rm):Jw3!%Rm+Rm-Ls0w(&!a(a#@b[|6cZ#X'7RkxWgAOu4ARn'dH'U#Y*Vz-Wm'CARm}d]*#a%^a*T'aK!a<9bV{PC=p*Jw4!&SgxcbB5r]idw(wBRmF7xFkt#&`(Rm/Rm8E|!JuY_9:Rl5=wrgr2:bbxd@xXfB(a*#T+!.X0X1Ta/a'T&RlDRfL>RlyARl9b[z[>RfZ:RlL:RfRwlg/ARl;9;RlxKv,A/!%7s69<74=BA5ba{-8Bde#`a<XaKYa1,a'P~=wxfB2bZ}}?C972@@=I}r8@55B9;5bb}G978B2@@=aybb}3j3vLv;<Jw3&!>Rfk=ayb^}4~Ad1#`*@@=aybb{w2@>==<bbz]dx+UY#^UaF!a9!bB'Ya1.!ajXa#%olRhD[y=3Dt#Ov5BrHKuMB%!(Rf^Wep~HrJwkiQjKr|~FRg)Ku+D#'!t5~GrF~?rDdV)UY,Z/_7RkuG{<~BrBg,rlsO:235B@bX}|d?a1!#`(6Vyn5@d##Y+jTv|vV~EfIj]uNpn~FRfH7Lq2vb1!a9-978BaU@@=Iz9978BbU}#~AJq0!(@@=Iz8978BaU@@=Iz7~AJQ|}!978BbU}!JvkaK!AdUa21-U#`a+(g/vsRn~Ou!5RPj:rmu9WhOjXuvvNr}:RhAj^v(pyw8unRn[kPr}p|u7vwv]RiSBd;pppzq@qHQa?(b.!a.a`@.|xa(hFv;Wiyj5uuv-7Riw~Cw`fg2WlU978BbU|wOuNBJqG!(P~EfD~CRlQcZ#X,k)u3vWs@u2]ksg;wEx'f@q1_2Wg.j]uNpn~FRfqJv]!15x'h{qG!(@@=IzK~CRl^j6v(us5x4i,#T(2WmY?C2F{1>Kq<aj1!*jTqIsBv=Wld~Cw`fj2Wl[j`v0u*~>RlT=c>Z,k#u3vWs@u2]kq<c1Z+jTqIsBv=Wle~Cw`fn2Wl]dn1#c(a(b^a2!b/bAT(bj!aDa7bu,a_a{c0!2T0g:v>ReD2@G{42@G{5~DpM~<5rc=Bx6i>{RT#RnI@zCx]y]z:2Jv[!zr5Awyk]9]k]dD(Y+X#6Vz.g=wKtgwhaCwgmTWj2Lu,w%_+/[y-B;b^xeg3u3Rj-2@bX{*KrJ<!+'@Wg(g?QRlC@Jv`!%b[zIwsfII}8JQ_@w|kW|=Jv(%!AqcOuNBJvEzh!bYzjLs@wP#(0!oy@>RkdJwMZtc3Dtd@BcG#T'9bWxg2@2Fznd*#Y+;2x'c}w<zizixNgwa#Z'U+!/!a'!a+w~g~z6wcn{Rn}wcnzRn|5Rh%=]nJg5vuRmvNvdRlvcprJu}w*az*a#!%.a.'Bot9qT]kj@Wg'ay2Gzv@Jv`!%b[zEwsfHI}1;ck#Ux`<Cbbx_Lu+w!a&0*!wko*wwo,So,}6Juqxf!E}PigQuyRm`d3(`#8>Rn%:A5B;bZ~%KvhCa!a2!x>k7#Uxb@b{#xaRk7Jw0!)>wwhlShl}6>wwhmShm}6CJvB!.x'hhvj{!!5Bwkhhbaz}x'hivjz~!5Bwkhibaz|xEhTrNu,v-vpD!a%&/)a3a.,%Ro2t[CE{)@3re9b]{%wjo09:rgc:Z&Ro6=<riifuaw&RmoKrNA!%(Ro4>Ro89;Ri`dSaL'UYzxZb)7Rka3xRhT&!,!#^1U}vbaz{>>@=be}yC@:D5bazzKu+A&!}{?ba}y>>@=be}wxBh[t`u~vJvr!%a!a()a,a0a4RoC=]o;Ju(!%RoGRhdwjh`=]oAg>w#Ro?g5vuRo=NvdRl|Ku]C.!&;RoEJvB!%RoORoMBx'h[v+_?w~h`}~5?w~hd~!xKh]oiptu-utv.vp!#%&a30a@a'a+(a/aOp(o~p!RoDJu(!%RoHRhewjha=]oBNvdRl}g>w#Ro@g5vuRo>c[#X']o<CauRoRAd-#Y':RkpauRoQKu]C.!&;RoFJvB!%RoNRoPBx'h]v+_?w~ha}t5?w~he}ue!/UbhYacXaW^Tc&a;b:a-c/#b&aja1(!cL+!bKbt!bmcRc9aIc?8[yW3Dtt94Rg`Jv}!&SiRMzBhEebShEMNuPRe>x7gL#TzuwjirRipc<Z&>on;>z=h-MSh.Mwqczx'a7vj&!>Re4@=ResJt__NuPRi*NuPRi)j]uNr|~FRfzKrJ>_+@Wfy@Wf]2WocKrJ<!+'@Wg%g/QRl@@Jv`!&awRl<wsfFIzgLu(w*!.*&ShBMwvhIRhI9;RhNx1hK'!#Sn]Mx1hK~0!#:2<H~7cNu+w7D*'1ZtW>Rn1~?rOc:Z&Rn2=<rQ<7wjh&=BSnLMc]#X(6Vz)w[b=a!U#9wzgMc3#&(RgMRitRis<x,gKt`ax!&+SioM=BSilMc3#&(RgKRinRimKurB,!&SiQMzBhDebShDM6BJQ!(P~Efx978B2@@=I}WLrJw!!,a*&@G}O@9wkibRid@@x'fKwC!&SlDMSfLMjUv~Q~EfKKv3@a+!(hFv-]mpx/hYZ(C5RiWz<o/MwkhY?So/M@x,gbvfB*&!SgEM:SoeeehFu3:Rgbda(,^TZa)X/7Sg[eb:2RgI~BrMC@wgkc:wwkcRerx3h(uUvK!&*,SnOM4Sh*MArRg;wHRh(x=h;rJvPwI!a4',a'0@Wg&=BSh/Mg>w=Rh=g3w*wwgGRgGcW(X#;Sg}M2Gzk@Jv`!&awRl=wsfGIz`dKZ*T'Y-:RhR7RhQg5u-p`j6v(us5d,#Y+~Awkia?RicOuNBwkibba}Ld6p~tyu_vbAa'a+!a/'a3aEa8a!>Sh,ebJv{!&Sh@ebSaReb9;SgwebNuPRi(NvdRl)NuPRi'hHu^<Rm^Jvv_@Wl(g;u1Si/ebKu'B&!*Sh?eb@Wl'z@aPeb95Si.ebcpputyvjB)!,&a+0a%ShAMWeK@G}C@WfJ9;RhMwvhH9w{ia}ix,hJvRA1(!zAn[MRhHx1hJ~*!#hFv(BSn[MBJQ!(@@=I~'978B2@@=I}2db.Ua<'X}+T#a0XaG2G}E;wkg|wuh!Rh!x,hZu,@)!&So0MVy)C5RiXACJvB!&5RiY5RiZg8w)cG}*T#2@bU}=KsA>(!a.3wkhZba~(x,h^u(A!&(SoCMRhb5Bz=h[eb?w~hb~6x,h_u(A!&(SoDMRhc5Bz=h]eb?w~hc~6e)aA1T#T,^^^c-bMb&blcPaP(a/!0!bA=b5c@a(!bfbrc#2afwmhARnjwchORnp2Wlf3DtsNvdRl-2@wpa<]m0bx(#:awRk2@Jw3!%RfhwpfgRlnKQB%!(G{V@G|'NuuRl6d='T+Y#VyUg<v~Rl~==G|<Jv+'!aYShC}6@B<5?ba~8@Jw3'!g2QRljhLrpWlOd+#Y'g.w'rIg>w*wgj@g-u0Rj@Lu+wT&)ZtUauq]~GrGci&U#F|39:rELrNvj!.%*RhCwunfw~nf~:9;Ri]>wtnhg;wHRnhx3hDs@v~!/+'@Wfr@9RkSNu&Rlo=@<5GzoKs0@_+@Wl+@awRkmJuh!-3d(}pY#qWJvj!%Rm(:Jw3!%Rm,Rm*de&!1U-U#`)Re;@G|.@9Ri82@wjfvRlq=@<5GzpLvOvr!).&2RlF8Rf`C=x!eE{.Jw3_g2QRlkhLrpWlPde(!#U{s,UXa*Ta'[y'g:v>ReS;x0PZ&RnlRnn~HrKJw1}f!=x!eB|2w]aP(#Xa&a*Ta.Ua2a7=]iOd'#Y&Ro&WnWg;u.RiDg6vjRiBNvdRlzhNvj]nYJuW_2Wm3x)kFze{9d])!a.!,Y01!#&aC!a3RndC=ox~BrC@2b^{pg,rlse7x'ksuq!%Rm.E{xidw(wBRmGx9o+)X#wwo-So-}69:Rl4@xSf@a#XZ'X)X,Ta(/ARl8b[xc>RfY:RlI:RfQwlg.ARl:9;Rlwdn'#^XafaQa1X1TaHTa)@b[{zcZ#X'7RkwWg@Ou4ARn&x)kG#{,g7u/RkGdH'U#Y*Vz'Wm&CARm|bx#(A]gUbUzJj9Q~=d,#Y(56H}l978H{U7d,0#U*2>ABb_xZ978BbU{e~AJQ{g!978BbU{hxMh?ad{oUYZ.x1h?{l!#:2<H{mx3n[t{vl!,&a%3Ro(z=iS}6ARnr=Bwsn^wvn`Rnbd`*T}B0!#^X'BG{c9b]{a>>@=be}F?JvS!&BG{d7BG}(Bde#`a1X,Ya@!a'P~=wxf@2bZ}I56B2@@=aybb}08@55B9;5bb}<j3vLv;<Jw3&!>Rfg=ayb^}&OuNBKuLA!)a!P~=x#fD{f2@>==<bbzl?C972@@=Ix^d6rSu,v7w*C(0a)a6#B+a%!sQ[y?3Dt%3[xn~<5rLOu!5p@Ku+D#'!t7~GrP~?rNKvlaya7'!h+v-5qMg=t|cd,U#5AAaa5Abb{S@52B5@a[@52B5Gx[iXueu;d<#`a(!/549C;ag>23ExY5@Dah89b^~689Jv)!~2b[~1Lv'w(%*!a#bX|aPrmawRe]keu7uhv-q6rxu,q`xTo]/a5aU!bNaDXbi!b-!ao!b<bwA!#5@B932:aV2G|:d-)Y#hJrL>RhG<7@C5<H|_=Cau:5aj5@B932:bJ|ng>vIbs)#?C2F|9jPv0w.vISh-MKvUaz(.!9ABbb|[5;5<H|Eg>unwfh;9:4E|YjQsBt|vjx'hYq3!(?C2F|J:2<BaY?C2F|GOu!5x,g|p{ah!-(?C2F|c9:4E|OjXuvvNr}:Rh&i[w*t|cd+U#jJvsu)vsSn~Mkfrmu9p}u7vwv]So!McW#Xa!ax5@A5aY:5;5<H|>kJv~vYrquJu3x4ib#T)2@SmZM?C2F|Bj:rmu9@xPhI(a*a#U#`a3-5Abb|L~@:RhK9:4E|0@52B5G|#C::aY?C2F|-:2<BaY?C2F|.5Jvk!a)javYrquJu3x4ia#T)2@SmYM?C2F|HAxPhH(!a#U#`a*-5Abb|4~@:RhJ9:4E|R@52B5G|F:2<BaY?C2F|Sc^#Xa2j=Qq5CJvB!-g<v{z;hhM?C2F|Zi[vrv{z;hiM?C2F|XKsA>!a)-g<v{z;h[eb?C2F|]i[vrv{z;h]eb?C2F|^iZu.vix,hZq3ah!.(?C2F|QOu!5ShXM:2<BaY?C2F|P", 13494, 2713, 49, 25, 61);
+var T;
+(function(e2) {
+  e2[e2.VALUE_LENGTH = 49152] = "VALUE_LENGTH", e2[e2.FLAG13 = 8192] = "FLAG13", e2[e2.BRANCH_LENGTH = 8064] = "BRANCH_LENGTH", e2[e2.JUMP_TABLE = 127] = "JUMP_TABLE", e2[e2.VALUE_MASK = 8191] = "VALUE_MASK";
+})(T || (T = {}));
+function E(e2) {
+  "@babel/helpers - typeof";
+  return E = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(e3) {
+    return typeof e3;
+  } : function(e3) {
+    return e3 && typeof Symbol == "function" && e3.constructor === Symbol && e3 !== Symbol.prototype ? "symbol" : typeof e3;
+  }, E(e2);
+}
+function de(e2, t3) {
+  if (E(e2) != "object" || !e2) return e2;
+  var n2;
+  if (typeof Symbol < "u" && (n2 = e2[Symbol.toPrimitive]) !== void 0) {
+    var r2 = n2.call(e2, t3 || "default");
+    if (E(r2) != "object") return r2;
+    throw TypeError("@@toPrimitive must return a primitive value.");
+  }
+  return (t3 === "string" ? String : Number)(e2);
+}
+function fe(e2) {
+  var t3 = de(e2, "string");
+  return E(t3) == "symbol" ? t3 : t3 + "";
+}
+function D(e2, t3, n2) {
+  return (t3 = fe(t3)) in e2 ? Object.defineProperty(e2, t3, {
+    value: n2,
+    enumerable: true,
+    configurable: true,
+    writable: true
+  }) : e2[t3] = n2, e2;
+}
+var O;
+(function(e2) {
+  e2[e2.AMP = 38] = "AMP", e2[e2.NUM = 35] = "NUM", e2[e2.SEMI = 59] = "SEMI", e2[e2.EQUALS = 61] = "EQUALS", e2[e2.ZERO = 48] = "ZERO", e2[e2.NINE = 57] = "NINE", e2[e2.LOWER_A = 97] = "LOWER_A", e2[e2.LOWER_X = 120] = "LOWER_X";
+})(O || (O = {}));
+var k = 32;
+var pe = 21;
+var me = 2097151;
+var he = 2047;
+var ge = 0;
+function _e(e2) {
+  let t3 = e2 >>> pe;
+  return t3 === he ? ge : t3;
+}
+function ve(e2) {
+  return e2 - O.ZERO >>> 0 <= 9;
+}
+function ye(e2) {
+  return (e2 | k) - O.LOWER_A >>> 0 <= 5;
+}
+function be(e2) {
+  return (e2 | k) - O.LOWER_A >>> 0 <= 25;
+}
+function xe(e2) {
+  return e2 === O.EQUALS || be(e2) || ve(e2);
+}
+var Se;
+(function(e2) {
+  e2[e2.EntityStart = 0] = "EntityStart", e2[e2.NumericStart = 1] = "NumericStart", e2[e2.NumericDecimal = 2] = "NumericDecimal", e2[e2.NumericHex = 3] = "NumericHex", e2[e2.NamedEntity = 4] = "NamedEntity";
+})(Se || (Se = {}));
+var Ce;
+(function(e2) {
+  e2[e2.Legacy = 0] = "Legacy", e2[e2.Strict = 1] = "Strict", e2[e2.Attribute = 2] = "Attribute";
+})(Ce || (Ce = {}));
+function we(e2, t3, n2, r2) {
+  let i3 = (t3 & T.BRANCH_LENGTH) >> 7, a2 = t3 & T.JUMP_TABLE;
+  if (a2) {
+    if (i3 === 0) return r2 === a2 ? n2 : -1;
+    let t4 = r2 - a2;
+    if (t4 >>> 0 >= i3) return -1;
+    let o3 = e2[n2 + t4];
+    return o3 === 0 ? -1 : n2 + i3 + o3 - 1 & 65535;
+  }
+  if (i3 === 0) return -1;
+  let o2 = i3 + 1 >> 1, s2 = n2 + o2 + i3;
+  for (let t4 = 0; t4 < i3; t4++) {
+    let i4 = e2[n2 + (t4 >> 1)] >> ((t4 & 1) << 3) & 255;
+    if (i4 === r2) return s2 + e2[n2 + o2 + t4] & 65535;
+    if (i4 > r2) return -1;
+  }
+  return -1;
+}
+function Te(e2, t3, n2) {
+  return n2 === 1 ? String.fromCharCode(e2[t3] & T.VALUE_MASK) : n2 === 2 ? String.fromCharCode(e2[t3 + 1]) : String.fromCharCode(e2[t3 + 1], e2[t3 + 2]);
+}
+function Ee(e2, t3, n2) {
+  let r2 = t3 + 1, i3 = 0, a2 = r2;
+  if (r2 < n2 && (e2.charCodeAt(r2) | k) === O.LOWER_X) for (r2 += 1, a2 = r2; r2 < n2; ) {
+    let t4 = e2.charCodeAt(r2);
+    if (ve(t4)) i3 = i3 * 16 + (t4 - O.ZERO);
+    else if (ye(t4)) i3 = i3 * 16 + ((t4 | k) - O.LOWER_A + 10);
+    else break;
+    r2 += 1;
+  }
+  else for (; r2 < n2; ) {
+    let t4 = e2.charCodeAt(r2) - O.ZERO;
+    if (t4 >>> 0 > 9) break;
+    i3 = i3 * 10 + t4, r2 += 1;
+  }
+  if (r2 === a2) return 0;
+  r2 < n2 && e2.charCodeAt(r2) === O.SEMI && (r2 += 1), i3 > 1114111 && (i3 = 1114112);
+  let o2 = r2 - t3;
+  return o2 >= he && (ge = o2, o2 = he), o2 << pe | i3;
+}
+function De(e2, t3, n2) {
+  let r2 = ue, i3 = e2.indexOf("&");
+  if (i3 < 0) return e2;
+  let a2 = e2.length, o2 = 0, s2 = "", c2 = r2[0], l2 = c2 & T.JUMP_TABLE, u2 = (c2 & T.BRANCH_LENGTH) >> 7;
+  do {
+    let c3 = i3 + 1, d2 = e2.charCodeAt(c3), f2, p2;
+    if (d2 === O.NUM) {
+      let n3 = Ee(e2, c3, a2);
+      f2 = _e(n3), t3 && f2 > 0 && e2.charCodeAt(c3 + f2 - 1) !== O.SEMI && (f2 = 0), p2 = f2 === 0 ? "" : ce(n3 & me);
+    } else if (be(d2)) {
+      f2 = 0, p2 = "";
+      let n3 = d2 - l2, i4;
+      if (n3 >>> 0 < u2) {
+        let e3 = r2[1 + n3];
+        i4 = e3 === 0 ? -1 : u2 + e3 & 65535;
+      } else i4 = -1;
+      let o3 = 0, s3 = 0, m2 = i4 < 0 ? 0 : r2[i4], h2 = c3 + 1;
+      e: for (; h2 < a2; ) {
+        for (; (m2 & (T.VALUE_LENGTH | T.FLAG13)) === 0 && (m2 & T.JUMP_TABLE) !== 0; ) {
+          let t4 = m2 & T.JUMP_TABLE, n5 = (m2 & T.BRANCH_LENGTH) >> 7;
+          if (n5 === 0) {
+            if (e2.charCodeAt(h2) !== t4) break e;
+            i4 += 1;
+          } else {
+            let a3 = e2.charCodeAt(h2) - t4;
+            if (a3 >>> 0 >= n5) break e;
+            let o4 = r2[i4 + 1 + a3];
+            if (o4 === 0) break e;
+            i4 = i4 + n5 + o4 & 65535;
+          }
+          if (m2 = r2[i4], h2 += 1, h2 >= a2) break e;
+        }
+        if ((m2 & (T.VALUE_LENGTH | T.FLAG13)) === T.FLAG13) {
+          let t4 = (m2 & T.BRANCH_LENGTH) >> 7;
+          if (e2.charCodeAt(h2) !== (m2 & T.JUMP_TABLE)) break;
+          h2 += 1;
+          let n5 = t4 - 1, a3 = i4 + 1, o4 = 0;
+          for (; o4 + 1 < n5; o4 += 2) {
+            let t5 = r2[a3];
+            if (e2.charCodeAt(h2) !== (t5 & 255) || (h2 += 1, e2.charCodeAt(h2) !== (t5 >> 8 & 255))) break e;
+            h2 += 1, a3 += 1;
+          }
+          if (o4 < n5) {
+            if (e2.charCodeAt(h2) !== (r2[a3] & 255)) break;
+            h2 += 1;
+          }
+          i4 += 1 + (t4 >> 1), m2 = r2[i4];
+          continue;
+        }
+        let n4 = m2 >>> 14, l3 = e2.charCodeAt(h2);
+        if (n4 !== 0) {
+          if (l3 === O.SEMI) {
+            f2 = h2 - c3 + 1, p2 = n4 === 1 ? String.fromCharCode(m2 & T.VALUE_MASK) : Te(r2, i4, n4);
+            break;
+          }
+          if (!t3 && (m2 & T.FLAG13) === 0 && (f2 = h2 - c3, o3 = i4, s3 = n4), n4 === 1) break;
+        }
+        let u3 = we(r2, m2, i4 + (n4 || 1), l3);
+        if (u3 < 0) break;
+        i4 = u3, m2 = r2[i4], h2 += 1;
+      }
+      if (p2 === "") {
+        let e3 = m2 >>> 14;
+        e3 !== 0 && !t3 && (m2 & T.FLAG13) === 0 && (f2 = h2 - c3, o3 = i4, s3 = e3), f2 > 0 && (p2 = Te(r2, o3, s3));
+      }
+    } else f2 = 0, p2 = "";
+    f2 === 0 || n2 && d2 !== O.NUM && e2.charCodeAt(c3 + f2 - 1) !== O.SEMI && c3 + f2 < a2 && xe(e2.charCodeAt(c3 + f2)) ? i3 = c3 : (o2 < i3 && (s2 += e2.slice(o2, i3)), s2 += p2, i3 = o2 = c3 + f2), e2.charCodeAt(i3) !== O.AMP && (i3 = e2.indexOf("&", i3));
+  } while (i3 >= 0);
+  return s2 + e2.slice(o2);
+}
+function Oe(e2) {
+  return De(e2, true, false);
+}
+var ke = /* @__PURE__ */ t({
+  arrayReplaceAt: () => je,
+  asciiTrim: () => R,
+  callable: () => Ae,
+  escapeHtml: () => M,
+  escapeRE: () => Ue,
+  fromCodePoint: () => A,
+  isMdAsciiPunct: () => I,
+  isPunctChar: () => We,
+  isPunctCharCode: () => F,
+  isSpace: () => N,
+  isValidEntityCode: () => Me,
+  isWhiteSpace: () => P,
+  lib: () => Ke,
+  normalizeReference: () => L,
+  unescapeAll: () => j,
+  unescapeMd: () => Le
+});
+function Ae(e2) {
+  let t3 = function(...n2) {
+    return Reflect.construct(e2, n2, new.target && new.target !== t3 ? new.target : e2);
+  };
+  return Object.defineProperty(t3, "name", { value: e2.name }), Object.setPrototypeOf(t3, e2), t3.prototype = e2.prototype, t3;
+}
+function je(e2, t3, n2) {
+  return [].concat(e2.slice(0, t3), n2, e2.slice(t3 + 1));
+}
+function Me(e2) {
+  return !(e2 >= 55296 && e2 <= 57343 || e2 >= 64976 && e2 <= 65007 || (e2 & 65535) == 65535 || (e2 & 65535) == 65534 || e2 >= 0 && e2 <= 8 || e2 === 11 || e2 >= 14 && e2 <= 31 || e2 >= 127 && e2 <= 159 || e2 > 1114111);
+}
+function A(e2) {
+  if (e2 > 65535) {
+    e2 -= 65536;
+    let t3 = 55296 + (e2 >> 10), n2 = 56320 + (e2 & 1023);
+    return String.fromCharCode(t3, n2);
+  }
+  return String.fromCharCode(e2);
+}
+var Ne = /\\([!"#$%&'()*+,\-./:;<=>?@[\\\]^_`{|}~])/g;
+var Pe = RegExp(`${Ne.source}|&([a-z#][a-z0-9]{1,31});`, "gi");
+var Fe = /^#((?:x[a-f0-9]{1,8}|[0-9]{1,8}))$/i;
+function Ie(e2, t3) {
+  if (t3.charCodeAt(0) === 35 && Fe.test(t3)) {
+    let n3 = t3[1].toLowerCase() === "x" ? parseInt(t3.slice(2), 16) : parseInt(t3.slice(1), 10);
+    return Me(n3) ? A(n3) : e2;
+  }
+  let n2 = Oe(e2);
+  return n2 === e2 ? e2 : n2;
+}
+function Le(e2) {
+  return e2.indexOf("\\") < 0 ? e2 : e2.replace(Ne, "$1");
+}
+function j(e2) {
+  return e2.indexOf("\\") < 0 && e2.indexOf("&") < 0 ? e2 : e2.replace(Pe, function(e3, t3, n2) {
+    return t3 || Ie(e3, n2);
+  });
+}
+var Re = /[&<>"]/;
+var ze = /[&<>"]/g;
+var Be = {
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;"
+};
+function Ve(e2) {
+  return Be[e2];
+}
+function M(e2) {
+  return Re.test(e2) ? e2.replace(ze, Ve) : e2;
+}
+var He = /[.?*+^$[\]\\(){}|-]/g;
+function Ue(e2) {
+  return e2.replace(He, "\\$&");
+}
+function N(e2) {
+  switch (e2) {
+    case 9:
+    case 32:
+      return true;
+  }
+  return false;
+}
+function P(e2) {
+  if (e2 >= 8192 && e2 <= 8202) return true;
+  switch (e2) {
+    case 9:
+    case 10:
+    case 11:
+    case 12:
+    case 13:
+    case 32:
+    case 160:
+    case 5760:
+    case 8239:
+    case 8287:
+    case 12288:
+      return true;
+  }
+  return false;
+}
+function We(e2) {
+  return ne.test(e2) || re.test(e2);
+}
+function F(e2) {
+  return e2 < 128 ? I(e2) : We(A(e2));
+}
+function I(e2) {
+  switch (e2) {
+    case 33:
+    case 34:
+    case 35:
+    case 36:
+    case 37:
+    case 38:
+    case 39:
+    case 40:
+    case 41:
+    case 42:
+    case 43:
+    case 44:
+    case 45:
+    case 46:
+    case 47:
+    case 58:
+    case 59:
+    case 60:
+    case 61:
+    case 62:
+    case 63:
+    case 64:
+    case 91:
+    case 92:
+    case 93:
+    case 94:
+    case 95:
+    case 96:
+    case 123:
+    case 124:
+    case 125:
+    case 126:
+      return true;
+    default:
+      return false;
+  }
+}
+function L(e2) {
+  return e2 = R(e2).replace(/[ \t\n\r]+/g, " "), e2.toLowerCase().toUpperCase();
+}
+function Ge(e2) {
+  return e2 === 32 || e2 === 9 || e2 === 10 || e2 === 13;
+}
+function R(e2) {
+  let t3 = 0;
+  for (; t3 < e2.length && Ge(e2.charCodeAt(t3)); t3++) ;
+  let n2 = e2.length - 1;
+  for (; n2 >= t3 && Ge(e2.charCodeAt(n2)); n2--) ;
+  return e2.slice(t3, n2 + 1);
+}
+var Ke = {
+  mdurl: x,
+  ucmicro: S
+};
+function qe(e2, t3, n2) {
+  var r2, i3;
+  let a2 = n2 ? (r2 = e2.linkLabelEnds) == null ? e2.linkLabelEnds = /* @__PURE__ */ new Map() : r2 : (i3 = e2.imageLabelEnds) == null ? e2.imageLabelEnds = /* @__PURE__ */ new Map() : i3, o2 = e2.posMax, s2 = a2.get(t3);
+  if (s2 !== void 0) return s2 < o2 ? s2 : -1;
+  let c2 = e2.pos, l2 = -1, u2 = 1;
+  for (e2.pos = t3 + 1; e2.pos < o2; ) {
+    var d2;
+    let t4 = e2.src.charCodeAt(e2.pos);
+    if (t4 === 93 && (u2--, u2 === 0)) {
+      l2 = e2.pos;
+      break;
+    }
+    let r3 = e2.pos;
+    if (e2.md.inline.skipToken(e2), t4 !== 91) continue;
+    if (e2.pos !== r3 + 1) {
+      if (n2) break;
+      continue;
+    }
+    let i4 = a2.get(r3);
+    if (i4 === -1) break;
+    let o3 = i4 == null ? (d2 = e2.linkLabelEnds) == null ? void 0 : d2.get(r3) : i4;
+    o3 !== void 0 && o3 >= 0 && (e2.pos = o3), u2++;
+  }
+  return e2.pos = c2, (l2 >= 0 || o2 === e2.src.length) && a2.set(t3, l2), l2;
+}
+function Je(e2, t3, n2) {
+  let r2, i3 = t3, a2 = {
+    ok: false,
+    pos: 0,
+    str: ""
+  };
+  if (e2.charCodeAt(i3) === 60) {
+    for (i3++; i3 < n2; ) {
+      if (r2 = e2.charCodeAt(i3), r2 === 10 || r2 === 60) return a2;
+      if (r2 === 62) return a2.pos = i3 + 1, a2.str = j(e2.slice(t3 + 1, i3)), a2.ok = true, a2;
+      r2 === 92 && i3 + 1 < n2 && I(e2.charCodeAt(i3 + 1)) ? i3 += 2 : i3++;
+    }
+    return a2;
+  }
+  let o2 = 0;
+  for (; i3 < n2 && (r2 = e2.charCodeAt(i3), !(r2 === 32 || r2 < 32 || r2 === 127)); ) if (r2 === 92 && i3 + 1 < n2 && I(e2.charCodeAt(i3 + 1))) i3 += 2;
+  else {
+    if (r2 === 40 && (o2++, o2 > 32)) return a2;
+    if (r2 === 41) {
+      if (o2 === 0) break;
+      o2--;
+    }
+    i3++;
+  }
+  return t3 === i3 || o2 !== 0 || (a2.str = j(e2.slice(t3, i3)), a2.pos = i3, a2.ok = true), a2;
+}
+function Ye(e2, t3, n2, r2) {
+  let i3, a2 = t3, o2 = {
+    ok: false,
+    can_continue: false,
+    pos: 0,
+    str: "",
+    marker: 0
+  };
+  if (r2) o2.str = r2.str, o2.marker = r2.marker;
+  else {
+    if (a2 >= n2) return o2;
+    let r3 = e2.charCodeAt(a2);
+    if (r3 !== 34 && r3 !== 39 && r3 !== 40) return o2;
+    t3++, a2++, r3 === 40 && (r3 = 41), o2.marker = r3;
+  }
+  for (; a2 < n2; ) {
+    if (i3 = e2.charCodeAt(a2), i3 === o2.marker) return o2.pos = a2 + 1, o2.str += j(e2.slice(t3, a2)), o2.ok = true, o2;
+    if (i3 === 40 && o2.marker === 41) return o2;
+    i3 === 92 && a2 + 1 < n2 && a2++, a2++;
+  }
+  return o2.can_continue = true, o2.str += j(e2.slice(t3, a2)), o2;
+}
+var Xe = /* @__PURE__ */ t({
+  parseLinkDestination: () => Je,
+  parseLinkLabel: () => qe,
+  parseLinkTitle: () => Ye
+});
+var z = class {
+  constructor(e2, t3, n2) {
+    this.map = null, this.level = 0, this.children = null, this.content = "", this.markup = "", this.info = "", this.block = false, this.hidden = false, this.type = e2, this.tag = t3, this.attrs = null, this.nesting = n2, this.meta = null;
+  }
+  attrIndex(e2) {
+    if (!this.attrs) return -1;
+    let t3 = this.attrs;
+    for (let n2 = 0, r2 = t3.length; n2 < r2; n2++) if (t3[n2][0] === e2) return n2;
+    return -1;
+  }
+  attrPush(e2) {
+    this.attrs ? this.attrs.push(e2) : this.attrs = [e2];
+  }
+  attrSet(e2, t3) {
+    let n2 = this.attrIndex(e2), r2 = [e2, t3];
+    n2 < 0 ? this.attrPush(r2) : this.attrs[n2] = r2;
+  }
+  attrGet(e2) {
+    let t3 = this.attrIndex(e2), n2 = null;
+    return t3 >= 0 && (n2 = this.attrs[t3][1]), n2;
+  }
+  attrJoin(e2, t3) {
+    let n2 = this.attrIndex(e2);
+    n2 < 0 ? this.attrPush([e2, t3]) : this.attrs[n2][1] = `${this.attrs[n2][1]} ${t3}`;
+  }
+};
+var B = class {
+  constructor() {
+    D(this, "__rules__", []), D(this, "__cache__", null);
+  }
+  __find__(e2) {
+    for (let t3 = 0; t3 < this.__rules__.length; t3++) if (this.__rules__[t3].name === e2) return t3;
+    return -1;
+  }
+  __compile__() {
+    let e2 = /* @__PURE__ */ new Set();
+    this.__rules__.forEach((t3) => {
+      t3.enabled && t3.alt.forEach((t4) => {
+        t4 && e2.add(t4);
+      });
+    }), this.__cache__ = /* @__PURE__ */ Object.create(null), this.__cache__[""] = [], this.__rules__.forEach((e3) => {
+      e3.enabled && this.__cache__[""].push(e3.fn);
+    }), e2.forEach((e3) => {
+      this.__cache__[e3] = [], this.__rules__.forEach((t3) => {
+        t3.enabled && t3.alt.indexOf(e3) >= 0 && this.__cache__[e3].push(t3.fn);
+      });
+    });
+  }
+  at(e2, t3, n2 = {}) {
+    let r2 = this.__find__(e2);
+    if (r2 === -1) throw Error(`Parser rule not found: ${e2}`);
+    this.__rules__[r2].fn = t3, this.__rules__[r2].alt = n2.alt || [], this.__cache__ = null;
+  }
+  before(e2, t3, n2, r2 = {}) {
+    let i3 = this.__find__(e2);
+    if (i3 === -1) throw Error(`Parser rule not found: ${e2}`);
+    this.__rules__.splice(i3, 0, {
+      name: t3,
+      enabled: true,
+      fn: n2,
+      alt: r2.alt || []
+    }), this.__cache__ = null;
+  }
+  after(e2, t3, n2, r2 = {}) {
+    let i3 = this.__find__(e2);
+    if (i3 === -1) throw Error(`Parser rule not found: ${e2}`);
+    this.__rules__.splice(i3 + 1, 0, {
+      name: t3,
+      enabled: true,
+      fn: n2,
+      alt: r2.alt || []
+    }), this.__cache__ = null;
+  }
+  push(e2, t3, n2 = {}) {
+    this.__rules__.push({
+      name: e2,
+      enabled: true,
+      fn: t3,
+      alt: n2.alt || []
+    }), this.__cache__ = null;
+  }
+  enable(e2, t3 = false) {
+    Array.isArray(e2) || (e2 = [e2]);
+    let n2 = [];
+    return e2.forEach((e3) => {
+      let r2 = this.__find__(e3);
+      if (r2 < 0) {
+        if (t3) return;
+        throw Error(`Rules manager: invalid rule name ${e3}`);
+      }
+      this.__rules__[r2].enabled = true, n2.push(e3);
+    }), this.__cache__ = null, n2;
+  }
+  enableOnly(e2, t3 = false) {
+    Array.isArray(e2) || (e2 = [e2]), this.__rules__.forEach((e3) => {
+      e3.enabled = false;
+    }), this.enable(e2, t3);
+  }
+  disable(e2, t3 = false) {
+    Array.isArray(e2) || (e2 = [e2]);
+    let n2 = [];
+    return e2.forEach((e3) => {
+      let r2 = this.__find__(e3);
+      if (r2 < 0) {
+        if (t3) return;
+        throw Error(`Rules manager: invalid rule name ${e3}`);
+      }
+      this.__rules__[r2].enabled = false, n2.push(e3);
+    }), this.__cache__ = null, n2;
+  }
+  getRules(e2) {
+    return this.__cache__ || this.__compile__(), this.__cache__[e2] || [];
+  }
+};
+var V = {};
+V.code_inline = function(e2, t3, n2, r2, i3) {
+  let a2 = e2[t3];
+  return `<code${i3.renderAttrs(a2)}>${M(a2.content)}</code>`;
+}, V.code_block = function(e2, t3, n2, r2, i3) {
+  let a2 = e2[t3];
+  return `<pre${i3.renderAttrs(a2)}><code>${M(e2[t3].content)}</code></pre>
+`;
+}, V.fence = function(e2, t3, n2, r2, i3) {
+  let a2 = e2[t3], o2 = a2.info ? j(a2.info).trim() : "", s2 = "", c2 = "";
+  if (o2) {
+    let e3 = o2.split(/(\s+)/g);
+    s2 = e3[0], c2 = e3.slice(2).join("");
+  }
+  let l2;
+  if (l2 = n2.highlight && n2.highlight(a2.content, s2, c2) || M(a2.content), l2.indexOf("<pre") === 0) return l2 + "\n";
+  if (o2) {
+    let e3 = a2.attrIndex("class"), t4 = a2.attrs ? a2.attrs.slice() : [];
+    e3 < 0 ? t4.push(["class", `${n2.langPrefix}${s2}`]) : (t4[e3] = [t4[e3][0], t4[e3][1]], t4[e3][1] += ` ${n2.langPrefix}${s2}`);
+    let r3 = { attrs: t4 };
+    return `<pre><code${i3.renderAttrs(r3)}>${l2}</code></pre>
+`;
+  }
+  return `<pre><code${i3.renderAttrs(a2)}>${l2}</code></pre>
+`;
+}, V.image = function(e2, t3, n2, r2, i3) {
+  let a2 = e2[t3];
+  return a2.attrs[a2.attrIndex("alt")][1] = i3.renderInlineAsText(a2.children, n2, r2), i3.renderToken(e2, t3, n2);
+}, V.hardbreak = function(e2, t3, n2) {
+  return n2.xhtmlOut ? "<br />\n" : "<br>\n";
+}, V.softbreak = function(e2, t3, n2) {
+  return n2.breaks ? n2.xhtmlOut ? "<br />\n" : "<br>\n" : "\n";
+}, V.text = function(e2, t3) {
+  return M(e2[t3].content);
+}, V.html_block = function(e2, t3) {
+  return e2[t3].content;
+}, V.html_inline = function(e2, t3) {
+  return e2[t3].content;
+};
+var Ze = class {
+  constructor() {
+    D(this, "rules", Object.assign({}, V));
+  }
+  renderAttrs(e2) {
+    let t3, n2, r2;
+    if (!e2.attrs) return "";
+    for (r2 = "", t3 = 0, n2 = e2.attrs.length; t3 < n2; t3++) r2 += ` ${M(e2.attrs[t3][0])}="${M(String(e2.attrs[t3][1]))}"`;
+    return r2;
+  }
+  renderToken(e2, t3, n2) {
+    let r2 = e2[t3], i3 = "";
+    if (r2.hidden) return "";
+    let a2 = t3 - 1;
+    for (; a2 >= 0 && e2[a2].hidden && e2[a2].nesting === 0; ) a2--;
+    r2.block && r2.nesting !== -1 && a2 >= 0 && e2[a2].hidden && e2[a2].nesting === -1 && (i3 += "\n"), i3 += (r2.nesting === -1 ? "</" : "<") + r2.tag, i3 += this.renderAttrs(r2), r2.nesting === 0 && n2.xhtmlOut && (i3 += " /");
+    let o2 = false;
+    if (r2.block && (o2 = true, r2.nesting === 1)) {
+      let n3 = t3 + 1;
+      for (; n3 < e2.length && e2[n3].hidden && e2[n3].nesting === 0; ) n3++;
+      if (n3 < e2.length) {
+        let t4 = e2[n3];
+        (t4.type === "inline" || t4.hidden || t4.nesting === -1 && t4.tag === r2.tag) && (o2 = false);
+      }
+    }
+    return i3 += o2 ? ">\n" : ">";
+  }
+  renderInline(e2, t3, n2) {
+    let r2 = "", i3 = this.rules;
+    for (let a2 = 0, o2 = e2.length; a2 < o2; a2++) {
+      let o3 = e2[a2].type;
+      i3[o3] === void 0 ? r2 += this.renderToken(e2, a2, t3) : r2 += i3[o3](e2, a2, t3, n2, this);
+    }
+    return r2;
+  }
+  renderInlineAsText(e2, t3, n2) {
+    let r2 = "";
+    for (let i3 = 0, a2 = e2.length; i3 < a2; i3++) switch (e2[i3].type) {
+      case "text":
+      case "code_inline":
+        r2 += e2[i3].content;
+        break;
+      case "image":
+        r2 += this.renderInlineAsText(e2[i3].children, t3, n2);
+        break;
+      case "html_inline":
+      case "html_block":
+        r2 += e2[i3].content;
+        break;
+      case "softbreak":
+      case "hardbreak":
+        r2 += "\n";
+    }
+    return r2;
+  }
+  render(e2, t3, n2) {
+    let r2 = "", i3 = this.rules;
+    for (let a2 = 0, o2 = e2.length; a2 < o2; a2++) {
+      let o3 = e2[a2].type;
+      o3 === "inline" ? r2 += this.renderInline(e2[a2].children, t3, n2) : i3[o3] === void 0 ? r2 += this.renderToken(e2, a2, t3) : r2 += i3[o3](e2, a2, t3, n2, this);
+    }
+    return r2;
+  }
+};
+var Qe = class {
+  constructor(e2, t3, n2) {
+    D(this, "tokens", []), D(this, "inlineMode", false), D(this, "Token", z), this.src = e2, this.env = n2, this.md = t3;
+  }
+};
+var $e = /\r\n?/g;
+var et = /\0/g;
+function tt(e2) {
+  let t3 = e2.src;
+  t3.indexOf("\r") >= 0 && (t3 = t3.replace($e, "\n")), t3.indexOf("\0") >= 0 && (t3 = t3.replace(et, "\uFFFD")), e2.src = t3;
+}
+function nt(e2) {
+  let t3;
+  e2.inlineMode ? (t3 = new e2.Token("inline", "", 0), t3.content = e2.src, t3.map = [0, 1], t3.children = [], e2.tokens.push(t3)) : e2.md.block.parse(e2.src, e2.md, e2.env, e2.tokens);
+}
+function rt(e2) {
+  let t3 = e2.tokens, n2 = 0;
+  for (let e3 = 0; e3 < t3.length; e3++) t3[e3].type !== "reference_definition" && (e3 !== n2 && (t3[n2] = t3[e3]), n2++);
+  t3.length !== n2 && (t3.length = n2);
+}
+function it(e2) {
+  var t3;
+  let n2 = e2.tokens;
+  (t3 = e2.env) != null && t3.references && (e2.env.referenceBudget = Math.max(1e5, e2.src.length));
+  for (let t4 = 0, r2 = n2.length; t4 < r2; t4++) {
+    let r3 = n2[t4];
+    r3.type === "inline" && e2.md.inline.parse(r3.content, e2.md, e2.env, r3.children);
+  }
+}
+function at(e2) {
+  return /^<a[>\s]/i.test(e2);
+}
+function ot(e2) {
+  return /^<\/a\s*>/i.test(e2);
+}
+function st(e2) {
+  let t3 = e2.tokens;
+  if (e2.md.options.linkify) for (let n2 = 0, r2 = t3.length; n2 < r2; n2++) {
+    if (t3[n2].type !== "inline" || !e2.md.linkify.test(t3[n2].content)) continue;
+    let r3 = t3[n2].children, i3 = [], a2 = 0;
+    for (let t4 = r3.length - 1; t4 >= 0; t4--) {
+      let n3 = r3[t4];
+      if (n3.type === "link_close") for (t4--; r3[t4].level !== n3.level && r3[t4].type !== "link_open"; ) t4--;
+      else if (n3.type === "html_inline" && (at(n3.content) && a2 > 0 && a2--, ot(n3.content) && a2++), !(a2 > 0) && n3.type === "text" && e2.md.linkify.test(n3.content)) {
+        let a3 = n3.content, o2 = e2.md.linkify.match(a3), s2 = [], c2 = n3.level, l2 = 0;
+        o2.length > 0 && o2[0].index === 0 && t4 > 0 && r3[t4 - 1].type === "text_special" && (o2 = o2.slice(1));
+        for (let t5 = 0; t5 < o2.length; t5++) {
+          let n4 = o2[t5].url, r4 = e2.md.normalizeLink(n4);
+          if (!e2.md.validateLink(r4)) continue;
+          let i4 = o2[t5].text;
+          i4 = o2[t5].schema ? o2[t5].schema === "mailto:" && !/^mailto:/i.test(i4) ? e2.md.normalizeLinkText(`mailto:${i4}`).replace(/^mailto:/, "") : e2.md.normalizeLinkText(i4) : e2.md.normalizeLinkText(`http://${i4}`).replace(/^http:\/\//, "");
+          let u2 = o2[t5].index;
+          if (u2 > l2) {
+            let t6 = new e2.Token("text", "", 0);
+            t6.content = a3.slice(l2, u2), t6.level = c2, s2.push(t6);
+          }
+          let d2 = new e2.Token("link_open", "a", 1);
+          d2.attrs = [["href", r4]], d2.level = c2++, d2.markup = "linkify", d2.info = "auto", s2.push(d2);
+          let f2 = new e2.Token("text", "", 0);
+          f2.content = i4, f2.level = c2, s2.push(f2);
+          let p2 = new e2.Token("link_close", "a", -1);
+          p2.level = --c2, p2.markup = "linkify", p2.info = "auto", s2.push(p2), l2 = o2[t5].lastIndex;
+        }
+        if (l2 < a3.length) {
+          let t5 = new e2.Token("text", "", 0);
+          t5.content = a3.slice(l2), t5.level = c2, s2.push(t5);
+        }
+        i3.push({
+          index: t4,
+          nodes: s2
+        });
+      }
+    }
+    if (i3.length > 0) {
+      let e3 = r3.length;
+      for (let t4 of i3) e3 += t4.nodes.length - 1;
+      let a3 = Array(e3), o2 = 0, s2 = 0;
+      i3.reverse();
+      for (let e4 = 0; e4 < r3.length; e4++) {
+        let t4 = i3[o2];
+        if ((t4 == null ? void 0 : t4.index) === e4) {
+          for (let e5 of t4.nodes) a3[s2++] = e5;
+          o2++;
+        } else a3[s2++] = r3[e4];
+      }
+      t3[n2].children = a3;
+    }
+  }
+}
+var ct = /\+-|\.\.|\?\?\?\?|!!!!|,,|--/;
+var lt = /\((c|tm|r)\)/i;
+var ut = /\((c|tm|r)\)/gi;
+var dt = {
+  c: "\xA9",
+  r: "\xAE",
+  tm: "\u2122"
+};
+function ft(e2, t3) {
+  return dt[t3.toLowerCase()];
+}
+function pt(e2) {
+  let t3 = 0;
+  for (let n2 = e2.length - 1; n2 >= 0; n2--) {
+    let r2 = e2[n2];
+    r2.type === "text" && !t3 && (r2.content = r2.content.replace(ut, ft)), r2.type === "link_open" && r2.info === "auto" && t3--, r2.type === "link_close" && r2.info === "auto" && t3++;
+  }
+}
+function mt(e2) {
+  let t3 = 0;
+  for (let n2 = e2.length - 1; n2 >= 0; n2--) {
+    let r2 = e2[n2];
+    r2.type === "text" && !t3 && ct.test(r2.content) && (r2.content = r2.content.replace(/\+-/g, "\xB1").replace(/\.{2,}/g, "\u2026").replace(/([?!])…/g, "$1..").replace(/([?!]){4,}/g, "$1$1$1").replace(/,{2,}/g, ",").replace(/(^|[^-])---(?=[^-]|$)/gm, "$1\u2014").replace(/(^|\s)--(?=\s|$)/gm, "$1\u2013").replace(/(^|[^-\s])--(?=[^-\s]|$)/gm, "$1\u2013")), r2.type === "link_open" && r2.info === "auto" && t3--, r2.type === "link_close" && r2.info === "auto" && t3++;
+  }
+}
+function ht(e2) {
+  let t3;
+  if (e2.md.options.typographer) for (t3 = e2.tokens.length - 1; t3 >= 0; t3--) e2.tokens[t3].type === "inline" && (lt.test(e2.tokens[t3].content) && pt(e2.tokens[t3].children), ct.test(e2.tokens[t3].content) && mt(e2.tokens[t3].children));
+}
+var gt = /['"]/;
+var _t = /['"]/g;
+var vt = "\u2019";
+var yt = 1e3;
+function bt(e2, t3, n2) {
+  for (; e2.length > n2; ) {
+    let n3 = e2.pop();
+    n3.isSingleQuote ? t3.single = n3.prevSameQuoteIdx : t3.double = n3.prevSameQuoteIdx;
+  }
+}
+function H(e2, t3, n2, r2) {
+  e2[t3] || (e2[t3] = []), e2[t3].push({
+    pos: n2,
+    ch: r2
+  });
+}
+function xt(e2, t3) {
+  let n2 = "", r2 = 0;
+  t3.sort((e3, t4) => e3.pos - t4.pos);
+  for (let i3 = 0; i3 < t3.length; i3++) {
+    let a2 = t3[i3];
+    n2 += e2.slice(r2, a2.pos) + a2.ch, r2 = a2.pos + 1;
+  }
+  return n2 + e2.slice(r2);
+}
+function St(e2, t3) {
+  let n2, r2 = [], i3 = {
+    single: -1,
+    double: -1
+  }, a2 = {};
+  for (let o2 = 0; o2 < e2.length; o2++) {
+    let s2 = e2[o2], c2 = e2[o2].level;
+    for (n2 = r2.length - 1; n2 >= 0 && !(r2[n2].level <= c2); n2--) ;
+    if (bt(r2, i3, n2 + 1), s2.type !== "text") continue;
+    let l2 = s2.content, u2 = 0, d2 = l2.length;
+    for (; u2 < d2; ) {
+      _t.lastIndex = u2;
+      let s3 = _t.exec(l2);
+      if (!s3) break;
+      let f2 = true, p2 = true;
+      u2 = s3.index + 1;
+      let m2 = s3[0] === "'", h2 = 32;
+      if (s3.index - 1 >= 0) h2 = l2.charCodeAt(s3.index - 1);
+      else for (n2 = o2 - 1; n2 >= 0 && e2[n2].type !== "softbreak" && e2[n2].type !== "hardbreak"; n2--) if (e2[n2].content) {
+        h2 = e2[n2].content.charCodeAt(e2[n2].content.length - 1);
+        break;
+      }
+      let g2 = 32;
+      if (u2 < d2) g2 = l2.charCodeAt(u2);
+      else for (n2 = o2 + 1; n2 < e2.length && e2[n2].type !== "softbreak" && e2[n2].type !== "hardbreak"; n2++) if (e2[n2].content) {
+        g2 = e2[n2].content.charCodeAt(0);
+        break;
+      }
+      let _2 = F(h2), v2 = F(g2), y2 = P(h2), b2 = P(g2);
+      if (b2 ? f2 = false : v2 && (y2 || _2 || (f2 = false)), y2 ? p2 = false : _2 && (b2 || v2 || (p2 = false)), g2 === 34 && s3[0] === '"' && h2 >= 48 && h2 <= 57 && (p2 = f2 = false), f2 && p2 && (f2 = _2, p2 = v2), !f2 && !p2) m2 && H(a2, o2, s3.index, vt);
+      else {
+        if (p2 && (n2 = m2 ? i3.single : i3.double, n2 >= 0 && r2[n2].level === c2)) {
+          let e3 = r2[n2], c3, l3;
+          m2 ? (c3 = t3.md.options.quotes[2], l3 = t3.md.options.quotes[3]) : (c3 = t3.md.options.quotes[0], l3 = t3.md.options.quotes[1]), H(a2, o2, s3.index, l3), H(a2, e3.tokenIdx, e3.contentPos, c3), bt(r2, i3, n2);
+          continue;
+        }
+        if (f2) {
+          if (r2.length >= yt) return;
+          r2.push({
+            tokenIdx: o2,
+            contentPos: s3.index,
+            isSingleQuote: m2,
+            level: c2,
+            prevSameQuoteIdx: m2 ? i3.single : i3.double
+          }), m2 ? i3.single = r2.length - 1 : i3.double = r2.length - 1;
+        } else p2 && m2 && H(a2, o2, s3.index, vt);
+      }
+    }
+  }
+  Object.keys(a2).forEach(function(t4) {
+    let n3 = Number(t4);
+    e2[n3].content = xt(e2[n3].content, a2[t4]);
+  });
+}
+function Ct(e2) {
+  if (e2.md.options.typographer) for (let t3 = e2.tokens.length - 1; t3 >= 0; t3--) e2.tokens[t3].type === "inline" && gt.test(e2.tokens[t3].content) && St(e2.tokens[t3].children, e2);
+}
+function wt(e2) {
+  let t3, n2, r2 = e2.length;
+  for (t3 = 0; t3 < r2; t3++) e2[t3].type === "text_special" && (e2[t3].type = "text");
+  for (t3 = n2 = 0; t3 < r2; t3++) e2[t3].type === "text" && t3 + 1 < r2 && e2[t3 + 1].type === "text" ? e2[t3 + 1].content = e2[t3].content + e2[t3 + 1].content : (t3 !== n2 && (e2[n2] = e2[t3]), n2++);
+  t3 !== n2 && (e2.length = n2);
+}
+function Tt(e2) {
+  let t3, n2, r2 = e2.tokens, i3 = r2.length;
+  for (let e3 = 0; e3 < i3; e3++) {
+    if (r2[e3].type !== "inline") continue;
+    let i4 = r2[e3].children, a2 = i4.length;
+    for (t3 = 0; t3 < a2; t3++) i4[t3].type === "text_special" && (i4[t3].type = "text"), i4[t3].children && wt(i4[t3].children);
+    for (t3 = n2 = 0; t3 < a2; t3++) i4[t3].type === "text" && t3 + 1 < a2 && i4[t3 + 1].type === "text" ? i4[t3 + 1].content = i4[t3].content + i4[t3 + 1].content : (t3 !== n2 && (i4[n2] = i4[t3]), n2++);
+    t3 !== n2 && (i4.length = n2);
+  }
+}
+var Et = [
+  ["normalize", tt],
+  ["block", nt],
+  ["strip_references", rt],
+  ["inline", it],
+  ["linkify", st],
+  ["replacements", ht],
+  ["smartquotes", Ct],
+  ["text_join", Tt]
+];
+var Dt = class {
+  constructor() {
+    D(this, "ruler", new B()), D(this, "State", Qe);
+    for (let e2 = 0; e2 < Et.length; e2++) this.ruler.push(Et[e2][0], Et[e2][1]);
+  }
+  process(e2) {
+    let t3 = this.ruler.getRules("");
+    for (let n2 = 0, r2 = t3.length; n2 < r2; n2++) t3[n2](e2);
+  }
+};
+var Ot = class {
+  constructor(e2, t3, n2, r2) {
+    D(this, "bMarks", []), D(this, "eMarks", []), D(this, "tShift", []), D(this, "sCount", []), D(this, "bsCount", []), D(this, "blkIndent", 0), D(this, "line", 0), D(this, "lineMax", 0), D(this, "tight", false), D(this, "listIndent", -1), D(this, "afterReference", false), D(this, "parentType", "root"), D(this, "level", 0), D(this, "Token", z), this.src = e2, this.md = t3, this.env = n2, this.tokens = r2;
+    let i3 = this.src;
+    for (let e3 = 0, t4 = 0, n3 = 0, r3 = 0, a2 = i3.length, o2 = false; t4 < a2; t4++) {
+      let s2 = i3.charCodeAt(t4);
+      if (!o2) {
+        if (N(s2)) {
+          n3++, s2 === 9 ? r3 += 4 - r3 % 4 : r3++;
+          continue;
+        }
+        o2 = true;
+      }
+      (s2 === 10 || t4 === a2 - 1) && (s2 !== 10 && t4++, this.bMarks.push(e3), this.eMarks.push(t4), this.tShift.push(n3), this.sCount.push(r3), this.bsCount.push(0), o2 = false, n3 = 0, r3 = 0, e3 = t4 + 1);
+    }
+    this.bMarks.push(i3.length), this.eMarks.push(i3.length), this.tShift.push(0), this.sCount.push(0), this.bsCount.push(0), this.lineMax = this.bMarks.length - 1;
+  }
+  push(e2, t3, n2) {
+    let r2 = new z(e2, t3, n2);
+    return r2.block = true, n2 < 0 && this.level--, r2.level = this.level, n2 > 0 && this.level++, this.tokens.push(r2), r2;
+  }
+  isEmpty(e2) {
+    return this.bMarks[e2] + this.tShift[e2] >= this.eMarks[e2];
+  }
+  skipEmptyLines(e2) {
+    for (let t3 = this.lineMax; e2 < t3 && !(this.bMarks[e2] + this.tShift[e2] < this.eMarks[e2]); e2++) ;
+    return e2;
+  }
+  skipSpaces(e2) {
+    for (let t3 = this.src.length; e2 < t3 && N(this.src.charCodeAt(e2)); e2++) ;
+    return e2;
+  }
+  skipSpacesBack(e2, t3) {
+    if (e2 <= t3) return e2;
+    for (; e2 > t3; ) if (!N(this.src.charCodeAt(--e2))) return e2 + 1;
+    return e2;
+  }
+  skipChars(e2, t3) {
+    for (let n2 = this.src.length; e2 < n2 && this.src.charCodeAt(e2) === t3; e2++) ;
+    return e2;
+  }
+  skipCharsBack(e2, t3, n2) {
+    if (e2 <= n2) return e2;
+    for (; e2 > n2; ) if (t3 !== this.src.charCodeAt(--e2)) return e2 + 1;
+    return e2;
+  }
+  getLines(e2, t3, n2, r2) {
+    if (e2 >= t3) return "";
+    let i3 = Array(t3 - e2);
+    for (let a2 = 0, o2 = e2; o2 < t3; o2++, a2++) {
+      let e3 = 0, s2 = this.bMarks[o2], c2 = s2, l2;
+      for (l2 = o2 + 1 < t3 || r2 ? this.eMarks[o2] + 1 : this.eMarks[o2]; c2 < l2 && e3 < n2; ) {
+        let t4 = this.src.charCodeAt(c2);
+        if (N(t4)) t4 === 9 ? e3 += 4 - (e3 + this.bsCount[o2]) % 4 : e3++;
+        else if (c2 - s2 < this.tShift[o2]) e3++;
+        else break;
+        c2++;
+      }
+      e3 > n2 ? i3[a2] = Array(e3 - n2 + 1).join(" ") + this.src.slice(c2, l2) : i3[a2] = this.src.slice(c2, l2);
+    }
+    return i3.join("");
+  }
+};
+function kt(e2, t3) {
+  let n2 = e2.bMarks[t3] + e2.tShift[t3], r2 = e2.eMarks[t3];
+  return e2.src.slice(n2, r2);
+}
+function At(e2) {
+  let t3 = [], n2 = e2.length, r2 = 0, i3 = e2.charCodeAt(r2), a2 = false, o2 = 0, s2 = "";
+  for (; r2 < n2; ) i3 === 124 && (a2 ? (s2 += e2.substring(o2, r2 - 1), o2 = r2) : (t3.push(s2 + e2.substring(o2, r2)), s2 = "", o2 = r2 + 1)), a2 = i3 === 92, r2++, i3 = e2.charCodeAt(r2);
+  return t3.push(s2 + e2.substring(o2)), t3;
+}
+function jt(e2, t3, n2, r2) {
+  var i3;
+  if (e2.afterReference && !r2 || t3 + 2 > n2) return false;
+  let a2 = t3 + 1;
+  if (e2.sCount[a2] < e2.blkIndent || e2.sCount[a2] - e2.blkIndent >= 4) return false;
+  let o2 = e2.bMarks[a2] + e2.tShift[a2];
+  if (o2 >= e2.eMarks[a2]) return false;
+  let s2 = e2.src.charCodeAt(o2++);
+  if (s2 !== 124 && s2 !== 45 && s2 !== 58 || o2 >= e2.eMarks[a2]) return false;
+  let c2 = e2.src.charCodeAt(o2++);
+  if (c2 !== 124 && c2 !== 45 && c2 !== 58 && !N(c2) || s2 === 45 && N(c2)) return false;
+  for (; o2 < e2.eMarks[a2]; ) {
+    let t4 = e2.src.charCodeAt(o2);
+    if (t4 !== 124 && t4 !== 45 && t4 !== 58 && !N(t4)) return false;
+    o2++;
+  }
+  let l2 = kt(e2, t3 + 1), u2 = l2.split("|"), d2 = [];
+  for (let e3 = 0; e3 < u2.length; e3++) {
+    let t4 = u2[e3].trim();
+    if (!t4) {
+      if (e3 === 0 || e3 === u2.length - 1) continue;
+      return false;
+    }
+    if (!/^:?-+:?$/.test(t4)) return false;
+    t4.charCodeAt(t4.length - 1) === 58 ? d2.push(t4.charCodeAt(0) === 58 ? "center" : "right") : t4.charCodeAt(0) === 58 ? d2.push("left") : d2.push("");
+  }
+  if (l2 = kt(e2, t3).trim(), l2.indexOf("|") === -1 || e2.sCount[t3] - e2.blkIndent >= 4) return false;
+  u2 = At(l2), u2.length && u2[0] === "" && u2.shift(), u2.length && u2[u2.length - 1] === "" && u2.pop();
+  let f2 = u2.length;
+  if (f2 === 0 || f2 !== d2.length) return false;
+  if (r2) return true;
+  e2.env != null || (e2.env = {}), (i3 = e2.env).tableCellBudget != null || (i3.tableCellBudget = 1e5);
+  let p2 = e2.parentType;
+  e2.parentType = "table";
+  let m2 = e2.md.block.ruler.getRules("blockquote"), h2 = e2.push("table_open", "table", 1), g2 = [t3, 0];
+  h2.map = g2;
+  let _2 = e2.push("thead_open", "thead", 1);
+  _2.map = [t3, t3 + 1];
+  let v2 = e2.push("tr_open", "tr", 1);
+  v2.map = [t3, t3 + 1];
+  for (let t4 = 0; t4 < u2.length; t4++) {
+    let n3 = e2.push("th_open", "th", 1);
+    d2[t4] && (n3.attrs = [["style", `text-align:${d2[t4]}`]]);
+    let r3 = e2.push("inline", "", 0);
+    r3.content = u2[t4].trim(), r3.children = [], e2.push("th_close", "th", -1);
+  }
+  e2.push("tr_close", "tr", -1), e2.push("thead_close", "thead", -1);
+  let y2;
+  for (a2 = t3 + 2; a2 < n2 && !(e2.sCount[a2] < e2.blkIndent); a2++) {
+    let r3 = false;
+    for (let t4 = 0, i5 = m2.length; t4 < i5; t4++) if (m2[t4](e2, a2, n2, true)) {
+      r3 = true;
+      break;
+    }
+    if (r3 || (l2 = kt(e2, a2).trim(), !l2) || e2.sCount[a2] - e2.blkIndent >= 4) break;
+    u2 = At(l2), u2.length && u2[0] === "" && u2.shift(), u2.length && u2[u2.length - 1] === "" && u2.pop();
+    let i4 = Math.max(0, f2 - u2.length);
+    if (i4 > e2.env.tableCellBudget) break;
+    if (e2.env.tableCellBudget -= i4, a2 === t3 + 2) {
+      let n3 = e2.push("tbody_open", "tbody", 1);
+      n3.map = y2 = [t3 + 2, 0];
+    }
+    let o3 = e2.push("tr_open", "tr", 1);
+    o3.map = [a2, a2 + 1];
+    for (let t4 = 0; t4 < f2; t4++) {
+      let n3 = e2.push("td_open", "td", 1);
+      d2[t4] && (n3.attrs = [["style", `text-align:${d2[t4]}`]]);
+      let r4 = e2.push("inline", "", 0);
+      r4.content = u2[t4] ? u2[t4].trim() : "", r4.children = [], e2.push("td_close", "td", -1);
+    }
+    e2.push("tr_close", "tr", -1);
+  }
+  return y2 && (e2.push("tbody_close", "tbody", -1), y2[1] = a2), e2.push("table_close", "table", -1), g2[1] = a2, e2.parentType = p2, e2.line = a2, true;
+}
+function Mt(e2, t3, n2, r2) {
+  if (e2.afterReference && !r2 || e2.sCount[t3] - e2.blkIndent < 4) return false;
+  let i3 = t3 + 1, a2 = i3;
+  for (; i3 < n2; ) if (e2.isEmpty(i3)) i3++;
+  else if (e2.sCount[i3] - e2.blkIndent >= 4) i3++, a2 = i3;
+  else break;
+  e2.line = a2;
+  let o2 = e2.push("code_block", "code", 0);
+  return o2.content = e2.getLines(t3, a2, 4 + e2.blkIndent, false) + "\n", o2.map = [t3, e2.line], true;
+}
+function Nt(e2, t3, n2, r2) {
+  if (e2.afterReference && !r2) return false;
+  let i3 = e2.bMarks[t3] + e2.tShift[t3], a2 = e2.eMarks[t3];
+  if (e2.sCount[t3] - e2.blkIndent >= 4 || i3 + 3 > a2) return false;
+  let o2 = e2.src.charCodeAt(i3);
+  if (o2 !== 126 && o2 !== 96) return false;
+  let s2 = i3;
+  i3 = e2.skipChars(i3, o2);
+  let c2 = i3 - s2;
+  if (c2 < 3) return false;
+  let l2 = e2.src.slice(s2, i3), u2 = e2.src.slice(i3, a2);
+  if (o2 === 96 && u2.indexOf(String.fromCharCode(o2)) >= 0) return false;
+  if (r2) return true;
+  let d2 = t3, f2 = false;
+  for (; d2++, !(d2 >= n2 || (i3 = s2 = e2.bMarks[d2] + e2.tShift[d2], a2 = e2.eMarks[d2], i3 < a2 && e2.sCount[d2] < e2.blkIndent)); ) if (e2.src.charCodeAt(i3) === o2 && !(e2.sCount[d2] - e2.blkIndent >= 4) && (i3 = e2.skipChars(i3, o2), !(i3 - s2 < c2) && (i3 = e2.skipSpaces(i3), !(i3 < a2)))) {
+    f2 = true;
+    break;
+  }
+  c2 = e2.sCount[t3], e2.line = d2 + +!!f2;
+  let p2 = e2.push("fence", "code", 0);
+  return p2.info = u2, p2.content = e2.getLines(t3 + 1, d2, c2, true), p2.markup = l2, p2.map = [t3, e2.line], true;
+}
+function Pt(e2, t3, n2, r2) {
+  let i3 = e2.bMarks[t3] + e2.tShift[t3], a2 = e2.eMarks[t3], o2 = e2.lineMax;
+  if (e2.sCount[t3] < 0 || e2.sCount[t3] - e2.blkIndent >= 4 || e2.src.charCodeAt(i3) !== 62) return false;
+  if (r2) return true;
+  let s2 = [], c2 = [], l2 = [], u2 = [], d2 = e2.md.block.ruler.getRules("blockquote"), f2 = e2.parentType;
+  e2.parentType = "blockquote";
+  let p2 = false, m2;
+  for (m2 = t3; m2 < n2; m2++) {
+    let t4 = e2.sCount[m2] - e2.blkIndent;
+    if (i3 = e2.bMarks[m2] + e2.tShift[m2], a2 = e2.eMarks[m2], i3 >= a2) break;
+    if (e2.src.charCodeAt(i3++) === 62 && t4 >= 0 && t4 < 4) {
+      let t5 = e2.sCount[m2] + 1, n3, r4;
+      e2.src.charCodeAt(i3) === 32 ? (i3++, t5++, r4 = false, n3 = true) : e2.src.charCodeAt(i3) === 9 ? (n3 = true, (e2.bsCount[m2] + t5) % 4 == 3 ? (i3++, t5++, r4 = false) : r4 = true) : n3 = false;
+      let o3 = t5;
+      for (s2.push(e2.bMarks[m2]), e2.bMarks[m2] = i3; i3 < a2; ) {
+        let t6 = e2.src.charCodeAt(i3);
+        if (N(t6)) t6 === 9 ? o3 += 4 - (o3 + e2.bsCount[m2] + +!!r4) % 4 : o3++;
+        else break;
+        i3++;
+      }
+      p2 = i3 >= a2, c2.push(e2.bsCount[m2]), e2.bsCount[m2] = e2.sCount[m2] + 1 + +!!n3, l2.push(e2.sCount[m2]), e2.sCount[m2] = o3 - t5, u2.push(e2.tShift[m2]), e2.tShift[m2] = i3 - e2.bMarks[m2];
+      continue;
+    }
+    if (p2) break;
+    let r3 = false;
+    for (let t5 = 0, i4 = d2.length; t5 < i4; t5++) if (d2[t5](e2, m2, n2, true)) {
+      r3 = true;
+      break;
+    }
+    if (r3) {
+      e2.lineMax = m2, e2.blkIndent !== 0 && (s2.push(e2.bMarks[m2]), c2.push(e2.bsCount[m2]), u2.push(e2.tShift[m2]), l2.push(e2.sCount[m2]), e2.sCount[m2] -= e2.blkIndent);
+      break;
+    }
+    s2.push(e2.bMarks[m2]), c2.push(e2.bsCount[m2]), u2.push(e2.tShift[m2]), l2.push(e2.sCount[m2]), e2.sCount[m2] = -1;
+  }
+  let h2 = e2.blkIndent;
+  e2.blkIndent = 0;
+  let g2 = e2.push("blockquote_open", "blockquote", 1);
+  g2.markup = ">";
+  let _2 = [t3, 0];
+  g2.map = _2, e2.md.block.tokenize(e2, t3, m2);
+  let v2 = e2.push("blockquote_close", "blockquote", -1);
+  v2.markup = ">", e2.lineMax = o2, e2.parentType = f2, _2[1] = e2.line;
+  for (let n3 = 0; n3 < u2.length; n3++) e2.bMarks[n3 + t3] = s2[n3], e2.tShift[n3 + t3] = u2[n3], e2.sCount[n3 + t3] = l2[n3], e2.bsCount[n3 + t3] = c2[n3];
+  return e2.blkIndent = h2, true;
+}
+function Ft(e2, t3, n2, r2) {
+  if (e2.afterReference && !r2) return false;
+  let i3 = e2.eMarks[t3];
+  if (e2.sCount[t3] - e2.blkIndent >= 4) return false;
+  let a2 = e2.bMarks[t3] + e2.tShift[t3], o2 = e2.src.charCodeAt(a2++);
+  if (o2 !== 42 && o2 !== 45 && o2 !== 95) return false;
+  let s2 = 1;
+  for (; a2 < i3; ) {
+    let t4 = e2.src.charCodeAt(a2++);
+    if (t4 !== o2 && !N(t4)) return false;
+    t4 === o2 && s2++;
+  }
+  if (s2 < 3) return false;
+  if (r2) return true;
+  e2.line = t3 + 1;
+  let c2 = e2.push("hr", "hr", 0);
+  return c2.map = [t3, e2.line], c2.markup = Array(s2 + 1).join(String.fromCharCode(o2)), true;
+}
+function It(e2, t3) {
+  let n2 = e2.eMarks[t3], r2 = e2.bMarks[t3] + e2.tShift[t3], i3 = e2.src.charCodeAt(r2++);
+  return i3 !== 42 && i3 !== 45 && i3 !== 43 || r2 < n2 && !N(e2.src.charCodeAt(r2)) ? -1 : r2;
+}
+function Lt(e2, t3) {
+  let n2 = e2.bMarks[t3] + e2.tShift[t3], r2 = e2.eMarks[t3], i3 = n2;
+  if (i3 + 1 >= r2) return -1;
+  let a2 = e2.src.charCodeAt(i3++);
+  if (a2 < 48 || a2 > 57) return -1;
+  for (; ; ) {
+    if (i3 >= r2) return -1;
+    if (a2 = e2.src.charCodeAt(i3++), a2 >= 48 && a2 <= 57) {
+      if (i3 - n2 >= 10) return -1;
+    } else {
+      if (a2 === 41 || a2 === 46) break;
+      return -1;
+    }
+  }
+  return i3 < r2 && (a2 = e2.src.charCodeAt(i3), !N(a2)) ? -1 : i3;
+}
+function Rt(e2, t3) {
+  let n2 = e2.level + 2;
+  for (let r2 = t3 + 2, i3 = e2.tokens.length - 2; r2 < i3; r2++) e2.tokens[r2].level === n2 && e2.tokens[r2].type === "paragraph_open" && (e2.tokens[r2 + 2].hidden = true, e2.tokens[r2].hidden = true, r2 += 2);
+}
+function zt(e2, t3, n2, r2) {
+  if (e2.afterReference && !r2) return false;
+  let i3, a2, o2, s2, c2 = t3, l2 = true;
+  if (e2.sCount[c2] - e2.blkIndent >= 4 || e2.listIndent >= 0 && e2.sCount[c2] - e2.listIndent >= 4 && e2.sCount[c2] < e2.blkIndent) return false;
+  let u2 = false;
+  r2 && (e2.parentType === "paragraph" || e2.parentType === "reference") && e2.sCount[c2] >= e2.blkIndent && (u2 = true);
+  let d2, f2, p2;
+  if ((p2 = Lt(e2, c2)) >= 0) {
+    if (d2 = true, o2 = e2.bMarks[c2] + e2.tShift[c2], f2 = Number(e2.src.slice(o2, p2 - 1)), u2 && f2 !== 1) return false;
+  } else if ((p2 = It(e2, c2)) >= 0) d2 = false;
+  else return false;
+  if (u2 && e2.skipSpaces(p2) >= e2.eMarks[c2]) return false;
+  if (r2) return true;
+  let m2 = e2.src.charCodeAt(p2 - 1), h2 = e2.tokens.length;
+  d2 ? (s2 = e2.push("ordered_list_open", "ol", 1), f2 !== 1 && (s2.attrs = [["start", f2]])) : s2 = e2.push("bullet_list_open", "ul", 1);
+  let g2 = [c2, 0];
+  s2.map = g2, s2.markup = String.fromCharCode(m2);
+  let _2 = false, v2 = e2.md.block.ruler.getRules("list"), y2 = e2.parentType;
+  for (e2.parentType = "list"; c2 < n2; ) {
+    a2 = p2, i3 = e2.eMarks[c2];
+    let t4 = e2.sCount[c2] + p2 - (e2.bMarks[c2] + e2.tShift[c2]), r3 = t4;
+    for (; a2 < i3; ) {
+      let t5 = e2.src.charCodeAt(a2);
+      if (t5 === 9) r3 += 4 - (r3 + e2.bsCount[c2]) % 4;
+      else if (t5 === 32) r3++;
+      else break;
+      a2++;
+    }
+    let u3 = a2, f3;
+    f3 = u3 >= i3 ? 1 : r3 - t4, f3 > 4 && (f3 = 1);
+    let h3 = t4 + f3;
+    s2 = e2.push("list_item_open", "li", 1), s2.markup = String.fromCharCode(m2);
+    let g3 = [c2, 0];
+    s2.map = g3, d2 && (s2.info = e2.src.slice(o2, p2 - 1));
+    let y3 = e2.tight, b2 = e2.tShift[c2], x3 = e2.sCount[c2], S2 = e2.listIndent;
+    if (e2.listIndent = e2.blkIndent, e2.blkIndent = h3, e2.tight = true, e2.tShift[c2] = u3 - e2.bMarks[c2], e2.sCount[c2] = r3, u3 >= i3 && e2.isEmpty(c2 + 1) ? e2.line = Math.min(e2.line + 2, n2) : e2.md.block.tokenize(e2, c2, n2), (!e2.tight || _2) && (l2 = false), _2 = e2.line - c2 > 1 && e2.isEmpty(e2.line - 1), e2.blkIndent = e2.listIndent, e2.listIndent = S2, e2.tShift[c2] = b2, e2.sCount[c2] = x3, e2.tight = y3, s2 = e2.push("list_item_close", "li", -1), s2.markup = String.fromCharCode(m2), c2 = e2.line, g3[1] = c2, c2 >= n2 || e2.sCount[c2] < e2.blkIndent || e2.sCount[c2] - e2.blkIndent >= 4) break;
+    let C2 = false;
+    for (let t5 = 0, r4 = v2.length; t5 < r4; t5++) if (v2[t5](e2, c2, n2, true)) {
+      C2 = true;
+      break;
+    }
+    if (C2) break;
+    if (d2) {
+      if (p2 = Lt(e2, c2), p2 < 0) break;
+      o2 = e2.bMarks[c2] + e2.tShift[c2];
+    } else if (p2 = It(e2, c2), p2 < 0) break;
+    if (m2 !== e2.src.charCodeAt(p2 - 1)) break;
+  }
+  return s2 = d2 ? e2.push("ordered_list_close", "ol", -1) : e2.push("bullet_list_close", "ul", -1), s2.markup = String.fromCharCode(m2), g2[1] = c2, e2.line = c2, e2.parentType = y2, l2 && Rt(e2, h2), true;
+}
+var Bt = 999;
+function Vt(e2) {
+  let t3 = e2.length;
+  for (let n2 = 0; n2 < e2.length - 1; n2++) {
+    let r2 = e2.charCodeAt(n2);
+    if (r2 < 55296 || r2 > 56319) continue;
+    let i3 = e2.charCodeAt(n2 + 1);
+    i3 >= 56320 && i3 <= 57343 && (t3--, n2++);
+  }
+  return t3;
+}
+function U(e2, t3) {
+  return Math.min(e2.eMarks[t3] + 1, e2.src.length);
+}
+function W(e2, t3) {
+  let n2 = e2.lineMax;
+  if (t3 >= n2 || e2.isEmpty(t3)) return -1;
+  let r2 = false;
+  if (e2.sCount[t3] - e2.blkIndent > 3 && (r2 = true), e2.sCount[t3] < 0 && (r2 = true), !r2) {
+    let r3 = e2.md.block.ruler.getRules("reference"), i3 = e2.parentType;
+    e2.parentType = "reference";
+    let a2 = false;
+    for (let i4 = 0, o2 = r3.length; i4 < o2; i4++) if (r3[i4](e2, t3, n2, true)) {
+      a2 = true;
+      break;
+    }
+    if (e2.parentType = i3, a2) return -1;
+  }
+  return e2.bMarks[t3] + e2.tShift[t3];
+}
+function Ht(e2, t3, n2, r2) {
+  let i3 = e2.src, a2 = e2.bMarks[t3] + e2.tShift[t3], o2 = t3 + 1;
+  if (e2.sCount[t3] - e2.blkIndent >= 4 && (r2 || !e2.afterReference) || i3.charCodeAt(a2) !== 91) return false;
+  let s2 = U(e2, t3), c2 = "", l2 = -1, u2 = ++a2;
+  for (; a2 < s2; ) {
+    if (c2.length + a2 - u2 > Bt * 2) return false;
+    let t4 = i3.charCodeAt(a2);
+    if (t4 === 91) return false;
+    if (t4 === 93) {
+      l2 = a2;
+      break;
+    }
+    if (t4 === 92 && (t4 = i3.charCodeAt(++a2)), t4 === 10 && a2 < s2) {
+      let t5 = W(e2, o2);
+      if (t5 < 0) return false;
+      c2 += i3.slice(u2, s2), a2 = u2 = t5, s2 = U(e2, o2++);
+    } else a2++;
+  }
+  if (l2 < 0 || i3.charCodeAt(l2 + 1) !== 58 || (c2 += i3.slice(u2, l2), c2.length > Bt && Vt(c2) > Bt)) return false;
+  for (a2 = l2 + 2; a2 < s2; ) {
+    let t4 = i3.charCodeAt(a2);
+    if (t4 === 10) {
+      let t5 = W(e2, o2);
+      if (t5 < 0) break;
+      a2 = t5, s2 = U(e2, o2++);
+    } else if (N(t4)) a2++;
+    else break;
+  }
+  let d2 = e2.md.helpers.parseLinkDestination(i3, a2, s2);
+  if (!d2.ok) return false;
+  let f2 = e2.md.normalizeLink(d2.str);
+  if (!e2.md.validateLink(f2)) return false;
+  a2 = d2.pos;
+  let p2 = a2, m2 = s2, h2 = o2;
+  for (; a2 < s2; ) {
+    let t4 = i3.charCodeAt(a2);
+    if (t4 === 10) {
+      let t5 = W(e2, o2);
+      if (t5 < 0) break;
+      a2 = t5, s2 = U(e2, o2++);
+    } else if (N(t4)) a2++;
+    else break;
+  }
+  let g2 = a2, _2 = e2.md.helpers.parseLinkTitle(i3, a2, s2);
+  for (; _2.can_continue; ) {
+    let t4 = W(e2, o2);
+    if (t4 < 0) break;
+    a2 = t4, s2 = U(e2, o2++), _2 = e2.md.helpers.parseLinkTitle(i3, a2, s2, _2);
+  }
+  let v2;
+  for (g2 !== p2 && _2.ok ? (v2 = _2.str, a2 = _2.pos) : (v2 = "", a2 = p2, s2 = m2, o2 = h2); a2 < s2 && N(i3.charCodeAt(a2)); ) a2++;
+  if (a2 < s2 && i3.charCodeAt(a2) !== 10 && v2) for (v2 = "", a2 = p2, s2 = m2, o2 = h2; a2 < s2 && N(i3.charCodeAt(a2)); ) a2++;
+  if (a2 < s2 && i3.charCodeAt(a2) !== 10) return false;
+  let y2 = L(c2);
+  if (!y2) return false;
+  if (r2) return true;
+  e2.env.references === void 0 && (e2.env.references = {}), e2.env.references[y2] === void 0 && (e2.env.references[y2] = {
+    title: v2,
+    href: f2
+  });
+  let b2 = e2.push("reference_definition", "", 0);
+  b2.map = [t3, o2], b2.hidden = true;
+  let x3 = /* @__PURE__ */ Object.create(null);
+  return x3.label = y2, b2.meta = x3, e2.line = o2, true;
+}
+var Ut = /* @__PURE__ */ "address.article.aside.base.basefont.blockquote.body.caption.center.col.colgroup.dd.details.dialog.dir.div.dl.dt.fieldset.figcaption.figure.footer.form.frame.frameset.h1.h2.h3.h4.h5.h6.head.header.hr.html.iframe.legend.li.link.main.menu.menuitem.nav.noframes.ol.optgroup.option.p.param.search.section.summary.table.tbody.td.tfoot.th.thead.title.tr.track.ul".split(".");
+var Wt = "[a-zA-Z_:][a-zA-Z0-9:._-]*";
+var Gt = `(?:[^"'=<>\`\\x00-\\x20]+|'[^']*'|"[^"]*")`;
+var G = "[ \\t\\n\\r]";
+var Kt = `<[A-Za-z][A-Za-z0-9\\-]*(?:${G}+${Wt}(?:${G}*=${G}*${Gt})?)*${G}*\\/?>`;
+var qt = `<\\/[A-Za-z][A-Za-z0-9\\-]*${G}*>`;
+RegExp(`^(?:${Kt}|${qt}|<!---?>|<!--(?:[^-]|-[^-]|--[^>])*-->|<[?][\\s\\S]*?[?]>|<![A-Za-z][^>]*>|<!\\[CDATA\\[[\\s\\S]*?\\]\\]>)`);
+var Jt = RegExp(`^(?:${Kt}|${qt})`);
+var K = [
+  [
+    /^<(script|pre|style|textarea)(?=([ \t]|>|$))/i,
+    /<\/(script|pre|style|textarea)>/i,
+    true
+  ],
+  [
+    /^<!--/,
+    /-->/,
+    true
+  ],
+  [
+    /^<\?/,
+    /\?>/,
+    true
+  ],
+  [
+    /^<![A-Za-z]/,
+    />/,
+    true
+  ],
+  [
+    /^<!\[CDATA\[/,
+    /\]\]>/,
+    true
+  ],
+  [
+    RegExp(`^</?(${Ut.join("|")})(?=([ \\t]|/?>|$))`, "i"),
+    /^$/,
+    true
+  ],
+  [
+    RegExp(`${Jt.source}[ \\t]*$`),
+    /^$/,
+    false
+  ]
+];
+function Yt(e2, t3, n2, r2) {
+  if (e2.afterReference && !r2) return false;
+  let i3 = e2.bMarks[t3] + e2.tShift[t3], a2 = e2.eMarks[t3];
+  if (e2.sCount[t3] - e2.blkIndent >= 4 || !e2.md.options.html || e2.src.charCodeAt(i3) !== 60) return false;
+  let o2 = e2.src.slice(i3, a2), s2 = 0;
+  for (; s2 < K.length && !K[s2][0].test(o2); s2++) ;
+  if (s2 === K.length) return false;
+  if (r2) return K[s2][2];
+  let c2 = t3 + 1, l2 = K[s2][1].test("");
+  if (!K[s2][1].test(o2)) {
+    for (; c2 < n2 && !(e2.sCount[c2] < e2.blkIndent && (l2 || !e2.isEmpty(c2))); c2++) if (i3 = e2.bMarks[c2] + e2.tShift[c2], a2 = e2.eMarks[c2], o2 = e2.src.slice(i3, a2), K[s2][1].test(o2)) {
+      o2.length !== 0 && c2++;
+      break;
+    }
+  }
+  e2.line = c2;
+  let u2 = e2.push("html_block", "", 0);
+  return u2.map = [t3, c2], u2.content = e2.getLines(t3, c2, e2.blkIndent, true), true;
+}
+function Xt(e2, t3, n2, r2) {
+  if (e2.afterReference && !r2) return false;
+  let i3 = e2.bMarks[t3] + e2.tShift[t3], a2 = e2.eMarks[t3];
+  if (e2.sCount[t3] - e2.blkIndent >= 4) return false;
+  let o2 = e2.src.charCodeAt(i3);
+  if (o2 !== 35 || i3 >= a2) return false;
+  let s2 = 1;
+  for (o2 = e2.src.charCodeAt(++i3); o2 === 35 && i3 < a2 && s2 <= 6; ) s2++, o2 = e2.src.charCodeAt(++i3);
+  if (s2 > 6 || i3 < a2 && !N(o2)) return false;
+  if (r2) return true;
+  a2 = e2.skipSpacesBack(a2, i3);
+  let c2 = e2.skipCharsBack(a2, 35, i3);
+  c2 > i3 && N(e2.src.charCodeAt(c2 - 1)) && (a2 = c2), e2.line = t3 + 1;
+  let l2 = e2.push("heading_open", `h${s2}`, 1);
+  l2.markup = "########".slice(0, s2), l2.map = [t3, e2.line];
+  let u2 = e2.push("inline", "", 0);
+  u2.content = R(e2.src.slice(i3, a2)), u2.map = [t3, e2.line], u2.children = [];
+  let d2 = e2.push("heading_close", `h${s2}`, -1);
+  return d2.markup = "########".slice(0, s2), true;
+}
+function Zt(e2, t3) {
+  if (e2.sCount[t3] < e2.blkIndent) return 0;
+  let n2 = e2.bMarks[t3] + e2.tShift[t3], r2 = e2.src.charCodeAt(n2);
+  return r2 !== 45 && r2 !== 61 ? 0 : e2.skipSpaces(e2.skipChars(n2, r2)) >= e2.eMarks[t3] ? r2 : 0;
+}
+function Qt(e2, t3, n2, r2) {
+  if (r2) return Zt(e2, t3) !== 0;
+  if (e2.sCount[t3] - e2.blkIndent >= 4 && !e2.afterReference) return false;
+  let i3 = e2.md.block.ruler.getRules("paragraph"), a2 = e2.parentType;
+  e2.parentType = "paragraph";
+  let o2 = 0, s2 = t3 + 1;
+  for (; s2 < n2 && !e2.isEmpty(s2); s2++) {
+    if (e2.sCount[s2] - e2.blkIndent > 3) continue;
+    if (o2 = Zt(e2, s2)) break;
+    if (e2.sCount[s2] < 0) continue;
+    let t4 = false;
+    for (let r3 = 0, a3 = i3.length; r3 < a3; r3++) if (i3[r3](e2, s2, n2, true)) {
+      t4 = true;
+      break;
+    }
+    if (t4) break;
+  }
+  if (!o2) return e2.parentType = a2, false;
+  let c2 = o2 === 61 ? 1 : 2, l2 = R(e2.getLines(t3, s2, e2.blkIndent, false));
+  e2.line = s2 + 1;
+  let u2 = e2.push("heading_open", `h${c2}`, 1);
+  u2.markup = String.fromCharCode(o2), u2.map = [t3, e2.line];
+  let d2 = e2.push("inline", "", 0);
+  d2.content = l2, d2.map = [t3, e2.line - 1], d2.children = [];
+  let f2 = e2.push("heading_close", `h${c2}`, -1);
+  return f2.markup = u2.markup, e2.parentType = a2, true;
+}
+function $t(e2, t3, n2) {
+  let r2 = e2.md.block.ruler.getRules("paragraph"), i3 = e2.parentType, a2 = t3 + 1;
+  for (e2.parentType = "paragraph"; a2 < n2 && !e2.isEmpty(a2); a2++) {
+    if (e2.sCount[a2] - e2.blkIndent > 3 || e2.sCount[a2] < 0) continue;
+    let t4 = false;
+    for (let i4 = 0, o3 = r2.length; i4 < o3; i4++) if (r2[i4](e2, a2, n2, true)) {
+      t4 = true;
+      break;
+    }
+    if (t4) break;
+  }
+  let o2 = R(e2.getLines(t3, a2, e2.blkIndent, false));
+  e2.line = a2;
+  let s2 = e2.push("paragraph_open", "p", 1);
+  s2.map = [t3, e2.line];
+  let c2 = e2.push("inline", "", 0);
+  return c2.content = o2, c2.map = [t3, e2.line], c2.children = [], e2.push("paragraph_close", "p", -1), e2.parentType = i3, true;
+}
+var q = [
+  [
+    "table",
+    jt,
+    ["paragraph", "reference"]
+  ],
+  ["code", Mt],
+  [
+    "fence",
+    Nt,
+    [
+      "paragraph",
+      "reference",
+      "blockquote",
+      "list"
+    ]
+  ],
+  [
+    "blockquote",
+    Pt,
+    [
+      "paragraph",
+      "reference",
+      "blockquote",
+      "list"
+    ]
+  ],
+  [
+    "hr",
+    Ft,
+    [
+      "paragraph",
+      "reference",
+      "blockquote",
+      "list"
+    ]
+  ],
+  [
+    "list",
+    zt,
+    [
+      "paragraph",
+      "reference",
+      "blockquote"
+    ]
+  ],
+  ["reference", Ht],
+  [
+    "html_block",
+    Yt,
+    [
+      "paragraph",
+      "reference",
+      "blockquote"
+    ]
+  ],
+  [
+    "heading",
+    Xt,
+    [
+      "paragraph",
+      "reference",
+      "blockquote"
+    ]
+  ],
+  [
+    "lheading",
+    Qt,
+    ["reference"]
+  ],
+  ["paragraph", $t]
+];
+var en = class {
+  constructor() {
+    D(this, "ruler", new B()), D(this, "State", Ot);
+    for (let e2 = 0; e2 < q.length; e2++) this.ruler.push(q[e2][0], q[e2][1], { alt: (q[e2][2] || []).slice() });
+  }
+  tokenize(e2, t3, n2) {
+    let r2 = this.ruler.getRules(""), i3 = r2.length, a2 = e2.md.options.maxNesting, o2 = e2.afterReference;
+    e2.afterReference = false;
+    let s2 = t3, c2 = false;
+    for (; s2 < n2 && (e2.line = s2 = e2.skipEmptyLines(s2), !(s2 >= n2)); ) {
+      if (e2.afterReference && e2.sCount[s2] >= 0 && e2.sCount[s2] - e2.blkIndent < 4) {
+        let t5 = this.ruler.getRules("paragraph"), r3 = e2.parentType;
+        e2.parentType = "paragraph";
+        for (let r4 = 0; r4 < t5.length; r4++) if (t5[r4](e2, s2, n2, true)) {
+          e2.afterReference = false;
+          break;
+        }
+        e2.parentType = r3;
+      }
+      if (e2.sCount[s2] < e2.blkIndent && !e2.afterReference) break;
+      if (e2.level >= a2) {
+        e2.line = n2;
+        break;
+      }
+      let t4 = e2.line, o3 = false;
+      for (let a3 = 0; a3 < i3; a3++) if (o3 = r2[a3](e2, s2, n2, false)) {
+        if (t4 >= e2.line) throw Error("block rule didn't increment state.line");
+        e2.afterReference = r2[a3] === Ht && e2.line < n2 && !e2.isEmpty(e2.line);
+        break;
+      }
+      if (!o3) throw Error("none of the block rules matched");
+      e2.tight = !c2, e2.isEmpty(e2.line - 1) && (c2 = true), s2 = e2.line, s2 < n2 && e2.isEmpty(s2) && (c2 = true, s2++, e2.line = s2);
+    }
+    e2.afterReference = o2;
+  }
+  parse(e2, t3, n2, r2) {
+    if (!e2) return;
+    let i3 = new this.State(e2, t3, n2, r2);
+    this.tokenize(i3, i3.line, i3.lineMax);
+  }
+};
+var tn = class {
+  constructor(e2, t3, n2, r2) {
+    D(this, "pos", 0), D(this, "level", 0), D(this, "pending", ""), D(this, "pendingLevel", 0), D(this, "cache", {}), D(this, "linkLabelEnds", void 0), D(this, "imageLabelEnds", void 0), D(this, "backticks", {}), D(this, "backticksScanned", false), D(this, "linkLevel", 0), D(this, "delimiters", []), D(this, "_prev_delimiters", []), D(this, "Token", z), this.src = e2, this.env = n2, this.md = t3, this.tokens = r2, this.tokens_meta = Array(r2.length), this.posMax = e2.length, this.htmlCommentEnd = e2.length, this.htmlCdataEnd = e2.length, this.htmlPiEnd = e2.length, this.htmlDeclarationEnd = e2.length;
+  }
+  pushPending() {
+    let e2 = new z("text", "", 0);
+    return e2.content = this.pending, e2.level = this.pendingLevel, this.tokens.push(e2), this.pending = "", e2;
+  }
+  push(e2, t3, n2) {
+    this.pending && this.pushPending();
+    let r2 = new z(e2, t3, n2), i3;
+    return n2 < 0 && (this.level--, this.delimiters = this._prev_delimiters.pop()), r2.level = this.level, n2 > 0 && (this.level++, this._prev_delimiters.push(this.delimiters), this.delimiters = [], i3 = { delimiters: this.delimiters }), this.pendingLevel = this.level, this.tokens.push(r2), this.tokens_meta.push(i3), r2;
+  }
+  scanDelims(e2, t3) {
+    let n2 = this.posMax, r2 = this.src.charCodeAt(e2), i3;
+    if (e2 === 0) i3 = 32;
+    else if (e2 === 1) i3 = this.src.charCodeAt(0), (i3 & 63488) == 55296 && (i3 = 65533);
+    else if (i3 = this.src.charCodeAt(e2 - 1), (i3 & 64512) == 56320) {
+      let t4 = this.src.charCodeAt(e2 - 2);
+      i3 = (t4 & 64512) == 55296 ? 65536 + (t4 - 55296 << 10) + (i3 - 56320) : 65533;
+    } else (i3 & 64512) == 55296 && (i3 = 65533);
+    let a2 = e2;
+    for (; a2 < n2 && this.src.charCodeAt(a2) === r2; ) a2++;
+    let o2 = a2 - e2, s2 = a2 < n2 ? this.src.charCodeAt(a2) : 32;
+    if ((s2 & 64512) == 55296) {
+      let e3 = this.src.charCodeAt(a2 + 1);
+      s2 = (e3 & 64512) == 56320 ? 65536 + (s2 - 55296 << 10) + (e3 - 56320) : 65533;
+    } else (s2 & 64512) == 56320 && (s2 = 65533);
+    let c2 = F(i3), l2 = F(s2), u2 = P(i3), d2 = P(s2), f2 = !d2 && (!l2 || u2 || c2), p2 = !u2 && (!c2 || d2 || l2);
+    return {
+      can_open: f2 && (t3 || !p2 || c2),
+      can_close: p2 && (t3 || !f2 || l2),
+      length: o2
+    };
+  }
+};
+function nn(e2) {
+  switch (e2) {
+    case 10:
+    case 33:
+    case 35:
+    case 36:
+    case 37:
+    case 38:
+    case 42:
+    case 43:
+    case 45:
+    case 58:
+    case 60:
+    case 61:
+    case 62:
+    case 64:
+    case 91:
+    case 92:
+    case 93:
+    case 94:
+    case 95:
+    case 96:
+    case 123:
+    case 125:
+    case 126:
+      return true;
+    default:
+      return false;
+  }
+}
+function rn(e2, t3) {
+  let n2 = e2.pos;
+  for (; n2 < e2.posMax && !nn(e2.src.charCodeAt(n2)); ) n2++;
+  return n2 !== e2.pos && (t3 || (e2.pending += e2.src.slice(e2.pos, n2)), e2.pos = n2, true);
+}
+function an(e2) {
+  return e2 >= 65 && e2 <= 90 || e2 >= 97 && e2 <= 122;
+}
+function on(e2) {
+  return e2 >= 65 && e2 <= 90 || e2 >= 97 && e2 <= 122 || e2 >= 48 && e2 <= 57 || e2 === 43 || e2 === 45 || e2 === 46;
+}
+function sn(e2, t3) {
+  if (t3 || !e2.md.options.linkify || e2.linkLevel > 0) return false;
+  let n2 = e2.pos, r2 = e2.posMax;
+  if (n2 + 3 > r2 || e2.src.charCodeAt(n2) !== 58 || e2.src.charCodeAt(n2 + 1) !== 47 || e2.src.charCodeAt(n2 + 2) !== 47) return false;
+  let i3 = n2 - Math.min(10, e2.pending.length, n2), a2 = n2;
+  for (; a2 > i3 && on(e2.src.charCodeAt(a2 - 1)); ) a2--;
+  if (a2 === n2 || !an(e2.src.charCodeAt(a2))) return false;
+  let o2 = n2 - a2, s2 = e2.md.linkify.matchAtStart(e2.src.slice(a2, r2));
+  if (!s2) return false;
+  let c2 = s2.url;
+  if (c2.length <= o2) return false;
+  let l2 = c2.length;
+  for (; l2 > 0 && c2.charCodeAt(l2 - 1) === 42; ) l2--;
+  l2 !== c2.length && (c2 = c2.slice(0, l2));
+  let u2 = e2.md.normalizeLink(c2);
+  if (!e2.md.validateLink(u2)) return false;
+  e2.pending = e2.pending.slice(0, -o2);
+  let d2 = e2.push("link_open", "a", 1);
+  d2.attrs = [["href", u2]], d2.markup = "linkify", d2.info = "auto";
+  let f2 = e2.push("text", "", 0);
+  f2.content = e2.md.normalizeLinkText(c2);
+  let p2 = e2.push("link_close", "a", -1);
+  return p2.markup = "linkify", p2.info = "auto", e2.pos += c2.length - o2, true;
+}
+function cn(e2, t3) {
+  let n2 = e2.pos;
+  if (e2.src.charCodeAt(n2) !== 10) return false;
+  let r2 = e2.pending.length - 1, i3 = e2.posMax;
+  if (!t3) {
+    if (r2 >= 0 && e2.pending.charCodeAt(r2) === 32) {
+      if (r2 >= 1 && e2.pending.charCodeAt(r2 - 1) === 32) {
+        let t4 = r2 - 1;
+        for (; t4 >= 1 && e2.pending.charCodeAt(t4 - 1) === 32; ) t4--;
+        e2.pending = e2.pending.slice(0, t4), e2.push("hardbreak", "br", 0);
+      } else e2.pending = e2.pending.slice(0, -1), e2.push("softbreak", "br", 0);
+    } else e2.push("softbreak", "br", 0);
+  }
+  for (n2++; n2 < i3 && N(e2.src.charCodeAt(n2)); ) n2++;
+  return e2.pos = n2, true;
+}
+var ln = [];
+for (let e2 = 0; e2 < 256; e2++) ln.push(0);
+"\\!\"#$%&'()*+,./:;<=>?@[]^_`{|}~-".split("").forEach(function(e2) {
+  ln[e2.charCodeAt(0)] = 1;
+});
+function un(e2, t3) {
+  let n2 = e2.pos, r2 = e2.posMax;
+  if (e2.src.charCodeAt(n2) !== 92 || (n2++, n2 >= r2)) return false;
+  let i3 = e2.src.charCodeAt(n2);
+  if (i3 === 10) {
+    for (t3 || e2.push("hardbreak", "br", 0), n2++; n2 < r2 && (i3 = e2.src.charCodeAt(n2), N(i3)); ) n2++;
+    return e2.pos = n2, true;
+  }
+  if (i3 === 32) {
+    if (!t3) {
+      let t4 = e2.push("text_special", "", 0);
+      t4.content = "\\", t4.markup = "\\", t4.info = "escape";
+    }
+    return e2.pos = n2, true;
+  }
+  let a2 = e2.src[n2];
+  if (i3 >= 55296 && i3 <= 56319 && n2 + 1 < r2) {
+    let t4 = e2.src.charCodeAt(n2 + 1);
+    t4 >= 56320 && t4 <= 57343 && (a2 += e2.src[n2 + 1], n2++);
+  }
+  let o2 = "\\" + a2;
+  if (!t3) {
+    let t4 = e2.push("text_special", "", 0);
+    t4.content = i3 < 256 && ln[i3] !== 0 ? a2 : o2, t4.markup = o2, t4.info = "escape";
+  }
+  return e2.pos = n2 + 1, true;
+}
+function dn(e2) {
+  let t3 = {}, n2 = 0;
+  for (; (n2 = e2.indexOf("`", n2)) !== -1; ) {
+    let r2 = n2;
+    for (; e2.charCodeAt(++n2) === 96; ) ;
+    t3[n2 - r2] = r2;
+  }
+  return t3;
+}
+function fn(e2, t3) {
+  var n2;
+  let r2 = e2.pos;
+  if (e2.src.charCodeAt(r2) !== 96) return false;
+  let i3 = e2.posMax, a2 = r2 + 1;
+  for (; a2 < i3 && e2.src.charCodeAt(a2) === 96; ) a2++;
+  let o2 = e2.src.slice(r2, a2), s2 = o2.length;
+  if (e2.backticksScanned || (e2.backticks = dn(e2.src), e2.backticksScanned = true), ((n2 = e2.backticks[s2]) == null ? -1 : n2) >= a2) {
+    let n3 = a2, r3;
+    for (; (r3 = e2.src.indexOf("`", n3)) !== -1 && r3 < i3; ) {
+      for (n3 = r3 + 1; e2.src.charCodeAt(n3) === 96; ) n3++;
+      if (n3 > i3) break;
+      if (n3 - r3 === s2) {
+        if (!t3) {
+          let t4 = e2.push("code_inline", "code", 0);
+          t4.markup = o2;
+          let n4 = e2.src.slice(a2, r3).replace(/\n/g, " ");
+          n4.startsWith(" ") && n4.endsWith(" ") && /[^ ]/.test(n4) && (n4 = n4.slice(1, -1)), t4.content = n4;
+        }
+        return e2.pos = n3, true;
+      }
+    }
+  }
+  return t3 || (e2.pending += o2), e2.pos = a2, true;
+}
+function pn(e2, t3) {
+  let n2 = e2.pos, r2 = e2.src.charCodeAt(n2);
+  if (t3 || r2 !== 126) return false;
+  let i3 = e2.scanDelims(e2.pos, true), a2 = i3.length, o2 = String.fromCharCode(r2);
+  if (a2 < 2) return false;
+  let s2;
+  a2 % 2 && (s2 = e2.push("text", "", 0), s2.content = o2, a2--);
+  for (let t4 = 0; t4 < a2; t4 += 2) s2 = e2.push("text", "", 0), s2.content = o2 + o2, e2.delimiters.push({
+    marker: r2,
+    length: 0,
+    token: e2.tokens.length - 1,
+    end: -1,
+    open: i3.can_open,
+    close: i3.can_close
+  });
+  return e2.pos += i3.length, true;
+}
+function mn(e2, t3) {
+  let n2, r2 = [], i3 = t3.length;
+  for (let a2 = 0; a2 < i3; a2++) {
+    let i4 = t3[a2];
+    if (i4.marker !== 126 || i4.end === -1) continue;
+    let o2 = t3[i4.end];
+    n2 = e2.tokens[i4.token], n2.type = "s_open", n2.tag = "s", n2.nesting = 1, n2.markup = "~~", n2.content = "", n2 = e2.tokens[o2.token], n2.type = "s_close", n2.tag = "s", n2.nesting = -1, n2.markup = "~~", n2.content = "", e2.tokens[o2.token - 1].type === "text" && e2.tokens[o2.token - 1].content === "~" && r2.push(o2.token - 1);
+  }
+  for (; r2.length; ) {
+    let t4 = r2.pop(), i4 = t4 + 1;
+    for (; i4 < e2.tokens.length && e2.tokens[i4].type === "s_close"; ) i4++;
+    i4--, t4 !== i4 && (n2 = e2.tokens[i4], e2.tokens[i4] = e2.tokens[t4], e2.tokens[t4] = n2);
+  }
+}
+function hn(e2) {
+  let t3 = e2.tokens_meta, n2 = e2.tokens_meta.length;
+  mn(e2, e2.delimiters);
+  for (let i3 = 0; i3 < n2; i3++) {
+    var r2;
+    let n3 = (r2 = t3[i3]) == null ? void 0 : r2.delimiters;
+    n3 && mn(e2, n3);
+  }
+}
+var gn = {
+  tokenize: pn,
+  postProcess: hn
+};
+function _n(e2, t3) {
+  let n2 = e2.pos, r2 = e2.src.charCodeAt(n2);
+  if (t3 || r2 !== 95 && r2 !== 42) return false;
+  let i3 = e2.scanDelims(e2.pos, r2 === 42);
+  for (let t4 = 0; t4 < i3.length; t4++) {
+    let t5 = e2.push("text", "", 0);
+    t5.content = String.fromCharCode(r2), e2.delimiters.push({
+      marker: r2,
+      length: i3.length,
+      token: e2.tokens.length - 1,
+      end: -1,
+      open: i3.can_open,
+      close: i3.can_close
+    });
+  }
+  return e2.pos += i3.length, true;
+}
+function vn(e2, t3) {
+  let n2 = t3.length;
+  for (let r2 = n2 - 1; r2 >= 0; r2--) {
+    let n3 = t3[r2];
+    if (n3.marker !== 95 && n3.marker !== 42 || n3.end === -1) continue;
+    let i3 = t3[n3.end], a2 = r2 > 0 && t3[r2 - 1].end === n3.end + 1 && t3[r2 - 1].marker === n3.marker && t3[r2 - 1].token === n3.token - 1 && t3[n3.end + 1].token === i3.token + 1, o2 = String.fromCharCode(n3.marker), s2 = e2.tokens[n3.token];
+    s2.type = a2 ? "strong_open" : "em_open", s2.tag = a2 ? "strong" : "em", s2.nesting = 1, s2.markup = a2 ? o2 + o2 : o2, s2.content = "";
+    let c2 = e2.tokens[i3.token];
+    c2.type = a2 ? "strong_close" : "em_close", c2.tag = a2 ? "strong" : "em", c2.nesting = -1, c2.markup = a2 ? o2 + o2 : o2, c2.content = "", a2 && (e2.tokens[t3[r2 - 1].token].content = "", e2.tokens[t3[n3.end + 1].token].content = "", r2--);
+  }
+}
+function yn(e2) {
+  let t3 = e2.tokens_meta, n2 = e2.tokens_meta.length;
+  vn(e2, e2.delimiters);
+  for (let i3 = 0; i3 < n2; i3++) {
+    var r2;
+    let n3 = (r2 = t3[i3]) == null ? void 0 : r2.delimiters;
+    n3 && vn(e2, n3);
+  }
+}
+var bn = {
+  tokenize: _n,
+  postProcess: yn
+};
+function xn(e2, t3) {
+  let n2, r2, i3, a2, o2 = "", s2 = "", c2 = e2.pos, l2 = true;
+  if (e2.src.charCodeAt(e2.pos) !== 91) return false;
+  let u2 = e2.pos, d2 = e2.posMax, f2 = e2.pos + 1, p2 = e2.md.helpers.parseLinkLabel(e2, e2.pos, true);
+  if (p2 < 0) return false;
+  let m2 = p2 + 1;
+  if (m2 < d2 && e2.src.charCodeAt(m2) === 40) {
+    for (m2++; m2 < d2 && (n2 = e2.src.charCodeAt(m2), N(n2) || n2 === 10); m2++) ;
+    if (c2 = m2, i3 = e2.md.helpers.parseLinkDestination(e2.src, m2, e2.posMax), i3.ok) {
+      for (o2 = e2.md.normalizeLink(i3.str), e2.md.validateLink(o2) ? m2 = i3.pos : o2 = "", c2 = m2; m2 < d2 && (n2 = e2.src.charCodeAt(m2), N(n2) || n2 === 10); m2++) ;
+      if (i3 = e2.md.helpers.parseLinkTitle(e2.src, m2, e2.posMax), m2 < d2 && c2 !== m2 && i3.ok) for (s2 = i3.str, m2 = i3.pos; m2 < d2 && (n2 = e2.src.charCodeAt(m2), N(n2) || n2 === 10); m2++) ;
+    }
+    m2 < d2 && e2.src.charCodeAt(m2) === 41 ? (m2++, l2 = false) : m2 = p2 + 1;
+  }
+  if (l2) {
+    if (e2.env.references === void 0) return false;
+    if (m2 < d2 && e2.src.charCodeAt(m2) === 91) {
+      let t4 = m2 + 1, i4 = false;
+      for (let a3 = 0; t4 < d2 && a3 <= 999 && (n2 = e2.src.charCodeAt(t4), i4 || n2 !== 91); a3++) {
+        if (!i4 && n2 === 93) {
+          r2 = e2.src.slice(m2 + 1, t4), m2 = t4 + 1;
+          break;
+        }
+        if (i4 = !i4 && n2 === 92, t4++, n2 >= 55296 && n2 <= 56319 && t4 < d2) {
+          let n3 = e2.src.charCodeAt(t4);
+          n3 >= 56320 && n3 <= 57343 && t4++;
+        }
+      }
+    }
+    if (!r2) {
+      if (p2 - f2 > 1998) return false;
+      if (p2 - f2 > 999) {
+        let t4 = 0;
+        for (let n3 = f2; n3 < p2; n3++) {
+          if (++t4 > 999) return false;
+          e2.src.codePointAt(n3) > 65535 && n3++;
+        }
+      }
+      r2 = e2.src.slice(f2, p2);
+    }
+    if (r2 = L(r2), a2 = e2.env.references[r2], !a2) return e2.pos = u2, false;
+    if (o2 = a2.href, s2 = a2.title, e2.env.referenceBudget !== void 0) {
+      var h2;
+      let n3 = o2.length + ((h2 = s2 == null ? void 0 : s2.length) == null ? 0 : h2);
+      if (n3 > e2.env.referenceBudget) return e2.pos = u2, false;
+      t3 || (e2.env.referenceBudget -= n3);
+    }
+  }
+  if (!t3) {
+    e2.pos = f2, e2.posMax = p2;
+    let t4 = e2.push("link_open", "a", 1), n3 = [["href", o2]];
+    if (t4.attrs = n3, s2 && n3.push(["title", s2]), r2) {
+      let e3 = /* @__PURE__ */ Object.create(null);
+      e3.label = r2, t4.meta = e3;
+    }
+    e2.linkLevel++, e2.md.inline.tokenize(e2), e2.linkLevel--, e2.push("link_close", "a", -1);
+  }
+  return e2.pos = m2, e2.posMax = d2, true;
+}
+function Sn(e2, t3) {
+  let n2, r2, i3, a2, o2 = "", s2 = "", c2 = e2.pos, l2 = true;
+  if (e2.src.charCodeAt(e2.pos) !== 33 || e2.src.charCodeAt(e2.pos + 1) !== 91) return false;
+  let u2 = e2.pos, d2 = e2.posMax, f2 = e2.pos + 2, p2 = e2.md.helpers.parseLinkLabel(e2, e2.pos + 1, false);
+  if (p2 < 0) return false;
+  let m2 = p2 + 1;
+  if (m2 < d2 && e2.src.charCodeAt(m2) === 40) {
+    for (m2++; m2 < d2 && (n2 = e2.src.charCodeAt(m2), N(n2) || n2 === 10); m2++) ;
+    if (c2 = m2, i3 = e2.md.helpers.parseLinkDestination(e2.src, m2, e2.posMax), i3.ok) {
+      for (o2 = e2.md.normalizeLink(i3.str), e2.md.validateLink(o2) ? m2 = i3.pos : o2 = "", c2 = m2; m2 < d2 && (n2 = e2.src.charCodeAt(m2), N(n2) || n2 === 10); m2++) ;
+      if (i3 = e2.md.helpers.parseLinkTitle(e2.src, m2, e2.posMax), m2 < d2 && c2 !== m2 && i3.ok) for (s2 = i3.str, m2 = i3.pos; m2 < d2 && (n2 = e2.src.charCodeAt(m2), N(n2) || n2 === 10); m2++) ;
+    }
+    m2 < d2 && e2.src.charCodeAt(m2) === 41 ? (m2++, l2 = false) : m2 = p2 + 1;
+  }
+  if (l2) {
+    if (e2.env.references === void 0) return false;
+    if (m2 < d2 && e2.src.charCodeAt(m2) === 91) {
+      let t4 = m2 + 1, i4 = false;
+      for (let a3 = 0; t4 < d2 && a3 <= 999 && (n2 = e2.src.charCodeAt(t4), i4 || n2 !== 91); a3++) {
+        if (!i4 && n2 === 93) {
+          r2 = e2.src.slice(m2 + 1, t4), m2 = t4 + 1;
+          break;
+        }
+        if (i4 = !i4 && n2 === 92, t4++, n2 >= 55296 && n2 <= 56319 && t4 < d2) {
+          let n3 = e2.src.charCodeAt(t4);
+          n3 >= 56320 && n3 <= 57343 && t4++;
+        }
+      }
+    }
+    if (!r2) {
+      if (p2 - f2 > 1998) return false;
+      if (p2 - f2 > 999) {
+        let t4 = 0;
+        for (let n3 = f2; n3 < p2; n3++) {
+          if (++t4 > 999) return false;
+          e2.src.codePointAt(n3) > 65535 && n3++;
+        }
+      }
+      r2 = e2.src.slice(f2, p2);
+    }
+    if (r2 = L(r2), a2 = e2.env.references[r2], !a2) return e2.pos = u2, false;
+    if (o2 = a2.href, s2 = a2.title, e2.env.referenceBudget !== void 0) {
+      var h2;
+      let n3 = o2.length + ((h2 = s2 == null ? void 0 : s2.length) == null ? 0 : h2);
+      if (n3 > e2.env.referenceBudget) return e2.pos = u2, false;
+      t3 || (e2.env.referenceBudget -= n3);
+    }
+  }
+  if (!t3) {
+    let t4 = e2.push("image", "img", 0), n3 = [["src", o2], ["alt", ""]];
+    if (t4.attrs = n3, t4.children = [], t4.content = e2.src.slice(f2, p2), f2 < p2) {
+      let { tokens: n4, tokens_meta: r3, delimiters: i4, _prev_delimiters: a3, level: o3, linkLevel: s3 } = e2;
+      e2.pos = f2, e2.posMax = p2, e2.tokens = t4.children, e2.tokens_meta = [], e2.delimiters = [], e2._prev_delimiters = [], e2.level = e2.pendingLevel = 0, e2.linkLevel = 0, e2.md.inline.tokenize(e2);
+      for (let t5 of e2.md.inline.ruler2.getRules("")) t5(e2);
+      e2.tokens = n4, e2.tokens_meta = r3, e2.delimiters = i4, e2._prev_delimiters = a3, e2.level = e2.pendingLevel = o3, e2.linkLevel = s3;
+    }
+    if (s2 && n3.push(["title", s2]), r2) {
+      let e3 = /* @__PURE__ */ Object.create(null);
+      e3.label = r2, t4.meta = e3;
+    }
+  }
+  return e2.pos = m2, e2.posMax = d2, true;
+}
+var Cn = /^([a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*)$/;
+var wn = /^([a-zA-Z][a-zA-Z0-9+.-]{1,31}):([^<>\x00-\x20]*)$/;
+function Tn(e2, t3) {
+  let n2 = e2.pos;
+  if (e2.src.charCodeAt(n2) !== 60) return false;
+  let r2 = e2.pos, i3 = e2.posMax;
+  for (; ; ) {
+    if (++n2 >= i3) return false;
+    let t4 = e2.src.charCodeAt(n2);
+    if (t4 === 60) return false;
+    if (t4 === 62) break;
+  }
+  let a2 = e2.src.slice(r2 + 1, n2);
+  if (wn.test(a2)) {
+    let n3 = e2.md.normalizeLink(a2);
+    if (!e2.md.validateLink(n3)) return false;
+    if (!t3) {
+      let t4 = e2.push("link_open", "a", 1);
+      t4.attrs = [["href", n3]], t4.markup = "autolink", t4.info = "auto";
+      let r3 = e2.push("text", "", 0);
+      r3.content = e2.md.normalizeLinkText(a2);
+      let i4 = e2.push("link_close", "a", -1);
+      i4.markup = "autolink", i4.info = "auto";
+    }
+    return e2.pos += a2.length + 2, true;
+  }
+  if (Cn.test(a2)) {
+    let n3 = e2.md.normalizeLink(`mailto:${a2}`);
+    if (!e2.md.validateLink(n3)) return false;
+    if (!t3) {
+      let t4 = e2.push("link_open", "a", 1);
+      t4.attrs = [["href", n3]], t4.markup = "autolink", t4.info = "auto";
+      let r3 = e2.push("text", "", 0);
+      r3.content = e2.md.normalizeLinkText(a2);
+      let i4 = e2.push("link_close", "a", -1);
+      i4.markup = "autolink", i4.info = "auto";
+    }
+    return e2.pos += a2.length + 2, true;
+  }
+  return false;
+}
+function En(e2) {
+  return /^<a[>\s]/i.test(e2);
+}
+function Dn(e2) {
+  return /^<\/a\s*>/i.test(e2);
+}
+function On(e2) {
+  let t3 = e2 | 32;
+  return t3 >= 97 && t3 <= 122;
+}
+function kn(e2, t3) {
+  let n2 = e2.src;
+  if (n2.startsWith("<!--", t3)) {
+    let r2 = t3 + 4;
+    if (n2.startsWith(">", r2)) return r2 + 1;
+    if (n2.startsWith("->", r2)) return r2 + 2;
+    if (r2 > e2.htmlCommentEnd) return -1;
+    let i3 = n2.indexOf("-->", r2);
+    if (i3 >= 0) return i3 + 3;
+    e2.htmlCommentEnd = n2.lastIndexOf("-->", r2 - 1);
+  } else if (n2.startsWith("<![CDATA[", t3)) {
+    let r2 = t3 + 9;
+    if (r2 > e2.htmlCdataEnd) return -1;
+    let i3 = n2.indexOf("]]>", r2);
+    if (i3 >= 0) return i3 + 3;
+    e2.htmlCdataEnd = n2.lastIndexOf("]]>", r2 - 1);
+  } else if (n2.charCodeAt(t3 + 1) === 63) {
+    let r2 = t3 + 2;
+    if (r2 > e2.htmlPiEnd) return -1;
+    let i3 = n2.indexOf("?>", r2);
+    if (i3 >= 0) return i3 + 2;
+    e2.htmlPiEnd = n2.lastIndexOf("?>", r2 - 1);
+  } else if (On(n2.charCodeAt(t3 + 2))) {
+    let r2 = t3 + 3;
+    if (r2 > e2.htmlDeclarationEnd) return -1;
+    let i3 = n2.indexOf(">", r2);
+    if (i3 >= 0) return i3 + 1;
+    e2.htmlDeclarationEnd = n2.lastIndexOf(">", r2 - 1);
+  }
+  return -1;
+}
+function An(e2, t3) {
+  if (!e2.md.options.html) return false;
+  let n2 = e2.posMax, r2 = e2.pos;
+  if (e2.src.charCodeAt(r2) !== 60 || r2 + 2 >= n2) return false;
+  let i3, a2 = e2.src.charCodeAt(r2 + 1);
+  if (a2 === 33 || a2 === 63) i3 = kn(e2, r2);
+  else if (a2 === 47 || On(a2)) {
+    let t4 = e2.src.slice(r2).match(Jt);
+    i3 = t4 ? r2 + t4[0].length : -1;
+  } else return false;
+  if (i3 < 0) return false;
+  if (!t3) {
+    let t4 = e2.push("html_inline", "", 0);
+    t4.content = e2.src.slice(r2, i3), En(t4.content) && e2.linkLevel++, Dn(t4.content) && e2.linkLevel--;
+  }
+  return e2.pos = i3, true;
+}
+var jn = /^&#((?:x[a-f0-9]{1,6}|[0-9]{1,7}));/i;
+var Mn = /^&([a-z][a-z0-9]{1,31});/i;
+function Nn(e2, t3) {
+  let n2 = e2.pos, r2 = e2.posMax;
+  if (e2.src.charCodeAt(n2) !== 38 || n2 + 1 >= r2) return false;
+  if (e2.src.charCodeAt(n2 + 1) === 35) {
+    let r3 = e2.src.slice(n2).match(jn);
+    if (r3) {
+      if (!t3) {
+        let t4 = r3[1][0].toLowerCase() === "x" ? parseInt(r3[1].slice(1), 16) : parseInt(r3[1], 10), n3 = e2.push("text_special", "", 0);
+        n3.content = Me(t4) ? A(t4) : A(65533), n3.markup = r3[0], n3.info = "entity";
+      }
+      return e2.pos += r3[0].length, true;
+    }
+  } else {
+    let r3 = e2.src.slice(n2).match(Mn);
+    if (r3) {
+      let n3 = Oe(r3[0]);
+      if (n3 !== r3[0]) {
+        if (!t3) {
+          let t4 = e2.push("text_special", "", 0);
+          t4.content = n3, t4.markup = r3[0], t4.info = "entity";
+        }
+        return e2.pos += r3[0].length, true;
+      }
+    }
+  }
+  return false;
+}
+function Pn(e2) {
+  let t3 = {}, n2 = e2.length;
+  if (!n2) return;
+  let r2 = 0, i3 = -2, a2 = [];
+  for (let o2 = 0; o2 < n2; o2++) {
+    let n3 = e2[o2];
+    if (a2.push(0), (e2[r2].marker !== n3.marker || i3 !== n3.token - 1) && (r2 = o2), i3 = n3.token, n3.length = n3.length || 0, !n3.close) continue;
+    t3.hasOwnProperty(n3.marker) || (t3[n3.marker] = [
+      -1,
+      -1,
+      -1,
+      -1,
+      -1,
+      -1
+    ]);
+    let s2 = t3[n3.marker][(n3.open ? 3 : 0) + n3.length % 3], c2 = r2 - a2[r2] - 1, l2 = c2;
+    for (; c2 > s2; c2 -= a2[c2] + 1) {
+      let t4 = e2[c2];
+      if (t4.marker === n3.marker && t4.open && t4.end < 0) {
+        let r3 = false;
+        if ((t4.close || n3.open) && (t4.length + n3.length) % 3 == 0 && (t4.length % 3 != 0 || n3.length % 3 != 0) && (r3 = true), !r3) {
+          let r4 = c2 > 0 && !e2[c2 - 1].open ? a2[c2 - 1] + 1 : 0;
+          a2[o2] = o2 - c2 + r4, a2[c2] = r4, n3.open = false, t4.end = o2, t4.close = false, l2 = -1, i3 = -2;
+          break;
+        }
+      }
+    }
+    l2 !== -1 && (t3[n3.marker][(n3.open ? 3 : 0) + (n3.length || 0) % 3] = l2);
+  }
+}
+function Fn(e2) {
+  let t3 = e2.tokens_meta, n2 = e2.tokens_meta.length;
+  Pn(e2.delimiters);
+  for (let e3 = 0; e3 < n2; e3++) {
+    var r2;
+    let n3 = (r2 = t3[e3]) == null ? void 0 : r2.delimiters;
+    n3 && Pn(n3);
+  }
+}
+function In(e2) {
+  let t3, n2, r2 = 0, i3 = e2.tokens, a2 = e2.tokens.length;
+  for (t3 = n2 = 0; t3 < a2; t3++) i3[t3].nesting < 0 && r2--, i3[t3].level = r2, i3[t3].nesting > 0 && r2++, i3[t3].type === "text" && t3 + 1 < a2 && i3[t3 + 1].type === "text" ? i3[t3 + 1].content = i3[t3].content + i3[t3 + 1].content : (t3 !== n2 && (i3[n2] = i3[t3]), n2++);
+  t3 !== n2 && (i3.length = n2);
+}
+var Ln = [
+  ["text", rn],
+  ["linkify", sn],
+  ["newline", cn],
+  ["escape", un],
+  ["backticks", fn],
+  ["strikethrough", gn.tokenize],
+  ["emphasis", bn.tokenize],
+  ["link", xn],
+  ["image", Sn],
+  ["autolink", Tn],
+  ["html_inline", An],
+  ["entity", Nn]
+];
+var Rn = [
+  ["balance_pairs", Fn],
+  ["strikethrough", gn.postProcess],
+  ["emphasis", bn.postProcess],
+  ["fragments_join", In]
+];
+var zn = class {
+  constructor() {
+    D(this, "ruler", new B()), D(this, "ruler2", new B()), D(this, "State", tn);
+    for (let e2 = 0; e2 < Ln.length; e2++) this.ruler.push(Ln[e2][0], Ln[e2][1]);
+    for (let e2 = 0; e2 < Rn.length; e2++) this.ruler2.push(Rn[e2][0], Rn[e2][1]);
+  }
+  skipToken(e2) {
+    let t3 = e2.pos, n2 = this.ruler.getRules(""), r2 = n2.length, i3 = e2.md.options.maxNesting, a2 = e2.cache;
+    if (a2[t3] !== void 0) {
+      e2.pos = a2[t3];
+      return;
+    }
+    let o2 = false;
+    if (e2.level < i3) {
+      for (let i4 = 0; i4 < r2; i4++) if (e2.level++, o2 = n2[i4](e2, true), e2.level--, o2) {
+        if (t3 >= e2.pos) throw Error("inline rule didn't increment state.pos");
+        break;
+      }
+    } else e2.pos = e2.posMax;
+    o2 || e2.pos++, a2[t3] = e2.pos;
+  }
+  tokenize(e2) {
+    let t3 = this.ruler.getRules(""), n2 = t3.length, r2 = e2.posMax, i3 = e2.md.options.maxNesting;
+    for (; e2.pos < r2; ) {
+      let a2 = e2.pos, o2 = false;
+      if (e2.level < i3) {
+        for (let r3 = 0; r3 < n2; r3++) if (o2 = t3[r3](e2, false)) {
+          if (a2 >= e2.pos) throw Error("inline rule didn't increment state.pos");
+          break;
+        }
+      }
+      if (o2) {
+        if (e2.pos >= r2) break;
+      } else e2.pending += e2.src[e2.pos++];
+    }
+    e2.pending && e2.pushPending();
+  }
+  parse(e2, t3, n2, r2) {
+    if (!e2) return;
+    let i3 = new this.State(e2, t3, n2, r2);
+    this.tokenize(i3);
+    let a2 = this.ruler2.getRules(""), o2 = a2.length;
+    for (let e3 = 0; e3 < o2; e3++) a2[e3](i3);
+  }
+};
+var Bn = class {
+  constructor(e2 = {}) {
+    D(this, "src_Any", C.source), D(this, "src_Cc", ee.source), D(this, "src_Z", ie.source), D(this, "src_P", ne.source), D(this, "src_ZPCc", [
+      this.src_Z,
+      this.src_P,
+      this.src_Cc
+    ].join("|")), D(this, "src_ZCc", [this.src_Z, this.src_Cc].join("|")), D(this, "cache", {}), D(this, "opts", {
+      maxLength: 1e4,
+      urlAuth: false,
+      schema_names: []
+    }), this.opts = {
+      ...this.opts,
+      ...e2
+    };
+  }
+  set(e2 = {}) {
+    return this.opts = {
+      ...this.opts,
+      ...e2
+    }, this.cache = {}, this;
+  }
+  escapeRE(e2) {
+    return e2.replace(/[.?*+^$[\]\\(){}|-]/g, "\\$&");
+  }
+  nestedPairRE(e2, t3, n2 = 4) {
+    let r2 = this.escapeRE(e2), i3 = this.escapeRE(t3), a2 = `(?:(?!${this.src_ZCc}|${r2}|${i3}).)`, o2 = `${r2}${a2}{0,1000}${i3}`;
+    for (let e3 = 2; e3 <= n2; e3++) o2 = `${r2}(?:${a2}|${o2}){0,1000}${i3}`;
+    return o2;
+  }
+  get_text_separators() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).text_separators) == null ? e2.text_separators = /[><\uff5c]/ : t3;
+  }
+  get_pseudo_letter() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_pseudo_letter) == null ? e2.src_pseudo_letter = RegExp(`(?:(?!${this.get_text_separators().source}|${this.src_ZPCc})(?:${this.src_Any}))`) : t3;
+  }
+  get_ipv4_addr() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_ip4) == null ? e2.src_ip4 = /* @__PURE__ */ RegExp("(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9])[.]){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9][0-9]|[0-9])") : t3;
+  }
+  get_ipv6_addr() {
+    var e2, t3;
+    let n2 = "[0-9A-Fa-f]{1,4}", r2 = `(?:(?:${n2}:${n2})|${this.get_ipv4_addr().source})`;
+    return (t3 = (e2 = this.cache).src_ip6_addr) == null ? e2.src_ip6_addr = RegExp(`(?:(?:${n2}:){6}${r2}|::(?:${n2}:){5}${r2}|(?:${n2})?::(?:${n2}:){4}${r2}|(?:(?:${n2}:){0,1}${n2})?::(?:${n2}:){3}${r2}|(?:(?:${n2}:){0,2}${n2})?::(?:${n2}:){2}${r2}|(?:(?:${n2}:){0,3}${n2})?::${n2}:${r2}|(?:(?:${n2}:){0,4}${n2})?::${r2}|(?:(?:${n2}:){0,5}${n2})?::${n2}|(?:(?:${n2}:){0,6}${n2})?::)`) : t3;
+  }
+  get_ipv6_url_host() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_ip6_host) == null ? e2.src_ip6_host = RegExp(`\\[${this.get_ipv6_addr().source}\\]`) : t3;
+  }
+  get_ipv6_mail_host() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_ipv6_mail_host) == null ? e2.src_ipv6_mail_host = RegExp(`\\[IPv6:${this.get_ipv6_addr().source}\\]`) : t3;
+  }
+  get_auth() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_auth) == null ? e2.src_auth = RegExp(`(?:(?:(?!${this.src_ZCc}|[@/\\[\\]()]).){1,50}@)?`) : t3;
+  }
+  get_port() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_port) == null ? e2.src_port = /* @__PURE__ */ RegExp("(?::(?:6(?:[0-4]\\d{3}|5(?:[0-4]\\d{2}|5(?:[0-2]\\d|3[0-5])))|[1-5]?\\d{1,4}))?") : t3;
+  }
+  get_host_terminator() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_host_terminator) == null ? e2.src_host_terminator = RegExp(`(?=$|${this.get_text_separators().source}|${this.src_ZPCc})(?!${this.opts["---"] ? "-(?!--)|" : "-|"}_|:\\d|\\.-|\\.(?!$|${this.src_ZPCc}))`) : t3;
+  }
+  get_path_terminator() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_path_terminator) == null ? e2.src_path_terminator = RegExp(`${this.src_ZPCc}|${this.get_text_separators().source}`) : t3;
+  }
+  get_path() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_path) == null ? e2.src_path = RegExp(`(?:[/?#](?:${this.nestedPairRE("[", "]")}|${this.nestedPairRE("(", ")")}|${this.nestedPairRE("{", "}")}|\\"(?:(?!${this.src_ZCc}|["]).){1,100}\\"|\\'(?:(?!${this.src_ZCc}|[']).){1,100}\\'|\\'(?=${this.get_pseudo_letter().source}|[-]|:[a-zA-Z0-9])|\\.{2,20}[:]?[a-zA-Z0-9%/&]|\\.(?!${this.src_ZCc}|[.)]|$)|` + (this.opts["---"] ? "\\-(?!--(?:[^-]|$))(?:-{0,19})|" : "\\-{1,20}|") + `,(?!${this.src_ZCc}|$)|;(?!${this.src_ZCc}|$)|\\!{1,20}(?!${this.src_ZCc}|[!]|$)|\\?(?!${this.src_ZCc}|[?]|$)|` + this.get_path_extra().source + `[\\\\/:%@#&=_~*]|(?!${this.get_path_terminator().source}).){1,${this.opts.maxLength}}|\\/)?`) : t3;
+  }
+  get_mail_name() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_mail_name) == null ? e2.src_mail_name = /* @__PURE__ */ RegExp("[-!#$%&'*+/=?^_`{|}~a-zA-Z0-9](?:[-!#$%&'*+/=?^_`{|}~a-zA-Z0-9]|[.](?=[-!#$%&'*+/=?^_`{|}~a-zA-Z0-9])){0,63}") : t3;
+  }
+  get_xn() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_xn) == null ? e2.src_xn = /* @__PURE__ */ RegExp("xn--[a-z0-9\\-]{1,59}") : t3;
+  }
+  get_tld() {
+    if (this.cache.tld) return this.cache.tld;
+    let e2 = [...new Set(this.opts.tlds || [])].sort().reverse().join("|");
+    return this.cache.tld = RegExp(`${e2 || "$#none#$"}|${this.get_xn().source}`), this.cache.tld;
+  }
+  get_domain_root() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_domain_root) == null ? e2.src_domain_root = RegExp("(?:" + this.get_xn().source + `|${this.get_pseudo_letter().source}{1,63})`) : t3;
+  }
+  get_domain() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_domain) == null ? e2.src_domain = RegExp(`(?:(?:${this.get_pseudo_letter().source})|(?:${this.get_pseudo_letter().source}(?:-|${this.get_pseudo_letter().source}){0,61}${this.get_pseudo_letter().source}))`) : t3;
+  }
+  get_url_host_port() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).url_host_port) == null ? e2.url_host_port = RegExp("(?:" + this.get_ipv6_url_host().source + `|(?:(?:(?:${this.get_domain().source})\\.){0,10}${this.get_domain().source}))` + this.get_port().source + this.get_host_terminator().source) : t3;
+  }
+  get_fuzzy_url_host() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).fuzzy_url_host) == null ? e2.fuzzy_url_host = RegExp(`(?:(?:${this.get_domain().source})\\.){1,10}(?:${this.get_tld().source})` + this.get_host_terminator().source, "i") : t3;
+  }
+  get_mail_host() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_mail_host) == null ? e2.src_mail_host = RegExp("(?:" + this.get_ipv6_mail_host().source + `|(?:(?:(?:${this.get_domain().source})\\.){0,4}${this.get_domain().source}))` + this.get_host_terminator().source) : t3;
+  }
+  get_fuzzy_mail_host() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_fuzzy_mail_host) == null ? e2.src_fuzzy_mail_host = RegExp("(?:" + this.get_ipv6_mail_host().source + `|(?:(?:(?:${this.get_domain().source})[.]){1,4}${this.get_domain_root().source}))` + this.get_host_terminator().source) : t3;
+  }
+  get_path_extra() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).src_path_extra) == null ? e2.src_path_extra = /* @__PURE__ */ RegExp("") : t3;
+  }
+  get_fuzzy_mail_host_search() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).mail_fuzzy_host_search) == null ? e2.mail_fuzzy_host_search = RegExp(`@${this.get_fuzzy_mail_host().source}`, "ig") : t3;
+  }
+  get_tld_search() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).tld_search) == null ? e2.tld_search = RegExp(`\\.(?:${this.get_tld().source})` + this.get_host_terminator().source, "ig") : t3;
+  }
+  get_fuzzy_ipv4_search() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).fuzzy_ipv4_search) == null ? e2.fuzzy_ipv4_search = RegExp(`(?:^|(?![.:/\\-_@])(?:[$+<=>^\`|\uFF5C]|${this.src_ZPCc}))(${this.get_ipv4_addr().source})` + this.get_host_terminator().source, "ig") : t3;
+  }
+  get_fuzzy_link_host_validator() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).fuzzy_link_host_validator) == null ? e2.fuzzy_link_host_validator = RegExp(`(?![.:/\\-_@])(?:[$+<=>^\`|\uFF5C]|${this.src_ZPCc})((?![$+<=>^\`|\uFF5C])${this.get_fuzzy_url_host().source})$`, "i") : t3;
+  }
+  get_fuzzy_link_host_at_start_validator() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).fuzzy_link_host_at_start_validator) == null ? e2.fuzzy_link_host_at_start_validator = RegExp(`(?:^|(?![.:/\\-_@])(?:[$+<=>^\`|\uFF5C]|${this.src_ZPCc}))((?![$+<=>^\`|\uFF5C])${this.get_fuzzy_url_host().source})$`, "i") : t3;
+  }
+  get_path_validator() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).path_validator) == null ? e2.path_validator = new RegExp(this.get_path().source, "iy") : t3;
+  }
+  get_http_validator() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).http_validator) == null ? e2.http_validator = RegExp("\\/\\/" + (this.opts.urlAuth ? this.get_auth().source : "") + this.get_url_host_port().source + this.get_path().source, "iy") : t3;
+  }
+  get_relative_proto_validator() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).relative_proto_validator) == null ? e2.relative_proto_validator = RegExp((this.opts.urlAuth ? this.get_auth().source : "") + `(?:localhost|${this.get_ipv6_url_host().source}|(?:(?:${this.get_domain().source})[.]){1,10}${this.get_domain_root().source})` + this.get_port().source + this.get_host_terminator().source + this.get_path().source, "iy") : t3;
+  }
+  get_mail_name_validator() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).mail_name_validator) == null ? e2.mail_name_validator = RegExp(`(?:^|${this.get_text_separators().source}|"|\\(|${this.src_ZCc})(${this.get_mail_name().source})$`) : t3;
+  }
+  get_mailto_validator() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).mailto_validator) == null ? e2.mailto_validator = RegExp(`${this.get_mail_name().source}@${this.get_mail_host().source}`, "iy") : t3;
+  }
+  get_schema_names() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).schema_names) == null ? e2.schema_names = new RegExp((this.opts.schema_names || []).map((e3) => this.escapeRE(e3)).join("|")) : t3;
+  }
+  get_schema_search() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).schema_search) == null ? e2.schema_search = RegExp(`(^|(?!_)(?:[><\uFF5C]|${this.src_ZPCc}))(${this.get_schema_names().source})`, "ig") : t3;
+  }
+  get_schema_at_start() {
+    var e2, t3;
+    return (t3 = (e2 = this.cache).schema_at_start) == null ? e2.schema_at_start = RegExp(`^${this.get_schema_search().source}`, "i") : t3;
+  }
+};
+var Vn = {
+  validate: (e2, t3, n2) => {
+    let r2 = n2.re.get_http_validator();
+    r2.lastIndex = t3;
+    let i3 = r2.exec(e2);
+    return i3 ? i3[0].length : 0;
+  },
+  normalize: (e2, t3) => t3.normalize(e2)
+};
+var Hn = {
+  "http:": Vn,
+  "https:": Vn,
+  "ftp:": Vn,
+  "//": {
+    validate: function(e2, t3, n2) {
+      if (t3 >= 3 && (e2[t3 - 3] === ":" || e2[t3 - 3] === "/")) return 0;
+      let r2 = n2.re.get_relative_proto_validator();
+      r2.lastIndex = t3;
+      let i3 = r2.exec(e2);
+      return i3 ? i3[0].length : 0;
+    },
+    normalize: (e2, t3) => t3.normalize(e2)
+  },
+  "mailto:": {
+    validate: function(e2, t3, n2) {
+      let r2 = n2.re.get_mailto_validator();
+      r2.lastIndex = t3;
+      let i3 = r2.exec(e2);
+      return i3 ? i3[0].length : 0;
+    },
+    normalize: (e2, t3) => t3.normalize(e2)
+  }
+};
+var Un = "a:cdefgilmnoqrstuwxz|b:abdefghijmnorstvwyz|c:acdfghiklmnoruvwxyz|d:ejkmoz|e:cegrstu|f:ijkmor|g:abdefghilmnpqrstuwy|h:kmnrtu|i:delmnoqrst|j:emop|k:eghimnprwyz|l:abcikrstuvy|m:acdeghklmnopqrstuvwxyz|n:acefgilopruz|o:m|p:aefghklmnrstwy|q:a|r:eosuw|s:abcdeghijklmnortuvxyz|t:cdfghjklmnortvwz|u:agksyz|v:aceginu|w:fs|y:et|z:amw";
+var Wn = "biz|com|edu|gov|net|org|pro|web|xxx|aero|asia|coop|info|museum|name|shop|\u0440\u0444";
+function Gn() {
+  let e2 = Wn.split("|");
+  return Un.split("|").forEach((t3) => {
+    let n2 = t3.indexOf(":"), r2 = t3.slice(0, n2);
+    for (let i3 of t3.slice(n2 + 1)) e2.push(r2 + i3);
+  }), e2;
+}
+var Kn = {
+  fuzzyLink: false,
+  fuzzyEmail: true,
+  fuzzyIP: false,
+  "---": false,
+  tlds: Gn(),
+  urlAuth: false,
+  maxLength: 1e4
+};
+var qn = class {
+  constructor(e2, t3, n2, r2) {
+    D(this, "schema", void 0), D(this, "index", void 0), D(this, "lastIndex", void 0), D(this, "raw", void 0), D(this, "text", void 0), D(this, "url", void 0);
+    let i3 = e2.slice(n2, r2);
+    this.schema = t3.toLowerCase(), this.index = n2, this.lastIndex = r2, this.raw = i3, this.text = i3, this.url = i3;
+  }
+};
+var Jn = class {
+  constructor(e2 = {}) {
+    D(this, "__opts__", void 0), D(this, "__schemas__", void 0), D(this, "re", void 0);
+    let { rebuilder: t3, ...n2 } = e2;
+    this.__opts__ = {
+      ...Kn,
+      ...n2
+    }, this.__schemas__ = { ...Hn }, this.re = t3 || new Bn(), this.re.set({
+      ...this.__opts__,
+      schema_names: Object.keys(this.__schemas__)
+    });
+  }
+  add(e2, t3 = null) {
+    if (!t3) delete this.__schemas__[e2];
+    else {
+      let n2 = {
+        normalize: (e3, t4) => t4.normalize(e3),
+        ...t3
+      };
+      this.__schemas__[e2] = n2;
+    }
+    return this.re.set({
+      ...this.__opts__,
+      schema_names: Object.keys(this.__schemas__)
+    }), this;
+  }
+  set(e2 = {}) {
+    return this.__opts__ = {
+      ...this.__opts__,
+      ...e2
+    }, this.re.set({
+      ...this.__opts__,
+      schema_names: Object.keys(this.__schemas__)
+    }), this;
+  }
+  test(e2) {
+    if (!e2.length) return false;
+    let t3, n2;
+    for (n2 = this.re.get_schema_search(), n2.lastIndex = 0; (t3 = n2.exec(e2)) !== null; ) if (this.testSchemaAt(e2, t3[2], n2.lastIndex)) return true;
+    if (this.__opts__.fuzzyLink && this.__schemas__["http:"] && (this.__opts__.fuzzyIP && (n2 = this.re.get_fuzzy_ipv4_search(), n2.lastIndex = 0, n2.test(e2)) || this.findFuzzyLinkHost(e2, 0))) return true;
+    if (this.__opts__.fuzzyEmail && this.__schemas__["mailto:"] && e2.indexOf("@") >= 0) {
+      let n3 = this.re.get_fuzzy_mail_host_search(), r2 = this.re.get_mail_name_validator();
+      for (n3.lastIndex = 0; (t3 = n3.exec(e2)) !== null; ) {
+        let n4 = e2.slice(Math.max(0, t3.index - 65), t3.index);
+        if (r2.test(n4)) return true;
+      }
+    }
+    return false;
+  }
+  findFuzzyLinkHost(e2, t3) {
+    let n2 = this.re.get_tld_search();
+    n2.lastIndex = t3;
+    let r2;
+    for (; (r2 = n2.exec(e2)) !== null; ) {
+      let i3 = Math.max(0, t3 - 2, r2.index - 64);
+      i3 > 0 && e2.charCodeAt(i3) >= 56320 && e2.charCodeAt(i3) <= 57343 && e2.charCodeAt(i3 - 1) >= 55296 && e2.charCodeAt(i3 - 1) <= 56319 && i3--;
+      let a2 = (i3 === 0 ? this.re.get_fuzzy_link_host_at_start_validator() : this.re.get_fuzzy_link_host_validator()).exec(e2.slice(i3, n2.lastIndex));
+      if (!a2) continue;
+      let o2 = n2.lastIndex - a2[1].length;
+      if (!(o2 < t3)) {
+        if (this.__opts__["---"] && e2[n2.lastIndex] === "-") {
+          let t4 = this.re.get_fuzzy_url_host().exec(e2.slice(o2));
+          if (t4 && t4[0].length > a2[1].length) continue;
+        }
+        return {
+          schema: "",
+          index: o2,
+          lastIndex: n2.lastIndex
+        };
+      }
+    }
+  }
+  testSchemaAt(e2, t3, n2) {
+    return this.__schemas__[t3.toLowerCase()] ? this.__schemas__[t3.toLowerCase()].validate(e2.slice(0, n2 + this.__opts__.maxLength), n2, this) : 0;
+  }
+  match(e2) {
+    let t3 = [], n2 = this.re.get_schema_search(), r2, i3, a2, o2, s2, c2, l2, u2, d2 = false, f2 = !this.__opts__.fuzzyLink || !this.__schemas__["http:"], p2 = f2 || !this.__opts__.fuzzyIP, m2 = false, h2 = 0;
+    if (!e2.length) return null;
+    for (n2.lastIndex = 0, p2 || (r2 = this.re.get_fuzzy_ipv4_search(), r2.lastIndex = 0), this.__opts__.fuzzyEmail && this.__schemas__["mailto:"] && (i3 = this.re.get_fuzzy_mail_host_search(), i3.lastIndex = 0, a2 = this.re.get_mail_name_validator()); ; ) {
+      let g2 = Math.max(h2 - 1, 0);
+      if (i3 && a2 && !m2 && (!l2 || l2.index < h2)) for (i3.lastIndex < g2 && (i3.lastIndex = g2); ; ) {
+        let t4 = i3.exec(e2);
+        if (!t4) {
+          m2 = true, l2 = void 0;
+          break;
+        }
+        let n3 = a2.exec(e2.slice(Math.max(0, t4.index - 65), t4.index));
+        if (n3) {
+          if (l2 = {
+            schema: "mailto:",
+            index: t4.index - n3[1].length,
+            lastIndex: t4.index + t4[0].length
+          }, l2.index >= h2) break;
+          i3.lastIndex < g2 && (i3.lastIndex = g2);
+        }
+      }
+      if ((!f2 || !p2) && (!c2 || c2.index < h2)) {
+        if (!f2 && (!o2 || o2.index < h2) && (o2 = this.findFuzzyLinkHost(e2, h2), o2 || (f2 = true)), r2 && !p2 && (!s2 || s2.index < h2)) for (r2.lastIndex < h2 - 2 && (r2.lastIndex = h2 - 2); ; ) {
+          let t4 = r2.exec(e2);
+          if (!t4) {
+            p2 = true, s2 = void 0;
+            break;
+          }
+          if (s2 = {
+            schema: "",
+            index: r2.lastIndex - t4[1].length,
+            lastIndex: r2.lastIndex
+          }, s2.index >= h2) break;
+        }
+        c2 = o2, s2 && (!c2 || s2.index <= c2.index) && (c2 = s2);
+      }
+      let _2 = l2;
+      (!_2 || c2 && c2.index < _2.index) && (_2 = c2);
+      let v2;
+      if (!d2) for (; ; ) {
+        if (!u2) {
+          n2.lastIndex < g2 && (n2.lastIndex = g2);
+          let t5 = n2.exec(e2);
+          if (!t5) {
+            d2 = true;
+            break;
+          }
+          u2 = {
+            schema: t5[2],
+            index: t5.index + t5[1].length,
+            lastIndex: t5.index + t5[0].length
+          };
+        }
+        if (u2.index < h2) {
+          u2 = void 0;
+          continue;
+        }
+        if (_2 && u2.index > _2.index) break;
+        let t4 = u2;
+        u2 = void 0;
+        let r3 = this.testSchemaAt(e2, t4.schema, t4.lastIndex);
+        if (r3) {
+          v2 = {
+            schema: t4.schema,
+            index: t4.index,
+            lastIndex: t4.lastIndex + r3
+          };
+          break;
+        }
+      }
+      let y2 = v2;
+      if ((!y2 || l2 && (l2.index < y2.index || l2.index === y2.index && l2.lastIndex > y2.lastIndex)) && (y2 = l2), c2 && (!y2 || c2.index <= y2.index)) {
+        let t4 = this.re.get_path_validator();
+        t4.lastIndex = c2.lastIndex;
+        let n3 = t4.exec(e2);
+        c2 = {
+          schema: "",
+          index: c2.index,
+          lastIndex: n3 ? t4.lastIndex : c2.lastIndex
+        };
+      }
+      if ((!y2 || c2 && (c2.index < y2.index || c2.index === y2.index && c2.lastIndex > y2.lastIndex)) && (y2 = c2), !y2) break;
+      y2 === l2 ? l2 = void 0 : y2 === c2 && (c2 = void 0);
+      let b2 = new qn(e2, y2.schema, y2.index, y2.lastIndex);
+      b2.schema ? this.__schemas__[b2.schema].normalize(b2, this) : this.normalize(b2), t3.push(b2), h2 = y2.lastIndex;
+    }
+    return t3.length ? t3 : null;
+  }
+  matchAtStart(e2) {
+    if (!e2.length) return null;
+    let t3 = this.re.get_schema_at_start().exec(e2);
+    if (!t3) return null;
+    let n2 = this.testSchemaAt(e2, t3[2], t3[0].length);
+    if (!n2) return null;
+    let r2 = new qn(e2, t3[2], t3.index + t3[1].length, t3.index + t3[0].length + n2);
+    return this.__schemas__[r2.schema].normalize(r2, this), r2;
+  }
+  tlds(e2, t3 = false) {
+    return e2 = Array.isArray(e2) ? e2 : [e2], t3 ? this.__opts__.tlds = this.__opts__.tlds.concat(e2) : this.__opts__.tlds = e2, this.re.set({
+      ...this.__opts__,
+      schema_names: Object.keys(this.__schemas__)
+    }), this;
+  }
+  normalize(e2) {
+    e2.schema || (e2.url = `http://${e2.url}`), e2.schema === "mailto:" && !/^mailto:/i.test(e2.url) && (e2.url = `mailto:${e2.url}`);
+  }
+};
+var J = 2147483647;
+var Y = 36;
+var Yn = 1;
+var X = 26;
+var Xn = 38;
+var Zn = 700;
+var Qn = 72;
+var $n = 128;
+var er = "-";
+var tr = /^xn--/;
+var nr = /[^\0-\x7F]/;
+var rr = /[\x2E\u3002\uFF0E\uFF61]/g;
+var ir = {
+  overflow: "Overflow: input needs wider integers to process",
+  "not-basic": "Illegal input >= 0x80 (not a basic code point)",
+  "invalid-input": "Invalid input"
+};
+var ar = 35;
+var Z = Math.floor;
+var or = String.fromCharCode;
+function Q(e2) {
+  throw RangeError(ir[e2]);
+}
+function sr(e2, t3) {
+  let n2 = [], r2 = e2.length;
+  for (; r2--; ) n2[r2] = t3(e2[r2]);
+  return n2;
+}
+function cr(e2, t3) {
+  let n2 = e2.split("@"), r2 = "";
+  n2.length > 1 && (r2 = n2[0] + "@", e2 = n2[1]), e2 = e2.replace(rr, ".");
+  let i3 = sr(e2.split("."), t3).join(".");
+  return r2 + i3;
+}
+function lr(e2) {
+  let t3 = [], n2 = 0, r2 = e2.length;
+  for (; n2 < r2; ) {
+    let i3 = e2.charCodeAt(n2++);
+    if (i3 >= 55296 && i3 <= 56319 && n2 < r2) {
+      let r3 = e2.charCodeAt(n2++);
+      (r3 & 64512) == 56320 ? t3.push(((i3 & 1023) << 10) + (r3 & 1023) + 65536) : (t3.push(i3), n2--);
+    } else t3.push(i3);
+  }
+  return t3;
+}
+var ur = (e2) => String.fromCodePoint(...e2);
+var dr = function(e2) {
+  return e2 >= 48 && e2 < 58 ? 26 + (e2 - 48) : e2 >= 65 && e2 < 91 ? e2 - 65 : e2 >= 97 && e2 < 123 ? e2 - 97 : Y;
+};
+var fr = function(e2, t3) {
+  return e2 + 22 + 75 * (e2 < 26) - ((t3 != 0) << 5);
+};
+var pr = function(e2, t3, n2) {
+  let r2 = 0;
+  for (e2 = n2 ? Z(e2 / Zn) : e2 >> 1, e2 += Z(e2 / t3); e2 > 455; r2 += Y) e2 = Z(e2 / ar);
+  return Z(r2 + 36 * e2 / (e2 + Xn));
+};
+var mr = function(e2) {
+  let t3 = [], n2 = e2.length, r2 = 0, i3 = $n, a2 = Qn, o2 = e2.lastIndexOf(er);
+  o2 < 0 && (o2 = 0);
+  for (let n3 = 0; n3 < o2; ++n3) e2.charCodeAt(n3) >= 128 && Q("not-basic"), t3.push(e2.charCodeAt(n3));
+  for (let s2 = o2 > 0 ? o2 + 1 : 0; s2 < n2; ) {
+    let o3 = r2;
+    for (let t4 = 1, i4 = Y; ; i4 += Y) {
+      s2 >= n2 && Q("invalid-input");
+      let o4 = dr(e2.charCodeAt(s2++));
+      o4 >= Y && Q("invalid-input"), o4 > Z((J - r2) / t4) && Q("overflow"), r2 += o4 * t4;
+      let c3 = i4 <= a2 ? Yn : i4 >= a2 + X ? X : i4 - a2;
+      if (o4 < c3) break;
+      let l2 = Y - c3;
+      t4 > Z(J / l2) && Q("overflow"), t4 *= l2;
+    }
+    let c2 = t3.length + 1;
+    a2 = pr(r2 - o3, c2, o3 == 0), Z(r2 / c2) > J - i3 && Q("overflow"), i3 += Z(r2 / c2), r2 %= c2, t3.splice(r2++, 0, i3);
+  }
+  return String.fromCodePoint(...t3);
+};
+var hr = function(e2) {
+  let t3 = [];
+  e2 = lr(e2);
+  let n2 = e2.length, r2 = $n, i3 = 0, a2 = Qn;
+  for (let n3 of e2) n3 < 128 && t3.push(or(n3));
+  let o2 = t3.length, s2 = o2;
+  for (o2 && t3.push(er); s2 < n2; ) {
+    let n3 = J;
+    for (let t4 of e2) t4 >= r2 && t4 < n3 && (n3 = t4);
+    let c2 = s2 + 1;
+    n3 - r2 > Z((J - i3) / c2) && Q("overflow"), i3 += (n3 - r2) * c2, r2 = n3;
+    for (let n4 of e2) if (n4 < r2 && ++i3 > J && Q("overflow"), n4 === r2) {
+      let e3 = i3;
+      for (let n5 = Y; ; n5 += Y) {
+        let r3 = n5 <= a2 ? Yn : n5 >= a2 + X ? X : n5 - a2;
+        if (e3 < r3) break;
+        let i4 = e3 - r3, o3 = Y - r3;
+        t3.push(or(fr(r3 + i4 % o3, 0))), e3 = Z(i4 / o3);
+      }
+      t3.push(or(fr(e3, 0))), a2 = pr(i3, c2, s2 === o2), i3 = 0, ++s2;
+    }
+    ++i3, ++r2;
+  }
+  return t3.join("");
+};
+var gr = {
+  version: "2.3.1",
+  ucs2: {
+    decode: lr,
+    encode: ur
+  },
+  decode: mr,
+  encode: hr,
+  toASCII: function(e2) {
+    return cr(e2, function(e3) {
+      return nr.test(e3) ? "xn--" + hr(e3) : e3;
+    });
+  },
+  toUnicode: function(e2) {
+    return cr(e2, function(e3) {
+      return tr.test(e3) ? mr(e3.slice(4).toLowerCase()) : e3;
+    });
+  }
+};
+var _r = {
+  default: {
+    options: {
+      html: false,
+      xhtmlOut: false,
+      breaks: false,
+      langPrefix: "language-",
+      linkify: false,
+      typographer: false,
+      quotes: "\u201C\u201D\u2018\u2019",
+      highlight: null,
+      maxNesting: 100
+    },
+    components: {
+      core: {},
+      block: {},
+      inline: {}
+    }
+  },
+  zero: {
+    options: {
+      html: false,
+      xhtmlOut: false,
+      breaks: false,
+      langPrefix: "language-",
+      linkify: false,
+      typographer: false,
+      quotes: "\u201C\u201D\u2018\u2019",
+      highlight: null,
+      maxNesting: 20
+    },
+    components: {
+      core: { rules: [
+        "normalize",
+        "block",
+        "strip_references",
+        "inline",
+        "text_join"
+      ] },
+      block: { rules: ["paragraph"] },
+      inline: {
+        rules: ["text"],
+        rules2: ["balance_pairs", "fragments_join"]
+      }
+    }
+  },
+  commonmark: {
+    options: {
+      html: true,
+      xhtmlOut: true,
+      breaks: false,
+      langPrefix: "language-",
+      linkify: false,
+      typographer: false,
+      quotes: "\u201C\u201D\u2018\u2019",
+      highlight: null,
+      maxNesting: 20
+    },
+    components: {
+      core: { rules: [
+        "normalize",
+        "block",
+        "strip_references",
+        "inline",
+        "text_join"
+      ] },
+      block: { rules: [
+        "blockquote",
+        "code",
+        "fence",
+        "heading",
+        "hr",
+        "html_block",
+        "lheading",
+        "list",
+        "reference",
+        "paragraph"
+      ] },
+      inline: {
+        rules: [
+          "autolink",
+          "backticks",
+          "emphasis",
+          "entity",
+          "escape",
+          "html_inline",
+          "image",
+          "link",
+          "newline",
+          "text"
+        ],
+        rules2: [
+          "balance_pairs",
+          "emphasis",
+          "fragments_join"
+        ]
+      }
+    }
+  }
+};
+var vr = /^(vbscript|javascript|file|data):/;
+var yr = /^data:image\/(gif|png|jpeg|webp);/;
+var br = [
+  "http:",
+  "https:",
+  "mailto:"
+];
+var $ = class {
+  validateLink(e2) {
+    let t3 = e2.trim().toLowerCase();
+    return !vr.test(t3) || yr.test(t3);
+  }
+  normalizeLink(e2) {
+    let t3 = b(e2, true);
+    if (t3.hostname && (!t3.protocol || br.indexOf(t3.protocol) >= 0)) try {
+      t3.hostname = gr.toASCII(t3.hostname);
+    } catch (e3) {
+    }
+    return t3.auth && (t3.auth = s(t3.auth)), t3.hostname && (t3.hostname = s(t3.hostname)), t3.pathname && (t3.pathname = s(t3.pathname)), t3.search && (t3.search = s(t3.search)), t3.hash && (t3.hash = s(t3.hash)), c(t3);
+  }
+  normalizeLinkText(e2) {
+    let t3 = b(e2, true);
+    if (t3.hostname && (!t3.protocol || br.indexOf(t3.protocol) >= 0)) try {
+      t3.hostname = gr.toUnicode(t3.hostname);
+    } catch (e3) {
+    }
+    return i(c(t3), i.defaultChars + "%");
+  }
+  constructor(...e2) {
+    D(this, "inline", new zn()), D(this, "block", new en()), D(this, "core", new Dt()), D(this, "renderer", new Ze()), D(this, "linkify", new Jn()), D(this, "utils", ke), D(this, "helpers", Object.assign({}, Xe));
+    let [t3, n2] = e2;
+    typeof t3 == "string" ? (this.configure(t3), n2 && this.set(n2)) : (this.configure("default"), this.set(t3 || {}));
+  }
+  set(e2) {
+    return Object.assign(this.options, e2), this;
+  }
+  configure(e2) {
+    let t3;
+    if (typeof e2 == "string") {
+      let n3 = e2;
+      if (t3 = _r[n3], !t3) throw Error(`Wrong 'markdown-it' preset "${n3}", check name`);
+    } else t3 = e2;
+    if (!t3) throw Error("Wrong `markdown-it` preset, can't be empty");
+    t3.options && (this.options = { ...t3.options });
+    let n2 = t3.components;
+    if (n2) {
+      var r2;
+      [
+        "core",
+        "block",
+        "inline"
+      ].forEach((e4) => {
+        var t4;
+        let r3 = (t4 = n2[e4]) == null ? void 0 : t4.rules;
+        r3 && this[e4].ruler.enableOnly(r3);
+      });
+      let e3 = (r2 = n2.inline) == null ? void 0 : r2.rules2;
+      e3 && this.inline.ruler2.enableOnly(e3);
+    }
+    return this;
+  }
+  enable(e2, t3 = false) {
+    let n2 = [];
+    Array.isArray(e2) || (e2 = [e2]), [
+      "core",
+      "block",
+      "inline"
+    ].forEach((t4) => {
+      n2 = n2.concat(this[t4].ruler.enable(e2, true));
+    }), n2 = n2.concat(this.inline.ruler2.enable(e2, true));
+    let r2 = e2.filter((e3) => n2.indexOf(e3) < 0);
+    if (r2.length && !t3) throw Error(`MarkdownIt. Failed to enable unknown rule(s): ${r2}`);
+    return this;
+  }
+  disable(e2, t3 = false) {
+    let n2 = [];
+    Array.isArray(e2) || (e2 = [e2]), [
+      "core",
+      "block",
+      "inline"
+    ].forEach((t4) => {
+      n2 = n2.concat(this[t4].ruler.disable(e2, true));
+    }), n2 = n2.concat(this.inline.ruler2.disable(e2, true));
+    let r2 = e2.filter((e3) => n2.indexOf(e3) < 0);
+    if (r2.length && !t3) throw Error(`MarkdownIt. Failed to disable unknown rule(s): ${r2}`);
+    return this;
+  }
+  use(e2, ...t3) {
+    return e2.apply(e2, [this, ...t3]), this;
+  }
+  parse(e2, t3) {
+    if (typeof e2 != "string") throw Error("Input data should be a String");
+    let n2 = new this.core.State(e2, this, t3);
+    return this.core.process(n2), n2.tokens;
+  }
+  render(e2, t3 = {}) {
+    return this.renderer.render(this.parse(e2, t3), this.options, t3);
+  }
+  parseInline(e2, t3) {
+    let n2 = new this.core.State(e2, this, t3);
+    return n2.inlineMode = true, this.core.process(n2), n2.tokens;
+  }
+  renderInline(e2, t3 = {}) {
+    return this.renderer.render(this.parseInline(e2, t3), this.options, t3);
+  }
+};
+D($, "Token", z), D($, "Ruler", B), D($, "Renderer", Ze), D($, "ParserCore", Dt), D($, "StateCore", Qe), D($, "ParserBlock", en), D($, "StateBlock", Ot), D($, "ParserInline", zn), D($, "StateInline", tn);
+var xr = Ae($);
+
+// src/render/fences.ts
+var markdown = new xr("commonmark");
+var pluginLanguages = /* @__PURE__ */ new Set([
+  "imgs",
+  "base",
+  "dataview",
+  "dataviewjs",
+  "tasks",
+  "chart",
+  "ad",
+  "ad-note",
+  "ad-tip",
+  "ad-warning",
+  "ad-danger"
+]);
+var PLUGIN_LANG_PREFIX = "export-raw-";
+function* fences(content, lines = content.split("\n")) {
+  var _a2;
+  if (!/`{3}|~{3}/.test(content)) return;
+  const tokens = [];
+  markdown.block.parse(content.replace(/\r\n/g, "\n"), markdown, {}, tokens);
+  for (const token of tokens) {
+    if (token.type !== "fence" || !token.map) continue;
+    const [start, end] = token.map;
+    const language = token.info.trim().split(/\s+/, 1)[0].toLowerCase();
+    const opening = lines[start];
+    const prefix = opening.slice(0, opening.indexOf(token.markup));
+    const close = lines[end - 1].match(/^([> \t]*)(`{3,}|~{3,})\s*$/);
+    const closed = end > start + 1 && (close == null ? void 0 : close[2].startsWith(token.markup));
+    yield {
+      start,
+      end,
+      opening,
+      language,
+      prefix,
+      closed,
+      continuation: (_a2 = close == null ? void 0 : close[1]) != null ? _a2 : "",
+      body: token.content.replace(/\n$/, "")
+    };
+  }
+}
+function* inlineBaseBlocks(content) {
+  for (const block of fences(content)) {
+    if (block.closed && block.language === "base") yield block.body;
+  }
+}
+function protectPluginCodeBlocks(content) {
+  const lines = content.split("\n");
+  const result = [];
+  let cursor = 0;
+  for (const { start, end, opening, language, prefix, closed, continuation, body } of fences(content, lines)) {
+    if (!pluginLanguages.has(language)) continue;
+    while (cursor < start) result.push(lines[cursor++]);
+    if (closed && (language === "base" || language === "dataview")) {
+      const attr = language === "base" ? `data-base-inline="${encodeURIComponent(body)}"` : `data-dataview-query="${Buffer.from(body, "utf-8").toString("base64")}"`;
+      result.push(`${prefix}<div ${attr}></div>`, continuation);
+      cursor = end;
+    } else {
+      result.push(opening.replace(/(`{3,}|~{3,})[ \t]*/, `$&${PLUGIN_LANG_PREFIX}`));
+      cursor = start + 1;
+    }
+  }
+  return cursor ? result.concat(lines.slice(cursor)).join("\n") : content;
+}
+
+// src/core/note-hash.ts
+function stripFrontmatter(raw) {
+  const text = raw.replace(/^\uFEFF/, "");
+  if (!/^---[ \t]*[\r\n]/.test(text)) return text;
+  const end = /[\r\n]---[ \t]*(?:\r\n?|\n|$)/.exec(text);
+  return end ? text.slice(end.index + end[0].length) : text;
+}
+function hashNoteBody(raw, styleSnapshot) {
+  const body = stripFrontmatter(raw).replace(/\r\n?/g, "\n");
+  return hashBody(styleSnapshot ? body + "\0" + styleSnapshot : body);
+}
+function hashBody(body) {
+  let h2 = 5381;
+  for (let i3 = 0; i3 < body.length; i3++) {
+    h2 = (h2 << 5) + h2 + body.charCodeAt(i3) | 0;
+  }
+  return (h2 >>> 0).toString(36);
+}
+
+// src/core/media.ts
+var mediaTypes = new Map(Object.entries({
+  png: "image/png",
+  apng: "image/apng",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  jfif: "image/jpeg",
+  gif: "image/gif",
+  webp: "image/webp",
+  svg: "image/svg+xml",
+  bmp: "image/bmp",
+  avif: "image/avif",
+  ico: "image/x-icon",
+  heic: "image/heic",
+  mp4: "video/mp4",
+  webm: "video/webm",
+  mov: "video/quicktime",
+  m4v: "video/x-m4v",
+  ogv: "video/ogg"
+}));
+function mediaMime(extension) {
+  return mediaTypes.get(extension.toLowerCase());
+}
+async function readMedia(vault, file) {
+  const mime = mediaMime(file.extension);
+  if (!mime) throw new Error(`Unsupported media type: ${file.extension}`);
+  return { mime, data: await vault.readBinary(file) };
+}
 
 // node_modules/.pnpm/fflate@0.8.3/node_modules/fflate/esm/index.mjs
 var import_module = require("module");
@@ -29850,7 +33182,7 @@ var Worker;
 var isMarkedAsUntransferable;
 try {
   _a = require2("worker_threads"), Worker = _a.Worker, isMarkedAsUntransferable = _a.isMarkedAsUntransferable;
-} catch (e) {
+} catch (e2) {
 }
 var u8 = Uint8Array;
 var u16 = Uint16Array;
@@ -29928,17 +33260,17 @@ var fdeb = new u8([
 ]);
 var clim = new u8([16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]);
 var freb = function(eb, start) {
-  var b = new u16(31);
-  for (var i2 = 0; i2 < 31; ++i2) {
-    b[i2] = start += 1 << eb[i2 - 1];
+  var b2 = new u16(31);
+  for (var i3 = 0; i3 < 31; ++i3) {
+    b2[i3] = start += 1 << eb[i3 - 1];
   }
-  var r = new i32(b[30]);
-  for (var i2 = 1; i2 < 30; ++i2) {
-    for (var j = b[i2]; j < b[i2 + 1]; ++j) {
-      r[j] = j - b[i2] << 5 | i2;
+  var r2 = new i32(b2[30]);
+  for (var i3 = 1; i3 < 30; ++i3) {
+    for (var j2 = b2[i3]; j2 < b2[i3 + 1]; ++j2) {
+      r2[j2] = j2 - b2[i3] << 5 | i3;
     }
   }
-  return { b, r };
+  return { b: b2, r: r2 };
 };
 var _a = freb(fleb, 2);
 var fl = _a.b;
@@ -29948,78 +33280,78 @@ var _b = freb(fdeb, 0);
 var fd = _b.b;
 var revfd = _b.r;
 var rev = new u16(32768);
-for (i = 0; i < 32768; ++i) {
-  x = (i & 43690) >> 1 | (i & 21845) << 1;
-  x = (x & 52428) >> 2 | (x & 13107) << 2;
-  x = (x & 61680) >> 4 | (x & 3855) << 4;
-  rev[i] = ((x & 65280) >> 8 | (x & 255) << 8) >> 1;
+for (i2 = 0; i2 < 32768; ++i2) {
+  x2 = (i2 & 43690) >> 1 | (i2 & 21845) << 1;
+  x2 = (x2 & 52428) >> 2 | (x2 & 13107) << 2;
+  x2 = (x2 & 61680) >> 4 | (x2 & 3855) << 4;
+  rev[i2] = ((x2 & 65280) >> 8 | (x2 & 255) << 8) >> 1;
 }
-var x;
-var i;
-var hMap = (function(cd, mb, r) {
-  var s = cd.length;
-  var i2 = 0;
-  var l = new u16(mb);
-  for (; i2 < s; ++i2) {
-    if (cd[i2])
-      ++l[cd[i2] - 1];
+var x2;
+var i2;
+var hMap = (function(cd, mb, r2) {
+  var s2 = cd.length;
+  var i3 = 0;
+  var l2 = new u16(mb);
+  for (; i3 < s2; ++i3) {
+    if (cd[i3])
+      ++l2[cd[i3] - 1];
   }
-  var le = new u16(mb);
-  for (i2 = 1; i2 < mb; ++i2) {
-    le[i2] = le[i2 - 1] + l[i2 - 1] << 1;
+  var le2 = new u16(mb);
+  for (i3 = 1; i3 < mb; ++i3) {
+    le2[i3] = le2[i3 - 1] + l2[i3 - 1] << 1;
   }
   var co;
-  if (r) {
+  if (r2) {
     co = new u16(1 << mb);
     var rvb = 15 - mb;
-    for (i2 = 0; i2 < s; ++i2) {
-      if (cd[i2]) {
-        var sv = i2 << 4 | cd[i2];
-        var r_1 = mb - cd[i2];
-        var v = le[cd[i2] - 1]++ << r_1;
-        for (var m = v | (1 << r_1) - 1; v <= m; ++v) {
-          co[rev[v] >> rvb] = sv;
+    for (i3 = 0; i3 < s2; ++i3) {
+      if (cd[i3]) {
+        var sv = i3 << 4 | cd[i3];
+        var r_1 = mb - cd[i3];
+        var v2 = le2[cd[i3] - 1]++ << r_1;
+        for (var m2 = v2 | (1 << r_1) - 1; v2 <= m2; ++v2) {
+          co[rev[v2] >> rvb] = sv;
         }
       }
     }
   } else {
-    co = new u16(s);
-    for (i2 = 0; i2 < s; ++i2) {
-      if (cd[i2]) {
-        co[i2] = rev[le[cd[i2] - 1]++] >> 15 - cd[i2];
+    co = new u16(s2);
+    for (i3 = 0; i3 < s2; ++i3) {
+      if (cd[i3]) {
+        co[i3] = rev[le2[cd[i3] - 1]++] >> 15 - cd[i3];
       }
     }
   }
   return co;
 });
 var flt = new u8(288);
-for (i = 0; i < 144; ++i)
-  flt[i] = 8;
-var i;
-for (i = 144; i < 256; ++i)
-  flt[i] = 9;
-var i;
-for (i = 256; i < 280; ++i)
-  flt[i] = 7;
-var i;
-for (i = 280; i < 288; ++i)
-  flt[i] = 8;
-var i;
+for (i2 = 0; i2 < 144; ++i2)
+  flt[i2] = 8;
+var i2;
+for (i2 = 144; i2 < 256; ++i2)
+  flt[i2] = 9;
+var i2;
+for (i2 = 256; i2 < 280; ++i2)
+  flt[i2] = 7;
+var i2;
+for (i2 = 280; i2 < 288; ++i2)
+  flt[i2] = 8;
+var i2;
 var fdt = new u8(32);
-for (i = 0; i < 32; ++i)
-  fdt[i] = 5;
-var i;
+for (i2 = 0; i2 < 32; ++i2)
+  fdt[i2] = 5;
+var i2;
 var flm = /* @__PURE__ */ hMap(flt, 9, 0);
 var fdm = /* @__PURE__ */ hMap(fdt, 5, 0);
-var shft = function(p) {
-  return (p + 7) / 8 | 0;
+var shft = function(p2) {
+  return (p2 + 7) / 8 | 0;
 };
-var slc = function(v, s, e) {
-  if (s == null || s < 0)
-    s = 0;
-  if (e == null || e > v.length)
-    e = v.length;
-  return new u8(v.subarray(s, e));
+var slc = function(v2, s2, e2) {
+  if (s2 == null || s2 < 0)
+    s2 = 0;
+  if (e2 == null || e2 > v2.length)
+    e2 = v2.length;
+  return new u8(v2.subarray(s2, e2));
 };
 var ec = [
   "unexpected EOF",
@@ -30039,162 +33371,162 @@ var ec = [
   "invalid zip data"
   // determined by unknown compression method
 ];
-var err = function(ind, msg, nt) {
-  var e = new Error(msg || ec[ind]);
-  e.code = ind;
+var err = function(ind, msg, nt2) {
+  var e2 = new Error(msg || ec[ind]);
+  e2.code = ind;
   if (Error.captureStackTrace)
-    Error.captureStackTrace(e, err);
-  if (!nt)
-    throw e;
-  return e;
+    Error.captureStackTrace(e2, err);
+  if (!nt2)
+    throw e2;
+  return e2;
 };
-var wbits = function(d, p, v) {
-  v <<= p & 7;
-  var o = p / 8 | 0;
-  d[o] |= v;
-  d[o + 1] |= v >> 8;
+var wbits = function(d2, p2, v2) {
+  v2 <<= p2 & 7;
+  var o2 = p2 / 8 | 0;
+  d2[o2] |= v2;
+  d2[o2 + 1] |= v2 >> 8;
 };
-var wbits16 = function(d, p, v) {
-  v <<= p & 7;
-  var o = p / 8 | 0;
-  d[o] |= v;
-  d[o + 1] |= v >> 8;
-  d[o + 2] |= v >> 16;
+var wbits16 = function(d2, p2, v2) {
+  v2 <<= p2 & 7;
+  var o2 = p2 / 8 | 0;
+  d2[o2] |= v2;
+  d2[o2 + 1] |= v2 >> 8;
+  d2[o2 + 2] |= v2 >> 16;
 };
-var hTree = function(d, mb) {
-  var t2 = [];
-  for (var i2 = 0; i2 < d.length; ++i2) {
-    if (d[i2])
-      t2.push({ s: i2, f: d[i2] });
+var hTree = function(d2, mb) {
+  var t3 = [];
+  for (var i3 = 0; i3 < d2.length; ++i3) {
+    if (d2[i3])
+      t3.push({ s: i3, f: d2[i3] });
   }
-  var s = t2.length;
-  var t22 = t2.slice();
-  if (!s)
-    return { t: et, l: 0 };
-  if (s == 1) {
-    var v = new u8(t2[0].s + 1);
-    v[t2[0].s] = 1;
-    return { t: v, l: 1 };
+  var s2 = t3.length;
+  var t22 = t3.slice();
+  if (!s2)
+    return { t: et2, l: 0 };
+  if (s2 == 1) {
+    var v2 = new u8(t3[0].s + 1);
+    v2[t3[0].s] = 1;
+    return { t: v2, l: 1 };
   }
-  t2.sort(function(a, b) {
-    return a.f - b.f;
+  t3.sort(function(a2, b2) {
+    return a2.f - b2.f;
   });
-  t2.push({ s: -1, f: 25001 });
-  var l = t2[0], r = t2[1], i0 = 0, i1 = 1, i22 = 2;
-  t2[0] = { s: -1, f: l.f + r.f, l, r };
-  while (i1 != s - 1) {
-    l = t2[t2[i0].f < t2[i22].f ? i0++ : i22++];
-    r = t2[i0 != i1 && t2[i0].f < t2[i22].f ? i0++ : i22++];
-    t2[i1++] = { s: -1, f: l.f + r.f, l, r };
+  t3.push({ s: -1, f: 25001 });
+  var l2 = t3[0], r2 = t3[1], i0 = 0, i1 = 1, i22 = 2;
+  t3[0] = { s: -1, f: l2.f + r2.f, l: l2, r: r2 };
+  while (i1 != s2 - 1) {
+    l2 = t3[t3[i0].f < t3[i22].f ? i0++ : i22++];
+    r2 = t3[i0 != i1 && t3[i0].f < t3[i22].f ? i0++ : i22++];
+    t3[i1++] = { s: -1, f: l2.f + r2.f, l: l2, r: r2 };
   }
   var maxSym = t22[0].s;
-  for (var i2 = 1; i2 < s; ++i2) {
-    if (t22[i2].s > maxSym)
-      maxSym = t22[i2].s;
+  for (var i3 = 1; i3 < s2; ++i3) {
+    if (t22[i3].s > maxSym)
+      maxSym = t22[i3].s;
   }
-  var tr = new u16(maxSym + 1);
-  var mbt = ln(t2[i1 - 1], tr, 0);
+  var tr2 = new u16(maxSym + 1);
+  var mbt = ln2(t3[i1 - 1], tr2, 0);
   if (mbt > mb) {
-    var i2 = 0, dt = 0;
+    var i3 = 0, dt2 = 0;
     var lft = mbt - mb, cst = 1 << lft;
-    t22.sort(function(a, b) {
-      return tr[b.s] - tr[a.s] || a.f - b.f;
+    t22.sort(function(a2, b2) {
+      return tr2[b2.s] - tr2[a2.s] || a2.f - b2.f;
     });
-    for (; i2 < s; ++i2) {
-      var i2_1 = t22[i2].s;
-      if (tr[i2_1] > mb) {
-        dt += cst - (1 << mbt - tr[i2_1]);
-        tr[i2_1] = mb;
+    for (; i3 < s2; ++i3) {
+      var i2_1 = t22[i3].s;
+      if (tr2[i2_1] > mb) {
+        dt2 += cst - (1 << mbt - tr2[i2_1]);
+        tr2[i2_1] = mb;
       } else
         break;
     }
-    dt >>= lft;
-    while (dt > 0) {
-      var i2_2 = t22[i2].s;
-      if (tr[i2_2] < mb)
-        dt -= 1 << mb - tr[i2_2]++ - 1;
+    dt2 >>= lft;
+    while (dt2 > 0) {
+      var i2_2 = t22[i3].s;
+      if (tr2[i2_2] < mb)
+        dt2 -= 1 << mb - tr2[i2_2]++ - 1;
       else
-        ++i2;
+        ++i3;
     }
-    for (; i2 >= 0 && dt; --i2) {
-      var i2_3 = t22[i2].s;
-      if (tr[i2_3] == mb) {
-        --tr[i2_3];
-        ++dt;
+    for (; i3 >= 0 && dt2; --i3) {
+      var i2_3 = t22[i3].s;
+      if (tr2[i2_3] == mb) {
+        --tr2[i2_3];
+        ++dt2;
       }
     }
     mbt = mb;
   }
-  return { t: new u8(tr), l: mbt };
+  return { t: new u8(tr2), l: mbt };
 };
-var ln = function(n, l, d) {
-  return n.s == -1 ? Math.max(ln(n.l, l, d + 1), ln(n.r, l, d + 1)) : l[n.s] = d;
+var ln2 = function(n2, l2, d2) {
+  return n2.s == -1 ? Math.max(ln2(n2.l, l2, d2 + 1), ln2(n2.r, l2, d2 + 1)) : l2[n2.s] = d2;
 };
-var lc = function(c) {
-  var s = c.length;
-  while (s && !c[--s])
+var lc = function(c2) {
+  var s2 = c2.length;
+  while (s2 && !c2[--s2])
     ;
-  var cl = new u16(++s);
-  var cli = 0, cln = c[0], cls = 1;
-  var w = function(v) {
-    cl[cli++] = v;
+  var cl = new u16(++s2);
+  var cli = 0, cln = c2[0], cls = 1;
+  var w2 = function(v2) {
+    cl[cli++] = v2;
   };
-  for (var i2 = 1; i2 <= s; ++i2) {
-    if (c[i2] == cln && i2 != s)
+  for (var i3 = 1; i3 <= s2; ++i3) {
+    if (c2[i3] == cln && i3 != s2)
       ++cls;
     else {
       if (!cln && cls > 2) {
         for (; cls > 138; cls -= 138)
-          w(32754);
+          w2(32754);
         if (cls > 2) {
-          w(cls > 10 ? cls - 11 << 5 | 28690 : cls - 3 << 5 | 12305);
+          w2(cls > 10 ? cls - 11 << 5 | 28690 : cls - 3 << 5 | 12305);
           cls = 0;
         }
       } else if (cls > 3) {
-        w(cln), --cls;
+        w2(cln), --cls;
         for (; cls > 6; cls -= 6)
-          w(8304);
+          w2(8304);
         if (cls > 2)
-          w(cls - 3 << 5 | 8208), cls = 0;
+          w2(cls - 3 << 5 | 8208), cls = 0;
       }
       while (cls--)
-        w(cln);
+        w2(cln);
       cls = 1;
-      cln = c[i2];
+      cln = c2[i3];
     }
   }
-  return { c: cl.subarray(0, cli), n: s };
+  return { c: cl.subarray(0, cli), n: s2 };
 };
 var clen = function(cf, cl) {
-  var l = 0;
-  for (var i2 = 0; i2 < cl.length; ++i2)
-    l += cf[i2] * cl[i2];
-  return l;
+  var l2 = 0;
+  for (var i3 = 0; i3 < cl.length; ++i3)
+    l2 += cf[i3] * cl[i3];
+  return l2;
 };
 var wfblk = function(out, pos, dat) {
-  var s = dat.length;
-  var o = shft(pos + 2);
-  out[o] = s & 255;
-  out[o + 1] = s >> 8;
-  out[o + 2] = out[o] ^ 255;
-  out[o + 3] = out[o + 1] ^ 255;
-  for (var i2 = 0; i2 < s; ++i2)
-    out[o + i2 + 4] = dat[i2];
-  return (o + 4 + s) * 8;
+  var s2 = dat.length;
+  var o2 = shft(pos + 2);
+  out[o2] = s2 & 255;
+  out[o2 + 1] = s2 >> 8;
+  out[o2 + 2] = out[o2] ^ 255;
+  out[o2 + 3] = out[o2 + 1] ^ 255;
+  for (var i3 = 0; i3 < s2; ++i3)
+    out[o2 + i3 + 4] = dat[i3];
+  return (o2 + 4 + s2) * 8;
 };
-var wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p) {
-  wbits(out, p++, final);
+var wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p2) {
+  wbits(out, p2++, final);
   ++lf[256];
   var _a2 = hTree(lf, 15), dlt = _a2.t, mlb = _a2.l;
   var _b2 = hTree(df, 15), ddt = _b2.t, mdb = _b2.l;
   var _c = lc(dlt), lclt = _c.c, nlc = _c.n;
   var _d = lc(ddt), lcdt = _d.c, ndc = _d.n;
   var lcfreq = new u16(19);
-  for (var i2 = 0; i2 < lclt.length; ++i2)
-    ++lcfreq[lclt[i2] & 31];
-  for (var i2 = 0; i2 < lcdt.length; ++i2)
-    ++lcfreq[lcdt[i2] & 31];
-  var _e = hTree(lcfreq, 7), lct = _e.t, mlcb = _e.l;
+  for (var i3 = 0; i3 < lclt.length; ++i3)
+    ++lcfreq[lclt[i3] & 31];
+  for (var i3 = 0; i3 < lcdt.length; ++i3)
+    ++lcfreq[lcdt[i3] & 31];
+  var _e2 = hTree(lcfreq, 7), lct = _e2.t, mlcb = _e2.l;
   var nlcc = 19;
   for (; nlcc > 4 && !lct[clim[nlcc - 1]]; --nlcc)
     ;
@@ -30202,105 +33534,105 @@ var wblk = function(dat, out, final, syms, lf, df, eb, li, bs, bl, p) {
   var ftlen = clen(lf, flt) + clen(df, fdt) + eb;
   var dtlen = clen(lf, dlt) + clen(df, ddt) + eb + 14 + 3 * nlcc + clen(lcfreq, lct) + 2 * lcfreq[16] + 3 * lcfreq[17] + 7 * lcfreq[18];
   if (bs >= 0 && flen <= ftlen && flen <= dtlen)
-    return wfblk(out, p, dat.subarray(bs, bs + bl));
+    return wfblk(out, p2, dat.subarray(bs, bs + bl));
   var lm, ll, dm, dl;
-  wbits(out, p, 1 + (dtlen < ftlen)), p += 2;
+  wbits(out, p2, 1 + (dtlen < ftlen)), p2 += 2;
   if (dtlen < ftlen) {
     lm = hMap(dlt, mlb, 0), ll = dlt, dm = hMap(ddt, mdb, 0), dl = ddt;
     var llm = hMap(lct, mlcb, 0);
-    wbits(out, p, nlc - 257);
-    wbits(out, p + 5, ndc - 1);
-    wbits(out, p + 10, nlcc - 4);
-    p += 14;
-    for (var i2 = 0; i2 < nlcc; ++i2)
-      wbits(out, p + 3 * i2, lct[clim[i2]]);
-    p += 3 * nlcc;
+    wbits(out, p2, nlc - 257);
+    wbits(out, p2 + 5, ndc - 1);
+    wbits(out, p2 + 10, nlcc - 4);
+    p2 += 14;
+    for (var i3 = 0; i3 < nlcc; ++i3)
+      wbits(out, p2 + 3 * i3, lct[clim[i3]]);
+    p2 += 3 * nlcc;
     var lcts = [lclt, lcdt];
-    for (var it = 0; it < 2; ++it) {
-      var clct = lcts[it];
-      for (var i2 = 0; i2 < clct.length; ++i2) {
-        var len = clct[i2] & 31;
-        wbits(out, p, llm[len]), p += lct[len];
+    for (var it2 = 0; it2 < 2; ++it2) {
+      var clct = lcts[it2];
+      for (var i3 = 0; i3 < clct.length; ++i3) {
+        var len = clct[i3] & 31;
+        wbits(out, p2, llm[len]), p2 += lct[len];
         if (len > 15)
-          wbits(out, p, clct[i2] >> 5 & 127), p += clct[i2] >> 12;
+          wbits(out, p2, clct[i3] >> 5 & 127), p2 += clct[i3] >> 12;
       }
     }
   } else {
     lm = flm, ll = flt, dm = fdm, dl = fdt;
   }
-  for (var i2 = 0; i2 < li; ++i2) {
-    var sym = syms[i2];
+  for (var i3 = 0; i3 < li; ++i3) {
+    var sym = syms[i3];
     if (sym > 255) {
       var len = sym >> 18 & 31;
-      wbits16(out, p, lm[len + 257]), p += ll[len + 257];
+      wbits16(out, p2, lm[len + 257]), p2 += ll[len + 257];
       if (len > 7)
-        wbits(out, p, sym >> 23 & 31), p += fleb[len];
+        wbits(out, p2, sym >> 23 & 31), p2 += fleb[len];
       var dst = sym & 31;
-      wbits16(out, p, dm[dst]), p += dl[dst];
+      wbits16(out, p2, dm[dst]), p2 += dl[dst];
       if (dst > 3)
-        wbits16(out, p, sym >> 5 & 8191), p += fdeb[dst];
+        wbits16(out, p2, sym >> 5 & 8191), p2 += fdeb[dst];
     } else {
-      wbits16(out, p, lm[sym]), p += ll[sym];
+      wbits16(out, p2, lm[sym]), p2 += ll[sym];
     }
   }
-  wbits16(out, p, lm[256]);
-  return p + ll[256];
+  wbits16(out, p2, lm[256]);
+  return p2 + ll[256];
 };
 var deo = /* @__PURE__ */ new i32([65540, 131080, 131088, 131104, 262176, 1048704, 1048832, 2114560, 2117632]);
-var et = /* @__PURE__ */ new u8(0);
-var dflt = function(dat, lvl, plvl, pre, post, st) {
-  var s = st.z || dat.length;
-  var o = new u8(pre + s + 5 * (1 + Math.ceil(s / 7e3)) + post);
-  var w = o.subarray(pre, o.length - post);
-  var lst = st.l;
-  var pos = (st.r || 0) & 7;
+var et2 = /* @__PURE__ */ new u8(0);
+var dflt = function(dat, lvl, plvl, pre, post, st2) {
+  var s2 = st2.z || dat.length;
+  var o2 = new u8(pre + s2 + 5 * (1 + Math.ceil(s2 / 7e3)) + post);
+  var w2 = o2.subarray(pre, o2.length - post);
+  var lst = st2.l;
+  var pos = (st2.r || 0) & 7;
   if (lvl) {
     if (pos)
-      w[0] = st.r >> 3;
+      w2[0] = st2.r >> 3;
     var opt = deo[lvl - 1];
-    var n = opt >> 13, c = opt & 8191;
+    var n2 = opt >> 13, c2 = opt & 8191;
     var msk_1 = (1 << plvl) - 1;
-    var prev = st.p || new u16(32768), head = st.h || new u16(msk_1 + 1);
+    var prev = st2.p || new u16(32768), head = st2.h || new u16(msk_1 + 1);
     var bs1_1 = Math.ceil(plvl / 3), bs2_1 = 2 * bs1_1;
-    var hsh = function(i3) {
-      return (dat[i3] ^ dat[i3 + 1] << bs1_1 ^ dat[i3 + 2] << bs2_1) & msk_1;
+    var hsh = function(i4) {
+      return (dat[i4] ^ dat[i4 + 1] << bs1_1 ^ dat[i4 + 2] << bs2_1) & msk_1;
     };
     var syms = new i32(25e3);
     var lf = new u16(288), df = new u16(32);
-    var lc_1 = 0, eb = 0, i2 = st.i || 0, li = 0, wi = st.w || 0, bs = 0;
-    for (; i2 + 2 < s; ++i2) {
-      var hv = hsh(i2);
-      var imod = i2 & 32767, pimod = head[hv];
+    var lc_1 = 0, eb = 0, i3 = st2.i || 0, li = 0, wi = st2.w || 0, bs = 0;
+    for (; i3 + 2 < s2; ++i3) {
+      var hv = hsh(i3);
+      var imod = i3 & 32767, pimod = head[hv];
       prev[imod] = pimod;
       head[hv] = imod;
-      if (wi <= i2) {
-        var rem = s - i2;
+      if (wi <= i3) {
+        var rem = s2 - i3;
         if ((lc_1 > 7e3 || li > 24576) && (rem > 423 || !lst)) {
-          pos = wblk(dat, w, 0, syms, lf, df, eb, li, bs, i2 - bs, pos);
-          li = lc_1 = eb = 0, bs = i2;
-          for (var j = 0; j < 286; ++j)
-            lf[j] = 0;
-          for (var j = 0; j < 30; ++j)
-            df[j] = 0;
+          pos = wblk(dat, w2, 0, syms, lf, df, eb, li, bs, i3 - bs, pos);
+          li = lc_1 = eb = 0, bs = i3;
+          for (var j2 = 0; j2 < 286; ++j2)
+            lf[j2] = 0;
+          for (var j2 = 0; j2 < 30; ++j2)
+            df[j2] = 0;
         }
-        var l = 2, d = 0, ch_1 = c, dif = imod - pimod & 32767;
-        if (rem > 2 && hv == hsh(i2 - dif)) {
-          var maxn = Math.min(n, rem) - 1;
-          var maxd = Math.min(32767, i2);
+        var l2 = 2, d2 = 0, ch_1 = c2, dif = imod - pimod & 32767;
+        if (rem > 2 && hv == hsh(i3 - dif)) {
+          var maxn = Math.min(n2, rem) - 1;
+          var maxd = Math.min(32767, i3);
           var ml = Math.min(258, rem);
           while (dif <= maxd && --ch_1 && imod != pimod) {
-            if (dat[i2 + l] == dat[i2 + l - dif]) {
+            if (dat[i3 + l2] == dat[i3 + l2 - dif]) {
               var nl = 0;
-              for (; nl < ml && dat[i2 + nl] == dat[i2 + nl - dif]; ++nl)
+              for (; nl < ml && dat[i3 + nl] == dat[i3 + nl - dif]; ++nl)
                 ;
-              if (nl > l) {
-                l = nl, d = dif;
+              if (nl > l2) {
+                l2 = nl, d2 = dif;
                 if (nl > maxn)
                   break;
                 var mmd = Math.min(dif, nl - 2);
                 var md = 0;
-                for (var j = 0; j < mmd; ++j) {
-                  var ti = i2 - dif + j & 32767;
+                for (var j2 = 0; j2 < mmd; ++j2) {
+                  var ti = i3 - dif + j2 & 32767;
                   var pti = prev[ti];
                   var cd = ti - pti & 32767;
                   if (cd > md)
@@ -30312,276 +33644,318 @@ var dflt = function(dat, lvl, plvl, pre, post, st) {
             dif += imod - pimod & 32767;
           }
         }
-        if (d) {
-          syms[li++] = 268435456 | revfl[l] << 18 | revfd[d];
-          var lin = revfl[l] & 31, din = revfd[d] & 31;
+        if (d2) {
+          syms[li++] = 268435456 | revfl[l2] << 18 | revfd[d2];
+          var lin = revfl[l2] & 31, din = revfd[d2] & 31;
           eb += fleb[lin] + fdeb[din];
           ++lf[257 + lin];
           ++df[din];
-          wi = i2 + l;
+          wi = i3 + l2;
           ++lc_1;
         } else {
-          syms[li++] = dat[i2];
-          ++lf[dat[i2]];
+          syms[li++] = dat[i3];
+          ++lf[dat[i3]];
         }
       }
     }
-    for (i2 = Math.max(i2, wi); i2 < s; ++i2) {
-      syms[li++] = dat[i2];
-      ++lf[dat[i2]];
+    for (i3 = Math.max(i3, wi); i3 < s2; ++i3) {
+      syms[li++] = dat[i3];
+      ++lf[dat[i3]];
     }
-    pos = wblk(dat, w, lst, syms, lf, df, eb, li, bs, i2 - bs, pos);
+    pos = wblk(dat, w2, lst, syms, lf, df, eb, li, bs, i3 - bs, pos);
     if (!lst) {
-      st.r = pos & 7 | w[pos / 8 | 0] << 3;
+      st2.r = pos & 7 | w2[pos / 8 | 0] << 3;
       pos -= 7;
-      st.h = head, st.p = prev, st.i = i2, st.w = wi;
+      st2.h = head, st2.p = prev, st2.i = i3, st2.w = wi;
     }
   } else {
-    for (var i2 = st.w || 0; i2 < s + lst; i2 += 65535) {
-      var e = i2 + 65535;
-      if (e >= s) {
-        w[pos / 8 | 0] = lst;
-        e = s;
+    for (var i3 = st2.w || 0; i3 < s2 + lst; i3 += 65535) {
+      var e2 = i3 + 65535;
+      if (e2 >= s2) {
+        w2[pos / 8 | 0] = lst;
+        e2 = s2;
       }
-      pos = wfblk(w, pos + 1, dat.subarray(i2, e));
+      pos = wfblk(w2, pos + 1, dat.subarray(i3, e2));
     }
-    st.i = s;
+    st2.i = s2;
   }
-  return slc(o, 0, pre + shft(pos) + post);
+  return slc(o2, 0, pre + shft(pos) + post);
 };
 var crct = /* @__PURE__ */ (function() {
-  var t2 = new Int32Array(256);
-  for (var i2 = 0; i2 < 256; ++i2) {
-    var c = i2, k = 9;
-    while (--k)
-      c = (c & 1 && -306674912) ^ c >>> 1;
-    t2[i2] = c;
+  var t3 = new Int32Array(256);
+  for (var i3 = 0; i3 < 256; ++i3) {
+    var c2 = i3, k2 = 9;
+    while (--k2)
+      c2 = (c2 & 1 && -306674912) ^ c2 >>> 1;
+    t3[i3] = c2;
   }
-  return t2;
+  return t3;
 })();
 var crc = function() {
-  var c = -1;
+  var c2 = -1;
   return {
-    p: function(d) {
-      var cr = c;
-      for (var i2 = 0; i2 < d.length; ++i2)
-        cr = crct[cr & 255 ^ d[i2]] ^ cr >>> 8;
-      c = cr;
+    p: function(d2) {
+      var cr2 = c2;
+      for (var i3 = 0; i3 < d2.length; ++i3)
+        cr2 = crct[cr2 & 255 ^ d2[i3]] ^ cr2 >>> 8;
+      c2 = cr2;
     },
     d: function() {
-      return ~c;
+      return ~c2;
     }
   };
 };
-var dopt = function(dat, opt, pre, post, st) {
-  if (!st) {
-    st = { l: 1 };
+var dopt = function(dat, opt, pre, post, st2) {
+  if (!st2) {
+    st2 = { l: 1 };
     if (opt.dictionary) {
       var dict = opt.dictionary.subarray(-32768);
       var newDat = new u8(dict.length + dat.length);
       newDat.set(dict);
       newDat.set(dat, dict.length);
       dat = newDat;
-      st.w = dict.length;
+      st2.w = dict.length;
     }
   }
-  return dflt(dat, opt.level == null ? 6 : opt.level, opt.mem == null ? st.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(dat.length))) * 1.5) : 20 : 12 + opt.mem, pre, post, st);
+  return dflt(dat, opt.level == null ? 6 : opt.level, opt.mem == null ? st2.l ? Math.ceil(Math.max(8, Math.min(13, Math.log(dat.length))) * 1.5) : 20 : 12 + opt.mem, pre, post, st2);
 };
-var mrg = function(a, b) {
-  var o = {};
-  for (var k in a)
-    o[k] = a[k];
-  for (var k in b)
-    o[k] = b[k];
-  return o;
+var mrg = function(a2, b2) {
+  var o2 = {};
+  for (var k2 in a2)
+    o2[k2] = a2[k2];
+  for (var k2 in b2)
+    o2[k2] = b2[k2];
+  return o2;
 };
-var wbytes = function(d, b, v) {
-  for (; v; ++b)
-    d[b] = v, v >>>= 8;
+var wbytes = function(d2, b2, v2) {
+  for (; v2; ++b2)
+    d2[b2] = v2, v2 >>>= 8;
 };
 function deflateSync(data, opts) {
   return dopt(data, opts || {}, 0, 0);
 }
-var fltn = function(d, p, t2, o) {
-  for (var k in d) {
-    var val = d[k], n = p + k, op = o;
+var fltn = function(d2, p2, t3, o2) {
+  for (var k2 in d2) {
+    var val = d2[k2], n2 = p2 + k2, op = o2;
     if (Array.isArray(val))
-      op = mrg(o, val[1]), val = val[0];
+      op = mrg(o2, val[1]), val = val[0];
     if (ArrayBuffer.isView(val))
-      t2[n] = [val, op];
+      t3[n2] = [val, op];
     else {
-      t2[n += "/"] = [new u8(0), op];
-      fltn(val, n, t2, o);
+      t3[n2 += "/"] = [new u8(0), op];
+      fltn(val, n2, t3, o2);
     }
   }
 };
-var te = typeof TextEncoder != "undefined" && /* @__PURE__ */ new TextEncoder();
+var te2 = typeof TextEncoder != "undefined" && /* @__PURE__ */ new TextEncoder();
 var td = typeof TextDecoder != "undefined" && /* @__PURE__ */ new TextDecoder();
 var tds = 0;
 try {
-  td.decode(et, { stream: true });
+  td.decode(et2, { stream: true });
   tds = 1;
-} catch (e) {
+} catch (e2) {
 }
 function strToU8(str, latin1) {
   if (latin1) {
     var ar_1 = new u8(str.length);
-    for (var i2 = 0; i2 < str.length; ++i2)
-      ar_1[i2] = str.charCodeAt(i2);
+    for (var i3 = 0; i3 < str.length; ++i3)
+      ar_1[i3] = str.charCodeAt(i3);
     return ar_1;
   }
-  if (te)
-    return te.encode(str);
-  var l = str.length;
-  var ar = new u8(str.length + (str.length >> 1));
+  if (te2)
+    return te2.encode(str);
+  var l2 = str.length;
+  var ar2 = new u8(str.length + (str.length >> 1));
   var ai = 0;
-  var w = function(v) {
-    ar[ai++] = v;
+  var w2 = function(v2) {
+    ar2[ai++] = v2;
   };
-  for (var i2 = 0; i2 < l; ++i2) {
-    if (ai + 5 > ar.length) {
-      var n = new u8(ai + 8 + (l - i2 << 1));
-      n.set(ar);
-      ar = n;
+  for (var i3 = 0; i3 < l2; ++i3) {
+    if (ai + 5 > ar2.length) {
+      var n2 = new u8(ai + 8 + (l2 - i3 << 1));
+      n2.set(ar2);
+      ar2 = n2;
     }
-    var c = str.charCodeAt(i2);
-    if (c < 128 || latin1)
-      w(c);
-    else if (c < 2048)
-      w(192 | c >> 6), w(128 | c & 63);
-    else if (c > 55295 && c < 57344)
-      c = 65536 + (c & 1023 << 10) | str.charCodeAt(++i2) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
+    var c2 = str.charCodeAt(i3);
+    if (c2 < 128 || latin1)
+      w2(c2);
+    else if (c2 < 2048)
+      w2(192 | c2 >> 6), w2(128 | c2 & 63);
+    else if (c2 > 55295 && c2 < 57344)
+      c2 = 65536 + (c2 & 1023 << 10) | str.charCodeAt(++i3) & 1023, w2(240 | c2 >> 18), w2(128 | c2 >> 12 & 63), w2(128 | c2 >> 6 & 63), w2(128 | c2 & 63);
     else
-      w(224 | c >> 12), w(128 | c >> 6 & 63), w(128 | c & 63);
+      w2(224 | c2 >> 12), w2(128 | c2 >> 6 & 63), w2(128 | c2 & 63);
   }
-  return slc(ar, 0, ai);
+  return slc(ar2, 0, ai);
 }
 var exfl = function(ex) {
-  var le = 0;
+  var le2 = 0;
   if (ex) {
-    for (var k in ex) {
-      var l = ex[k].length;
-      if (l > 65535)
+    for (var k2 in ex) {
+      var l2 = ex[k2].length;
+      if (l2 > 65535)
         err(9);
-      le += l + 4;
+      le2 += l2 + 4;
     }
   }
-  return le;
+  return le2;
 };
-var wzh = function(d, b, f, fn, u, c, ce, co) {
-  var fl2 = fn.length, ex = f.extra, col = co && co.length;
+var wzh = function(d2, b2, f2, fn2, u2, c2, ce2, co) {
+  var fl2 = fn2.length, ex = f2.extra, col = co && co.length;
   var exl = exfl(ex);
-  wbytes(d, b, ce != null ? 33639248 : 67324752), b += 4;
-  if (ce != null)
-    d[b++] = 20, d[b++] = f.os;
-  d[b] = 20, b += 2;
-  d[b++] = f.flag << 1 | (c < 0 && 8), d[b++] = u && 8;
-  d[b++] = f.compression & 255, d[b++] = f.compression >> 8;
-  var dt = new Date(f.mtime == null ? Date.now() : f.mtime), y = dt.getFullYear() - 1980;
-  if (y < 0 || y > 119)
+  wbytes(d2, b2, ce2 != null ? 33639248 : 67324752), b2 += 4;
+  if (ce2 != null)
+    d2[b2++] = 20, d2[b2++] = f2.os;
+  d2[b2] = 20, b2 += 2;
+  d2[b2++] = f2.flag << 1 | (c2 < 0 && 8), d2[b2++] = u2 && 8;
+  d2[b2++] = f2.compression & 255, d2[b2++] = f2.compression >> 8;
+  var dt2 = new Date(f2.mtime == null ? Date.now() : f2.mtime), y2 = dt2.getFullYear() - 1980;
+  if (y2 < 0 || y2 > 119)
     err(10);
-  wbytes(d, b, y << 25 | dt.getMonth() + 1 << 21 | dt.getDate() << 16 | dt.getHours() << 11 | dt.getMinutes() << 5 | dt.getSeconds() >> 1), b += 4;
-  if (c != -1) {
-    wbytes(d, b, f.crc);
-    wbytes(d, b + 4, c < 0 ? -c - 2 : c);
-    wbytes(d, b + 8, f.size);
+  wbytes(d2, b2, y2 << 25 | dt2.getMonth() + 1 << 21 | dt2.getDate() << 16 | dt2.getHours() << 11 | dt2.getMinutes() << 5 | dt2.getSeconds() >> 1), b2 += 4;
+  if (c2 != -1) {
+    wbytes(d2, b2, f2.crc);
+    wbytes(d2, b2 + 4, c2 < 0 ? -c2 - 2 : c2);
+    wbytes(d2, b2 + 8, f2.size);
   }
-  wbytes(d, b + 12, fl2);
-  wbytes(d, b + 14, exl), b += 16;
-  if (ce != null) {
-    wbytes(d, b, col);
-    wbytes(d, b + 6, f.attrs);
-    wbytes(d, b + 10, ce), b += 14;
+  wbytes(d2, b2 + 12, fl2);
+  wbytes(d2, b2 + 14, exl), b2 += 16;
+  if (ce2 != null) {
+    wbytes(d2, b2, col);
+    wbytes(d2, b2 + 6, f2.attrs);
+    wbytes(d2, b2 + 10, ce2), b2 += 14;
   }
-  d.set(fn, b);
-  b += fl2;
+  d2.set(fn2, b2);
+  b2 += fl2;
   if (exl) {
-    for (var k in ex) {
-      var exf = ex[k], l = exf.length;
-      wbytes(d, b, +k);
-      wbytes(d, b + 2, l);
-      d.set(exf, b + 4), b += 4 + l;
+    for (var k2 in ex) {
+      var exf = ex[k2], l2 = exf.length;
+      wbytes(d2, b2, +k2);
+      wbytes(d2, b2 + 2, l2);
+      d2.set(exf, b2 + 4), b2 += 4 + l2;
     }
   }
   if (col)
-    d.set(co, b), b += col;
-  return b;
+    d2.set(co, b2), b2 += col;
+  return b2;
 };
-var wzf = function(o, b, c, d, e) {
-  wbytes(o, b, 101010256);
-  wbytes(o, b + 8, c);
-  wbytes(o, b + 10, c);
-  wbytes(o, b + 12, d);
-  wbytes(o, b + 16, e);
+var wzf = function(o2, b2, c2, d2, e2) {
+  wbytes(o2, b2, 101010256);
+  wbytes(o2, b2 + 8, c2);
+  wbytes(o2, b2 + 10, c2);
+  wbytes(o2, b2 + 12, d2);
+  wbytes(o2, b2 + 16, e2);
 };
 function zipSync(data, opts) {
   if (!opts)
     opts = {};
-  var r = {};
+  var r2 = {};
   var files = [];
-  fltn(data, "", r, opts);
-  var o = 0;
+  fltn(data, "", r2, opts);
+  var o2 = 0;
   var tot = 0;
-  for (var fn in r) {
-    var _a2 = r[fn], file = _a2[0], p = _a2[1];
-    var compression = p.level == 0 ? 0 : 8;
-    var f = strToU8(fn), s = f.length;
-    var com = p.comment, m = com && strToU8(com), ms = m && m.length;
-    var exl = exfl(p.extra);
-    if (s > 65535)
+  for (var fn2 in r2) {
+    var _a2 = r2[fn2], file = _a2[0], p2 = _a2[1];
+    var compression = p2.level == 0 ? 0 : 8;
+    var f2 = strToU8(fn2), s2 = f2.length;
+    var com = p2.comment, m2 = com && strToU8(com), ms = m2 && m2.length;
+    var exl = exfl(p2.extra);
+    if (s2 > 65535)
       err(11);
-    var d = compression ? deflateSync(file, p) : file, l = d.length;
-    var c = crc();
-    c.p(file);
-    files.push(mrg(p, {
+    var d2 = compression ? deflateSync(file, p2) : file, l2 = d2.length;
+    var c2 = crc();
+    c2.p(file);
+    files.push(mrg(p2, {
       size: file.length,
-      crc: c.d(),
-      c: d,
-      f,
-      m,
-      u: s != fn.length || m && com.length != ms,
-      o,
+      crc: c2.d(),
+      c: d2,
+      f: f2,
+      m: m2,
+      u: s2 != fn2.length || m2 && com.length != ms,
+      o: o2,
       compression
     }));
-    o += 30 + s + exl + l;
-    tot += 76 + 2 * (s + exl) + (ms || 0) + l;
+    o2 += 30 + s2 + exl + l2;
+    tot += 76 + 2 * (s2 + exl) + (ms || 0) + l2;
   }
-  var out = new u8(tot + 22), oe = o, cdl = tot - o;
-  for (var i2 = 0; i2 < files.length; ++i2) {
-    var f = files[i2];
-    wzh(out, f.o, f, f.f, f.u, f.c.length);
-    var badd = 30 + f.f.length + exfl(f.extra);
-    out.set(f.c, f.o + badd);
-    wzh(out, o, f, f.f, f.u, f.c.length, f.o, f.m), o += 16 + badd + (f.m ? f.m.length : 0);
+  var out = new u8(tot + 22), oe2 = o2, cdl = tot - o2;
+  for (var i3 = 0; i3 < files.length; ++i3) {
+    var f2 = files[i3];
+    wzh(out, f2.o, f2, f2.f, f2.u, f2.c.length);
+    var badd = 30 + f2.f.length + exfl(f2.extra);
+    out.set(f2.c, f2.o + badd);
+    wzh(out, o2, f2, f2.f, f2.u, f2.c.length, f2.o, f2.m), o2 += 16 + badd + (f2.m ? f2.m.length : 0);
   }
-  wzf(out, o, files.length, cdl, oe);
+  wzf(out, o2, files.length, cdl, oe2);
   return out;
 }
 
 // src/render/renderer.ts
-var import_obsidian4 = require("obsidian");
+var import_obsidian3 = require("obsidian");
 
 // src/render/base-renderer.ts
-var import_obsidian2 = require("obsidian");
+var import_obsidian = require("obsidian");
 
 // src/render/imgs-renderer.ts
-var import_obsidian = require("obsidian");
 function registerImage(imgFile, images) {
-  for (const [name2, f] of images) {
-    if (f.path === imgFile.path) return name2;
+  if (!mediaMime(imgFile.extension)) return null;
+  for (const [name2, f2] of images) {
+    if (f2.path === imgFile.path) return `images/${encodeURIComponent(name2)}`;
   }
   let name = imgFile.name;
   if (images.has(name)) {
     const ext = imgFile.extension ? `.${imgFile.extension}` : "";
     const base = imgFile.basename;
-    let i2 = 1;
-    while (images.has(`${base}_${i2}${ext}`)) i2++;
-    name = `${base}_${i2}${ext}`;
+    let i3 = 1;
+    while (images.has(`${base}_${i3}${ext}`)) i3++;
+    name = `${base}_${i3}${ext}`;
   }
   images.set(name, imgFile);
-  return name;
+  return `images/${encodeURIComponent(name)}`;
 }
-var VIDEO_EXTENSIONS = /* @__PURE__ */ new Set(["mp4", "webm", "mov", "m4v", "ogv"]);
+function resourceFile(vault, src) {
+  try {
+    const url = new URL(src);
+    const root = new URL(vault.adapter.getResourcePath(""));
+    const prefix = decodeURIComponent(root.pathname).replace(/\/$/, "") + "/";
+    const path = decodeURIComponent(url.pathname);
+    if (url.protocol !== root.protocol || url.host !== root.host || !path.startsWith(prefix)) return null;
+    const relative = path.slice(prefix.length);
+    if (relative.split(/[\\/]/).some((part) => !part || part.startsWith("."))) return null;
+    return vault.getFileByPath(relative);
+  } catch (e2) {
+    return null;
+  }
+}
+function resolveVaultMedia(app, src, sourcePath) {
+  let file;
+  if (/^app:/i.test(src)) {
+    file = resourceFile(app.vault, src);
+  } else {
+    if (!src || /^(?:[a-z][\w+.-]*:|\/\/)/i.test(src)) return null;
+    const path = src.replace(/^\//, "");
+    const resolve = (p2) => {
+      var _a2;
+      return (_a2 = app.vault.getFileByPath(p2)) != null ? _a2 : app.metadataCache.getFirstLinkpathDest(p2, sourcePath);
+    };
+    file = resolve(path);
+    if (!file && path.includes("%")) {
+      try {
+        file = resolve(decodeURIComponent(path));
+      } catch (e2) {
+        return null;
+      }
+    }
+  }
+  return file && mediaMime(file.extension) ? file : null;
+}
+function embedSourcePath(app, el, sourcePath) {
+  var _a2, _b2, _c;
+  const parent = el.closest(".markdown-embed[src]");
+  const link = (_a2 = parent == null ? void 0 : parent.getAttribute("src")) == null ? void 0 : _a2.split("#")[0];
+  if (!link) return sourcePath;
+  return (_c = (_b2 = app.metadataCache.getFirstLinkpathDest(link, sourcePath)) == null ? void 0 : _b2.path) != null ? _c : sourcePath;
+}
 var PLAY_BADGE_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
 var playBadgeSvgEl;
 function getPlayBadgeSvgEl() {
@@ -30589,7 +33963,7 @@ function getPlayBadgeSvgEl() {
   return playBadgeSvgEl;
 }
 function extensionOf(path) {
-  const match = path.match(/\.([a-zA-Z0-9]+)$/);
+  const match = path.split(/[?#]/)[0].match(/\.([a-zA-Z0-9]+)$/);
   return match ? match[1].toLowerCase() : "";
 }
 function parseImgsBlock(raw) {
@@ -30601,13 +33975,18 @@ function parseImgsBlock(raw) {
     if (trimmed.endsWith(";;")) {
       const params = trimmed.slice(0, -2);
       for (const pair of params.split("&")) {
-        const [key, val] = pair.split("=").map((s) => s.trim().toLowerCase());
+        const [key, val] = pair.split("=").map((s2) => s2.trim().toLowerCase());
         if (key === "border") config.border = val === "true";
         if (key === "shadow") config.shadow = val === "true";
       }
       continue;
     }
-    const mdMatch = trimmed.match(/^!\[.*?\]\(([^)]+)\)$/);
+    const wikiMatch = trimmed.match(/^!\[\[([^|\]]+)(?:\|[^\]]*)?\]\]$/);
+    if (wikiMatch) {
+      paths.push(wikiMatch[1].trim().replace(/^\//, ""));
+      continue;
+    }
+    const mdMatch = trimmed.match(/^!\[.*?\]\((.+)\)$/);
     if (mdMatch) {
       paths.push(mdMatch[1].replace(/^\//, ""));
       continue;
@@ -30619,19 +33998,24 @@ function parseImgsBlock(raw) {
   return { config, paths };
 }
 function processImgsBlocks(app, sourceFile, el, images) {
-  el.querySelectorAll("code.language-imgs").forEach((code) => {
-    var _a2, _b2, _c;
-    const pre = (_a2 = code.closest("pre")) != null ? _a2 : code.parentElement;
-    if (!pre) return;
-    const { config, paths } = parseImgsBlock((_b2 = code.textContent) != null ? _b2 : "");
+  el.querySelectorAll("pre code.language-imgs, .block-language-imgs").forEach((block) => {
+    var _a2, _b2, _c, _d;
+    const pre = block.closest("pre");
+    const lines = Array.from(
+      block.querySelectorAll("[data-img-line]"),
+      (item) => item.dataset.imgLine
+    ).join("\n");
+    if (!pre && !lines) return;
+    const { config, paths } = parseImgsBlock(pre ? (_a2 = block.textContent) != null ? _a2 : "" : lines);
+    const sourcePath = embedSourcePath(app, block, sourceFile.path);
     const gallery = createDiv({ cls: "imgs-gallery" });
     if (config.border) gallery.dataset.border = "true";
     if (config.shadow) gallery.dataset.shadow = "true";
     for (const vaultPath of paths) {
-      const imgFile = (_c = app.vault.getAbstractFileByPath(vaultPath)) != null ? _c : app.metadataCache.getFirstLinkpathDest(vaultPath, sourceFile.path);
-      const extension = imgFile instanceof import_obsidian.TFile ? imgFile.extension : extensionOf(vaultPath);
-      const isVideo = VIDEO_EXTENSIONS.has(extension.toLowerCase());
-      const src = imgFile instanceof import_obsidian.TFile ? `images/${registerImage(imgFile, images)}` : vaultPath;
+      const imgFile = resolveVaultMedia(app, vaultPath, sourcePath);
+      const src = imgFile ? registerImage(imgFile, images) : /^https?:\/\//i.test(vaultPath) ? vaultPath : null;
+      if (!src) continue;
+      const isVideo = (_c = mediaMime((_b2 = imgFile == null ? void 0 : imgFile.extension) != null ? _b2 : extensionOf(vaultPath))) == null ? void 0 : _c.startsWith("video/");
       if (isVideo) {
         const item = createDiv({ cls: "imgs-video-item" });
         const video = createEl("video");
@@ -30647,38 +34031,38 @@ function processImgsBlocks(app, sourceFile, el, images) {
       } else {
         const img = createEl("img");
         img.setAttribute("src", src);
-        img.setAttribute("alt", imgFile instanceof import_obsidian.TFile ? imgFile.name : vaultPath);
+        img.setAttribute("alt", (_d = imgFile == null ? void 0 : imgFile.name) != null ? _d : vaultPath);
         gallery.appendChild(img);
       }
     }
-    pre.replaceWith(gallery);
+    (pre != null ? pre : block).replaceWith(gallery);
   });
 }
 
 // src/render/base-renderer.ts
-function splitTopLevelArgs(s) {
+function splitTopLevelArgs(s2) {
   const args = [];
   let depth = 0, cur = "", inStr = false, strChar = "";
-  for (let i2 = 0; i2 < s.length; i2++) {
-    const c = s[i2];
+  for (let i3 = 0; i3 < s2.length; i3++) {
+    const c2 = s2[i3];
     if (inStr) {
-      cur += c;
-      if (c === strChar) inStr = false;
-    } else if (c === '"' || c === "'") {
+      cur += c2;
+      if (c2 === strChar) inStr = false;
+    } else if (c2 === '"' || c2 === "'") {
       inStr = true;
-      strChar = c;
-      cur += c;
-    } else if (c === "(" || c === "[") {
+      strChar = c2;
+      cur += c2;
+    } else if (c2 === "(" || c2 === "[") {
       depth++;
-      cur += c;
-    } else if (c === ")" || c === "]") {
+      cur += c2;
+    } else if (c2 === ")" || c2 === "]") {
       depth--;
-      cur += c;
-    } else if (c === "," && depth === 0) {
+      cur += c2;
+    } else if (c2 === "," && depth === 0) {
       args.push(cur.trim());
       cur = "";
     } else {
-      cur += c;
+      cur += c2;
     }
   }
   if (cur.trim()) args.push(cur.trim());
@@ -30686,21 +34070,21 @@ function splitTopLevelArgs(s) {
 }
 function findTopLevelOp(expr, op) {
   let depth = 0, inStr = false, strChar = "";
-  for (let i2 = 0; i2 < expr.length; i2++) {
-    const c = expr[i2];
+  for (let i3 = 0; i3 < expr.length; i3++) {
+    const c2 = expr[i3];
     if (inStr) {
-      if (c === strChar) inStr = false;
-    } else if (c === '"' || c === "'") {
+      if (c2 === strChar) inStr = false;
+    } else if (c2 === '"' || c2 === "'") {
       inStr = true;
-      strChar = c;
-    } else if (c === "(" || c === "[") depth++;
-    else if (c === ")" || c === "]") depth--;
-    else if (depth === 0 && expr.startsWith(op, i2)) return i2;
+      strChar = c2;
+    } else if (c2 === "(" || c2 === "[") depth++;
+    else if (c2 === ")" || c2 === "]") depth--;
+    else if (depth === 0 && expr.startsWith(op, i3)) return i3;
   }
   return -1;
 }
-function isEmptyValue(v) {
-  return v === void 0 || v === null || v === "" || Array.isArray(v) && v.length === 0;
+function isEmptyValue(v2) {
+  return v2 === void 0 || v2 === null || v2 === "" || Array.isArray(v2) && v2.length === 0;
 }
 function evalBoolExpr(expr, ctx) {
   expr = expr.trim();
@@ -30715,21 +34099,21 @@ function evalBoolExpr(expr, ctx) {
     if (idx === -1) continue;
     const left = expr.slice(0, idx).trim();
     const right = expr.slice(idx + op.length).trim();
-    const ln2 = evalNumber(left, ctx), rn = evalNumber(right, ctx);
-    if (ln2 !== null && rn !== null) {
+    const ln3 = evalNumber(left, ctx), rn2 = evalNumber(right, ctx);
+    if (ln3 !== null && rn2 !== null) {
       switch (op) {
         case ">":
-          return ln2 > rn;
+          return ln3 > rn2;
         case "<":
-          return ln2 < rn;
+          return ln3 < rn2;
         case ">=":
-          return ln2 >= rn;
+          return ln3 >= rn2;
         case "<=":
-          return ln2 >= rn || ln2 === rn;
+          return ln3 >= rn2 || ln3 === rn2;
         case "==":
-          return ln2 === rn;
+          return ln3 === rn2;
         case "!=":
-          return ln2 !== rn;
+          return ln3 !== rn2;
       }
     }
     const ls = evalExpr(left, ctx), rs = evalExpr(right, ctx);
@@ -30754,10 +34138,10 @@ function evalNumber(expr, ctx) {
   for (const op of ["+", "-", "*", "/"]) {
     const idx = findTopLevelOp(expr, op);
     if (idx <= 0) continue;
-    const l = evalNumber(expr.slice(0, idx), ctx);
-    const r = evalNumber(expr.slice(idx + 1), ctx);
-    if (l === null || r === null) continue;
-    return op === "+" ? l + r : op === "-" ? l - r : op === "*" ? l * r : l / r;
+    const l2 = evalNumber(expr.slice(0, idx), ctx);
+    const r2 = evalNumber(expr.slice(idx + 1), ctx);
+    if (l2 === null || r2 === null) continue;
+    return op === "+" ? l2 + r2 : op === "-" ? l2 - r2 : op === "*" ? l2 * r2 : l2 / r2;
   }
   if (expr === "file.size") return ctx.stat.size;
   if (expr === "file.ctime") return ctx.stat.ctime;
@@ -30769,26 +34153,26 @@ function evalNumber(expr, ctx) {
     const key = lenM[1].startsWith("note.") ? lenM[1].slice(5) : lenM[1];
     if (lenM[1] === "file.basename") return ctx.file.basename.length;
     if (lenM[1] === "file.name") return ctx.file.name.length;
-    const v = ctx.fm[key];
-    if (Array.isArray(v)) return v.length;
-    if (typeof v === "string") return v.length;
+    const v2 = ctx.fm[key];
+    if (Array.isArray(v2)) return v2.length;
+    if (typeof v2 === "string") return v2.length;
     return null;
   }
   return null;
 }
-function findMatchingParen(s, open) {
+function findMatchingParen(s2, open) {
   let depth = 0, inStr = false, strChar = "";
-  for (let i2 = open; i2 < s.length; i2++) {
-    const c = s[i2];
+  for (let i3 = open; i3 < s2.length; i3++) {
+    const c2 = s2[i3];
     if (inStr) {
-      if (c === strChar) inStr = false;
-    } else if (c === '"' || c === "'") {
+      if (c2 === strChar) inStr = false;
+    } else if (c2 === '"' || c2 === "'") {
       inStr = true;
-      strChar = c;
-    } else if (c === "(") depth++;
-    else if (c === ")") {
+      strChar = c2;
+    } else if (c2 === "(") depth++;
+    else if (c2 === ")") {
       depth--;
-      if (depth === 0) return i2;
+      if (depth === 0) return i3;
     }
   }
   return -1;
@@ -30801,39 +34185,39 @@ function outgoingLinks(app, file) {
 function countBacklinks(app, file) {
   var _a2;
   const all = (_a2 = app.metadataCache.resolvedLinks) != null ? _a2 : {};
-  let n = 0;
-  for (const src in all) if (all[src][file.path]) n++;
-  return n;
+  let n2 = 0;
+  for (const src in all) if (all[src][file.path]) n2++;
+  return n2;
 }
 function formatDateValue(val, fmt = "YYYY-MM-DD") {
-  let d;
-  if (typeof val === "number") d = new Date(val);
-  else if (/^\d{10,}$/.test(val)) d = new Date(parseInt(val));
-  else d = new Date(val);
-  if (isNaN(d.getTime())) return String(val);
+  let d2;
+  if (typeof val === "number") d2 = new Date(val);
+  else if (/^\d{10,}$/.test(val)) d2 = new Date(parseInt(val));
+  else d2 = new Date(val);
+  if (isNaN(d2.getTime())) return String(val);
   const tokens = {
-    YYYY: String(d.getFullYear()),
-    MM: String(d.getMonth() + 1).padStart(2, "0"),
-    DD: String(d.getDate()).padStart(2, "0"),
-    HH: String(d.getHours()).padStart(2, "0"),
-    mm: String(d.getMinutes()).padStart(2, "0"),
-    ss: String(d.getSeconds()).padStart(2, "0")
+    YYYY: String(d2.getFullYear()),
+    MM: String(d2.getMonth() + 1).padStart(2, "0"),
+    DD: String(d2.getDate()).padStart(2, "0"),
+    HH: String(d2.getHours()).padStart(2, "0"),
+    mm: String(d2.getMinutes()).padStart(2, "0"),
+    ss: String(d2.getSeconds()).padStart(2, "0")
   };
-  return fmt.replace(/YYYY|MM|DD|HH|mm|ss/g, (t2) => {
+  return fmt.replace(/YYYY|MM|DD|HH|mm|ss/g, (t3) => {
     var _a2;
-    return (_a2 = tokens[t2]) != null ? _a2 : t2;
+    return (_a2 = tokens[t3]) != null ? _a2 : t3;
   });
 }
-function escapeHtml(s) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+function escapeHtml(s2) {
+  return s2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 function fileLinkHtml(ctx, text) {
   return `<a href="#" class="internal-link base-link" data-href="${escapeHtml(ctx.file.path)}">${escapeHtml(text)}</a>`;
 }
-function fmToString(v) {
-  if (Array.isArray(v)) return v.map((item) => item !== null && typeof item === "object" ? JSON.stringify(item) : String(item)).join(", ");
-  if (v !== null && typeof v === "object") return JSON.stringify(v);
-  return String(v);
+function fmToString(v2) {
+  if (Array.isArray(v2)) return v2.map((item) => item !== null && typeof item === "object" ? JSON.stringify(item) : String(item)).join(", ");
+  if (v2 !== null && typeof v2 === "object") return JSON.stringify(v2);
+  return String(v2);
 }
 function evalExpr(expr, ctx) {
   expr = expr.trim();
@@ -30856,13 +34240,13 @@ function evalExpr(expr, ctx) {
   }
   const numM = expr.match(/^number\(([\s\S]+)\)$/);
   if (numM) {
-    const n = evalNumber(expr, ctx);
-    if (n !== null) return String(n);
+    const n2 = evalNumber(expr, ctx);
+    if (n2 !== null) return String(n2);
   }
   if (expr === "file.links" || expr === "file.links.unique()") {
-    return outgoingLinks(ctx.app, ctx.file).map((p) => {
+    return outgoingLinks(ctx.app, ctx.file).map((p2) => {
       var _a2;
-      return escapeHtml((_a2 = p.replace(/\.md$/, "").split("/").pop()) != null ? _a2 : p);
+      return escapeHtml((_a2 = p2.replace(/\.md$/, "").split("/").pop()) != null ? _a2 : p2);
     }).join(", ");
   }
   if (expr === "file.backlinks.length") return String(countBacklinks(ctx.app, ctx.file));
@@ -30896,45 +34280,45 @@ function evalExpr(expr, ctx) {
   if (expr === "file.mtime") return String(ctx.stat.mtime);
   if (expr === "file.backlinks") return "";
   if (expr.startsWith("note.")) {
-    const v2 = ctx.fm[expr.slice(5)];
-    return v2 !== void 0 && v2 !== null ? escapeHtml(fmToString(v2)) : "";
+    const v3 = ctx.fm[expr.slice(5)];
+    return v3 !== void 0 && v3 !== null ? escapeHtml(fmToString(v3)) : "";
   }
-  const v = ctx.fm[expr];
-  return v !== void 0 && v !== null ? escapeHtml(fmToString(v)) : "";
+  const v2 = ctx.fm[expr];
+  return v2 !== void 0 && v2 !== null ? escapeHtml(fmToString(v2)) : "";
 }
-function quotedArgs(s) {
-  const matches = s.match(/["']([^"']+)["']/g);
+function quotedArgs(s2) {
+  const matches = s2.match(/["']([^"']+)["']/g);
   if (!matches) return [];
-  return matches.map((a) => a.replace(/["']/g, ""));
+  return matches.map((a2) => a2.replace(/["']/g, ""));
 }
 function evalFilterAtom(expr, file, meta) {
-  var _a2, _b2, _c, _d, _e, _f, _g, _h, _i, _j;
+  var _a2, _b2, _c, _d, _e2, _f, _g, _h, _i, _j;
   expr = expr.trim();
   if (expr.startsWith("!")) {
     const inner = evalFilterAtom(expr.slice(1).trim(), file, meta);
     return inner === null ? null : !inner;
   }
-  const bodyTags = (_b2 = (_a2 = meta == null ? void 0 : meta.tags) == null ? void 0 : _a2.map((t2) => t2.tag.replace(/^#/, ""))) != null ? _b2 : [];
+  const bodyTags = (_b2 = (_a2 = meta == null ? void 0 : meta.tags) == null ? void 0 : _a2.map((t3) => t3.tag.replace(/^#/, ""))) != null ? _b2 : [];
   const fmTags = (_c = meta == null ? void 0 : meta.frontmatter) == null ? void 0 : _c["tags"];
   const fmTagList = Array.isArray(fmTags) ? fmTags : fmTags ? [String(fmTags)] : [];
   const allTags = /* @__PURE__ */ new Set([...bodyTags, ...fmTagList]);
   const containsAllM = expr.match(/^file\.tags\.containsAll\((.+)\)$/);
-  if (containsAllM) return quotedArgs(containsAllM[1]).every((t2) => allTags.has(t2));
+  if (containsAllM) return quotedArgs(containsAllM[1]).every((t3) => allTags.has(t3));
   const containsAnyM = expr.match(/^file\.tags\.containsAny\((.+)\)$/);
-  if (containsAnyM) return quotedArgs(containsAnyM[1]).some((t2) => allTags.has(t2));
+  if (containsAnyM) return quotedArgs(containsAnyM[1]).some((t3) => allTags.has(t3));
   const containsM = expr.match(/^file\.tags\.contains\((.+)\)$/);
   if (containsM) return allTags.has(containsM[1].replace(/["']/g, ""));
   const hasTagM = expr.match(/^file\.hasTag\((.+)\)$/);
-  if (hasTagM) return quotedArgs(hasTagM[1]).some((t2) => allTags.has(t2));
+  if (hasTagM) return quotedArgs(hasTagM[1]).some((t3) => allTags.has(t3));
   const tagsEqM = expr.match(/^file\.tags\s*(==|!=)\s*\[(.*)\]$/);
   if (tagsEqM) {
     const want = new Set(quotedArgs(tagsEqM[2]));
-    const equal = want.size === allTags.size && [...want].every((t2) => allTags.has(t2));
+    const equal = want.size === allTags.size && [...want].every((t3) => allTags.has(t3));
     return tagsEqM[1] === "==" ? equal : !equal;
   }
   const folderM = expr.match(/^file\.folder\s*(==|!=)\s*["']([^"']+)["']$/);
   if (folderM) {
-    const eq = ((_e = (_d = file.parent) == null ? void 0 : _d.path) != null ? _e : "") === folderM[2];
+    const eq = ((_e2 = (_d = file.parent) == null ? void 0 : _d.path) != null ? _e2 : "") === folderM[2];
     return folderM[1] === "==" ? eq : !eq;
   }
   const inFolderM = expr.match(/^file\.inFolder\(["']([^"']+)["']\)$/);
@@ -30961,15 +34345,15 @@ function matchesFilter(expr, file, meta) {
   return evalFilterAtom(expr, file, meta) === true;
 }
 function colLabel(col, properties) {
-  var _a2, _b2, _c, _d, _e, _f, _g, _h;
+  var _a2, _b2, _c, _d, _e2, _f, _g, _h;
   const bare = col.startsWith("formula.") ? col.slice(8) : col.startsWith("file.") ? col.slice(5) : col;
-  return (_h = (_g = (_e = (_c = (_a2 = properties == null ? void 0 : properties["note." + bare]) == null ? void 0 : _a2.displayName) != null ? _c : (_b2 = properties == null ? void 0 : properties[bare]) == null ? void 0 : _b2.displayName) != null ? _e : (_d = properties == null ? void 0 : properties["note." + col]) == null ? void 0 : _d.displayName) != null ? _g : (_f = properties == null ? void 0 : properties[col]) == null ? void 0 : _f.displayName) != null ? _h : bare;
+  return (_h = (_g = (_e2 = (_c = (_a2 = properties == null ? void 0 : properties["note." + bare]) == null ? void 0 : _a2.displayName) != null ? _c : (_b2 = properties == null ? void 0 : properties[bare]) == null ? void 0 : _b2.displayName) != null ? _e2 : (_d = properties == null ? void 0 : properties["note." + col]) == null ? void 0 : _d.displayName) != null ? _g : (_f = properties == null ? void 0 : properties[col]) == null ? void 0 : _f.displayName) != null ? _h : bare;
 }
-function makeCtx(app, f, vaultName) {
+function makeCtx(app, f2, vaultName) {
   var _a2, _b2;
-  const fm = (_b2 = (_a2 = app.metadataCache.getFileCache(f)) == null ? void 0 : _a2.frontmatter) != null ? _b2 : {};
-  const stat = { mtime: f.stat.mtime, ctime: f.stat.ctime, size: f.stat.size };
-  return { app, file: f, fm, stat, vaultName };
+  const fm = (_b2 = (_a2 = app.metadataCache.getFileCache(f2)) == null ? void 0 : _a2.frontmatter) != null ? _b2 : {};
+  const stat = { mtime: f2.stat.mtime, ctime: f2.stat.ctime, size: f2.stat.size };
+  return { app, file: f2, fm, stat, vaultName };
 }
 function cellValue(col, ctx, formulas) {
   if (col.startsWith("formula.")) {
@@ -30983,53 +34367,53 @@ function cellValue(col, ctx, formulas) {
   if (col === "file.size") return String(ctx.stat.size);
   if (col === "file.backlinks") return String(countBacklinks(ctx.app, ctx.file));
   const key = col.startsWith("note.") ? col.slice(5) : col;
-  const v = ctx.fm[key];
-  return v !== void 0 ? escapeHtml(fmToString(v)) : "";
+  const v2 = ctx.fm[key];
+  return v2 !== void 0 ? escapeHtml(fmToString(v2)) : "";
 }
 function viewOrder(view, formulas) {
   var _a2;
-  return ((_a2 = view.order) == null ? void 0 : _a2.length) ? view.order : Object.keys(formulas).map((k) => `formula.${k}`);
+  return ((_a2 = view.order) == null ? void 0 : _a2.length) ? view.order : Object.keys(formulas).map((k2) => `formula.${k2}`);
 }
 function queryBaseFromRaw(app, raw, viewName) {
-  var _a2, _b2, _c, _d, _e;
+  var _a2, _b2, _c, _d, _e2;
   let config;
   try {
-    config = (0, import_obsidian2.parseYaml)(raw);
-  } catch (e) {
+    config = (0, import_obsidian.parseYaml)(raw);
+  } catch (e2) {
     return null;
   }
   if (!config || typeof config !== "object") return null;
   const views = (_a2 = config.views) != null ? _a2 : [];
-  const view = (_c = (_b2 = viewName !== void 0 ? views.find((v) => v.name === viewName) : void 0) != null ? _b2 : views[0]) != null ? _c : {};
+  const view = (_c = (_b2 = viewName !== void 0 ? views.find((v2) => v2.name === viewName) : void 0) != null ? _b2 : views[0]) != null ? _c : {};
   const formulas = (_d = config.formulas) != null ? _d : {};
   const properties = config.properties;
   const vaultName = app.vault.getName();
   const filterGroups = [config.filters, view.filters].filter(Boolean);
-  let matched = app.vault.getMarkdownFiles().filter((f) => {
-    const meta = app.metadataCache.getFileCache(f);
-    return filterGroups.every((g) => {
-      if (g.and) return g.and.every((e) => matchesFilter(e, f, meta));
-      if (g.or) return g.or.some((e) => matchesFilter(e, f, meta));
+  let matched = app.vault.getMarkdownFiles().filter((f2) => {
+    const meta = app.metadataCache.getFileCache(f2);
+    return filterGroups.every((g2) => {
+      if (g2.and) return g2.and.every((e2) => matchesFilter(e2, f2, meta));
+      if (g2.or) return g2.or.some((e2) => matchesFilter(e2, f2, meta));
       return true;
     });
   });
-  if ((_e = view.sort) == null ? void 0 : _e.length) {
+  if ((_e2 = view.sort) == null ? void 0 : _e2.length) {
     const { property: sortProp, direction } = view.sort[0];
     const desc = (direction == null ? void 0 : direction.toUpperCase()) === "DESC";
-    matched.sort((a, b) => {
-      const getV = (f) => {
-        const ctx = makeCtx(app, f, vaultName);
+    matched.sort((a2, b2) => {
+      const getV = (f2) => {
+        const ctx = makeCtx(app, f2, vaultName);
         if (sortProp.startsWith("formula.")) {
           const key = sortProp.slice(8);
           return formulas[key] ? evalExpr(formulas[key], ctx) : "";
         }
-        if (sortProp === "file.mtime") return String(f.stat.mtime);
-        if (sortProp === "file.ctime") return String(f.stat.ctime);
-        if (sortProp === "file.name") return f.name;
-        const v = ctx.fm[sortProp];
-        return v !== void 0 ? fmToString(v) : "";
+        if (sortProp === "file.mtime") return String(f2.stat.mtime);
+        if (sortProp === "file.ctime") return String(f2.stat.ctime);
+        if (sortProp === "file.name") return f2.name;
+        const v2 = ctx.fm[sortProp];
+        return v2 !== void 0 ? fmToString(v2) : "";
       };
-      const va = getV(a), vb = getV(b);
+      const va = getV(a2), vb = getV(b2);
       const cmp = va < vb ? -1 : va > vb ? 1 : 0;
       return desc ? -cmp : cmp;
     });
@@ -31040,7 +34424,7 @@ function queryBaseFromRaw(app, raw, viewName) {
 function resolveBaseFile(app, link, sourcePath) {
   var _a2;
   if (!/\.base$/i.test(link)) return null;
-  const target = (_a2 = app.metadataCache.getFirstLinkpathDest(link, sourcePath)) != null ? _a2 : app.vault.getFileByPath((0, import_obsidian2.normalizePath)(link));
+  const target = (_a2 = app.metadataCache.getFirstLinkpathDest(link, sourcePath)) != null ? _a2 : app.vault.getFileByPath((0, import_obsidian.normalizePath)(link));
   return (target == null ? void 0 : target.extension.toLowerCase()) === "base" ? target : null;
 }
 async function queryBase(app, baseFile, viewName) {
@@ -31086,12 +34470,12 @@ function renderBaseQuery(app, query, contextPath, label, images) {
   }
   const order = viewOrder(view, formulas);
   const colSize = (_b2 = view.columnSize) != null ? _b2 : {};
-  const colgroup = order.some((c) => colSize[c]) ? `<colgroup>${order.map((c) => colSize[c] ? `<col style="width:${colSize[c]}px">` : "<col>").join("")}</colgroup>` : "";
-  const thead = `<tr>${order.map((c) => `<th>${colLabel(c, properties)}</th>`).join("")}</tr>`;
-  const tbody = matched.map((f) => {
-    const ctx = makeCtx(app, f, vaultName);
+  const colgroup = order.some((c2) => colSize[c2]) ? `<colgroup>${order.map((c2) => colSize[c2] ? `<col style="width:${colSize[c2]}px">` : "<col>").join("")}</colgroup>` : "";
+  const thead = `<tr>${order.map((c2) => `<th>${colLabel(c2, properties)}</th>`).join("")}</tr>`;
+  const tbody = matched.map((f2) => {
+    const ctx = makeCtx(app, f2, vaultName);
     const cells = order.map((col) => cellValue(col, ctx, formulas));
-    return `<tr>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
+    return `<tr>${cells.map((c2) => `<td>${c2}</td>`).join("")}</tr>`;
   }).join("\n");
   return `<div class="table-wrapper">
 <table>
@@ -31109,17 +34493,17 @@ function renderCards(app, contextPath, config, view, matched, formulas, properti
   const imgHeight = Math.round(cardSize * imageAspectRatio);
   const imgFmKey = ((_c = view.image) == null ? void 0 : _c.startsWith("note.")) ? view.image.slice(5) : (_d = view.image) != null ? _d : "";
   const order = viewOrder(view, formulas);
-  const cards = matched.map((f) => {
+  const cards = matched.map((f2) => {
     var _a3;
-    const ctx = makeCtx(app, f, vaultName);
+    const ctx = makeCtx(app, f2, vaultName);
     let bannerHtml = "";
     if (imgFmKey) {
       const imgFmVal = ctx.fm[imgFmKey];
       const raw = (typeof imgFmVal === "string" ? imgFmVal : "").replace(/^\//, "");
       if (raw) {
-        const imgFile = (_a3 = app.vault.getAbstractFileByPath(raw)) != null ? _a3 : app.metadataCache.getFirstLinkpathDest(raw, contextPath);
-        if (imgFile instanceof import_obsidian2.TFile) {
-          const src = images ? `images/${registerImage(imgFile, images)}` : `app://local/${encodeURIComponent(imgFile.path)}`;
+        const imgFile = resolveVaultMedia(app, raw, contextPath);
+        if (imgFile && ((_a3 = mediaMime(imgFile.extension)) == null ? void 0 : _a3.startsWith("image/"))) {
+          const src = images ? registerImage(imgFile, images) : `app://local/${encodeURIComponent(imgFile.path)}`;
           bannerHtml = `<img class="base-card-banner" src="${src}" alt="${escapeHtml(imgFile.name)}" style="height:${imgHeight}px">`;
         }
       }
@@ -31137,11 +34521,11 @@ function renderCards(app, contextPath, config, view, matched, formulas, properti
 function formatListItem(values, opts = {}) {
   var _a2;
   const sep = (_a2 = opts.separator) != null ? _a2 : " ";
-  const nonEmpty = values.filter((v) => v !== "");
+  const nonEmpty = values.filter((v2) => v2 !== "");
   if (nonEmpty.length === 0) return "";
   if (opts.indentProperties && nonEmpty.length > 1) {
     const [first, ...rest] = nonEmpty;
-    const restHtml = rest.map((v) => `<div class="base-list-sub">${v}</div>`).join("");
+    const restHtml = rest.map((v2) => `<div class="base-list-sub">${v2}</div>`).join("");
     return `<li class="base-list-item">${first}${restHtml}</li>`;
   }
   return `<li class="base-list-item">${nonEmpty.join(sep)}</li>`;
@@ -31152,8 +34536,8 @@ function renderList(app, view, matched, formulas, vaultName) {
   const separator = (_a2 = view.separator) != null ? _a2 : " ";
   const markers = ((_b2 = view.markers) != null ? _b2 : "bullet").toLowerCase();
   const indentProperties = (_c = view.indentProperties) != null ? _c : false;
-  const items = matched.map((f) => {
-    const ctx = makeCtx(app, f, vaultName);
+  const items = matched.map((f2) => {
+    const ctx = makeCtx(app, f2, vaultName);
     const values = order.map((col) => cellValue(col, ctx, formulas));
     return formatListItem(values, { separator, indentProperties });
   }).filter(Boolean).join("\n");
@@ -31164,7 +34548,7 @@ function renderList(app, view, matched, formulas, vaultName) {
 function resolveBaseEmbeds(content) {
   return content.replace(
     /!\[\[([^\]#|]+\.base)(?:#([^\]|]+))?(?:\|[^\]]*)?\]\]/g,
-    (_, name, view) => `
+    (_2, name, view) => `
 
 <div data-base-embed="${name}"${view ? ` data-base-view="${view}"` : ""}></div>
 
@@ -31178,17 +34562,6 @@ function getDataviewApi(app) {
   const plugins = (_a2 = app.plugins) == null ? void 0 : _a2.plugins;
   return (_c = (_b2 = plugins == null ? void 0 : plugins["dataview"]) == null ? void 0 : _b2.api) != null ? _c : null;
 }
-var DATAVIEW_RE = /^(`{3,})dataview[ \t]*\r?\n([\s\S]*?)\r?\n\1[ \t]*$/gim;
-function resolveDataviewBlocks(content) {
-  return content.replace(DATAVIEW_RE, (_match, _fence, source) => {
-    const encoded = Buffer.from(source, "utf-8").toString("base64");
-    return `
-
-<div data-dataview-query="${encoded}"></div>
-
-`;
-  });
-}
 async function runDataviewQuery(app, source, originFile) {
   var _a2;
   const api2 = getDataviewApi(app);
@@ -31198,39 +34571,20 @@ async function runDataviewQuery(app, source, originFile) {
     if (result.successful && result.value !== void 0) return result.value;
     return `> [!error] Dataview
 > ${((_a2 = result.error) != null ? _a2 : "query failed").replace(/\n/g, "\n> ")}`;
-  } catch (e) {
-    const message = e instanceof Error ? e.message : typeof e === "string" ? e : "query failed";
+  } catch (e2) {
+    const message = e2 instanceof Error ? e2.message : typeof e2 === "string" ? e2 : "query failed";
     return `> [!error] Dataview
 > ${message.replace(/\n/g, "\n> ")}`;
   }
 }
 
-// src/core/note-hash.ts
-function stripFrontmatter(raw) {
-  const text = raw.replace(/^\uFEFF/, "");
-  if (!/^---[ \t]*[\r\n]/.test(text)) return text;
-  const end = /[\r\n]---[ \t]*(?:\r\n?|\n|$)/.exec(text);
-  return end ? text.slice(end.index + end[0].length) : text;
-}
-function hashNoteBody(raw, styleSnapshot) {
-  const body = stripFrontmatter(raw).replace(/\r\n?/g, "\n");
-  return hashBody(styleSnapshot ? body + "\0" + styleSnapshot : body);
-}
-function hashBody(body) {
-  let h = 5381;
-  for (let i2 = 0; i2 < body.length; i2++) {
-    h = (h << 5) + h + body.charCodeAt(i2) | 0;
-  }
-  return (h >>> 0).toString(36);
-}
-
 // src/render/note-styles.ts
-var import_obsidian3 = require("obsidian");
+var import_obsidian2 = require("obsidian");
 
 // src/render/page-css.ts
 var THEME = "#65A692";
 function noteVariableCss(css) {
-  const defined = new Set(Array.from(css.matchAll(/[{;]\s*(--[\w-]+)\s*:/g), (m) => m[1]));
+  const defined = new Set(Array.from(css.matchAll(/[{;]\s*(--[\w-]+)\s*:/g), (m2) => m2[1]));
   let rules = "";
   function bind(selector, property, variable, fallback = "inherit") {
     if (defined.has(variable)) rules += `${selector} { ${property}: var(${variable}, ${fallback}); }
@@ -32003,10 +35357,10 @@ body:hover ::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.4); }
 var import_postcss_selector_parser = __toESM(require_dist());
 function noteClasses(raw) {
   var _a2;
-  const { frontmatter } = (0, import_obsidian3.getFrontMatterInfo)(raw);
+  const { frontmatter } = (0, import_obsidian2.getFrontMatterInfo)(raw);
   if (!frontmatter) return [];
   try {
-    const fm = (0, import_obsidian3.parseYaml)(frontmatter);
+    const fm = (0, import_obsidian2.parseYaml)(frontmatter);
     const value = (_a2 = fm == null ? void 0 : fm.cssclasses) != null ? _a2 : fm == null ? void 0 : fm.cssclass;
     const values = Array.isArray(value) ? value : [value];
     const names = /* @__PURE__ */ new Set();
@@ -32018,7 +35372,7 @@ function noteClasses(raw) {
       }
     }
     return [...names];
-  } catch (e) {
+  } catch (e2) {
     return [];
   }
 }
@@ -32035,7 +35389,7 @@ function selectBranches(selector, classes) {
 function matchingSelector(selector, classes) {
   try {
     return (0, import_postcss_selector_parser.default)().astSync(selector).nodes.filter((branch) => selectBranches(branch, classes)).map((branch) => branch.toString().trim()).join(", ");
-  } catch (e) {
+  } catch (e2) {
     return "";
   }
 }
@@ -32080,7 +35434,7 @@ ${body}}
     let rules;
     try {
       rules = sheet.cssRules;
-    } catch (e) {
+    } catch (e2) {
       continue;
     }
     const body = collect(rules);
@@ -32116,55 +35470,48 @@ function noteHash(raw, styles) {
 function extractMath(content) {
   const entries = [];
   const codes = [];
-  let processed = content.replace(/```[\s\S]*?```|`[^`\n]+`/g, (m) => {
-    codes.push(m);
+  let processed = content.replace(/```[\s\S]*?```|~~~[\s\S]*?~~~|`[^`\n]+`/g, (m2) => {
+    codes.push(m2);
     return `\uE000C${codes.length - 1}\uE001`;
   });
-  processed = processed.replace(/\$\$([\s\S]+?)\$\$/g, (_, latex) => {
-    const i2 = entries.length;
+  processed = processed.replace(/\$\$([\s\S]+?)\$\$/g, (_2, latex) => {
+    const i3 = entries.length;
     entries.push({ type: "display", latex: latex.trim() });
     return `
-<div class="math-d" data-mi="${i2}"></div>
+<div class="math-d" data-mi="${i3}"></div>
 `;
   });
-  processed = processed.replace(/\$([^\n$]+?)\$/g, (_, latex) => {
-    const i2 = entries.length;
+  processed = processed.replace(/\$([^\n$]+?)\$/g, (_2, latex) => {
+    const i3 = entries.length;
     entries.push({ type: "inline", latex });
-    return `<span class="math-i" data-mi="${i2}"></span>`;
+    return `<span class="math-i" data-mi="${i3}"></span>`;
   });
-  processed = processed.replace(/C(\d+)/g, (_, i2) => codes[+i2]);
+  processed = processed.replace(/C(\d+)/g, (_2, i3) => codes[+i3]);
   return { processed, entries };
 }
-function collectImages(app, sourceFile, el, images = /* @__PURE__ */ new Map()) {
-  const vaultBasePath = app.vault.adapter instanceof import_obsidian4.FileSystemAdapter ? app.vault.adapter.getBasePath() : "";
-  el.querySelectorAll(".internal-embed").forEach((embed) => {
-    var _a2;
-    const imgEl = embed.querySelector("img");
-    if (!imgEl) return;
-    const src = (_a2 = embed.getAttribute("src")) != null ? _a2 : "";
-    const imgFile = app.metadataCache.getFirstLinkpathDest(src, sourceFile.path);
-    if (!imgFile) return;
-    const name = registerImage(imgFile, images);
-    imgEl.setAttribute("src", `images/${name}`);
-    imgEl.removeAttribute("srcset");
-  });
+function collectImages(app, sourceFile, el, images) {
   el.querySelectorAll("img").forEach((img) => {
-    var _a2;
-    const src = (_a2 = img.getAttribute("src")) != null ? _a2 : "";
-    if (!src.startsWith("app://local") || !vaultBasePath) return;
-    try {
-      const absPath = decodeURIComponent(src.replace(/^app:\/\/local/, ""));
-      if (!absPath.startsWith(vaultBasePath)) return;
-      const relPath = absPath.slice(vaultBasePath.length).replace(/^[/\\]/, "");
-      const imgFile = app.vault.getAbstractFileByPath(relPath);
-      if (!(imgFile instanceof import_obsidian4.TFile)) return;
-      const name = registerImage(imgFile, images);
-      img.setAttribute("src", `images/${name}`);
+    var _a2, _b2, _c, _d, _e2;
+    const src = (_b2 = (_a2 = img.getAttribute("src")) == null ? void 0 : _a2.trim()) != null ? _b2 : "";
+    if (/^(?:https?:|data:|\/\/)/i.test(src) || img.closest(".imgs-gallery, .base-card-banner")) return;
+    const source = embedSourcePath(app, img, sourceFile.path);
+    const link = (_c = img.closest(".image-embed[src]")) == null ? void 0 : _c.getAttribute("src");
+    const file = (_d = resolveVaultMedia(app, src, source)) != null ? _d : link && resolveVaultMedia(app, link, source);
+    if (!file || !((_e2 = mediaMime(file.extension)) == null ? void 0 : _e2.startsWith("image/"))) return;
+    const url = registerImage(file, images);
+    if (url) {
+      img.setAttribute("src", url);
       img.removeAttribute("srcset");
-    } catch (e) {
     }
   });
-  return images;
+}
+function removeLocalResources(el) {
+  el.querySelectorAll("[src], [srcset], [poster]").forEach((node) => {
+    for (const attr of ["src", "srcset", "poster"]) {
+      const value = node.getAttribute(attr);
+      if (value && /(?:^|[\s,])(?:app|file):/i.test(value)) node.removeAttribute(attr);
+    }
+  });
 }
 async function prepareBookmarkIcons(vault, el) {
   el.querySelectorAll('a.external-link > img[src^="data:image/"]').forEach((img) => {
@@ -32184,15 +35531,15 @@ async function prepareBookmarkIcons(vault, el) {
       const url = new URL(src);
       const name = url.pathname.split("/").pop();
       if (!name || !/^[a-z0-9._-]+\.png$/.test(name)) return;
-      const path = (0, import_obsidian4.normalizePath)(`${vault.configDir}/plugins/better-link-display/favicon-cache/logos-lg/${name}`);
+      const path = (0, import_obsidian3.normalizePath)(`${vault.configDir}/plugins/better-link-display/favicon-cache/logos-lg/${name}`);
       const expected = new URL(vault.adapter.getResourcePath(path));
       if (url.host !== expected.host || url.pathname !== expected.pathname) return;
       const bytes = await vault.adapter.readBinary(path);
       const signature = [137, 80, 78, 71, 13, 10, 26, 10];
       const header = new Uint8Array(bytes);
-      if (!signature.every((byte, i2) => header[i2] === byte)) return;
-      img.src = `data:image/png;base64,${(0, import_obsidian4.arrayBufferToBase64)(bytes)}`;
-    } catch (e) {
+      if (!signature.every((byte, i3) => header[i3] === byte)) return;
+      img.src = `data:image/png;base64,${(0, import_obsidian3.arrayBufferToBase64)(bytes)}`;
+    } catch (e2) {
     }
   }));
 }
@@ -32213,16 +35560,16 @@ function extractSubpathContent(raw, headings, blocks, subpath) {
     if (!block) return "";
     return raw.slice(block.position.start.offset, block.position.end.offset).trim();
   }
-  const norm = (s) => s.replace(/\s+/g, " ").trim().toLowerCase();
+  const norm = (s2) => s2.replace(/\s+/g, " ").trim().toLowerCase();
   const target = norm((_a2 = subpath.split("#").pop()) != null ? _a2 : subpath);
-  const idx = (headings != null ? headings : []).findIndex((h) => norm(h.heading) === target);
+  const idx = (headings != null ? headings : []).findIndex((h2) => norm(h2.heading) === target);
   if (idx < 0) return "";
   const level = headings[idx].level;
   const start = headings[idx].position.start.offset;
   let end = raw.length;
-  for (let j = idx + 1; j < headings.length; j++) {
-    if (headings[j].level <= level) {
-      end = headings[j].position.start.offset;
+  for (let j2 = idx + 1; j2 < headings.length; j2++) {
+    if (headings[j2].level <= level) {
+      end = headings[j2].position.start.offset;
       break;
     }
   }
@@ -32240,11 +35587,11 @@ function resolveSelfEmbeds(app, file, content, raw) {
   };
   const stripSelf = (text) => text.replace(
     EMBED_RE,
-    (m, inner) => isSelf(parseEmbedTarget(inner).linkPart) ? "" : m
+    (m2, inner) => isSelf(parseEmbedTarget(inner).linkPart) ? "" : m2
   );
-  return content.replace(EMBED_RE, (m, inner) => {
+  return content.replace(EMBED_RE, (m2, inner) => {
     const { linkPart, subpath } = parseEmbedTarget(inner);
-    if (!isSelf(linkPart)) return m;
+    if (!isSelf(linkPart)) return m2;
     if (!subpath) return "";
     const slice = extractSubpathContent(raw, headings, blocks, subpath);
     return slice ? `
@@ -32253,47 +35600,6 @@ ${stripSelf(slice)}
 
 ` : "";
   });
-}
-function resolveInlineBases(content) {
-  return content.replace(
-    /^(`{3,})base[ \t]*\r?\n([\s\S]*?)\r?\n\1[ \t]*$/gm,
-    (_m, _fence, yaml) => `
-
-<div data-base-inline="${encodeURIComponent(yaml)}"></div>
-
-`
-  );
-}
-var PLUGIN_CODE_LANGS = /* @__PURE__ */ new Set([
-  "base",
-  // inline Bases block that resolveInlineBases missed
-  // "dataview" is deliberately absent: resolveDataviewBlocks() intercepts those
-  // fences earlier (before this protection runs) and renders them via the real
-  // Dataview API — see renderNote's data-dataview-query placeholder resolution.
-  "dataviewjs",
-  // Dataview JS → shown as plain code block
-  "imgs",
-  // image-cluster
-  "tasks",
-  // Tasks
-  "chart",
-  // Obsidian Charts
-  "ad",
-  "ad-note",
-  "ad-tip",
-  "ad-warning",
-  "ad-danger"
-  // Admonition (legacy)
-]);
-var PLUGIN_LANG_PREFIX = "export-raw-";
-function protectPluginCodeBlocks(content) {
-  return content.replace(
-    /^(`{3,})([\w][\w-]*)[ \t]*$/gm,
-    (match, fence, lang) => {
-      if (!PLUGIN_CODE_LANGS.has(lang.toLowerCase())) return match;
-      return `${fence}${PLUGIN_LANG_PREFIX}${lang}`;
-    }
-  );
 }
 function restorePluginCodeLangs(el) {
   el.querySelectorAll("code[class]").forEach((code) => {
@@ -32304,21 +35610,19 @@ function restorePluginCodeLangs(el) {
   });
 }
 async function renderNote(app, file, rawContent) {
-  var _a2, _b2, _c, _d, _e;
+  var _a2, _b2, _c, _d, _e2;
   const styles = readNoteStyles(rawContent);
   let content = stripFrontmatter(rawContent);
   content = resolveSelfEmbeds(app, file, content, rawContent);
   content = resolveBaseEmbeds(content);
-  content = resolveInlineBases(content);
-  content = resolveDataviewBlocks(content);
   content = protectPluginCodeBlocks(content);
   const { processed, entries } = extractMath(content);
   const el = createDiv({ cls: "markdown-preview-view markdown-rendered opal-render-scratch" });
   if (styles) el.classList.add(...styles.classes);
   activeDocument.body.appendChild(el);
-  const component = new import_obsidian4.Component();
+  const component = new import_obsidian3.Component();
   component.load();
-  await import_obsidian4.MarkdownRenderer.render(app, processed, el, file.path, component);
+  await import_obsidian3.MarkdownRenderer.render(app, processed, el, file.path, component);
   await new Promise((resolve) => {
     const start = Date.now();
     const check2 = () => {
@@ -32339,7 +35643,7 @@ async function renderNote(app, file, rawContent) {
     const entry = entries[idx];
     if (entry) placeholder.textContent = entry.latex;
   });
-  el.querySelectorAll(".copy-code-button").forEach((b) => b.remove());
+  el.querySelectorAll(".copy-code-button").forEach((b2) => b2.remove());
   restorePluginCodeLangs(el);
   const images = /* @__PURE__ */ new Map();
   const basePlaceholders = Array.from(el.querySelectorAll("[data-base-embed]"));
@@ -32371,8 +35675,8 @@ async function renderNote(app, file, rawContent) {
   for (const placeholder of dataviewPlaceholders) {
     const encoded = (_d = placeholder.getAttribute("data-dataview-query")) != null ? _d : "";
     const source = Buffer.from(encoded, "base64").toString("utf-8");
-    const markdown = await runDataviewQuery(app, source, file);
-    if (markdown === null) {
+    const markdown2 = await runDataviewQuery(app, source, file);
+    if (markdown2 === null) {
       const pre = createEl("pre");
       pre.createEl("code", { cls: "language-dataview", text: source });
       placeholder.replaceWith(pre);
@@ -32380,14 +35684,14 @@ async function renderNote(app, file, rawContent) {
     }
     const resultEl = createDiv({ cls: "dataview-export" });
     placeholder.replaceWith(resultEl);
-    const dvComponent = new import_obsidian4.Component();
+    const dvComponent = new import_obsidian3.Component();
     dvComponent.load();
-    await import_obsidian4.MarkdownRenderer.render(app, markdown, resultEl, file.path, dvComponent);
+    await import_obsidian3.MarkdownRenderer.render(app, markdown2, resultEl, file.path, dvComponent);
     dvComponent.unload();
   }
   const internalEmbeds = Array.from(el.querySelectorAll(".internal-embed"));
   for (const embed of internalEmbeds) {
-    const rawSrc = (_e = embed.getAttribute("src")) != null ? _e : "";
+    const rawSrc = (_e2 = embed.getAttribute("src")) != null ? _e2 : "";
     const [src, viewName] = rawSrc.split("#");
     if (!/\.base$/i.test(src)) continue;
     const baseFile = resolveBaseFile(app, src, file.path);
@@ -32412,6 +35716,7 @@ async function renderNote(app, file, rawContent) {
   processImgsBlocks(app, file, el, images);
   collectImages(app, file, el, images);
   await prepareBookmarkIcons(app.vault, el);
+  removeLocalResources(el);
   el.querySelectorAll("img").forEach((img) => {
     img.setAttribute("loading", "lazy");
     img.setAttribute("decoding", "async");
@@ -32534,7 +35839,7 @@ function trackerPost(primary, backup) {
     try {
       const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(2e3) : void 0;
       return await send(first, signal);
-    } catch (e) {
+    } catch (e2) {
       const second = first === primary ? backup : primary;
       const result = await send(second);
       current = second;
@@ -32575,22 +35880,22 @@ function escapeAttr(value) {
 function extractPathname(shareLink) {
   try {
     return new URL(shareLink).pathname;
-  } catch (e) {
+  } catch (e2) {
     return null;
   }
 }
 function buildStatsRows(pages, summaries) {
-  return pages.map((p) => {
+  return pages.map((p2) => {
     var _a2;
-    const summary = summaries.get(p.shareLink);
-    return { ...p, views: (_a2 = summary == null ? void 0 : summary.views) != null ? _a2 : 0, lastVisit: summary == null ? void 0 : summary.lastVisit, untracked: !summary };
-  }).sort((a, b) => {
+    const summary = summaries.get(p2.shareLink);
+    return { ...p2, views: (_a2 = summary == null ? void 0 : summary.views) != null ? _a2 : 0, lastVisit: summary == null ? void 0 : summary.lastVisit, untracked: !summary };
+  }).sort((a2, b2) => {
     var _a2, _b2;
-    return b.views - a.views || ((_a2 = b.publishedAt) != null ? _a2 : 0) - ((_b2 = a.publishedAt) != null ? _b2 : 0);
+    return b2.views - a2.views || ((_a2 = b2.publishedAt) != null ? _a2 : 0) - ((_b2 = a2.publishedAt) != null ? _b2 : 0);
   });
 }
-function canReadAnalytics(s) {
-  return s.analyticsProvider === "link-trace";
+function canReadAnalytics(s2) {
+  return s2.analyticsProvider === "link-trace";
 }
 
 // src/core/i18n.ts
@@ -32915,7 +36220,7 @@ var zh = {
   "popover.stats.recentVisits": "\u6700\u8FD1\u8BBF\u95EE",
   "popover.stats.recentVisitsUnavailable": "\u6682\u65F6\u65E0\u6CD5\u8BFB\u53D6\u8BBF\u95EE\u8BB0\u5F55"
 };
-var en = {
+var en2 = {
   "logs.window": "Agent visits \xB7 Last 7 days",
   "logs.back": "Back",
   "logs.manage": "Configure agent visits",
@@ -33236,7 +36541,7 @@ var en = {
   "popover.stats.recentVisits": "Recent visits",
   "popover.stats.recentVisitsUnavailable": "Couldn't load recent visits"
 };
-var translations = { zh, en };
+var translations = { zh, en: en2 };
 var currentLanguage = "zh";
 function setLanguage(lang) {
   currentLanguage = lang;
@@ -33244,38 +36549,38 @@ function setLanguage(lang) {
 function getLanguage() {
   return currentLanguage;
 }
-function t(key, replacements) {
+function t2(key, replacements) {
   var _a2, _b2;
   let str = (_b2 = (_a2 = translations[currentLanguage][key]) != null ? _a2 : translations.en[key]) != null ? _b2 : key;
   if (replacements) {
-    for (const [k, v] of Object.entries(replacements)) {
-      str = str.replace(`{${k}}`, v);
+    for (const [k2, v2] of Object.entries(replacements)) {
+      str = str.replace(`{${k2}}`, v2);
     }
   }
   return str;
 }
 function formatPageCount(count) {
   if (currentLanguage === "zh") {
-    let n;
+    let n2;
     if (count >= 1e8) {
-      n = (count / 1e8).toFixed(1) + "\u4EBF";
+      n2 = (count / 1e8).toFixed(1) + "\u4EBF";
     } else if (count >= 1e4) {
       const wan = count / 1e4;
-      n = (wan >= 100 ? Math.round(wan).toLocaleString("zh-CN") : wan.toFixed(1)) + "\u4E07";
+      n2 = (wan >= 100 ? Math.round(wan).toLocaleString("zh-CN") : wan.toFixed(1)) + "\u4E07";
     } else {
-      n = count.toLocaleString("zh-CN");
+      n2 = count.toLocaleString("zh-CN");
     }
-    return `\u53EF\u53D1\u5E03${n}\u4E2A\u9875\u9762`;
+    return `\u53EF\u53D1\u5E03${n2}\u4E2A\u9875\u9762`;
   } else {
-    let n;
+    let n2;
     if (count >= 1e9) {
-      n = (count / 1e9).toFixed(1) + "B";
+      n2 = (count / 1e9).toFixed(1) + "B";
     } else if (count >= 1e6) {
-      n = (count / 1e6).toFixed(1) + "M";
+      n2 = (count / 1e6).toFixed(1) + "M";
     } else {
-      n = (count / 1e3).toFixed(1) + "K";
+      n2 = (count / 1e3).toFixed(1) + "K";
     }
-    return `~${n} pages`;
+    return `~${n2} pages`;
   }
 }
 
@@ -33880,11 +37185,11 @@ ${katexJsTag}
 var NAME_ALPHABET_SIZE = 36;
 var CROWD_THRESHOLD = 2 / 3;
 function randomName(length) {
-  let s = "";
-  while (s.length < length) {
-    s += Math.random().toString(36).slice(2);
+  let s2 = "";
+  while (s2.length < length) {
+    s2 += Math.random().toString(36).slice(2);
   }
-  return s.slice(0, length);
+  return s2.slice(0, length);
 }
 function generateUniqueName(usedNames, pageLinkLength) {
   let length = Math.max(1, pageLinkLength);
@@ -33911,29 +37216,22 @@ async function collectBaseLinkedNotes(app, file, seen) {
     const [linkPart, viewName] = embed.link.split("#");
     const baseFile = resolveBaseFile(app, linkPart, file.path);
     if (!baseFile) continue;
-    for (const m of await queryBaseFiles(app, baseFile, viewName || void 0)) {
-      if (m.extension === "md" && m.path !== file.path && !seen.has(m.path)) {
-        seen.add(m.path);
-        result.push(m);
+    for (const m2 of await queryBaseFiles(app, baseFile, viewName || void 0)) {
+      if (m2.extension === "md" && m2.path !== file.path && !seen.has(m2.path)) {
+        seen.add(m2.path);
+        result.push(m2);
       }
     }
   }
-  for (const yaml of inlineBaseBlocks(await app.vault.cachedRead(file))) {
-    for (const m of queryBaseFilesFromRaw(app, yaml)) {
-      if (m.extension === "md" && m.path !== file.path && !seen.has(m.path)) {
-        seen.add(m.path);
-        result.push(m);
+  for (const yaml of inlineBaseBlocks(stripFrontmatter(await app.vault.cachedRead(file)))) {
+    for (const m2 of queryBaseFilesFromRaw(app, yaml)) {
+      if (m2.extension === "md" && m2.path !== file.path && !seen.has(m2.path)) {
+        seen.add(m2.path);
+        result.push(m2);
       }
     }
   }
   return result;
-}
-function inlineBaseBlocks(content) {
-  const out = [];
-  const re = /^(`{3,})base[ \t]*\r?\n([\s\S]*?)\r?\n\1[ \t]*$/gm;
-  let m;
-  while ((m = re.exec(content)) !== null) out.push(m[2]);
-  return out;
 }
 async function directChildNotes(app, file, seen) {
   var _a2, _b2;
@@ -33951,9 +37249,9 @@ async function directChildNotes(app, file, seen) {
 }
 async function collectSubNoteTree(app, root, maxDepth) {
   const seen = /* @__PURE__ */ new Set([root.path]);
-  const shareLinkOf = (f) => {
+  const shareLinkOf = (f2) => {
     var _a2, _b2, _c;
-    return (_c = (_b2 = (_a2 = app.metadataCache.getFileCache(f)) == null ? void 0 : _a2.frontmatter) == null ? void 0 : _b2["share_link"]) != null ? _c : "";
+    return (_c = (_b2 = (_a2 = app.metadataCache.getFileCache(f2)) == null ? void 0 : _a2.frontmatter) == null ? void 0 : _b2["share_link"]) != null ? _c : "";
   };
   const roots = [];
   let truncated = false;
@@ -33980,9 +37278,9 @@ async function collectSubNoteTree(app, root, maxDepth) {
 }
 function flattenSubTree(nodes) {
   const out = [];
-  for (const n of nodes) {
-    out.push(n);
-    out.push(...flattenSubTree(n.children));
+  for (const n2 of nodes) {
+    out.push(n2);
+    out.push(...flattenSubTree(n2.children));
   }
   return out;
 }
@@ -34016,50 +37314,50 @@ function rewriteInternalLinks(html, subFolderMap, addExtension = true, stripTitl
   );
 }
 var NUMERIC_DATE_LETTERS = new Set("YyMDdHhmsSAkewWEQGgoXx".split(""));
-function escapeRegex(s) {
-  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+function escapeRegex(s2) {
+  return s2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 function uniquePrefixRegex(format) {
   if (!format) return null;
   let pattern = "^";
   let hasToken = false;
-  for (let i2 = 0; i2 < format.length; ) {
-    const c = format[i2];
-    if (/[A-Za-z]/.test(c)) {
-      let n = 1;
-      while (i2 + n < format.length && format[i2 + n] === c) n++;
-      if (NUMERIC_DATE_LETTERS.has(c)) {
-        pattern += n >= 2 ? `\\d{${n}}` : `\\d{1,2}`;
+  for (let i3 = 0; i3 < format.length; ) {
+    const c2 = format[i3];
+    if (/[A-Za-z]/.test(c2)) {
+      let n2 = 1;
+      while (i3 + n2 < format.length && format[i3 + n2] === c2) n2++;
+      if (NUMERIC_DATE_LETTERS.has(c2)) {
+        pattern += n2 >= 2 ? `\\d{${n2}}` : `\\d{1,2}`;
         hasToken = true;
       } else {
-        pattern += escapeRegex(c.repeat(n));
+        pattern += escapeRegex(c2.repeat(n2));
       }
-      i2 += n;
+      i3 += n2;
     } else {
-      pattern += escapeRegex(c);
-      i2++;
+      pattern += escapeRegex(c2);
+      i3++;
     }
   }
   return hasToken ? new RegExp(pattern) : null;
 }
 function stripUniquePrefix(name, format) {
-  const re = uniquePrefixRegex(format);
-  if (!re) return name;
-  const stripped = name.replace(re, "").replace(/^[\s\-_·.]+/, "");
+  const re2 = uniquePrefixRegex(format);
+  if (!re2) return name;
+  const stripped = name.replace(re2, "").replace(/^[\s\-_·.]+/, "");
   return stripped.length > 0 ? stripped : name;
 }
 async function makeUniquePrefixStripper(app, enabled) {
   var _a2;
-  if (!enabled) return (n) => n;
+  if (!enabled) return (n2) => n2;
   try {
     const path = `${app.vault.configDir}/zk-prefixer.json`;
-    if (!await app.vault.adapter.exists(path)) return (n) => n;
+    if (!await app.vault.adapter.exists(path)) return (n2) => n2;
     const cfg = JSON.parse(await app.vault.adapter.read(path));
     const format = (_a2 = cfg == null ? void 0 : cfg.format) != null ? _a2 : "";
-    if (!uniquePrefixRegex(format)) return (n) => n;
+    if (!uniquePrefixRegex(format)) return (n2) => n2;
     return (name) => stripUniquePrefix(name, format);
-  } catch (e) {
-    return (n) => n;
+  } catch (e2) {
+    return (n2) => n2;
   }
 }
 async function prepareExport(app, vault, file, noteName, katexBase, analytics, title) {
@@ -34078,7 +37376,7 @@ async function exportToZip(app, vault, file, exportLevel = 1, pageLinkLength = 3
   const files = {};
   const addImages = async (noteName, images) => {
     for (const [exportName, imgFile] of images) {
-      files[`${noteName}/images/${exportName}`] = new Uint8Array(await vault.readBinary(imgFile));
+      files[`${noteName}/images/${exportName}`] = new Uint8Array((await readMedia(vault, imgFile)).data);
     }
   };
   const subFolderMap = /* @__PURE__ */ new Map();
@@ -34087,7 +37385,7 @@ async function exportToZip(app, vault, file, exportLevel = 1, pageLinkLength = 3
   let mainHtml = result.html;
   if (exportLevel > 1) {
     const { nodes } = await collectSubNoteTree(app, file, exportLevel - 1);
-    const linkedFiles = flattenSubTree(nodes).map((n) => n.file);
+    const linkedFiles = flattenSubTree(nodes).map((n2) => n2.file);
     const subResults = [];
     for (const linkedFile of linkedFiles) {
       const subResult = await prepareExport(app, vault, linkedFile, generateUniqueName(usedNames, pageLinkLength), void 0, void 0, pageTitle(linkedFile.basename));
@@ -34108,7 +37406,7 @@ async function exportToZip(app, vault, file, exportLevel = 1, pageLinkLength = 3
 }
 
 // src/publish/storage.ts
-var import_obsidian6 = require("obsidian");
+var import_obsidian5 = require("obsidian");
 
 // src/core/share-status.ts
 var SHARE_STATUS_KEY = "share_status";
@@ -34194,7 +37492,7 @@ var AliyunStore = class {
     try {
       await this.c().head(key);
       return true;
-    } catch (e) {
+    } catch (e2) {
       return false;
     }
   }
@@ -34208,8 +37506,8 @@ var AliyunStore = class {
       if (delimiter) query.delimiter = delimiter;
       if (marker) query.marker = marker;
       const res = await this.c().list(query, {});
-      for (const o of (_a2 = res.objects) != null ? _a2 : []) keys.push(o.name);
-      for (const p of (_b2 = res.prefixes) != null ? _b2 : []) commonPrefixes.push(p);
+      for (const o2 of (_a2 = res.objects) != null ? _a2 : []) keys.push(o2.name);
+      for (const p2 of (_b2 = res.prefixes) != null ? _b2 : []) commonPrefixes.push(p2);
       marker = res.nextMarker;
       if (!res.isTruncated) break;
     } while (marker);
@@ -34227,7 +37525,7 @@ var AliyunStore = class {
 };
 
 // src/publish/stores/tencent-store.ts
-var import_obsidian5 = require("obsidian");
+var import_obsidian4 = require("obsidian");
 var crypto2 = __toESM(require("crypto"));
 
 // src/publish/stores/tencent-sign.ts
@@ -34241,10 +37539,10 @@ function buildCosAuthorization(input) {
   const sha1 = (data) => crypto.createHash("sha1").update(data).digest("hex");
   const obj2parts = (obj) => {
     const lower = {};
-    for (const k of Object.keys(obj)) lower[k.toLowerCase()] = obj[k];
+    for (const k2 of Object.keys(obj)) lower[k2.toLowerCase()] = obj[k2];
     const keys = Object.keys(lower).sort();
     const list = keys.join(";");
-    const str = keys.map((k) => `${camSafeUrlEncode(k)}=${camSafeUrlEncode(lower[k])}`).join("&");
+    const str = keys.map((k2) => `${camSafeUrlEncode(k2)}=${camSafeUrlEncode(lower[k2])}`).join("&");
     return { list, str };
   };
   const keyTime = `${startTime};${endTime}`;
@@ -34276,11 +37574,11 @@ ${sha1(httpString)}
 function toArrayBuffer(buf) {
   return buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength);
 }
-function decodeXml(s) {
-  return s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&(?:apos|#39);/g, "'").replace(/&amp;/g, "&");
+function decodeXml(s2) {
+  return s2.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&(?:apos|#39);/g, "'").replace(/&amp;/g, "&");
 }
-function escapeXml(s) {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+function escapeXml(s2) {
+  return s2.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 var TencentStore = class {
   constructor(settings) {
@@ -34312,7 +37610,7 @@ var TencentStore = class {
     return key.split("/").map(camSafeUrlEncode).join("/");
   }
   queryString(query) {
-    return Object.keys(query).sort().map((k) => `${camSafeUrlEncode(k)}=${camSafeUrlEncode(query[k])}`).join("&");
+    return Object.keys(query).sort().map((k2) => `${camSafeUrlEncode(k2)}=${camSafeUrlEncode(query[k2])}`).join("&");
   }
   async put(key, body, opts) {
     const pathname = `/${key}`;
@@ -34323,7 +37621,7 @@ var TencentStore = class {
       "Cache-Control": opts.cacheControl
     };
     if (opts.contentEncoding) headers["Content-Encoding"] = opts.contentEncoding;
-    const res = await (0, import_obsidian5.requestUrl)({
+    const res = await (0, import_obsidian4.requestUrl)({
       url: `${this.apiBase}/${this.encodeKey(key)}`,
       method: "PUT",
       headers,
@@ -34334,7 +37632,7 @@ var TencentStore = class {
   }
   async head(key) {
     const pathname = `/${key}`;
-    const res = await (0, import_obsidian5.requestUrl)({
+    const res = await (0, import_obsidian4.requestUrl)({
       url: `${this.apiBase}/${this.encodeKey(key)}`,
       method: "HEAD",
       headers: { Authorization: this.auth("head", pathname, {}), Host: this.host },
@@ -34349,7 +37647,7 @@ var TencentStore = class {
       headers["Content-Type"] = "application/xml";
       headers["Content-MD5"] = crypto2.createHash("md5").update(body).digest("base64");
     }
-    const res = await (0, import_obsidian5.requestUrl)({
+    const res = await (0, import_obsidian4.requestUrl)({
       url: `${this.apiBase}/?${this.queryString(query)}`,
       method,
       headers,
@@ -34375,7 +37673,7 @@ var TencentStore = class {
     }) };
   }
   async readLog(key) {
-    const res = await (0, import_obsidian5.requestUrl)({
+    const res = await (0, import_obsidian4.requestUrl)({
       url: `${this.apiBase}/${this.encodeKey(key)}`,
       method: "GET",
       headers: { Authorization: this.auth("get", "/" + key, {}), Host: this.host },
@@ -34400,7 +37698,7 @@ var TencentStore = class {
         etag: (_d = (_c = entry.match(/<ETag>([^<]+)<\/ETag>/)) == null ? void 0 : _c[1]) != null ? _d : ""
       };
     });
-    const prefixes = Array.from(xml.matchAll(/<CommonPrefixes>\s*<Prefix>([^<]*)<\/Prefix>/g), (m) => decodeXml(m[1]));
+    const prefixes = Array.from(xml.matchAll(/<CommonPrefixes>\s*<Prefix>([^<]*)<\/Prefix>/g), (m2) => decodeXml(m2[1]));
     const truncated = /<IsTruncated>true<\/IsTruncated>/.test(xml);
     const nm = xml.match(/<NextMarker>([^<]*)<\/NextMarker>/);
     const next = truncated ? nm ? decodeXml(nm[1]) : (_a2 = files[files.length - 1]) == null ? void 0 : _a2.key : void 0;
@@ -34424,7 +37722,7 @@ var TencentStore = class {
   }
   async delete(key) {
     const pathname = `/${key}`;
-    const res = await (0, import_obsidian5.requestUrl)({
+    const res = await (0, import_obsidian4.requestUrl)({
       url: `${this.apiBase}/${this.encodeKey(key)}`,
       method: "DELETE",
       headers: { Authorization: this.auth("delete", pathname, {}), Host: this.host },
@@ -34434,11 +37732,11 @@ var TencentStore = class {
   }
   async deleteMany(keys) {
     if (!keys.length) return;
-    const body = `<?xml version="1.0" encoding="UTF-8"?><Delete><Quiet>true</Quiet>` + keys.map((k) => `<Object><Key>${escapeXml(k)}</Key></Object>`).join("") + `</Delete>`;
+    const body = `<?xml version="1.0" encoding="UTF-8"?><Delete><Quiet>true</Quiet>` + keys.map((k2) => `<Object><Key>${escapeXml(k2)}</Key></Object>`).join("") + `</Delete>`;
     const bodyBuf = Buffer.from(body, "utf-8");
     const md5 = crypto2.createHash("md5").update(bodyBuf).digest("base64");
     const query = { delete: "" };
-    const res = await (0, import_obsidian5.requestUrl)({
+    const res = await (0, import_obsidian4.requestUrl)({
       url: `${this.apiBase}/?delete`,
       method: "POST",
       headers: {
@@ -34467,25 +37765,6 @@ var IMMUTABLE_CACHE = "public, max-age=31536000, immutable";
 function getStore(settings) {
   return settings.storageProvider === "tencent" ? new TencentStore(settings) : new AliyunStore(settings);
 }
-function getMimeType(ext) {
-  var _a2;
-  const map = {
-    png: "image/png",
-    jpg: "image/jpeg",
-    jpeg: "image/jpeg",
-    gif: "image/gif",
-    webp: "image/webp",
-    svg: "image/svg+xml",
-    bmp: "image/bmp",
-    avif: "image/avif",
-    mp4: "video/mp4",
-    webm: "video/webm",
-    mov: "video/quicktime",
-    m4v: "video/x-m4v",
-    ogv: "video/ogg"
-  };
-  return (_a2 = map[ext.toLowerCase()]) != null ? _a2 : "application/octet-stream";
-}
 function katexBaseUrl(settings) {
   const store = getStore(settings);
   return store.publicUrl(`${store.prefix}/_assets/katex/${KATEX_VERSION}`);
@@ -34495,17 +37774,17 @@ async function ensureKatexAssets(settings) {
   const dir = `${store.prefix}/_assets/katex/${KATEX_VERSION}`;
   const cssKey = `${dir}/katex.min.css`;
   if (await store.head(cssKey)) return;
-  const cssText = (await (0, import_obsidian6.requestUrl)({ url: `${KATEX_CDN}/katex.min.css` })).text;
+  const cssText = (await (0, import_obsidian5.requestUrl)({ url: `${KATEX_CDN}/katex.min.css` })).text;
   const fonts = /* @__PURE__ */ new Set();
-  for (const m of cssText.matchAll(/url\(fonts\/([^)]+?\.woff2)\)/g)) fonts.add(m[1]);
+  for (const m2 of cssText.matchAll(/url\(fonts\/([^)]+?\.woff2)\)/g)) fonts.add(m2[1]);
   for (const font of fonts) {
-    const data = (await (0, import_obsidian6.requestUrl)({ url: `${KATEX_CDN}/fonts/${font}` })).arrayBuffer;
+    const data = (await (0, import_obsidian5.requestUrl)({ url: `${KATEX_CDN}/fonts/${font}` })).arrayBuffer;
     await store.put(`${dir}/fonts/${font}`, Buffer.from(data), {
       mime: "font/woff2",
       cacheControl: IMMUTABLE_CACHE
     });
   }
-  const js = (await (0, import_obsidian6.requestUrl)({ url: `${KATEX_CDN}/katex.min.js` })).arrayBuffer;
+  const js = (await (0, import_obsidian5.requestUrl)({ url: `${KATEX_CDN}/katex.min.js` })).arrayBuffer;
   await store.put(`${dir}/katex.min.js`, Buffer.from(js), {
     mime: "application/javascript; charset=utf-8",
     cacheControl: IMMUTABLE_CACHE
@@ -34522,13 +37801,13 @@ async function listPublishedNames(settings) {
   const prefix = store.prefix.replace(/\/$/, "") + "/";
   try {
     const { keys, commonPrefixes } = await store.listObjects(prefix, "/");
-    for (const k of keys) {
-      const n = k.slice(prefix.length).replace(/\/.*$/, "");
-      if (n) names.add(n);
+    for (const k2 of keys) {
+      const n2 = k2.slice(prefix.length).replace(/\/.*$/, "");
+      if (n2) names.add(n2);
     }
-    for (const p of commonPrefixes) {
-      const n = p.slice(prefix.length).replace(/\/$/, "");
-      if (n) names.add(n);
+    for (const p2 of commonPrefixes) {
+      const n2 = p2.slice(prefix.length).replace(/\/$/, "");
+      if (n2) names.add(n2);
     }
   } catch (err2) {
     console.warn("[link-trace] \u8BFB\u53D6\u5DF2\u53D1\u5E03\u9875\u9762\u5217\u8868\u5931\u8D25\uFF0C\u672C\u6B21\u4EC5\u5728\u53D1\u5E03\u8303\u56F4\u5185\u53BB\u91CD", err2);
@@ -34543,9 +37822,9 @@ async function uploadPage(settings, vault, noteName, html, images) {
   if (!store.isConfigured) throw new Error("\u8BF7\u5148\u5728\u8BBE\u7F6E\u4E2D\u586B\u5199\u5B58\u50A8\u914D\u7F6E\u4FE1\u606F");
   const prefix = store.prefix;
   for (const [exportName, imgFile] of images) {
-    const data = await vault.readBinary(imgFile);
+    const { data, mime } = await readMedia(vault, imgFile);
     await store.put(`${prefix}/${noteName}/images/${exportName}`, Buffer.from(data), {
-      mime: getMimeType(imgFile.extension),
+      mime,
       cacheControl: IMAGE_CACHE
     });
   }
@@ -34557,10 +37836,10 @@ async function uploadPage(settings, vault, noteName, html, images) {
   return { url: store.publicUrl(`${prefix}/${noteName}`), storageBase: storageBase(store) };
 }
 async function deletePage(settings, noteName, url, publishedBase, confirmLegacy) {
-  if (settings.storageProvider === "none") throw new Error(t("notice.noRoute"));
+  if (settings.storageProvider === "none") throw new Error(t2("notice.noRoute"));
   const store = getStore(settings);
-  if (!store.isConfigured) throw new Error(t("notice.routeNotConfigured"));
-  const mismatch = new Error(t("orphan.routeChanged"));
+  if (!store.isConfigured) throw new Error(t2("notice.routeNotConfigured"));
+  const mismatch = new Error(t2("orphan.routeChanged"));
   if (!/^[a-zA-Z0-9_-]+$/.test(noteName)) throw mismatch;
   if (publishedBase !== void 0 && publishedBase !== storageBase(store)) throw mismatch;
   const key = `${store.prefix}/${noteName}`;
@@ -34574,7 +37853,7 @@ async function deletePage(settings, noteName, url, publishedBase, confirmLegacy)
       let old;
       try {
         old = new URL(url);
-      } catch (e) {
+      } catch (e2) {
         throw mismatch;
       }
       if (/\.(aliyuncs\.com|myqcloud\.com)$/i.test(old.hostname) || !confirmLegacy) throw mismatch;
@@ -34585,27 +37864,27 @@ async function deletePage(settings, noteName, url, publishedBase, confirmLegacy)
   if (suffix !== "/index.html") await store.delete(pageKey);
   const { keys } = await store.listObjects(folderPrefix);
   if (!keys.length) return true;
-  for (let i2 = 0; i2 < keys.length; i2 += 1e3) {
-    await store.deleteMany(keys.slice(i2, i2 + 1e3));
+  for (let i3 = 0; i3 < keys.length; i3 += 1e3) {
+    await store.deleteMany(keys.slice(i3, i3 + 1e3));
   }
-  if ((await store.listObjects(folderPrefix)).keys.length) throw new Error(t("orphan.assetsRemain"));
+  if ((await store.listObjects(folderPrefix)).keys.length) throw new Error(t2("orphan.assetsRemain"));
   return true;
 }
 
 // src/ui/confirm-legacy-deletion.ts
-var import_obsidian7 = require("obsidian");
+var import_obsidian6 = require("obsidian");
 function confirmLegacyDeletion(app, url, target) {
   return new Promise((resolve) => {
-    const modal = new import_obsidian7.Modal(app);
-    modal.setTitle(t("modal.unpublish.title"));
-    modal.contentEl.createEl("p", { text: t("orphan.confirmStorage") });
+    const modal = new import_obsidian6.Modal(app);
+    modal.setTitle(t2("modal.unpublish.title"));
+    modal.contentEl.createEl("p", { text: t2("orphan.confirmStorage") });
     modal.contentEl.createEl("p", { text: url });
-    modal.contentEl.createEl("p", { text: t("orphan.deleteTarget") });
+    modal.contentEl.createEl("p", { text: t2("orphan.deleteTarget") });
     modal.contentEl.createEl("code", { text: target });
     const buttons = modal.contentEl.createDiv({ cls: "modal-button-container" });
     let confirmed = false;
-    new import_obsidian7.ButtonComponent(buttons).setButtonText(t("modal.btn.cancel")).onClick(() => modal.close());
-    new import_obsidian7.ButtonComponent(buttons).setButtonText(t("modal.btn.confirmUnpublish")).setDestructive().onClick(() => {
+    new import_obsidian6.ButtonComponent(buttons).setButtonText(t2("modal.btn.cancel")).onClick(() => modal.close());
+    new import_obsidian6.ButtonComponent(buttons).setButtonText(t2("modal.btn.confirmUnpublish")).setDestructive().onClick(() => {
       confirmed = true;
       modal.close();
     });
@@ -34615,7 +37894,7 @@ function confirmLegacyDeletion(app, url, target) {
 }
 
 // src/ui/log-settings.ts
-var import_obsidian8 = require("obsidian");
+var import_obsidian7 = require("obsidian");
 
 // src/analytics/access-log.ts
 var import_zlib = require("zlib");
@@ -34644,22 +37923,22 @@ function classifyAgent(ua) {
 function decode(value) {
   try {
     return decodeURIComponent(value);
-  } catch (e) {
+  } catch (e2) {
     return value;
   }
 }
 function ossRow(line) {
-  const f = line.match(/"(?:[^"\\]|\\.)*"|\[[^\]]*\]|\S+/g);
-  if (!f || f.length < 17 || !f[3].startsWith("[")) return void 0;
-  if (!f[4].startsWith('"GET ') || f[5] !== "200" || f[14] !== '"GetObject"') return null;
-  const date = f[3].slice(1, -1).replace(/^(\d+)\/(\w+)\/(\d+):/, "$1 $2 $3 ");
-  return { at: Date.parse(date), bucket: f[15].slice(1, -1), path: f[16].slice(1, -1), ua: f[9].slice(1, -1) };
+  const f2 = line.match(/"(?:[^"\\]|\\.)*"|\[[^\]]*\]|\S+/g);
+  if (!f2 || f2.length < 17 || !f2[3].startsWith("[")) return void 0;
+  if (!f2[4].startsWith('"GET ') || f2[5] !== "200" || f2[14] !== '"GetObject"') return null;
+  const date = f2[3].slice(1, -1).replace(/^(\d+)\/(\w+)\/(\d+):/, "$1 $2 $3 ");
+  return { at: Date.parse(date), bucket: f2[15].slice(1, -1), path: f2[16].slice(1, -1), ua: f2[9].slice(1, -1) };
 }
 function cosRow(line) {
-  const f = line.split("	");
-  if (f.length < 15) return void 0;
-  if (f[12].toLowerCase() !== "get" || !/^200(?:\s|$)/.test(f[14]) || f[5].toLowerCase() !== "getobject") return null;
-  return { at: Date.parse(f[3]), bucket: f[1], path: f[11].split("?")[0], ua: f[13] };
+  const f2 = line.split("	");
+  if (f2.length < 15) return void 0;
+  if (f2[12].toLowerCase() !== "get" || !/^200(?:\s|$)/.test(f2[14]) || f2[5].toLowerCase() !== "getobject") return null;
+  return { at: Date.parse(f2[3]), bucket: f2[1], path: f2[11].split("?")[0], ua: f2[13] };
 }
 var PAGE_NAME = /^[a-z0-9]+(?:\.html|\/index\.html)?$/i;
 var DAY = 864e5;
@@ -34729,29 +38008,29 @@ async function check(issue, action) {
     throw new LogCheckError(issue, diagnostic(error));
   }
 }
-function sourceBucket(s) {
-  return s.storageProvider === "tencent" ? s.cosBucket : s.ossBucket;
+function sourceBucket(s2) {
+  return s2.storageProvider === "tencent" ? s2.cosBucket : s2.ossBucket;
 }
-function logSource(s) {
-  const region = s.storageProvider === "tencent" ? s.cosRegion : s.ossRegion;
-  return [s.storageProvider, region, sourceBucket(s)].join("/");
+function logSource(s2) {
+  const region = s2.storageProvider === "tencent" ? s2.cosRegion : s2.ossRegion;
+  return [s2.storageProvider, region, sourceBucket(s2)].join("/");
 }
-function activeLogs(s) {
+function activeLogs(s2) {
   var _a2;
-  return s.analyticsProvider === "link-trace" && s.storageProvider !== "none" && ((_a2 = s.agentLogs) == null ? void 0 : _a2.source) === logSource(s) ? s.agentLogs : void 0;
+  return s2.analyticsProvider === "link-trace" && s2.storageProvider !== "none" && ((_a2 = s2.agentLogs) == null ? void 0 : _a2.source) === logSource(s2) ? s2.agentLogs : void 0;
 }
-function validateLogBucket(s, bucket) {
-  if (bucket && bucket === sourceBucket(s)) throw new LogCheckError("sameBucket");
-  if (!/^[a-z0-9][a-z0-9-]{1,80}[a-z0-9]$/.test(bucket) || s.storageProvider === "aliyun" && bucket.length > 63) {
+function validateLogBucket(s2, bucket) {
+  if (bucket && bucket === sourceBucket(s2)) throw new LogCheckError("sameBucket");
+  if (!/^[a-z0-9][a-z0-9-]{1,80}[a-z0-9]$/.test(bucket) || s2.storageProvider === "aliyun" && bucket.length > 63) {
     throw new LogCheckError("target");
   }
 }
-function logStore(s, bucket) {
-  validateLogBucket(s, bucket);
-  return getStore({ ...s, ossBucket: bucket, cosBucket: bucket });
+function logStore(s2, bucket) {
+  validateLogBucket(s2, bucket);
+  return getStore({ ...s2, ossBucket: bucket, cosBucket: bucket });
 }
 async function inspectLogs(source) {
-  var _a2, _b2, _c, _d, _e, _f;
+  var _a2, _b2, _c, _d, _e2, _f;
   const xml = (await check("config", () => source.loggingXml())).trim().replace(/^<\?xml[^>]*>\s*/, "");
   const root = xml.match(/^<BucketLoggingStatus(?:\s+xmlns="[^"]*")?\s*(?:\/>|>([\s\S]*)<\/BucketLoggingStatus>)$/);
   if (!root) throw new LogCheckError("response");
@@ -34760,14 +38039,14 @@ async function inspectLogs(source) {
   const enabled = (_c = body.match(/^<LoggingEnabled>([\s\S]*?)<\/LoggingEnabled>$/)) == null ? void 0 : _c[1];
   const bucket = (_d = enabled == null ? void 0 : enabled.match(/<TargetBucket>([^<]+)<\/TargetBucket>/)) == null ? void 0 : _d[1];
   if (!bucket) throw new LogCheckError("response");
-  const prefix = decodeXml((_f = (_e = enabled.match(/<TargetPrefix>([^<]*)<\/TargetPrefix>/)) == null ? void 0 : _e[1]) != null ? _f : "");
+  const prefix = decodeXml((_f = (_e2 = enabled.match(/<TargetPrefix>([^<]*)<\/TargetPrefix>/)) == null ? void 0 : _e2[1]) != null ? _f : "");
   return { bucket, prefix };
 }
-function logWindow(s, target) {
-  const cos = s.storageProvider === "tencent";
+function logWindow(s2, target) {
+  const cos = s2.storageProvider === "tencent";
   const today = Math.floor(Date.now() / DAY);
   const first = today - 6;
-  const prefix = target.prefix + (cos ? "" : sourceBucket(s));
+  const prefix = target.prefix + (cos ? "" : sourceBucket(s2));
   const start = new Date((first - 1) * DAY).toISOString().slice(0, 10);
   const marker = prefix + (cos ? start.replace(/-/g, "/") : start);
   const pattern = cos ? /^\d{4}\/\d\d\/\d\d\/[^/]+\.gz$/ : /^\d{4}(?:-\d\d){5}(?:-[^/]+)?$/;
@@ -34777,21 +38056,21 @@ function logWindow(s, target) {
 function listLogPage(store, prefix, marker) {
   return check("list", () => store.listLogs(prefix, marker));
 }
-async function readLogFile(store, file, s, pagePrefix) {
+async function readLogFile(store, file, s2, pagePrefix) {
   if (!Number.isFinite(file.size) || file.size > MAX_BYTES) throw new LogCheckError("size");
   const data = await check("download", () => store.readLog(file.key));
   try {
-    return parseLog(data, s.storageProvider === "tencent", sourceBucket(s), pagePrefix);
-  } catch (e) {
-    const tooLarge = e instanceof Error && (e.message === "logs.size" || "code" in e && e.code === "ERR_BUFFER_TOO_LARGE");
+    return parseLog(data, s2.storageProvider === "tencent", sourceBucket(s2), pagePrefix);
+  } catch (e2) {
+    const tooLarge = e2 instanceof Error && (e2.message === "logs.size" || "code" in e2 && e2.code === "ERR_BUFFER_TOO_LARGE");
     throw new LogCheckError(tooLarge ? "size" : "format");
   }
 }
-async function connectLogs(s, existing, bucket, probe = true, progress) {
+async function connectLogs(s2, existing, bucket, probe = true, progress) {
   var _a2;
-  const source = getStore(s);
-  const target = logStore(s, bucket);
-  const prefix = (_a2 = existing == null ? void 0 : existing.prefix) != null ? _a2 : `link-trace/${sourceBucket(s)}/`;
+  const source = getStore(s2);
+  const target = logStore(s2, bucket);
+  const prefix = (_a2 = existing == null ? void 0 : existing.prefix) != null ? _a2 : `link-trace/${sourceBucket(s2)}/`;
   progress == null ? void 0 : progress("acl");
   const access = await check("acl", () => target.bucketAccess());
   if (!access.private || !access.owner) throw new LogCheckError("private");
@@ -34799,7 +38078,7 @@ async function connectLogs(s, existing, bucket, probe = true, progress) {
     progress == null ? void 0 : progress("sourceAcl");
     if ((await check("sourceAcl", () => source.bucketAccess())).owner !== access.owner) throw new LogCheckError("owner");
   }
-  const location = logWindow(s, { bucket, prefix });
+  const location = logWindow(s2, { bucket, prefix });
   progress == null ? void 0 : progress("list");
   const page = await listLogPage(target, location.prefix, location.marker);
   progress == null ? void 0 : progress("config");
@@ -34810,15 +38089,15 @@ async function connectLogs(s, existing, bucket, probe = true, progress) {
   const sample = existing && probe && page.files.slice().reverse().find(location.matches);
   if (sample) {
     progress == null ? void 0 : progress("download");
-    await readLogFile(target, sample, s, source.prefix);
+    await readLogFile(target, sample, s2, source.prefix);
   }
   if (!existing) {
-    if (!/^[a-z0-9-]+$/.test(sourceBucket(s))) throw new LogCheckError("settings");
-    const role = s.storageProvider === "aliyun" ? "<LoggingRole>AliyunOSSLoggingDefaultRole</LoggingRole>" : "";
+    if (!/^[a-z0-9-]+$/.test(sourceBucket(s2))) throw new LogCheckError("settings");
+    const role = s2.storageProvider === "aliyun" ? "<LoggingRole>AliyunOSSLoggingDefaultRole</LoggingRole>" : "";
     progress == null ? void 0 : progress("delivery");
     await check("delivery", () => source.loggingXml(`<BucketLoggingStatus><LoggingEnabled><TargetBucket>${bucket}</TargetBucket><TargetPrefix>${prefix}</TargetPrefix>${role}</LoggingEnabled></BucketLoggingStatus>`));
   }
-  return { config: { source: logSource(s), bucket, prefix }, sample: sample ? "verified" : probe ? "waiting" : "skipped" };
+  return { config: { source: logSource(s2), bucket, prefix }, sample: sample ? "verified" : probe ? "waiting" : "skipped" };
 }
 
 // src/ui/log-settings.ts
@@ -34857,17 +38136,17 @@ function logDiagnosticLines(issue, cos, details = {}) {
 function showLogHelp(root, issue, cos, details) {
   root.empty();
   const panel = root.createDiv({ cls: "opal-log-help", attr: { role: "alert" } });
-  panel.createEl("strong", { text: t("logs.help.title", { reason: t("logs.problem." + issue) }) });
+  panel.createEl("strong", { text: t2("logs.help.title", { reason: t2("logs.problem." + issue) }) });
   const lines = logDiagnosticLines(issue, cos, details);
   if (lines) panel.createEl("code", { cls: "opal-log-diagnostic", text: lines });
-  const copy = panel.createEl("button", { text: t("logs.copy") });
-  const text = [(cos ? "COS" : "OSS") + " \xB7 " + t("logs.problem." + issue), lines].filter(Boolean).join("\n");
+  const copy = panel.createEl("button", { text: t2("logs.copy") });
+  const text = [(cos ? "COS" : "OSS") + " \xB7 " + t2("logs.problem." + issue), lines].filter(Boolean).join("\n");
   const copyDiagnostics = async () => {
     try {
       await navigator.clipboard.writeText(text);
-      copy.setText(t("logs.copied"));
-    } catch (e) {
-      copy.setText(t("logs.copyFailed"));
+      copy.setText(t2("logs.copied"));
+    } catch (e2) {
+      copy.setText(t2("logs.copyFailed"));
     }
   };
   copy.addEventListener("click", () => {
@@ -34876,7 +38155,7 @@ function showLogHelp(root, issue, cos, details) {
   const steps = panel.createEl("ol");
   const provider = cos ? "cos" : "oss";
   const hint = !cos && details ? causeHint(details) : void 0;
-  const step = (key) => steps.createEl("li", { text: t("logs.help." + key) });
+  const step = (key) => steps.createEl("li", { text: t2("logs.help." + key) });
   if (hint) step("cause." + hint);
   if (!hint || hint === "denied") {
     const specific = issue === "config" || issue === "delivery" ? "." + provider : "";
@@ -34891,61 +38170,61 @@ function showLogHelp(root, issue, cos, details) {
 }
 function logGuide(root, cos) {
   root.createEl("a", {
-    text: t("logs.help.docs", { provider: cos ? "COS" : "OSS" }),
+    text: t2("logs.help.docs", { provider: cos ? "COS" : "OSS" }),
     href: cos ? "https://cloud.tencent.com/document/product/436/37414" : "https://help.aliyun.com/zh/oss/user-guide/logging",
     attr: { target: "_blank", rel: "noopener noreferrer" }
   });
 }
 async function checkLogs(root, plugin, done) {
   var _a2;
-  const s = { ...plugin.settings };
+  const s2 = { ...plugin.settings };
   root.empty();
-  const cos = s.storageProvider === "tencent";
-  const progress = (step) => t("logs.step." + step) + " \xB7 " + operations(cos)[step];
+  const cos = s2.storageProvider === "tencent";
+  const progress = (step) => t2("logs.step." + step) + " \xB7 " + operations(cos)[step];
   const retry = () => void checkLogs(root, plugin, done);
   const help = (container, error) => {
     const { issue, diagnostic: diagnostic2 } = error instanceof LogCheckError ? error : new LogCheckError("settings");
     showLogHelp(container, issue, cos, diagnostic2);
-    container.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
+    container.createEl("button", { text: t2("logs.retry") }).addEventListener("click", retry);
   };
   const status = root.createEl("p", { text: progress("config"), attr: { role: "status" } });
   try {
-    const source = getStore(s);
+    const source = getStore(s2);
     if (!source.isConfigured) throw new LogCheckError("settings");
     const existing = await inspectLogs(source);
     if (!root.isConnected) return;
-    if (existing) validateLogBucket(s, existing.bucket);
-    status.setText(existing ? t("logs.existing", { target: existing.bucket + "/" + existing.prefix }) : t("logs.new"));
+    if (existing) validateLogBucket(s2, existing.bucket);
+    status.setText(existing ? t2("logs.existing", { target: existing.bucket + "/" + existing.prefix }) : t2("logs.new"));
     let bucket = (_a2 = existing == null ? void 0 : existing.bucket) != null ? _a2 : "";
     if (!existing) {
-      new import_obsidian8.Setting(root).setName(t("logs.target")).setDesc(t("logs.targetHint")).addText((input) => input.setPlaceholder(s.storageProvider === "tencent" ? "logs-1250000000" : "my-private-logs").onChange((value) => {
+      new import_obsidian7.Setting(root).setName(t2("logs.target")).setDesc(t2("logs.targetHint")).addText((input) => input.setPlaceholder(s2.storageProvider === "tencent" ? "logs-1250000000" : "my-private-logs").onChange((value) => {
         bucket = value.trim();
       }));
     }
     const error = root.createDiv({ attr: { role: "status" } });
-    if (!existing) error.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
+    if (!existing) error.createEl("button", { text: t2("logs.retry") }).addEventListener("click", retry);
     let probe = true;
-    new import_obsidian8.Setting(root).addButton((button) => button.setButtonText(t(existing ? "logs.connect" : "logs.enable")).setCta().onClick(async () => {
+    new import_obsidian7.Setting(root).addButton((button) => button.setButtonText(t2(existing ? "logs.connect" : "logs.enable")).setCta().onClick(async () => {
       button.setDisabled(true);
       error.empty();
       try {
-        const { config, sample } = await connectLogs(s, existing, bucket, probe, (step) => error.setText(progress(step)));
+        const { config, sample } = await connectLogs(s2, existing, bucket, probe, (step) => error.setText(progress(step)));
         if (plugin.settings.analyticsProvider !== "link-trace" || logSource(plugin.settings) !== config.source) throw new LogCheckError("changed");
         try {
           await plugin.setAgentLogs(config);
-        } catch (e) {
-          error.setText(t("logs.localFailed"));
-          error.createEl("button", { text: t("logs.retry") }).addEventListener("click", retry);
+        } catch (e2) {
+          error.setText(t2("logs.localFailed"));
+          error.createEl("button", { text: t2("logs.retry") }).addEventListener("click", retry);
           return;
         }
-        new import_obsidian8.Notice(t("logs.result." + sample), 8e3);
+        new import_obsidian7.Notice(t2("logs.result." + sample), 8e3);
         if (root.isConnected) done();
-      } catch (e) {
-        const issue = e instanceof LogCheckError ? e.issue : "settings";
-        help(error, e);
+      } catch (e2) {
+        const issue = e2 instanceof LogCheckError ? e2.issue : "settings";
+        help(error, e2);
         if (existing && ["size", "format", "download"].includes(issue)) {
           probe = false;
-          button.setButtonText(t("logs.skipSample"));
+          button.setButtonText(t2("logs.skipSample"));
         }
         button.setDisabled(issue === "changed" || issue === "delivery");
       }
@@ -34958,17 +38237,17 @@ async function checkLogs(root, plugin, done) {
 async function disconnect(plugin, done) {
   try {
     await plugin.setAgentLogs(void 0);
-    new import_obsidian8.Notice(t("logs.disconnected"));
+    new import_obsidian7.Notice(t2("logs.disconnected"));
     done == null ? void 0 : done();
-  } catch (e) {
-    new import_obsidian8.Notice(t("logs.saveFailed"));
+  } catch (e2) {
+    new import_obsidian7.Notice(t2("logs.saveFailed"));
   }
 }
 function logSettings(plugin, navigate) {
   const open = () => navigate(true);
   return {
-    name: t("logs.title"),
-    desc: t("logs.about"),
+    name: t2("logs.title"),
+    desc: t2("logs.about"),
     render: (setting) => {
       setting.settingEl.addClass("opal-log-entry");
       setting.infoEl.addEventListener("click", open);
@@ -34978,60 +38257,60 @@ function logSettings(plugin, navigate) {
         await disconnect(plugin);
         navigate(false);
       }));
-      setting.addExtraButton((btn) => btn.setIcon("chevron-right").setTooltip(t("logs.manage")).onClick(open));
+      setting.addExtraButton((btn) => btn.setIcon("chevron-right").setTooltip(t2("logs.manage")).onClick(open));
     }
   };
 }
 function logSettingsPage(plugin, back) {
-  const s = plugin.settings;
-  const cos = s.storageProvider === "tencent";
-  const active = activeLogs(s);
+  const s2 = plugin.settings;
+  const cos = s2.storageProvider === "tencent";
+  const active = activeLogs(s2);
   const provider = cos ? "COS" : "OSS";
   const op = operations(cos);
   const items = [{
-    name: t("logs.title"),
-    desc: s.storageProvider === "none" ? t("logs.configure") : t("logs.source", {
-      bucket: sourceBucket(s) || "\u2014",
-      region: (cos ? s.cosRegion : s.ossRegion) || "\u2014"
+    name: t2("logs.title"),
+    desc: s2.storageProvider === "none" ? t2("logs.configure") : t2("logs.source", {
+      bucket: sourceBucket(s2) || "\u2014",
+      region: (cos ? s2.cosRegion : s2.ossRegion) || "\u2014"
     }),
     render: (setting) => {
       setting.addButton((btn) => {
-        btn.setButtonText(t("logs.back")).onClick(back);
+        btn.setButtonText(t2("logs.back")).onClick(back);
         btn.buttonEl.addClass("opal-log-back");
       });
     }
   }];
-  if (s.storageProvider !== "none") {
+  if (s2.storageProvider !== "none") {
     items.push({
-      name: t("logs.guide", { provider }),
+      name: t2("logs.guide", { provider }),
       render: (setting) => {
         const root = setting.settingEl;
         root.empty();
         root.addClass("opal-log-guide");
-        root.createEl("strong", { text: t("logs.guide", { provider }) });
+        root.createEl("strong", { text: t2("logs.guide", { provider }) });
         const steps = root.createEl("ol");
-        steps.createEl("li", { text: t("logs.prepare") });
-        steps.createEl("li", { text: t(cos ? "logs.cos" : "logs.oss") });
-        steps.createEl("li", { text: t("logs.finish") });
+        steps.createEl("li", { text: t2("logs.prepare") });
+        steps.createEl("li", { text: t2(cos ? "logs.cos" : "logs.oss") });
+        steps.createEl("li", { text: t2("logs.finish") });
         const permissions = root.createEl("details");
-        permissions.createEl("summary", { text: t("logs.permissions") });
+        permissions.createEl("summary", { text: t2("logs.permissions") });
         for (const [key, actions] of [
           ["source", [op.config]],
           ["target", [op.acl, op.list, op.download]],
           ["create", [op.sourceAcl, op.delivery]]
         ]) {
           const row = permissions.createDiv();
-          row.createSpan({ text: t("logs.permission." + key) });
+          row.createSpan({ text: t2("logs.permission." + key) });
           row.createEl("code", { text: actions.join(", ") });
         }
         logGuide(root, cos);
-        root.createEl("p", { text: t("logs.privacy") });
+        root.createEl("p", { text: t2("logs.privacy") });
       }
     });
   }
-  if (s.storageProvider !== "none" || s.agentLogs) items.push({
-    name: t("logs.connection"),
-    desc: active ? t("logs.connected", { target: active.bucket + "/" + active.prefix }) : s.agentLogs ? t("logs.changed") : void 0,
+  if (s2.storageProvider !== "none" || s2.agentLogs) items.push({
+    name: t2("logs.connection"),
+    desc: active ? t2("logs.connected", { target: active.bucket + "/" + active.prefix }) : s2.agentLogs ? t2("logs.changed") : void 0,
     render: (setting) => {
       var _a2;
       const feedback = setting.settingEl.createDiv({ cls: "opal-log-feedback" });
@@ -35043,14 +38322,14 @@ function logSettingsPage(plugin, back) {
           }
         }));
       }
-      if (s.storageProvider !== "none") {
-        setting.addButton((btn) => btn.setButtonText(t("logs.setup")).onClick(() => {
+      if (s2.storageProvider !== "none") {
+        setting.addButton((btn) => btn.setButtonText(t2("logs.setup")).onClick(() => {
           btn.setDisabled(true);
           void checkLogs(feedback, plugin, back);
         }));
       }
-      if (s.agentLogs) {
-        setting.addButton((btn) => btn.setButtonText(t("logs.disconnect")).onClick(() => disconnect(plugin, back)));
+      if (s2.agentLogs) {
+        setting.addButton((btn) => btn.setButtonText(t2("logs.disconnect")).onClick(() => disconnect(plugin, back)));
       }
     }
   });
@@ -35058,7 +38337,7 @@ function logSettingsPage(plugin, back) {
 }
 
 // src/ui/settings.ts
-var import_obsidian9 = require("obsidian");
+var import_obsidian8 = require("obsidian");
 var DEFAULT_SETTINGS = {
   exportLevel: 1,
   stripUniquePrefix: true,
@@ -35079,24 +38358,24 @@ var DEFAULT_SETTINGS = {
   analyticsProvider: "off",
   language: "zh"
 };
-var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
+var ShareOnlineSettingTab = class extends import_obsidian8.PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
     this.editingLogs = false;
     this.plugin = plugin;
   }
   buildPreviewUrl() {
-    const s = this.plugin.settings;
+    const s2 = this.plugin.settings;
     let base;
     let prefix;
-    if (s.storageProvider === "tencent") {
-      base = s.cosDomain ? s.cosDomain : s.cosRegion && s.cosBucket ? `https://${s.cosBucket}.cos.${s.cosRegion}.myqcloud.com` : `https://<bucket>.cos.<region>.myqcloud.com`;
-      prefix = (s.cosPrefix || DEFAULT_SETTINGS.cosPrefix).replace(/\/$/, "");
+    if (s2.storageProvider === "tencent") {
+      base = s2.cosDomain ? s2.cosDomain : s2.cosRegion && s2.cosBucket ? `https://${s2.cosBucket}.cos.${s2.cosRegion}.myqcloud.com` : `https://<bucket>.cos.<region>.myqcloud.com`;
+      prefix = (s2.cosPrefix || DEFAULT_SETTINGS.cosPrefix).replace(/\/$/, "");
     } else {
-      base = s.ossDomain ? s.ossDomain : s.ossRegion && s.ossBucket ? `https://${s.ossBucket}.${s.ossRegion}.aliyuncs.com` : `https://<bucket>.<region>.aliyuncs.com`;
-      prefix = (s.ossPrefix || DEFAULT_SETTINGS.ossPrefix).replace(/\/$/, "");
+      base = s2.ossDomain ? s2.ossDomain : s2.ossRegion && s2.ossBucket ? `https://${s2.ossBucket}.${s2.ossRegion}.aliyuncs.com` : `https://<bucket>.<region>.aliyuncs.com`;
+      prefix = (s2.ossPrefix || DEFAULT_SETTINGS.ossPrefix).replace(/\/$/, "");
     }
-    const sample = "ab3c5d7e9f2x".slice(0, Math.max(1, s.pageLinkLength));
+    const sample = "ab3c5d7e9f2x".slice(0, Math.max(1, s2.pageLinkLength));
     return `${base}/${prefix}/${sample}`;
   }
   /** Renders the usage tips + live URL preview as a standalone hint card. */
@@ -35107,7 +38386,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
       setting.settingEl.createDiv({ cls: "opal-route-hint-item", text: tip });
     }
     const previewRow = setting.settingEl.createDiv({ cls: "opal-route-hint-preview" });
-    previewRow.createSpan({ cls: "opal-url-preview-label", text: t("settings.urlPreview.label") });
+    previewRow.createSpan({ cls: "opal-url-preview-label", text: t2("settings.urlPreview.label") });
     this.previewEl = previewRow.createSpan({
       cls: "opal-url-preview-url",
       text: this.buildPreviewUrl()
@@ -35138,34 +38417,34 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
     return [
       {
         type: "group",
-        heading: t("settings.general.heading"),
+        heading: t2("settings.general.heading"),
         items: this.generalItems()
       },
       {
         type: "group",
-        heading: t("settings.export.heading"),
+        heading: t2("settings.export.heading"),
         items: this.exportItems()
       },
       {
         type: "group",
-        heading: t("settings.route.heading"),
+        heading: t2("settings.route.heading"),
         items: this.routeItems()
       },
       {
         type: "group",
-        heading: t("settings.analytics.heading"),
+        heading: t2("settings.analytics.heading"),
         items: [
           {
-            name: t("settings.analytics.enabled"),
-            desc: t("settings.analytics.description"),
+            name: t2("settings.analytics.enabled"),
+            desc: t2("settings.analytics.description"),
             render: (setting) => {
               setting.addToggle((toggle) => toggle.setValue(analytics).onChange(async (enabled) => {
                 var _a2;
                 toggle.setDisabled(true);
                 try {
                   await this.plugin.setAnalyticsEnabled(enabled);
-                } catch (e) {
-                  new import_obsidian9.Notice(t("stats.saveFailed"));
+                } catch (e2) {
+                  new import_obsidian8.Notice(t2("stats.saveFailed"));
                 }
                 this.update();
                 if (enabled) (_a2 = this.containerEl.querySelector(".opal-log-entry")) == null ? void 0 : _a2.scrollIntoView({ block: "nearest" });
@@ -35181,7 +38460,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
   generalItems() {
     return [
       {
-        name: t("settings.language"),
+        name: t2("settings.language"),
         render: (setting) => {
           setting.addDropdown(
             (dropdown) => dropdown.addOption("zh", "\u4E2D\u6587").addOption("en", "English").setValue(this.plugin.settings.language).onChange(async (value) => {
@@ -35199,10 +38478,10 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
   exportItems() {
     return [
       {
-        name: t("settings.exportLevel.name"),
+        name: t2("settings.exportLevel.name"),
         render: (setting) => {
           setting.addDropdown(
-            (dropdown) => dropdown.addOption("1", t("settings.exportLevel.option.1")).addOption("2", t("settings.exportLevel.option.2")).addOption("3", t("settings.exportLevel.option.3")).setValue(String(this.plugin.settings.exportLevel)).onChange(async (value) => {
+            (dropdown) => dropdown.addOption("1", t2("settings.exportLevel.option.1")).addOption("2", t2("settings.exportLevel.option.2")).addOption("3", t2("settings.exportLevel.option.3")).setValue(String(this.plugin.settings.exportLevel)).onChange(async (value) => {
               this.plugin.settings.exportLevel = parseInt(value, 10);
               await this.plugin.saveSettings();
             })
@@ -35210,7 +38489,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.pageLinkLength.name"),
+        name: t2("settings.pageLinkLength.name"),
         render: (setting) => {
           setting.addDropdown((dropdown) => {
             const capacities = {
@@ -35233,8 +38512,8 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.stripUniquePrefix.name"),
-        desc: t("settings.stripUniquePrefix.desc"),
+        name: t2("settings.stripUniquePrefix.name"),
+        desc: t2("settings.stripUniquePrefix.desc"),
         render: (setting) => {
           setting.addToggle(
             (toggle) => toggle.setValue(this.plugin.settings.stripUniquePrefix).onChange(async (value) => {
@@ -35255,7 +38534,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
     const hint = this.routeHintItem();
     if (hint) items.push(hint);
     items.push({
-      name: t("settings.route.name"),
+      name: t2("settings.route.name"),
       render: (setting) => {
         const group = setting.controlEl.createDiv({ cls: "opal-route-buttongroup" });
         const options = [
@@ -35292,22 +38571,22 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
   routeHintItem() {
     if (this.plugin.settings.storageProvider === "aliyun") {
       return {
-        name: t("settings.oss.hint"),
+        name: t2("settings.oss.hint"),
         render: (setting) => {
           this.renderRouteHint(setting, [
-            t("settings.oss.callout.item1"),
-            t("settings.oss.callout.item2")
+            t2("settings.oss.callout.item1"),
+            t2("settings.oss.callout.item2")
           ]);
         }
       };
     }
     if (this.plugin.settings.storageProvider === "tencent") {
       return {
-        name: t("settings.cos.hint"),
+        name: t2("settings.cos.hint"),
         render: (setting) => {
           this.renderRouteHint(setting, [
-            t("settings.cos.callout.item1"),
-            t("settings.cos.callout.item2")
+            t2("settings.cos.callout.item1"),
+            t2("settings.cos.callout.item2")
           ]);
         }
       };
@@ -35318,7 +38597,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
   aliyunConfigItems() {
     return [
       {
-        name: t("settings.ossRegion.name"),
+        name: t2("settings.ossRegion.name"),
         render: (setting) => {
           this.markConfigRow(setting, "first");
           setting.addText(
@@ -35332,7 +38611,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.ossBucket.name"),
+        name: t2("settings.ossBucket.name"),
         render: (setting) => {
           this.markConfigRow(setting, "middle");
           setting.addText(
@@ -35346,7 +38625,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.ossKeyId.name"),
+        name: t2("settings.ossKeyId.name"),
         render: (setting) => {
           this.markConfigRow(setting, "middle");
           setting.addText((text) => {
@@ -35359,7 +38638,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.ossKeySecret.name"),
+        name: t2("settings.ossKeySecret.name"),
         render: (setting) => {
           this.markConfigRow(setting, "middle");
           setting.addText((text) => {
@@ -35372,7 +38651,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.ossPrefix.name"),
+        name: t2("settings.ossPrefix.name"),
         render: (setting) => {
           this.markConfigRow(setting, "middle");
           setting.addText(
@@ -35386,7 +38665,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.ossDomain.name"),
+        name: t2("settings.ossDomain.name"),
         render: (setting) => {
           this.markConfigRow(setting, "last");
           setting.addText(
@@ -35405,7 +38684,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
   tencentConfigItems() {
     return [
       {
-        name: t("settings.cosRegion.name"),
+        name: t2("settings.cosRegion.name"),
         render: (setting) => {
           this.markConfigRow(setting, "first");
           setting.addText(
@@ -35419,7 +38698,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.cosBucket.name"),
+        name: t2("settings.cosBucket.name"),
         render: (setting) => {
           this.markConfigRow(setting, "middle");
           setting.addText(
@@ -35433,7 +38712,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.cosSecretId.name"),
+        name: t2("settings.cosSecretId.name"),
         render: (setting) => {
           this.markConfigRow(setting, "middle");
           setting.addText((text) => {
@@ -35446,7 +38725,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.cosSecretKey.name"),
+        name: t2("settings.cosSecretKey.name"),
         render: (setting) => {
           this.markConfigRow(setting, "middle");
           setting.addText((text) => {
@@ -35459,7 +38738,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.cosPrefix.name"),
+        name: t2("settings.cosPrefix.name"),
         render: (setting) => {
           this.markConfigRow(setting, "middle");
           setting.addText(
@@ -35473,7 +38752,7 @@ var ShareOnlineSettingTab = class extends import_obsidian9.PluginSettingTab {
         }
       },
       {
-        name: t("settings.cosDomain.name"),
+        name: t2("settings.cosDomain.name"),
         render: (setting) => {
           this.markConfigRow(setting, "last");
           setting.addText(
@@ -35512,7 +38791,7 @@ function requestsFor(report, link) {
     const page = address.slice(report.base.length);
     if (!PAGE_NAME.test(page)) return;
     return (_a2 = report.pages.get(page)) != null ? _a2 : report.status === "ready" ? emptyPage() : void 0;
-  } catch (e) {
+  } catch (e2) {
     return;
   }
 }
@@ -35536,18 +38815,18 @@ function summarize(files, first, today) {
   }
   return pages;
 }
-function scope(s) {
-  const cfg = activeLogs(s);
-  return cfg && JSON.stringify([cfg.source, cfg.bucket, cfg.prefix, s.storageProvider === "tencent" ? [s.cosPrefix, s.cosDomain] : [s.ossPrefix, s.ossDomain]]);
+function scope(s2) {
+  const cfg = activeLogs(s2);
+  return cfg && JSON.stringify([cfg.source, cfg.bucket, cfg.prefix, s2.storageProvider === "tencent" ? [s2.cosPrefix, s2.cosDomain] : [s2.ossPrefix, s2.ossDomain]]);
 }
-async function syncLogs(app, s, cfg, current) {
-  const source = getStore(s);
-  const target = logStore(s, cfg.bucket);
+async function syncLogs(app, s2, cfg, current) {
+  const source = getStore(s2);
+  const target = logStore(s2, cfg.bucket);
   const base = new URL(source.publicUrl(source.prefix + "/")).href;
-  const { today, first, prefix, marker: start, matches } = logWindow(s, cfg);
+  const { today, first, prefix, marker: start, matches } = logWindow(s2, cfg);
   let marker = start;
   const cached = app.loadLocalStorage(CACHE);
-  const id = scope(s);
+  const id = scope(s2);
   const previous = isRecord(cached) && cached.scope === id && isRecord(cached.files) ? cached.files : void 0;
   const files = {};
   const config = await inspectLogs(source);
@@ -35558,7 +38837,7 @@ async function syncLogs(app, s, cfg, current) {
   let incomplete = false;
   let issue;
   let diagnostic2;
-  for (let i2 = 0; i2 < 10; i2++) {
+  for (let i3 = 0; i3 < 10; i3++) {
     if (!current()) throw new Error("Cancelled");
     const page = await listLogPage(target, prefix, marker);
     for (const file of page.files) {
@@ -35570,7 +38849,7 @@ async function syncLogs(app, s, cfg, current) {
       else pending2.push({ file, key });
     }
     if (!page.next) break;
-    if (page.next === marker || i2 === 9) {
+    if (page.next === marker || i3 === 9) {
       incomplete = true;
       break;
     }
@@ -35587,7 +38866,7 @@ async function syncLogs(app, s, cfg, current) {
     }
     downloaded += file.size;
     try {
-      files[key] = await readLogFile(target, file, s, source.prefix);
+      files[key] = await readLogFile(target, file, s2, source.prefix);
       downloadErrors = 0;
     } catch (error) {
       issue = error instanceof LogCheckError ? error.issue : "download";
@@ -35600,7 +38879,7 @@ async function syncLogs(app, s, cfg, current) {
   const any = Object.keys(files).length > 0;
   try {
     app.saveLocalStorage(CACHE, { scope: id, files });
-  } catch (e) {
+  } catch (e2) {
     incomplete = true;
   }
   return { base, pages, issue, diagnostic: diagnostic2, status: incomplete || issue ? any ? "partial" : "failed" : any ? "ready" : "empty" };
@@ -35622,16 +38901,16 @@ var LogReader = class {
     return ((_a2 = this.last) == null ? void 0 : _a2.id) === scope(this.settings()) ? (_b2 = this.last) == null ? void 0 : _b2.result : void 0;
   }
   read(force = false) {
-    const s = { ...this.settings() };
-    const cfg = activeLogs(s);
+    const s2 = { ...this.settings() };
+    const cfg = activeLogs(s2);
     if (!cfg) return;
-    const id = scope(s);
+    const id = scope(s2);
     if (this.last && this.last.id === id && (this.last.busy || !force && Date.now() - this.last.started < 6e4)) {
       return this.last.result;
     }
     const generation = ++this.generation;
     const current = () => this.generation === generation && scope(this.settings()) === id;
-    const result = syncLogs(this.app, s, cfg, current).catch((error) => ({
+    const result = syncLogs(this.app, s2, cfg, current).catch((error) => ({
       status: "failed",
       base: "",
       pages: /* @__PURE__ */ new Map(),
@@ -35648,7 +38927,7 @@ var LogReader = class {
 
 // src/analytics/link-trace.ts
 var import_crypto = require("crypto");
-var import_obsidian10 = require("obsidian");
+var import_obsidian9 = require("obsidian");
 var ORIGIN = "https://stats.viii.me";
 var FALLBACK = ORIGIN === "https://stats.viii.me" ? "https://stats.tcyeee.top" : void 0;
 var SECRET_ID = "link-trace-" + (0, import_crypto.createHash)("sha256").update(ORIGIN).digest("hex").slice(0, 32);
@@ -35666,13 +38945,13 @@ async function requestAt(origin, path, method, token) {
   let timer;
   try {
     const response = await Promise.race([
-      (0, import_obsidian10.requestUrl)({
+      (0, import_obsidian9.requestUrl)({
         url: origin + "/v1/" + path,
         method,
         throw: false,
         headers: token ? { Authorization: "Bearer " + token } : {}
       }),
-      new Promise((_, reject) => {
+      new Promise((_2, reject) => {
         timer = window.setTimeout(() => reject(new Error("Analytics timeout")), FALLBACK ? 2e3 : 4e3);
       })
     ]);
@@ -35745,18 +39024,18 @@ async function registerPage(storage, link) {
     details: support.reading && support.details
   };
 }
-function isCount(n) {
-  return typeof n === "number" && Number.isSafeInteger(n) && n >= 0;
+function isCount(n2) {
+  return typeof n2 === "number" && Number.isSafeInteger(n2) && n2 >= 0;
 }
-function parseVisit(v) {
+function parseVisit(v2) {
   return {
-    visitorKey: typeof (v == null ? void 0 : v.visitorKey) === "string" && HEX.test(v.visitorKey) ? v.visitorKey : void 0,
-    activeMs: isCount(v == null ? void 0 : v.activeMs) && v.activeMs <= 864e5 ? v.activeMs : null,
-    progress: isCount(v == null ? void 0 : v.progress) && v.progress <= 100 ? v.progress : null,
-    oneScreen: (v == null ? void 0 : v.oneScreen) === true && v.progress === 100,
-    device: typeof (v == null ? void 0 : v.device) === "string" ? v.device : null,
-    region: typeof (v == null ? void 0 : v.region) === "string" ? v.region : null,
-    ip: typeof (v == null ? void 0 : v.ip) === "string" && /^[a-fA-F0-9:.]{2,45}$/.test(v.ip) ? v.ip : null
+    visitorKey: typeof (v2 == null ? void 0 : v2.visitorKey) === "string" && HEX.test(v2.visitorKey) ? v2.visitorKey : void 0,
+    activeMs: isCount(v2 == null ? void 0 : v2.activeMs) && v2.activeMs <= 864e5 ? v2.activeMs : null,
+    progress: isCount(v2 == null ? void 0 : v2.progress) && v2.progress <= 100 ? v2.progress : null,
+    oneScreen: (v2 == null ? void 0 : v2.oneScreen) === true && v2.progress === 100,
+    device: typeof (v2 == null ? void 0 : v2.device) === "string" ? v2.device : null,
+    region: typeof (v2 == null ? void 0 : v2.region) === "string" ? v2.region : null,
+    ip: typeof (v2 == null ? void 0 : v2.ip) === "string" && /^[a-fA-F0-9:.]{2,45}$/.test(v2.ip) ? v2.ip : null
   };
 }
 async function readOlderVisits(storage, link, before) {
@@ -35781,15 +39060,15 @@ async function readDetail(storage, link) {
     if (!token) return void 0;
     const data = await api(storage, "stats/" + pageId(token, link), "GET", token);
     if (data === void 0) return void 0;
-    if (!isCount(data.views) || !Array.isArray(data.daily) || !Array.isArray(data.recent) || !data.daily.every((p) => typeof p.day === "string" && isCount(p.count))) return null;
-    if (!data.recent.every((t2) => typeof t2 === "string")) return null;
-    const recent = data.recent.slice(0, 5).map((t2) => new Date(t2));
-    if (recent.some((t2) => !Number.isFinite(t2.getTime()))) return null;
+    if (!isCount(data.views) || !Array.isArray(data.daily) || !Array.isArray(data.recent) || !data.daily.every((p2) => typeof p2.day === "string" && isCount(p2.count))) return null;
+    if (!data.recent.every((t3) => typeof t3 === "string")) return null;
+    const recent = data.recent.slice(0, 5).map((t3) => new Date(t3));
+    if (recent.some((t3) => !Number.isFinite(t3.getTime()))) return null;
     const readingSince = data.readingSince === null || typeof data.readingSince === "string" && /^\d{4}-\d{2}-\d{2}$/.test(data.readingSince) ? data.readingSince : void 0;
     const visits = Array.isArray(data.visits) && data.visits.length === data.recent.length ? data.visits.slice(0, 5).map(parseVisit) : void 0;
     const olderBefore = visits && isCount(data.olderBefore) && data.olderBefore > 0 ? data.olderBefore : void 0;
     return { views: data.views, daily: data.daily, recent, visitors: data.visitors, readingSince, visits, olderBefore };
-  } catch (e) {
+  } catch (e2) {
     return null;
   }
 }
@@ -35819,7 +39098,7 @@ async function readSummaries(storage, links) {
       if (summary) result.set(link, summary);
     }
     return result;
-  } catch (e) {
+  } catch (e2) {
     return null;
   }
 }
@@ -35833,9 +39112,9 @@ function normalizeLedger(raw) {
   if (!raw || typeof raw !== "object") return ledger;
   const entries = raw.entries;
   if (!Array.isArray(entries)) return ledger;
-  for (const e of entries) {
-    if (!e || typeof e !== "object") continue;
-    const { name, url, storageBase: storageBase2, notePath, publishedAt, bodyHash, live, sub } = e;
+  for (const e2 of entries) {
+    if (!e2 || typeof e2 !== "object") continue;
+    const { name, url, storageBase: storageBase2, notePath, publishedAt, bodyHash, live, sub } = e2;
     if (typeof name !== "string" || !name) continue;
     if (typeof url !== "string" || typeof notePath !== "string") continue;
     ledger.entries.push({
@@ -35852,10 +39131,10 @@ function normalizeLedger(raw) {
   return ledger;
 }
 function findByName(ledger, name) {
-  return ledger.entries.find((e) => e.name === name);
+  return ledger.entries.find((e2) => e2.name === name);
 }
 function findLiveByNotePath(ledger, notePath) {
-  return ledger.entries.find((e) => e.live && e.notePath === notePath);
+  return ledger.entries.find((e2) => e2.live && e2.notePath === notePath);
 }
 function recordPublish(ledger, entry) {
   const existing = findByName(ledger, entry.name);
@@ -35863,16 +39142,16 @@ function recordPublish(ledger, entry) {
   else ledger.entries.push(entry);
 }
 function markUnpublished(ledger, name) {
-  const e = findByName(ledger, name);
-  if (!e || !e.live) return false;
-  e.live = false;
+  const e2 = findByName(ledger, name);
+  if (!e2 || !e2.live) return false;
+  e2.live = false;
   return true;
 }
 function renameNotePath(ledger, oldPath, newPath) {
   let changed = false;
-  for (const e of ledger.entries) {
-    if (e.notePath === oldPath) {
-      e.notePath = newPath;
+  for (const e2 of ledger.entries) {
+    if (e2.notePath === oldPath) {
+      e2.notePath = newPath;
       changed = true;
     }
   }
@@ -35895,29 +39174,29 @@ function findOrphans(ledger, getFrontmatter, noteExists) {
 }
 
 // src/ui/log-stats.ts
-var import_obsidian11 = require("obsidian");
+var import_obsidian10 = require("obsidian");
 function mountLogStats(parent, snapshot, links, mode) {
   if (snapshot === void 0) return;
   const panel = parent.createDiv({ cls: "opal-log-stats" });
   const line = panel.createDiv({ cls: "opal-log-summary" });
-  (0, import_obsidian11.setIcon)(line.createSpan(), "bot");
-  line.createEl("strong", { text: t("logs.window") });
-  (0, import_obsidian11.setTooltip)(line, t("logs.hint"));
-  const label = panel.createDiv({ text: t("logs.loading"), attr: { role: "status" } });
+  (0, import_obsidian10.setIcon)(line.createSpan(), "bot");
+  line.createEl("strong", { text: t2("logs.window") });
+  (0, import_obsidian10.setTooltip)(line, t2("logs.hint"));
+  const label = panel.createDiv({ text: t2("logs.loading"), attr: { role: "status" } });
   void snapshot.then((report) => {
     if (!panel.isConnected) return;
     const pages = [...new Set(links)].map((link) => requestsFor(report, link)).filter((page) => !!page);
     if (!pages.length) {
-      label.setText(t(report.status === "ready" ? "logs.unmatched" : "logs." + report.status));
+      label.setText(t2(report.status === "ready" ? "logs.unmatched" : "logs." + report.status));
       return;
     }
-    const count = pages.reduce((n, page) => n + page.count, 0);
+    const count = pages.reduce((n2, page) => n2 + page.count, 0);
     const last = pages.reduce((ms, page) => Math.max(ms, page.last), 0);
     const stamp2 = (ms) => ms ? new Date(ms).toLocaleString(getLanguage()) : "\u2014";
-    label.setText(t("logs.summary", { count: count.toLocaleString(), time: stamp2(last) }));
-    if (report.status === "partial") panel.createDiv({ text: t("logs.partial") });
+    label.setText(t2("logs.summary", { count: count.toLocaleString(), time: stamp2(last) }));
+    if (report.status === "partial") panel.createDiv({ text: t2("logs.partial") });
     if (mode !== "detail") return;
-    for (const [name, info] of [...pages[0].agents].sort((a, b) => b[1].last - a[1].last)) {
+    for (const [name, info] of [...pages[0].agents].sort((a2, b2) => b2[1].last - a2[1].last)) {
       const entry = panel.createDiv({ cls: "opal-log-agent" });
       entry.createEl("strong", { text: name + " \xD7 " + info.count.toLocaleString() });
       entry.createEl("time", { text: stamp2(info.last), attr: { datetime: new Date(info.last).toISOString() } });
@@ -35926,34 +39205,34 @@ function mountLogStats(parent, snapshot, links, mode) {
 }
 
 // src/ui/share-stats.ts
-var import_obsidian14 = require("obsidian");
+var import_obsidian13 = require("obsidian");
 
 // src/analytics/native-stats.ts
-var import_obsidian12 = require("obsidian");
+var import_obsidian11 = require("obsidian");
 function onRepublishClick(republish) {
   return () => {
     void republish().catch((error) => {
-      const message = error instanceof Error ? error.message : typeof error === "string" ? error : t("toast.unknownError");
-      new import_obsidian12.Notice(t("toast.publishFailed", { error: message }));
+      const message = error instanceof Error ? error.message : typeof error === "string" ? error : t2("toast.unknownError");
+      new import_obsidian11.Notice(t2("toast.publishFailed", { error: message }));
     });
   };
 }
 function renderRepublishPrompt(parent, republish) {
-  parent.createDiv({ cls: "opal-period-note", text: t("stats.republish") });
+  parent.createDiv({ cls: "opal-period-note", text: t2("stats.republish") });
   if (!republish) return;
   const button = parent.createEl("button", {
     cls: "opal-stats-republish mod-cta",
-    text: t("popover.btn.update")
+    text: t2("popover.btn.update")
   });
   const submit = async () => {
     if (button.disabled) return;
     button.disabled = true;
-    button.setText(t("toast.uploading"));
+    button.setText(t2("toast.uploading"));
     try {
       await republish();
     } finally {
       button.disabled = false;
-      button.setText(t("popover.btn.update"));
+      button.setText(t2("popover.btn.update"));
     }
   };
   button.addEventListener("click", onRepublishClick(submit));
@@ -35961,18 +39240,18 @@ function renderRepublishPrompt(parent, republish) {
 function publishedRows(rows, mode) {
   if (mode === "zero") return rows.filter((row) => !row.untracked && row.views === 0);
   if (mode === "recent") {
-    return [...rows].sort((a, b) => {
+    return [...rows].sort((a2, b2) => {
       var _a2, _b2, _c, _d;
-      return ((_b2 = (_a2 = b.lastVisit) == null ? void 0 : _a2.getTime()) != null ? _b2 : 0) - ((_d = (_c = a.lastVisit) == null ? void 0 : _c.getTime()) != null ? _d : 0);
+      return ((_b2 = (_a2 = b2.lastVisit) == null ? void 0 : _a2.getTime()) != null ? _b2 : 0) - ((_d = (_c = a2.lastVisit) == null ? void 0 : _c.getTime()) != null ? _d : 0);
     });
   }
   return rows;
 }
 function visitLabel(views, latest, now = Date.now()) {
-  if (!views) return t("stats.never");
-  if (!latest) return t(latest === null ? "stats.detail.noTrend" : "popover.stats.recentVisitsUnavailable");
+  if (!views) return t2("stats.never");
+  if (!latest) return t2(latest === null ? "stats.detail.noTrend" : "popover.stats.recentVisitsUnavailable");
   const minutes = Math.floor((now - latest.getTime()) / 6e4);
-  if (minutes < 1) return t("stats.justNow");
+  if (minutes < 1) return t2("stats.justNow");
   const relative = new Intl.RelativeTimeFormat(getLanguage());
   if (minutes < 60) return relative.format(-minutes, "minute");
   if (minutes < 1440) return relative.format(-Math.floor(minutes / 60), "hour");
@@ -35980,13 +39259,13 @@ function visitLabel(views, latest, now = Date.now()) {
 }
 function readingStats(daily) {
   let ms = 0, durationSamples = 0, progressSamples = 0, reachedEnd = 0, short = 0;
-  for (const p of daily) {
-    if (![p.activeMs, p.durationSamples, p.progressSamples, p.reachedEnd, p.oneScreen].every((n) => Number.isSafeInteger(n) && n >= 0) || p.durationSamples > p.count || p.progressSamples > p.count || p.reachedEnd > p.progressSamples || p.oneScreen > p.reachedEnd || p.activeMs > p.durationSamples * 864e5) return null;
-    ms += p.activeMs;
-    durationSamples += p.durationSamples;
-    progressSamples += p.progressSamples;
-    reachedEnd += p.reachedEnd;
-    short += p.oneScreen;
+  for (const p2 of daily) {
+    if (![p2.activeMs, p2.durationSamples, p2.progressSamples, p2.reachedEnd, p2.oneScreen].every((n2) => Number.isSafeInteger(n2) && n2 >= 0) || p2.durationSamples > p2.count || p2.progressSamples > p2.count || p2.reachedEnd > p2.progressSamples || p2.oneScreen > p2.reachedEnd || p2.activeMs > p2.durationSamples * 864e5) return null;
+    ms += p2.activeMs;
+    durationSamples += p2.durationSamples;
+    progressSamples += p2.progressSamples;
+    reachedEnd += p2.reachedEnd;
+    short += p2.oneScreen;
   }
   return {
     averageMs: durationSamples ? ms / durationSamples : null,
@@ -35998,9 +39277,9 @@ function readingStats(daily) {
   };
 }
 function duration(ms) {
-  if (ms == null) return t("stats.views.unknown");
+  if (ms == null) return t2("stats.views.unknown");
   const seconds = Math.round(ms / 1e3);
-  return t(seconds >= 60 ? "stats.minutesSeconds" : "stats.seconds", {
+  return t2(seconds >= 60 ? "stats.minutesSeconds" : "stats.seconds", {
     min: String(Math.floor(seconds / 60)),
     sec: String(seconds % 60)
   });
@@ -36008,14 +39287,14 @@ function duration(ms) {
 function periodStats(data, days) {
   var _a2;
   const daily = data.daily.slice(-days);
-  if (daily.length !== days || !daily.every((p, i2) => Date.parse(p.day) === Date.parse(daily[0].day) + i2 * 864e5)) return null;
-  const views = daily.reduce((sum, p) => sum + p.count, 0);
-  const measured = daily.reduce((sum, p) => {
+  if (daily.length !== days || !daily.every((p2, i3) => Date.parse(p2.day) === Date.parse(daily[0].day) + i3 * 864e5)) return null;
+  const views = daily.reduce((sum, p2) => sum + p2.count, 0);
+  const measured = daily.reduce((sum, p2) => {
     var _a3;
-    return sum + ((_a3 = p.measured) != null ? _a3 : 0);
+    return sum + ((_a3 = p2.measured) != null ? _a3 : 0);
   }, 0);
   const uv = (_a2 = data.visitors) == null ? void 0 : _a2[days];
-  const valid = Number.isSafeInteger(uv) && uv >= 0 && uv <= measured && (uv > 0 || views === 0) && daily.every((p) => Number.isSafeInteger(p.measured) && p.measured >= 0 && p.measured <= p.count);
+  const valid = Number.isSafeInteger(uv) && uv >= 0 && uv <= measured && (uv > 0 || views === 0) && daily.every((p2) => Number.isSafeInteger(p2.measured) && p2.measured >= 0 && p2.measured <= p2.count);
   return { daily, views, measured, visitors: valid ? uv : null, reading: readingStats(daily) };
 }
 function renderPeriod(parent, data, days) {
@@ -36023,57 +39302,57 @@ function renderPeriod(parent, data, days) {
   parent.empty();
   const period = periodStats(data, days);
   if (!period) {
-    parent.createDiv({ cls: "opal-detail-empty", text: t("stats.periodUnavailable") });
+    parent.createDiv({ cls: "opal-detail-empty", text: t2("stats.periodUnavailable") });
     return;
   }
   const { daily, views, measured, visitors } = period;
   const metrics = parent.createDiv({ cls: "opal-period-metrics" });
   for (const [key, count] of [["stats.periodViews", views], ["stats.visitors", visitors]]) {
     const metric = metrics.createDiv();
-    metric.createSpan({ text: t(key) });
-    metric.createEl("strong", { text: (_a2 = count == null ? void 0 : count.toLocaleString()) != null ? _a2 : t("stats.views.unknown") });
+    metric.createSpan({ text: t2(key) });
+    metric.createEl("strong", { text: (_a2 = count == null ? void 0 : count.toLocaleString()) != null ? _a2 : t2("stats.views.unknown") });
   }
   const { reading } = period;
   if (data.readingSince !== void 0) {
     const average = metrics.createDiv();
-    average.createSpan({ text: t("stats.averageTime") });
+    average.createSpan({ text: t2("stats.averageTime") });
     average.createEl("strong", { text: duration(reading == null ? void 0 : reading.averageMs) });
     if (reading == null ? void 0 : reading.durationSamples) {
-      average.createSpan({ text: t("stats.samples", { n: reading.durationSamples.toLocaleString() }) });
+      average.createSpan({ text: t2("stats.samples", { n: reading.durationSamples.toLocaleString() }) });
     }
     const rate = metrics.createDiv();
-    rate.createSpan({ text: t("stats.endRate") });
-    rate.createEl("strong", { text: (reading == null ? void 0 : reading.endRate) == null ? t("stats.views.unknown") : reading.endRate.toLocaleString(getLanguage(), { style: "percent", maximumFractionDigits: 1 }) });
+    rate.createSpan({ text: t2("stats.endRate") });
+    rate.createEl("strong", { text: (reading == null ? void 0 : reading.endRate) == null ? t2("stats.views.unknown") : reading.endRate.toLocaleString(getLanguage(), { style: "percent", maximumFractionDigits: 1 }) });
     if (reading == null ? void 0 : reading.progressSamples) {
       rate.createSpan({ text: ` (${reading.reachedEnd}/${reading.progressSamples})` });
     }
     if (reading == null ? void 0 : reading.short) parent.createDiv({
       cls: "opal-period-note",
-      text: t("stats.shortSamples", { n: reading.short.toLocaleString() })
+      text: t2("stats.shortSamples", { n: reading.short.toLocaleString() })
     });
     if (data.readingSince) parent.createDiv({
       cls: "opal-period-note",
-      text: t("stats.readingSince", { day: data.readingSince })
+      text: t2("stats.readingSince", { day: data.readingSince })
     });
     if (views && (!(reading == null ? void 0 : reading.durationSamples) || !(reading == null ? void 0 : reading.progressSamples))) {
-      parent.createDiv({ cls: "opal-period-note", text: t("stats.readingUnavailable") });
+      parent.createDiv({ cls: "opal-period-note", text: t2("stats.readingUnavailable") });
     }
   }
   if (visitors === null || measured < views) {
     parent.createDiv({
       cls: "opal-period-note",
-      text: visitors === null ? t("stats.uvUnavailable") : t("stats.coverage", {
+      text: visitors === null ? t2("stats.uvUnavailable") : t2("stats.coverage", {
         measured: measured.toLocaleString(),
         views: views.toLocaleString()
       })
     });
   }
-  const max = Math.max(1, ...daily.map((p) => p.count));
+  const max = Math.max(1, ...daily.map((p2) => p2.count));
   const chart = parent.createDiv({ cls: "opal-detail-spark" });
   for (const point of daily) {
     const bar = chart.createDiv({ cls: "opal-detail-spark-bar" });
     bar.setCssProps({ "--opal-bar-h": `${Math.round(point.count / max * 100)}%` });
-    bar.setAttribute("aria-label", `${point.day} UTC \xB7 ${t("stats.viewsCount", { count: point.count.toLocaleString() })}`);
+    bar.setAttribute("aria-label", `${point.day} UTC \xB7 ${t2("stats.viewsCount", { count: point.count.toLocaleString() })}`);
     if (point.count) bar.addClass("is-active");
   }
   const dates = parent.createDiv({ cls: "opal-period-dates" });
@@ -36118,16 +39397,16 @@ var provinces = /* @__PURE__ */ new Map([
   ["ZJ", "\u6D59\u6C5F"]
 ]);
 function visitFields(visit) {
-  const missing = t("stats.views.unknown");
+  const missing = t2("stats.views.unknown");
   const device = visit == null ? void 0 : visit.device;
   const region = visit == null ? void 0 : visit.region;
-  const place = provinces.has(region) ? getLanguage() === "zh" ? provinces.get(region) : "CN-" + region : t("stats.device.unknown");
+  const place = provinces.has(region) ? getLanguage() === "zh" ? provinces.get(region) : "CN-" + region : t2("stats.device.unknown");
   const label = ["desktop", "tablet", "phone"].includes(device) ? device : "unknown";
   return [
     device ? place : missing,
-    device ? t("stats.device." + label) : missing,
+    device ? t2("stats.device." + label) : missing,
     duration(visit == null ? void 0 : visit.activeMs),
-    (visit == null ? void 0 : visit.progress) == null ? missing : visit.progress + "%" + (visit.oneScreen ? t("stats.oneScreen") : "")
+    (visit == null ? void 0 : visit.progress) == null ? missing : visit.progress + "%" + (visit.oneScreen ? t2("stats.oneScreen") : "")
   ];
 }
 function renderVisits(parent, data, loadOlder) {
@@ -36137,13 +39416,13 @@ function renderVisits(parent, data, loadOlder) {
     parent.createDiv({ cls: "opal-detail-empty", text: visitLabel(data.views, null) });
     return;
   }
-  const showIp = !!data.olderBefore || ((_a2 = data.visits) == null ? void 0 : _a2.some((v) => v.ip));
-  const labels = ["stats.region", "stats.device", "stats.activeTime", "stats.progress"].map((key) => t(key));
+  const showIp = !!data.olderBefore || ((_a2 = data.visits) == null ? void 0 : _a2.some((v2) => v2.ip));
+  const labels = ["stats.region", "stats.device", "stats.activeTime", "stats.progress"].map((key) => t2(key));
   if (showIp) labels.unshift("IP");
   if (data.readingSince !== void 0) {
     const table = parent.createDiv({ cls: "opal-visits-scroll" }).createEl("table", { cls: "opal-visits-table" });
     const header = table.createEl("thead").createEl("tr");
-    for (const text of [t("stats.visitTime"), ...labels]) {
+    for (const text of [t2("stats.visitTime"), ...labels]) {
       header.createEl("th", { text, attr: { scope: "col" } });
     }
     const body = table.createEl("tbody");
@@ -36157,13 +39436,13 @@ function renderVisits(parent, data, loadOlder) {
       if (showIp) row.createEl("td", { cls: "opal-visit-ip", text: (_a3 = visit == null ? void 0 : visit.ip) != null ? _a3 : "\u2014" });
       for (const text of visitFields(visit)) row.createEl("td", { text });
     };
-    data.recent.forEach((date, i2) => {
+    data.recent.forEach((date, i3) => {
       var _a3;
-      return append(date, (_a3 = data.visits) == null ? void 0 : _a3[i2]);
+      return append(date, (_a3 = data.visits) == null ? void 0 : _a3[i3]);
     });
     let before = data.olderBefore;
     if (!before) return;
-    const more = parent.createEl("button", { cls: "opal-visit-more", text: t("stats.older") });
+    const more = parent.createEl("button", { cls: "opal-visit-more", text: t2("stats.older") });
     more.addEventListener("click", async () => {
       if (more.disabled || !before) return;
       more.disabled = true;
@@ -36173,9 +39452,9 @@ function renderVisits(parent, data, loadOlder) {
         for (const { date, visit } of page.entries) append(date, visit);
         before = page.olderBefore;
         if (!before) more.remove();
-        else more.setText(t("stats.older"));
-      } catch (e) {
-        more.setText(t("stats.olderRetry"));
+        else more.setText(t2("stats.older"));
+      } catch (e2) {
+        more.setText(t2("stats.olderRetry"));
       } finally {
         more.disabled = false;
       }
@@ -36208,16 +39487,16 @@ function groupVisits(entries) {
 var VisitHistory = class {
   constructor(data) {
     var _a2;
-    this.entries = data.recent.map((date, i2) => {
+    this.entries = data.recent.map((date, i3) => {
       var _a3;
-      return { date, visit: (_a3 = data.visits) == null ? void 0 : _a3[i2] };
+      return { date, visit: (_a3 = data.visits) == null ? void 0 : _a3[i3] };
     });
     this.before = data.olderBefore;
     this.end = Date.parse((_a2 = data.daily[data.daily.length - 1]) == null ? void 0 : _a2.day) + 864e5;
   }
   window(days) {
     const start = this.end - days * 864e5;
-    return this.entries.filter((e) => e.date.getTime() >= start && e.date.getTime() < this.end);
+    return this.entries.filter((e2) => e2.date.getTime() >= start && e2.date.getTime() < this.end);
   }
   hasMore(days) {
     const oldest = this.entries[this.entries.length - 1];
@@ -36231,9 +39510,9 @@ var VisitHistory = class {
 };
 
 // src/ui/share-visitors.ts
-var import_obsidian13 = require("obsidian");
+var import_obsidian12 = require("obsidian");
 function compactDuration(ms) {
-  if (ms == null) return t("stats.views.unknown");
+  if (ms == null) return t2("stats.views.unknown");
   const seconds = Math.round(ms / 1e3);
   return seconds < 60 ? seconds + "\u2033" : Math.floor(seconds / 60) + "\u2032" + String(seconds % 60).padStart(2, "0") + "\u2033";
 }
@@ -36253,27 +39532,27 @@ function identity(row, { visit }) {
   const badge = name.createSpan({ cls: "opal-avatar" });
   if (key) {
     let hash = 0;
-    for (const c of key) hash = Math.imul(hash, 31) + c.charCodeAt(0) >>> 0;
+    for (const c2 of key) hash = Math.imul(hash, 31) + c2.charCodeAt(0) >>> 0;
     const icons = ["flower", "diamond", "triangle", "hexagon", "clover", "star", "asterisk", "shapes"];
     row.addClass("opal-hue-" + hash % 7);
-    (0, import_obsidian13.setIcon)(badge, icons[(hash >>> 8) % icons.length]);
+    (0, import_obsidian12.setIcon)(badge, icons[(hash >>> 8) % icons.length]);
     badge.toggleClass("is-inferred", !visit.visitorKey);
-    (0, import_obsidian13.setTooltip)(badge, t(visit.visitorKey ? "popover.stats.groupHint" : "popover.stats.grouping"));
-  } else (0, import_obsidian13.setIcon)(badge, "help-circle");
+    (0, import_obsidian12.setTooltip)(badge, t2(visit.visitorKey ? "popover.stats.groupHint" : "popover.stats.grouping"));
+  } else (0, import_obsidian12.setIcon)(badge, "help-circle");
   const text = name.createDiv();
-  const ip = text.createDiv({ cls: "opal-visit-ip", text: (_a2 = visit == null ? void 0 : visit.ip) != null ? _a2 : t("popover.stats.noIp") });
-  if (visit == null ? void 0 : visit.ip) (0, import_obsidian13.setTooltip)(ip, visit.ip);
+  const ip = text.createDiv({ cls: "opal-visit-ip", text: (_a2 = visit == null ? void 0 : visit.ip) != null ? _a2 : t2("popover.stats.noIp") });
+  if (visit == null ? void 0 : visit.ip) (0, import_obsidian12.setTooltip)(ip, visit.ip);
   const [region, device] = visitFields(visit);
   if (visit == null ? void 0 : visit.device) {
     const meta = text.createDiv({ cls: "opal-meta" });
     const icon = visit.device === "desktop" ? "monitor" : visit.device === "phone" ? "smartphone" : visit.device === "tablet" ? "tablet" : "help-circle";
-    (0, import_obsidian13.setIcon)(meta.createSpan(), icon);
-    meta.createSpan({ text: [device, region, key && !visit.visitorKey ? t("popover.stats.guess") : ""].filter(Boolean).join(" \xB7 ") });
+    (0, import_obsidian12.setIcon)(meta.createSpan(), icon);
+    meta.createSpan({ text: [device, region, key && !visit.visitorKey ? t2("popover.stats.guess") : ""].filter(Boolean).join(" \xB7 ") });
   }
 }
 function renderTime(row, date) {
   const time = row.createEl("time", { text: visitLabel(1, date), attr: { datetime: date.toISOString() } });
-  (0, import_obsidian13.setTooltip)(time, date.toLocaleString(getLanguage()));
+  (0, import_obsidian12.setTooltip)(time, date.toLocaleString(getLanguage()));
 }
 function renderToday(parent, entries, count, lastVisit) {
   var _a2;
@@ -36281,48 +39560,48 @@ function renderToday(parent, entries, count, lastVisit) {
   const groups = groupVisits(entries);
   const heading = parent.createDiv({ cls: "opal-trend-heading" });
   if (!groups.length) {
-    heading.createEl("strong", { text: t("stats.list.recent") });
+    heading.createEl("strong", { text: t2("stats.list.recent") });
     for (const entry of entries.slice(0, 3)) {
       const row = parent.createDiv({ cls: "opal-today-row" });
       identity(row, entry);
       renderTime(row, entry.date);
       row.createSpan({ text: compactDuration((_a2 = entry.visit) == null ? void 0 : _a2.activeMs) });
     }
-    parent.createDiv({ cls: "opal-period-note", text: count ? t("popover.stats.unavailable") : lastVisit });
+    parent.createDiv({ cls: "opal-period-note", text: count ? t2("popover.stats.unavailable") : lastVisit });
     return;
   }
-  heading.createEl("strong", { text: t("popover.stats.todayGroups", { n: String(groups.length) }) });
-  heading.createEl("small", { text: t("stats.list.recent") });
+  heading.createEl("strong", { text: t2("popover.stats.todayGroups", { n: String(groups.length) }) });
+  heading.createEl("small", { text: t2("stats.list.recent") });
   for (const group of groups.slice(0, 3)) {
     const row = parent.createDiv({ cls: "opal-today-row" });
     const first = group.entries[0];
     identity(row, first);
     renderTime(row, first.date);
-    const qty = row.createSpan({ text: group.entries.length + " " + t("stats.card.unit.views") });
+    const qty = row.createSpan({ text: group.entries.length + " " + t2("stats.card.unit.views") });
     qty.toggleClass("is-repeat", group.entries.length > 1);
   }
-  if (groups.length > 3) parent.createDiv({ cls: "opal-period-note", text: t("popover.stats.moreToday", { n: String(groups.length - 3) }) });
+  if (groups.length > 3) parent.createDiv({ cls: "opal-period-note", text: t2("popover.stats.moreToday", { n: String(groups.length - 3) }) });
 }
 function renderGroups(parent, entries, byTime, sort) {
   parent.empty();
   const groups = groupVisits(entries);
   if (!groups.length) return;
   const title = parent.createDiv({ cls: "opal-trend-heading" });
-  title.createEl("strong", { text: t("popover.stats.groups", { n: String(groups.length) }) });
-  title.createEl("small", { text: t("popover.stats.repeats", { n: String(groups.filter((g) => g.entries.length > 1).length) }) });
+  title.createEl("strong", { text: t2("popover.stats.groups", { n: String(groups.length) }) });
+  title.createEl("small", { text: t2("popover.stats.repeats", { n: String(groups.filter((g2) => g2.entries.length > 1).length) }) });
   const labels = parent.createDiv({ cls: "opal-group-row opal-columns" });
-  labels.createSpan({ text: "IP / " + t("stats.device") });
+  labels.createSpan({ text: "IP / " + t2("stats.device") });
   for (const recent of [true, false]) {
-    const b = labels.createEl("button", {
+    const b2 = labels.createEl("button", {
       cls: "clickable-icon",
-      text: t(recent ? "stats.list.recent" : "popover.stats.count"),
+      text: t2(recent ? "stats.list.recent" : "popover.stats.count"),
       attr: { "aria-pressed": String(recent === byTime) }
     });
-    if (recent === byTime) (0, import_obsidian13.setIcon)(b.createSpan(), "chevron-down");
-    b.addEventListener("click", () => sort(recent));
+    if (recent === byTime) (0, import_obsidian12.setIcon)(b2.createSpan(), "chevron-down");
+    b2.addEventListener("click", () => sort(recent));
   }
-  labels.createSpan({ text: t("popover.stats.totalTime") });
-  if (!byTime) groups.sort((a, b) => b.entries.length - a.entries.length);
+  labels.createSpan({ text: t2("popover.stats.totalTime") });
+  if (!byTime) groups.sort((a2, b2) => b2.entries.length - a2.entries.length);
   for (const group of groups) {
     const row = parent.createDiv({ cls: "opal-group-row" });
     const list = group.entries;
@@ -36333,14 +39612,14 @@ function renderGroups(parent, entries, byTime, sort) {
     if (list.length > 8) dots.createSpan({ text: "\u2026" });
     for (const entry of list.slice(0, 8).reverse()) {
       const dot = dots.createSpan({ cls: "opal-dot" });
-      (0, import_obsidian13.setTooltip)(dot, [stamp(entry.date), entry.visit.ip, ...visitFields(entry.visit)].filter(Boolean).join(" \xB7 "));
+      (0, import_obsidian12.setTooltip)(dot, [stamp(entry.date), entry.visit.ip, ...visitFields(entry.visit)].filter(Boolean).join(" \xB7 "));
     }
     dots.createEl("strong", { text: String(list.length) });
-    const samples = list.filter((e) => e.visit.activeMs != null);
-    const total = row.createSpan({ text: compactDuration(samples.length ? samples.reduce((s, e) => s + e.visit.activeMs, 0) : null) });
-    (0, import_obsidian13.setTooltip)(total, t("popover.stats.samples", { n: String(samples.length) }));
+    const samples = list.filter((e2) => e2.visit.activeMs != null);
+    const total = row.createSpan({ text: compactDuration(samples.length ? samples.reduce((s2, e2) => s2 + e2.visit.activeMs, 0) : null) });
+    (0, import_obsidian12.setTooltip)(total, t2("popover.stats.samples", { n: String(samples.length) }));
   }
-  parent.createDiv({ cls: "opal-period-note", text: t("popover.stats.grouping") });
+  parent.createDiv({ cls: "opal-period-note", text: t2("popover.stats.grouping") });
 }
 function renderEntry(parent, entry) {
   const { date, visit } = entry;
@@ -36355,35 +39634,35 @@ function renderEntry(parent, entry) {
     track.createSpan();
   }
   progress.createSpan({ text: (visit == null ? void 0 : visit.progress) == null ? "\u2014" : visit.progress + "%" });
-  (0, import_obsidian13.setTooltip)(progress, [date.toLocaleString(getLanguage()), ...visitFields(visit)].join(" \xB7 "));
+  (0, import_obsidian12.setTooltip)(progress, [date.toLocaleString(getLanguage()), ...visitFields(visit)].join(" \xB7 "));
 }
 var preview = 5;
 function renderRecords(parent, entries, open, onChange) {
   parent.empty();
   if (!entries.length) return;
   const title = parent.createDiv({ cls: "opal-trend-heading" });
-  title.createEl("strong", { text: t("popover.stats.records") });
+  title.createEl("strong", { text: t2("popover.stats.records") });
   const caption = title.createEl("small");
-  title.createEl("small", { text: t("popover.stats.local") });
+  title.createEl("small", { text: t2("popover.stats.local") });
   const labels = parent.createDiv({ cls: "opal-record-row opal-columns" });
-  for (const label2 of ["IP / " + t("stats.device"), t("stats.visitTime"), t("stats.activeTime"), t("stats.progress")]) {
+  for (const label2 of ["IP / " + t2("stats.device"), t2("stats.visitTime"), t2("stats.activeTime"), t2("stats.progress")]) {
     labels.createSpan({ text: label2 });
   }
   for (const entry of entries.slice(0, preview)) renderEntry(parent, entry);
-  const n = entries.length;
-  caption.setText(t("popover.stats.all", { n: String(n) }));
-  if (n <= preview) return;
+  const n2 = entries.length;
+  caption.setText(t2("popover.stats.all", { n: String(n2) }));
+  if (n2 <= preview) return;
   const rest = parent.createDiv();
   const button = parent.createEl("button", { cls: "clickable-icon opal-record-toggle" });
   const label = button.createSpan();
-  (0, import_obsidian13.setIcon)(button.createSpan(), "chevron-down");
+  (0, import_obsidian12.setIcon)(button.createSpan(), "chevron-down");
   function setOpen(value) {
     open = value;
     rest.hidden = !open;
     if (open && !rest.childElementCount) for (const entry of entries.slice(preview)) renderEntry(rest, entry);
-    caption.setText(t(open ? "popover.stats.all" : "popover.stats.preview", { n: String(n) }));
+    caption.setText(t2(open ? "popover.stats.all" : "popover.stats.preview", { n: String(n2) }));
     button.setAttr("aria-expanded", String(open));
-    label.setText(t(open ? "popover.stats.less" : "popover.stats.older", { n: String(n - preview) }));
+    label.setText(t2(open ? "popover.stats.less" : "popover.stats.older", { n: String(n2 - preview) }));
   }
   button.addEventListener("click", () => {
     setOpen(!open);
@@ -36397,7 +39676,7 @@ function renderRecords(parent, entries, open, onChange) {
 var ranges = [7, 14, 30];
 function countUp(node, value, previous) {
   if (value == null) {
-    node.setText(t("stats.views.unknown"));
+    node.setText(t2("stats.views.unknown"));
     return;
   }
   const format = new Intl.NumberFormat(getLanguage());
@@ -36418,34 +39697,34 @@ function countUp(node, value, previous) {
 }
 function renderChart(parent, period) {
   const { daily } = period;
-  const max = Math.max(1, ...daily.map((p) => p.count));
+  const max = Math.max(1, ...daily.map((p2) => p2.count));
   const chart = parent.createDiv({ cls: "opal-trend-chart", attr: {
     tabindex: "0",
     role: "slider",
-    "aria-label": t("popover.stats.daily"),
+    "aria-label": t2("popover.stats.daily"),
     "aria-valuemin": "1",
     "aria-valuemax": String(daily.length)
   } });
-  const label = (i2) => daily[i2].day.slice(5) + " UTC \xB7 " + t("stats.viewsCount", {
-    count: daily[i2].count.toLocaleString()
+  const label = (i3) => daily[i3].day.slice(5) + " UTC \xB7 " + t2("stats.viewsCount", {
+    count: daily[i3].count.toLocaleString()
   });
-  const columns = daily.map((point, i2) => {
+  const columns = daily.map((point, i3) => {
     const slot = chart.createDiv({ cls: "opal-trend-slot" });
     slot.toggleClass("is-peak", point.count === max);
     slot.toggleClass("is-zero", !point.count);
     slot.setCssProps({
       "--opal-height": 100 * point.count / max + "%",
-      "--opal-delay": 350 * i2 / daily.length + "ms"
+      "--opal-delay": 350 * i3 / daily.length + "ms"
     });
     slot.createSpan();
-    slot.addEventListener("pointerenter", () => select(i2));
+    slot.addEventListener("pointerenter", () => select(i3));
     return slot;
   });
   const tip = chart.createDiv({ cls: "opal-trend-tip", attr: { "aria-hidden": "true" } });
   let index = daily.length - 1;
-  function select(i2, show = true) {
+  function select(i3, show = true) {
     columns[index].removeClass("is-selected");
-    index = Math.min(columns.length - 1, Math.max(0, i2));
+    index = Math.min(columns.length - 1, Math.max(0, i3));
     chart.setAttr("aria-valuenow", index + 1);
     chart.setAttr("aria-valuetext", label(index));
     chart.toggleClass("is-inspecting", show);
@@ -36458,10 +39737,10 @@ function renderChart(parent, period) {
   chart.addEventListener("pointerleave", () => select(index, false));
   chart.addEventListener("blur", () => select(index, false));
   chart.addEventListener("focus", () => select(index));
-  chart.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      e.preventDefault();
-      select(index + (e.key === "ArrowRight" ? 1 : -1));
+  chart.addEventListener("keydown", (e2) => {
+    if (e2.key === "ArrowRight" || e2.key === "ArrowLeft") {
+      e2.preventDefault();
+      select(index + (e2.key === "ArrowRight" ? 1 : -1));
     }
   });
 }
@@ -36471,41 +39750,41 @@ function renderMetrics(parent, period, data) {
   function metric(icon, key, value, note) {
     const item = numbers.createDiv();
     const label = item.createSpan();
-    (0, import_obsidian14.setIcon)(label.createSpan(), icon);
-    label.createSpan({ text: t(key) });
+    (0, import_obsidian13.setIcon)(label.createSpan(), icon);
+    label.createSpan({ text: t2(key) });
     item.createEl("strong", { text: value });
     if (note) item.createEl("small", { text: note });
   }
-  const { views, visitors, measured, reading: r, daily } = period;
+  const { views, visitors, measured, reading: r2, daily } = period;
   metric("eye", "stats.periodViews", views.toLocaleString());
   metric(
     "users",
     "stats.visitors",
     (_a2 = visitors == null ? void 0 : visitors.toLocaleString()) != null ? _a2 : "\u2014",
-    t("popover.stats.measured", { n: measured.toLocaleString() })
+    t2("popover.stats.measured", { n: measured.toLocaleString() })
   );
   if (data.readingSince !== void 0) {
     metric(
       "book-open",
       "stats.endRate",
-      (r == null ? void 0 : r.endRate) == null ? "\u2014" : Math.round(r.endRate * 100) + "%",
-      (r == null ? void 0 : r.progressSamples) ? r.reachedEnd + " / " + r.progressSamples : ""
+      (r2 == null ? void 0 : r2.endRate) == null ? "\u2014" : Math.round(r2.endRate * 100) + "%",
+      (r2 == null ? void 0 : r2.progressSamples) ? r2.reachedEnd + " / " + r2.progressSamples : ""
     );
     metric(
       "clock",
       "popover.stats.average",
-      compactDuration(r == null ? void 0 : r.averageMs),
-      (r == null ? void 0 : r.durationSamples) ? t("popover.stats.samples", { n: String(r.durationSamples) }) : ""
+      compactDuration(r2 == null ? void 0 : r2.averageMs),
+      (r2 == null ? void 0 : r2.durationSamples) ? t2("popover.stats.samples", { n: String(r2.durationSamples) }) : ""
     );
-    if (data.readingSince) (0, import_obsidian14.setTooltip)(numbers, t("stats.readingSince", { day: data.readingSince }));
-    if (r == null ? void 0 : r.short) parent.createDiv({ cls: "opal-period-note", text: t("stats.shortSamples", { n: String(r.short) }) });
-    if (views && (!(r == null ? void 0 : r.durationSamples) || !(r == null ? void 0 : r.progressSamples))) parent.createDiv({ cls: "opal-period-note", text: t("stats.readingUnavailable") });
+    if (data.readingSince) (0, import_obsidian13.setTooltip)(numbers, t2("stats.readingSince", { day: data.readingSince }));
+    if (r2 == null ? void 0 : r2.short) parent.createDiv({ cls: "opal-period-note", text: t2("stats.shortSamples", { n: String(r2.short) }) });
+    if (views && (!(r2 == null ? void 0 : r2.durationSamples) || !(r2 == null ? void 0 : r2.progressSamples))) parent.createDiv({ cls: "opal-period-note", text: t2("stats.readingUnavailable") });
   }
-  if (visitors == null) parent.createDiv({ cls: "opal-period-note", text: t("stats.uvUnavailable") });
+  if (visitors == null) parent.createDiv({ cls: "opal-period-note", text: t2("stats.uvUnavailable") });
   renderChart(parent, period);
   const dates = parent.createDiv({ cls: "opal-trend-dates" });
   dates.createSpan({ text: daily[0].day.slice(5) });
-  dates.createSpan({ text: t("popover.stats.daily") + " \xB7 UTC" });
+  dates.createSpan({ text: t2("popover.stats.daily") + " \xB7 UTC" });
   dates.createSpan({ text: daily[daily.length - 1].day.slice(5) });
 }
 function mountShareStats(root, actions, refresh, published, cached, load, loadOlder, republish) {
@@ -36520,7 +39799,7 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
   const drawer = root.createDiv({ cls: "opal-trend-drawer" });
   const extra = drawer.createDiv();
   const header = extra.createDiv({ cls: "opal-trend-heading" });
-  header.createEl("strong", { text: t("stats.title") });
+  header.createEl("strong", { text: t2("stats.title") });
   const tabs = header.createDiv({ cls: "opal-trend-tabs" });
   const metrics = extra.createDiv();
   const status = extra.createDiv({ attr: { role: "status" } });
@@ -36532,12 +39811,12 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
   total.createEl("small", { text: published.slice(0, -3), attr: { title: published } });
   const more = actions.createEl("button", { cls: "clickable-icon opal-trend-more" });
   const label = more.createSpan();
-  (0, import_obsidian14.setIcon)(more.createSpan(), "chevron-down");
-  const buttons = ranges.map((n) => {
-    const button = tabs.createEl("button", { cls: "clickable-icon", text: t("popover.stats.days", { days: String(n) }) });
+  (0, import_obsidian13.setIcon)(more.createSpan(), "chevron-down");
+  const buttons = ranges.map((n2) => {
+    const button = tabs.createEl("button", { cls: "clickable-icon", text: t2("popover.stats.days", { days: String(n2) }) });
     button.addEventListener("click", () => {
-      if (n === days) return;
-      days = n;
+      if (n2 === days) return;
+      days = n2;
       recordsOpen = false;
       paintPeriod();
     });
@@ -36547,19 +39826,19 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
     summary.empty();
     const week = periodStats(data, 7);
     if (!week) {
-      summary.createDiv({ cls: "opal-period-note", text: t("stats.periodUnavailable") });
+      summary.createDiv({ cls: "opal-period-note", text: t2("stats.periodUnavailable") });
       return;
     }
     const today = summary.createDiv({ cls: "opal-today" });
     const left = today.createDiv({ cls: "opal-today-count" });
-    left.createDiv({ text: t("popover.stats.today") });
+    left.createDiv({ text: t2("popover.stats.today") });
     const count = week.daily[6].count;
     countUp(left.createEl("strong"), count);
-    left.createEl("small", { text: t("popover.stats.yesterday", { n: String(week.daily[5].count) }) });
+    left.createEl("small", { text: t2("popover.stats.yesterday", { n: String(week.daily[5].count) }) });
     renderChart(left, week);
     const dates = left.createDiv({ cls: "opal-trend-dates" });
     dates.createSpan({ text: week.daily[0].day.slice(5) });
-    dates.createSpan({ text: "UTC", attr: { title: t("popover.stats.timeZone") } });
+    dates.createSpan({ text: "UTC", attr: { title: t2("popover.stats.timeZone") } });
     dates.createSpan({ text: week.daily[6].day.slice(5) });
     todayList = today.createDiv({ cls: "opal-today-list" });
   }
@@ -36570,7 +39849,7 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
     const entries = history.window(1);
     renderToday(todayList, entries, count, visitLabel(data.views, (_a2 = data.recent[0]) != null ? _a2 : null));
     if (entries.length < count && count) {
-      todayList.createDiv({ cls: "opal-period-note", text: t("popover.stats.partial", { n: String(entries.length), total: String(count) }) });
+      todayList.createDiv({ cls: "opal-period-note", text: t2("popover.stats.partial", { n: String(entries.length), total: String(count) }) });
     }
   }
   function paintGroups() {
@@ -36585,9 +39864,9 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
     const morePages = history.hasMore(expanded ? days : 1);
     const note = expanded ? status : todayStatus;
     if (morePages) {
-      if (loading) note.createDiv({ cls: "opal-period-note", text: t("popover.stats.loading") });
+      if (loading) note.createDiv({ cls: "opal-period-note", text: t2("popover.stats.loading") });
       else {
-        const retry = note.createEl("button", { cls: "clickable-icon opal-load-history", text: t(failed ? "stats.olderRetry" : "stats.older") });
+        const retry = note.createEl("button", { cls: "clickable-icon opal-load-history", text: t2(failed ? "stats.olderRetry" : "stats.older") });
         retry.addEventListener("click", () => void fetchHistory());
       }
     }
@@ -36595,7 +39874,7 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
     const entries = history.window(days);
     const period = periodStats(data, days);
     if (!morePages && period && entries.length < period.views) {
-      status.createDiv({ cls: "opal-period-note", text: t("popover.stats.partial", {
+      status.createDiv({ cls: "opal-period-note", text: t2("popover.stats.partial", {
         n: String(entries.length),
         total: String(period.views)
       }) });
@@ -36612,11 +39891,11 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
     failed = false;
     paintHistory();
     try {
-      for (let i2 = 0; i2 < 10 && snapshot.hasMore(expanded ? days : 1); i2++) {
+      for (let i3 = 0; i3 < 10 && snapshot.hasMore(expanded ? days : 1); i3++) {
         await snapshot.next(loadOlder);
         if (history !== snapshot || !root.isConnected) return;
       }
-    } catch (e) {
+    } catch (e2) {
       if (snapshot === history) failed = true;
     } finally {
       if (snapshot === history && root.isConnected) {
@@ -36627,11 +39906,11 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
     }
   }
   function paintPeriod() {
-    buttons.forEach((b, i2) => b.setAttr("aria-pressed", String(ranges[i2] === days)));
+    buttons.forEach((b2, i3) => b2.setAttr("aria-pressed", String(ranges[i3] === days)));
     metrics.empty();
     const period = periodStats(data, days);
     if (period) renderMetrics(metrics, period, data);
-    else metrics.createDiv({ cls: "opal-period-note", text: t("stats.periodUnavailable") });
+    else metrics.createDiv({ cls: "opal-period-note", text: t2("stats.periodUnavailable") });
     if (!loading && history.hasMore(expanded ? days : 1)) void fetchHistory();
     else paintHistory();
   }
@@ -36639,7 +39918,7 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
     expanded = open;
     recordsOpen = false;
     more.setAttr("aria-expanded", String(open));
-    label.setText(t(open ? "popover.stats.collapse" : "popover.stats.more"));
+    label.setText(t2(open ? "popover.stats.collapse" : "popover.stats.more"));
     root.toggleClass("is-expanded", open);
     drawer.inert = !open;
     if (open) paintPeriod();
@@ -36660,10 +39939,10 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
     if (!data) {
       setExpanded(false);
       if (data === void 0) renderRepublishPrompt(summary, republish);
-      else summary.createDiv({ cls: "opal-period-note", text: t("stats.loadError") });
+      else summary.createDiv({ cls: "opal-period-note", text: t2("stats.loadError") });
       return;
     }
-    views.setText(t("stats.detail.totalViews") + " \xB7 " + data.views.toLocaleString());
+    views.setText(t2("stats.detail.totalViews") + " \xB7 " + data.views.toLocaleString());
     paintToday();
     paintTodayList();
     if (expanded) paintPeriod();
@@ -36684,17 +39963,17 @@ function mountShareStats(root, actions, refresh, published, cached, load, loadOl
   setExpanded(false);
   more.hidden = !data;
   if (data) paint();
-  else summary.createDiv({ cls: "opal-period-note", text: t("popover.stats.loading") });
+  else summary.createDiv({ cls: "opal-period-note", text: t2("popover.stats.loading") });
   void reload();
   return agents2;
 }
 
 // src/ui/share-popover.ts
-var import_obsidian15 = require("obsidian");
+var import_obsidian14 = require("obsidian");
 var POPOVER_CLASS = "opal-share-popover";
-function formatDateTime(d) {
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+function formatDateTime(d2) {
+  const pad = (n2) => String(n2).padStart(2, "0");
+  return `${d2.getFullYear()}-${pad(d2.getMonth() + 1)}-${pad(d2.getDate())} ${pad(d2.getHours())}:${pad(d2.getMinutes())}:${pad(d2.getSeconds())}`;
 }
 var SharePopover = class {
   constructor(plugin) {
@@ -36898,7 +40177,7 @@ var SharePopover = class {
     card.addClass(`${POPOVER_CLASS}--error`);
     const row = card.createDiv({ cls: "opal-share-popover-progress" });
     const icon = row.createDiv({ cls: "opal-share-popover-erroricon" });
-    (0, import_obsidian15.setIcon)(icon, "alert-triangle");
+    (0, import_obsidian14.setIcon)(icon, "alert-triangle");
     row.createSpan({ text });
     this.position(card, anchor);
     this.registerDismiss(card, anchor);
@@ -36930,13 +40209,13 @@ var SharePopover = class {
   /** Wire up dismiss-on-outside-click / Escape. No-op if already registered. */
   registerDismiss(card, anchor) {
     if (this.onDocPointerDown) return;
-    this.onDocPointerDown = (e) => {
-      const target = e.target;
+    this.onDocPointerDown = (e2) => {
+      const target = e2.target;
       if (card.contains(target) || anchor.contains(target)) return;
       this.close();
     };
-    this.onKeyDown = (e) => {
-      if (e.key === "Escape") this.close();
+    this.onKeyDown = (e2) => {
+      if (e2.key === "Escape") this.close();
     };
     window.setTimeout(() => {
       if (!this.el || !this.onDocPointerDown || !this.onKeyDown) return;
@@ -36948,8 +40227,8 @@ var SharePopover = class {
     var _a2, _b2;
     const shareTime = (_b2 = (_a2 = this.plugin.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter) == null ? void 0 : _b2["share_time"];
     if (!shareTime) return null;
-    const d = new Date(shareTime);
-    return isNaN(d.getTime()) ? null : d;
+    const d2 = new Date(shareTime);
+    return isNaN(d2.getTime()) ? null : d2;
   }
   /**
    * Anchor the card next to the status-bar icon, flipping above/below based on
@@ -36990,7 +40269,7 @@ var SharePopover = class {
       this.progressFill = null;
       const el2 = card.createDiv({ cls: "opal-share-popover-success" });
       const check2 = el2.createDiv({ cls: "opal-share-popover-successicon" });
-      (0, import_obsidian15.setIcon)(check2, "check");
+      (0, import_obsidian14.setIcon)(check2, "check");
       el2.createSpan({ text: banner.text });
       return;
     }
@@ -37006,17 +40285,17 @@ var SharePopover = class {
     card.addClass(stale ? `${POPOVER_CLASS}--stale` : `${POPOVER_CLASS}--fresh`);
     if (banner) this.renderTopBanner(card, banner);
     const analytics = canReadAnalytics(this.plugin.settings);
-    const published = publishedAt && !isNaN(publishedAt.getTime()) ? t("popover.published", { time: formatDateTime(publishedAt) }) : "";
-    const status = t(stale ? "popover.badge.stale" : "popover.badge.fresh");
+    const published = publishedAt && !isNaN(publishedAt.getTime()) ? t2("popover.published", { time: formatDateTime(publishedAt) }) : "";
+    const status = t2(stale ? "popover.badge.stale" : "popover.badge.fresh");
     const header = card.createDiv({ cls: "opal-share-popover-header" });
     const icon = header.createDiv({ cls: "opal-share-popover-icon" });
-    (0, import_obsidian15.setIcon)(icon, analytics ? "file-text" : "globe");
+    (0, import_obsidian14.setIcon)(icon, analytics ? "file-text" : "globe");
     if (analytics) {
       card.addClass("opal-share-popover--native");
-      (0, import_obsidian15.setTooltip)(icon, [t("popover.title"), status, published].filter(Boolean).join(" \xB7 "));
+      (0, import_obsidian14.setTooltip)(icon, [t2("popover.title"), status, published].filter(Boolean).join(" \xB7 "));
     } else {
       const headText = header.createDiv({ cls: "opal-share-popover-headtext" });
-      headText.createDiv({ cls: "opal-share-popover-title", text: t("popover.title") });
+      headText.createDiv({ cls: "opal-share-popover-title", text: t2("popover.title") });
       header.createSpan({ cls: "opal-share-popover-badge", text: status });
     }
     const identity2 = analytics ? header.createDiv({ cls: "opal-share-popover-headtext" }) : card;
@@ -37028,23 +40307,23 @@ var SharePopover = class {
       href: shareLink,
       attr: { target: "_blank", rel: "noopener" }
     });
-    if (analytics) (0, import_obsidian15.setTooltip)(link, shareLink);
+    if (analytics) (0, import_obsidian14.setTooltip)(link, shareLink);
     const copyBtn = urlRow.createEl("button", { cls: "clickable-icon opal-share-popover-copy" });
-    (0, import_obsidian15.setIcon)(copyBtn, "copy");
-    (0, import_obsidian15.setTooltip)(copyBtn, t("popover.copy"));
+    (0, import_obsidian14.setIcon)(copyBtn, "copy");
+    (0, import_obsidian14.setTooltip)(copyBtn, t2("popover.copy"));
     let copiedTimer = 0;
-    copyBtn.addEventListener("click", (e) => {
-      e.preventDefault();
+    copyBtn.addEventListener("click", (e2) => {
+      e2.preventDefault();
       void navigator.clipboard.writeText(shareLink).then(() => {
         copyBtn.addClass("is-copied");
-        (0, import_obsidian15.setIcon)(copyBtn, "check");
-        (0, import_obsidian15.setTooltip)(copyBtn, t("popover.copied"));
+        (0, import_obsidian14.setIcon)(copyBtn, "check");
+        (0, import_obsidian14.setTooltip)(copyBtn, t2("popover.copied"));
         window.clearTimeout(copiedTimer);
         copiedTimer = window.setTimeout(() => {
           if (!copyBtn.isConnected) return;
           copyBtn.removeClass("is-copied");
-          (0, import_obsidian15.setIcon)(copyBtn, "copy");
-          (0, import_obsidian15.setTooltip)(copyBtn, t("popover.copy"));
+          (0, import_obsidian14.setIcon)(copyBtn, "copy");
+          (0, import_obsidian14.setTooltip)(copyBtn, t2("popover.copy"));
         }, 1500);
       });
     });
@@ -37057,33 +40336,33 @@ var SharePopover = class {
     const onUpdateClick = onRepublishClick(update);
     if (stale) {
       const hint = card.createDiv({ cls: "opal-share-popover-hint" });
-      hint.createSpan({ text: t("popover.hint.stale") });
+      hint.createSpan({ text: t2("popover.hint.stale") });
       const updateBtn = hint.createEl("button", {
         cls: "opal-share-popover-republish mod-cta",
-        text: t("popover.btn.update")
+        text: t2("popover.btn.update")
       });
       updateBtn.addEventListener("click", onUpdateClick);
     }
     const actions = card.createDiv({ cls: "opal-share-popover-actions" });
     const left = analytics ? header.createDiv({ cls: "opal-share-menu" }) : actions.createDiv({ cls: "opal-share-popover-actions-left" });
-    this.iconAction(left, "external-link", t("menu.openLink"), () => {
+    this.iconAction(left, "external-link", t2("menu.openLink"), () => {
       this.close();
       this.plugin.openShareLink(file);
     });
-    const updateIcon = stale || (banner == null ? void 0 : banner.kind) === "progress" ? null : this.iconAction(left, analytics ? "upload" : "refresh-cw", t("menu.update"), onUpdateClick);
-    this.iconAction(left, "download", t("menu.exportLocal"), () => {
+    const updateIcon = stale || (banner == null ? void 0 : banner.kind) === "progress" ? null : this.iconAction(left, analytics ? "upload" : "refresh-cw", t2("menu.update"), onUpdateClick);
+    this.iconAction(left, "download", t2("menu.exportLocal"), () => {
       this.close();
       void this.plugin.exportFromUi(file);
     });
     this.iconAction(
       left,
       "trash-2",
-      t("menu.unpublish"),
+      t2("menu.unpublish"),
       () => this.showConfirm(file, "unpublish"),
       true
     );
     const right = actions.createDiv({ cls: "opal-share-popover-actions-right" });
-    this.iconAction(analytics ? left : right, "bar-chart-3", t("stats.title"), () => {
+    this.iconAction(analytics ? left : right, "bar-chart-3", t2("stats.title"), () => {
       this.close();
       void this.plugin.activateStatsView();
     });
@@ -37093,11 +40372,11 @@ var SharePopover = class {
       });
       this.resize.observe(card);
       this.resize.observe(card.ownerDocument.documentElement);
-      const refresh = header.createEl("button", { cls: "clickable-icon opal-share-refresh", attr: { "aria-label": t("stats.refresh") } });
-      (0, import_obsidian15.setIcon)(refresh, "refresh-cw");
-      (0, import_obsidian15.setTooltip)(refresh, t("stats.refresh"));
+      const refresh = header.createEl("button", { cls: "clickable-icon opal-share-refresh", attr: { "aria-label": t2("stats.refresh") } });
+      (0, import_obsidian14.setIcon)(refresh, "refresh-cw");
+      (0, import_obsidian14.setTooltip)(refresh, t2("stats.refresh"));
       left.hidden = true;
-      const toggle = this.iconAction(header, "ellipsis", t("popover.stats.moreHint"), () => {
+      const toggle = this.iconAction(header, "ellipsis", t2("popover.stats.moreHint"), () => {
         left.hidden = !left.hidden;
         toggle.setAttr("aria-expanded", String(!left.hidden));
       });
@@ -37125,19 +40404,19 @@ var SharePopover = class {
     if (banner) this.renderTopBanner(card, banner);
     const header = card.createDiv({ cls: "opal-share-popover-header" });
     const icon = header.createDiv({ cls: "opal-share-popover-icon" });
-    (0, import_obsidian15.setIcon)(icon, "globe");
+    (0, import_obsidian14.setIcon)(icon, "globe");
     const headText = header.createDiv({ cls: "opal-share-popover-headtext" });
-    headText.createDiv({ cls: "opal-share-popover-title", text: t("popover.unpublished.title") });
+    headText.createDiv({ cls: "opal-share-popover-title", text: t2("popover.unpublished.title") });
     headText.createDiv({
       cls: "opal-share-popover-subline",
-      text: t("popover.unpublished.subline")
+      text: t2("popover.unpublished.subline")
     });
     const actions = card.createDiv({
       cls: "opal-share-popover-actions opal-share-popover-actions--text"
     });
     const publishBtn = actions.createEl("button", {
       cls: "opal-share-popover-textbtn mod-cta",
-      text: t("menu.publish")
+      text: t2("menu.publish")
     });
     const publishReady = this.plugin.isPublishReady();
     if (publishReady) {
@@ -37147,7 +40426,7 @@ var SharePopover = class {
     }
     const exportBtn = actions.createEl("button", {
       cls: "opal-share-popover-textbtn",
-      text: t("menu.exportLocal")
+      text: t2("menu.exportLocal")
     });
     exportBtn.addEventListener("click", () => {
       this.close();
@@ -37155,10 +40434,10 @@ var SharePopover = class {
     });
     if (!publishReady) {
       const hint = card.createDiv({ cls: "opal-stats-notice opal-share-popover-config-hint" });
-      hint.createSpan({ text: t("popover.unpublished.notConfigured") });
-      const link = hint.createEl("a", { text: t("popover.unpublished.goSettings"), href: "#" });
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
+      hint.createSpan({ text: t2("popover.unpublished.notConfigured") });
+      const link = hint.createEl("a", { text: t2("popover.unpublished.goSettings"), href: "#" });
+      link.addEventListener("click", (e2) => {
+        e2.preventDefault();
         this.close();
         this.openPluginSettings();
       });
@@ -37180,15 +40459,15 @@ var SharePopover = class {
   openPublishConfirm(anchor) {
     const file = this.plugin.app.workspace.getActiveFile();
     if (!file || file.extension !== "md") {
-      new import_obsidian15.Notice(t("notice.onlyMarkdown.publish"));
+      new import_obsidian14.Notice(t2("notice.onlyMarkdown.publish"));
       return;
     }
     if (this.plugin.settings.storageProvider === "none") {
-      new import_obsidian15.Notice(t("notice.noRoute"));
+      new import_obsidian14.Notice(t2("notice.noRoute"));
       return;
     }
     if (!this.plugin.isPublishReady()) {
-      new import_obsidian15.Notice(t("notice.routeNotConfigured"));
+      new import_obsidian14.Notice(t2("notice.routeNotConfigured"));
       return;
     }
     this.ensureCard(anchor);
@@ -37228,7 +40507,7 @@ var SharePopover = class {
     const descendantsOf = /* @__PURE__ */ new Map();
     const computeDesc = (node) => {
       const all = [];
-      for (const c of node.children) all.push(c.file.path, ...computeDesc(c));
+      for (const c2 of node.children) all.push(c2.file.path, ...computeDesc(c2));
       descendantsOf.set(node.file.path, all);
       return all;
     };
@@ -37236,19 +40515,19 @@ var SharePopover = class {
     const header = card.createDiv({ cls: "opal-share-popover-header" });
     const icon = header.createDiv({ cls: "opal-share-popover-icon" });
     if (!isPublish) icon.addClass("opal-share-popover-icon--danger");
-    (0, import_obsidian15.setIcon)(icon, isPublish ? "globe" : "trash-2");
+    (0, import_obsidian14.setIcon)(icon, isPublish ? "globe" : "trash-2");
     const headText = header.createDiv({ cls: "opal-share-popover-headtext" });
     headText.createDiv({
       cls: "opal-share-popover-title",
-      text: isPublish ? t("modal.publish.title") : t("modal.unpublish.title")
+      text: isPublish ? t2("modal.publish.title") : t2("modal.unpublish.title")
     });
     const body = card.createDiv({ cls: "opal-share-popover-confirm-body" });
     body.createDiv({
       cls: "opal-share-popover-confirm-label",
-      text: isPublish ? t("modal.mainNote") : t("modal.mainNote.stopping")
+      text: isPublish ? t2("modal.mainNote") : t2("modal.mainNote.stopping")
     });
     const mainRow = body.createDiv({ cls: "opal-share-popover-confirm-item" });
-    (0, import_obsidian15.setIcon)(mainRow.createDiv({ cls: "opal-share-popover-confirm-icon" }), "file-text");
+    (0, import_obsidian14.setIcon)(mainRow.createDiv({ cls: "opal-share-popover-confirm-icon" }), "file-text");
     this.createConfirmName(mainRow, displayName(file.basename) + ".md");
     if (isPublish) this.showConfirmViews(mainRow, this.plugin.getShareLink(file));
     let updateGate = () => {
@@ -37256,12 +40535,12 @@ var SharePopover = class {
     if (flat.length > 0) {
       body.createDiv({
         cls: "opal-share-popover-confirm-label",
-        text: isPublish ? t("modal.subNotes.publish", { count: String(flat.length) }) : t("modal.subNotes.unpublish")
+        text: isPublish ? t2("modal.subNotes.publish", { count: String(flat.length) }) : t2("modal.subNotes.unpublish")
       });
       if (truncated) {
         body.createDiv({
           cls: "opal-share-popover-confirm-truncated",
-          text: t("modal.subNotes.truncated", { max: String(flat.length) })
+          text: t2("modal.subNotes.truncated", { max: String(flat.length) })
         });
       }
       for (const node of flat) {
@@ -37278,12 +40557,12 @@ var SharePopover = class {
           cb.addEventListener("change", () => {
             var _a2;
             checkStates.set(node.file.path, cb.checked);
-            for (const p of (_a2 = descendantsOf.get(node.file.path)) != null ? _a2 : []) {
-              const dcb = checkboxes.get(p);
+            for (const p2 of (_a2 = descendantsOf.get(node.file.path)) != null ? _a2 : []) {
+              const dcb = checkboxes.get(p2);
               if (dcb) {
                 dcb.checked = cb.checked;
                 dcb.disabled = !cb.checked;
-                checkStates.set(p, cb.checked);
+                checkStates.set(p2, cb.checked);
               }
             }
             updateGate();
@@ -37291,15 +40570,15 @@ var SharePopover = class {
         } else {
           row.addClass("is-skip");
           const inactive = row.createDiv({ cls: "opal-share-popover-confirm-check-inactive" });
-          (0, import_obsidian15.setIcon)(inactive, "eye-off");
-          (0, import_obsidian15.setTooltip)(inactive, t("modal.check.notShared"));
+          (0, import_obsidian14.setIcon)(inactive, "eye-off");
+          (0, import_obsidian14.setTooltip)(inactive, t2("modal.check.notShared"));
         }
-        (0, import_obsidian15.setIcon)(row.createDiv({ cls: "opal-share-popover-confirm-icon" }), "file-text");
+        (0, import_obsidian14.setIcon)(row.createDiv({ cls: "opal-share-popover-confirm-icon" }), "file-text");
         this.createConfirmName(row, displayName(node.file.basename) + ".md");
         if (isPublish) {
           row.createSpan({
             cls: "opal-share-popover-confirm-badge",
-            text: live ? t("modal.badge.hasLink") : t("modal.badge.willUpload")
+            text: live ? t2("modal.badge.hasLink") : t2("modal.badge.willUpload")
           });
         }
         if (isPublish && live) this.showConfirmViews(row, node.shareLink);
@@ -37312,15 +40591,15 @@ var SharePopover = class {
     });
     const cancel = actions.createEl("button", {
       cls: "opal-share-popover-textbtn",
-      text: t("modal.btn.cancel")
+      text: t2("modal.btn.cancel")
     });
     cancel.addEventListener("click", () => {
-      const c = this.ensureCard(this.anchor);
-      void this.renderState(c, file);
+      const c2 = this.ensureCard(this.anchor);
+      void this.renderState(c2, file);
     });
     const confirm = actions.createEl("button", {
       cls: "opal-share-popover-textbtn mod-cta",
-      text: isPublish ? t("modal.btn.confirmPublish") : t("modal.btn.confirmUnpublish")
+      text: isPublish ? t2("modal.btn.confirmPublish") : t2("modal.btn.confirmUnpublish")
     });
     updateGate = () => {
       if (!isPublish) return;
@@ -37330,14 +40609,14 @@ var SharePopover = class {
       warn.toggleClass("is-visible", over);
       if (over) {
         warn.setText(
-          t("modal.subNotes.overLimit", { count: String(selected), max: String(MAX_SUB_PAGES) })
+          t2("modal.subNotes.overLimit", { count: String(selected), max: String(MAX_SUB_PAGES) })
         );
       }
     };
     updateGate();
     confirm.addEventListener("click", () => {
       if (confirm.disabled) return;
-      const selected = flat.filter((n) => checkStates.get(n.file.path) && (isPublish || this.plugin.isPublished(n.file))).map((n) => ({ file: n.file, shareLink: n.shareLink }));
+      const selected = flat.filter((n2) => checkStates.get(n2.file.path) && (isPublish || this.plugin.isPublished(n2.file))).map((n2) => ({ file: n2.file, shareLink: n2.shareLink }));
       if (isPublish) {
         this.plugin.publishFromUi(file, selected);
       } else {
@@ -37385,42 +40664,42 @@ var SharePopover = class {
     if (!shareLink || !canReadAnalytics(this.plugin.settings)) return;
     const span = item.createSpan({
       cls: "opal-share-popover-confirm-views",
-      text: t("modal.views.loading")
+      text: t2("modal.views.loading")
     });
     void readDetail(this.plugin.app.secretStorage, shareLink).then((stats) => {
       if (!span.isConnected) return;
       span.setText(
-        stats ? t("modal.views.value", { count: String(stats.views) }) : t("modal.views.fail")
+        stats ? t2("modal.views.value", { count: String(stats.views) }) : t2("modal.views.fail")
       );
     }).catch(() => {
-      if (span.isConnected) span.setText(t("modal.views.fail"));
+      if (span.isConnected) span.setText(t2("modal.views.fail"));
     });
   }
   iconAction(parent, icon, tooltip, onClick, danger = false) {
     const btn = parent.createEl("button", { cls: "clickable-icon opal-share-popover-action" });
     if (danger) btn.addClass("opal-share-popover-action--danger");
-    (0, import_obsidian15.setIcon)(btn, icon);
+    (0, import_obsidian14.setIcon)(btn, icon);
     btn.setAttr("aria-label", tooltip);
     if (parent.hasClass("opal-share-menu")) btn.createSpan({ text: tooltip });
-    else (0, import_obsidian15.setTooltip)(btn, tooltip);
+    else (0, import_obsidian14.setTooltip)(btn, tooltip);
     btn.addEventListener("click", onClick);
     return btn;
   }
 };
 
 // src/analytics/stats-view.ts
-var import_obsidian17 = require("obsidian");
+var import_obsidian16 = require("obsidian");
 
 // src/analytics/stats-detail-modal.ts
-var import_obsidian16 = require("obsidian");
+var import_obsidian15 = require("obsidian");
 function formatDateTime2(ms) {
-  if (ms == null) return t("stats.views.unknown");
-  const d = new Date(ms);
-  if (isNaN(d.getTime())) return t("stats.views.unknown");
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  if (ms == null) return t2("stats.views.unknown");
+  const d2 = new Date(ms);
+  if (isNaN(d2.getTime())) return t2("stats.views.unknown");
+  const pad = (n2) => String(n2).padStart(2, "0");
+  return `${d2.getFullYear()}-${pad(d2.getMonth() + 1)}-${pad(d2.getDate())} ${pad(d2.getHours())}:${pad(d2.getMinutes())}`;
 }
-var StatsDetailModal = class extends import_obsidian16.Modal {
+var StatsDetailModal = class extends import_obsidian15.Modal {
   constructor(app, settings, row, countsAvailable, republish, logs) {
     super(app);
     this.settings = settings;
@@ -37438,10 +40717,10 @@ var StatsDetailModal = class extends import_obsidian16.Modal {
     const body = contentEl.createDiv({ cls: "opal-detail-body" });
     const overview = body.createDiv({ cls: "opal-detail-overview" });
     const numEl = overview.createDiv({ cls: "opal-detail-bignum" });
-    numEl.setText(this.countsAvailable ? this.row.views.toLocaleString() : t("stats.views.unknown"));
-    overview.createDiv({ cls: "opal-detail-bignum-label", text: t("stats.detail.totalViews") });
+    numEl.setText(this.countsAvailable ? this.row.views.toLocaleString() : t2("stats.views.unknown"));
+    overview.createDiv({ cls: "opal-detail-bignum-label", text: t2("stats.detail.totalViews") });
     if (!canReadAnalytics(this.settings)) {
-      body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
+      body.createDiv({ cls: "opal-stats-notice", text: t2("stats.notConfigured") });
       return;
     }
     const { heading, recent } = this.createSection(body);
@@ -37455,15 +40734,15 @@ var StatsDetailModal = class extends import_obsidian16.Modal {
           if (await this.republish() && recent.isConnected) this.close();
         });
       } else {
-        recent.createDiv({ cls: "opal-detail-empty", text: t("stats.loadError") });
+        recent.createDiv({ cls: "opal-detail-empty", text: t2("stats.loadError") });
       }
       return;
     }
     numEl.setText(data.views.toLocaleString());
-    heading.setText(t("stats.recentWindow", { days: String(data.daily.length) }));
+    heading.setText(t2("stats.recentWindow", { days: String(data.daily.length) }));
     renderVisits(recent, data, (before) => readOlderVisits(this.app.secretStorage, this.row.shareLink, before));
     const controls = period.createDiv({ cls: "opal-stats-controls" });
-    controls.createSpan({ text: t("stats.range") });
+    controls.createSpan({ text: t2("stats.range") });
     const chart = period.createDiv({ attr: { "aria-live": "polite" } });
     const buttons = /* @__PURE__ */ new Map();
     const select = (days) => {
@@ -37474,7 +40753,7 @@ var StatsDetailModal = class extends import_obsidian16.Modal {
     };
     for (const days of [7, 30, 90]) {
       if (days === 90 && data.daily.length < 90) continue;
-      const button = controls.createEl("button", { text: t("stats.period", { days: String(days) }) });
+      const button = controls.createEl("button", { text: t2("stats.period", { days: String(days) }) });
       button.addEventListener("click", () => select(days));
       buttons.set(days, button);
     }
@@ -37488,19 +40767,19 @@ var StatsDetailModal = class extends import_obsidian16.Modal {
     header.createDiv({ cls: "opal-detail-title", text: this.row.title });
     const urlEl = header.createDiv({ cls: "opal-detail-url" });
     const linkIcon = urlEl.createSpan({ cls: "opal-detail-url-icon" });
-    (0, import_obsidian16.setIcon)(linkIcon, "external-link");
+    (0, import_obsidian15.setIcon)(linkIcon, "external-link");
     const linkText = urlEl.createSpan({ cls: "opal-detail-url-text", text: this.row.shareLink });
     const open = () => window.open(this.row.shareLink, "_blank");
     urlEl.addEventListener("click", open);
     linkText.addEventListener("click", open);
     header.createDiv({
       cls: "opal-detail-published",
-      text: t("stats.detail.published", { time: formatDateTime2(this.row.publishedAt) })
+      text: t2("stats.detail.published", { time: formatDateTime2(this.row.publishedAt) })
     });
   }
   createSection(parent) {
     const section = parent.createDiv({ cls: "opal-detail-section" });
-    const heading = section.createDiv({ cls: "opal-detail-section-title", text: t("stats.list.recent") });
+    const heading = section.createDiv({ cls: "opal-detail-section-title", text: t2("stats.list.recent") });
     const sectionBody = section.createDiv({ cls: "opal-detail-section-body" });
     sectionBody.createDiv({ cls: "opal-detail-section-spinner opal-detail-spinner" });
     return { heading, recent: sectionBody };
@@ -37510,11 +40789,11 @@ var StatsDetailModal = class extends import_obsidian16.Modal {
 // src/analytics/stats-view.ts
 var VIEW_TYPE_SHARE_STATS = "share-stats-view";
 function formatDate(ms) {
-  if (ms == null) return t("stats.views.unknown");
-  const d = new Date(ms);
-  if (isNaN(d.getTime())) return t("stats.views.unknown");
-  const pad = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  if (ms == null) return t2("stats.views.unknown");
+  const d2 = new Date(ms);
+  if (isNaN(d2.getTime())) return t2("stats.views.unknown");
+  const pad = (n2) => String(n2).padStart(2, "0");
+  return `${d2.getFullYear()}-${pad(d2.getMonth() + 1)}-${pad(d2.getDate())}`;
 }
 function collectPages(app, predicate, titleFor) {
   var _a2;
@@ -37537,14 +40816,14 @@ function collectPages(app, predicate, titleFor) {
   }
   return pages;
 }
-function collectPublishedPages(app, titleFor = (n) => n) {
+function collectPublishedPages(app, titleFor = (n2) => n2) {
   return collectPages(app, isPublishedFrontmatter, titleFor);
 }
-function collectUnpublishedPages(app, titleFor = (n) => n) {
+function collectUnpublishedPages(app, titleFor = (n2) => n2) {
   return collectPages(app, isUnpublishedVisibleFrontmatter, titleFor);
 }
 var UNPUBLISHED_PAGE_SIZE = 20;
-var ShareStatsView = class extends import_obsidian17.ItemView {
+var ShareStatsView = class extends import_obsidian16.ItemView {
   constructor(leaf, plugin) {
     super(leaf);
     this.plugin = plugin;
@@ -37576,14 +40855,14 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
     return VIEW_TYPE_SHARE_STATS;
   }
   getDisplayText() {
-    return t("stats.title");
+    return t2("stats.title");
   }
   getIcon() {
     return "bar-chart-3";
   }
   async onOpen() {
     this.contentEl.addClass("opal-stats-view");
-    const debouncedRefreshList = (0, import_obsidian17.debounce)(() => void this.refreshList(), 300, true);
+    const debouncedRefreshList = (0, import_obsidian16.debounce)(() => void this.refreshList(), 300, true);
     this.registerEvent(
       this.app.metadataCache.on("changed", (file) => {
         var _a2;
@@ -37647,12 +40926,12 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
       const headLeft = header.createDiv({ cls: "opal-stats-headleft" });
       const titleRow = headLeft.createDiv({ cls: "opal-stats-titlerow" });
       const titleIcon = titleRow.createDiv({ cls: "opal-stats-titleicon" });
-      (0, import_obsidian17.setIcon)(titleIcon, "bar-chart-3");
-      titleRow.createSpan({ cls: "opal-stats-title", text: t("stats.title") });
+      (0, import_obsidian16.setIcon)(titleIcon, "bar-chart-3");
+      titleRow.createSpan({ cls: "opal-stats-title", text: t2("stats.title") });
       this.cardsEl = headLeft.createDiv({ cls: "opal-stats-cards" });
       const refreshBtn = header.createDiv({ cls: "opal-stats-refresh" });
-      (0, import_obsidian17.setIcon)(refreshBtn, "refresh-cw");
-      (0, import_obsidian17.setTooltip)(refreshBtn, t("stats.refresh"));
+      (0, import_obsidian16.setIcon)(refreshBtn, "refresh-cw");
+      (0, import_obsidian16.setTooltip)(refreshBtn, t2("stats.refresh"));
       refreshBtn.addEventListener("click", () => void this.render());
       this.bodyEl = root.createDiv({ cls: "opal-stats-body" });
     }
@@ -37669,7 +40948,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
       let pages = collectPublishedPages(this.app, titleFor);
       let unpublishedPages = collectUnpublishedPages(this.app, titleFor);
       const configured = canReadAnalytics(this.plugin.settings);
-      const hits = configured ? await readSummaries(this.app.secretStorage, [...pages, ...unpublishedPages].map((p) => p.shareLink)) : null;
+      const hits = configured ? await readSummaries(this.app.secretStorage, [...pages, ...unpublishedPages].map((p2) => p2.shareLink)) : null;
       const countsAvailable = hits !== null;
       const hitsMap = hits != null ? hits : /* @__PURE__ */ new Map();
       this.lastHitsMap = hitsMap;
@@ -37682,7 +40961,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
       this.paintList(pages, unpublishedPages, hitsMap, countsAvailable, configured);
     } catch (err2) {
       body.empty();
-      body.createDiv({ cls: "opal-stats-notice", text: t("stats.fetchFailed") });
+      body.createDiv({ cls: "opal-stats-notice", text: t2("stats.fetchFailed") });
       console.error(err2);
     } finally {
       this.loading = false;
@@ -37704,7 +40983,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
     const rows = previousRows > 0 ? Math.min(previousRows, 8) : 3;
     body.empty();
     const wrap = body.createDiv({ cls: "opal-stats-skeleton" });
-    for (let i2 = 0; i2 < rows; i2++) {
+    for (let i3 = 0; i3 < rows; i3++) {
       const card = wrap.createDiv({ cls: "opal-stats-skeleton-card" });
       card.createDiv({ cls: "opal-stats-skeleton-line opal-stats-skeleton-line--title" });
       card.createDiv({ cls: "opal-stats-skeleton-line opal-stats-skeleton-line--meta" });
@@ -37717,24 +40996,24 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
     if (!cardsEl || !body) return;
     const rows = buildStatsRows(pages, hitsMap);
     const unpublishedRows = buildStatsRows(unpublishedPages, hitsMap);
-    const totalViews = countsAvailable && !rows.some((row) => row.untracked) ? rows.reduce((sum, r) => sum + r.views, 0) : null;
+    const totalViews = countsAvailable && !rows.some((row) => row.untracked) ? rows.reduce((sum, r2) => sum + r2.views, 0) : null;
     this.renderCards(cardsEl, pages.length, totalViews);
     body.empty();
     if (!configured) {
-      body.createDiv({ cls: "opal-stats-notice", text: t("stats.notConfigured") });
+      body.createDiv({ cls: "opal-stats-notice", text: t2("stats.notConfigured") });
     } else if (!countsAvailable || rows.some((row) => row.untracked)) {
-      body.createDiv({ cls: "opal-stats-notice", text: t(countsAvailable ? "stats.noData" : "stats.fetchFailed") });
+      body.createDiv({ cls: "opal-stats-notice", text: t2(countsAvailable ? "stats.noData" : "stats.fetchFailed") });
     }
     const orphans = this.plugin.detectOrphans();
     if (rows.length === 0 && unpublishedRows.length === 0 && orphans.length === 0) {
-      body.createDiv({ cls: "opal-stats-empty", text: t("stats.empty") });
+      body.createDiv({ cls: "opal-stats-empty", text: t2("stats.empty") });
       return;
     }
     if (rows.length > 0) {
       if (countsAvailable) {
         this.renderPublishedFilters(body, rows);
       } else {
-        this.renderListHeader(body, t("stats.list.title"), rows.length);
+        this.renderListHeader(body, t2("stats.list.title"), rows.length);
         this.renderList(body, rows, countsAvailable);
       }
     }
@@ -37757,13 +41036,13 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
     const header = parent.createDiv({ cls: "opal-stats-listheader" });
     header.createDiv({
       cls: "opal-stats-listtitle opal-stats-listtitle--warn",
-      text: t("stats.orphan.title")
+      text: t2("stats.orphan.title")
     });
     header.createDiv({
       cls: "opal-stats-listcount",
-      text: t("stats.list.count", { count: orphans.length.toLocaleString() })
+      text: t2("stats.list.count", { count: orphans.length.toLocaleString() })
     });
-    parent.createDiv({ cls: "opal-stats-notice", text: t("stats.orphan.hint") });
+    parent.createDiv({ cls: "opal-stats-notice", text: t2("stats.orphan.hint") });
     const list = parent.createDiv({ cls: "opal-stats-list" });
     for (const orphan of orphans) {
       const item = list.createDiv({ cls: "opal-stats-item opal-stats-item--orphan" });
@@ -37771,37 +41050,37 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
       const noteName = orphan.entry.notePath.replace(/\.md$/i, "").split("/").pop() || orphan.entry.name;
       const nameEl = titleRow.createSpan({ cls: "opal-stats-notename", text: noteName });
       if (orphan.kind === "detached") {
-        (0, import_obsidian17.setTooltip)(nameEl, t("stats.openNote"));
+        (0, import_obsidian16.setTooltip)(nameEl, t2("stats.openNote"));
         nameEl.addEventListener("click", () => void this.openNote(orphan.entry.notePath));
       }
       titleRow.createSpan({
         cls: "opal-stats-orphan-badge",
-        text: t(
+        text: t2(
           orphan.kind === "detached" ? "stats.orphan.badge.detached" : "stats.orphan.badge.missing"
         )
       });
       const actions = titleRow.createDiv({ cls: "opal-stats-orphan-actions" });
       const linkEl = actions.createDiv({ cls: "opal-stats-itemaction" });
-      (0, import_obsidian17.setIcon)(linkEl, "external-link");
-      (0, import_obsidian17.setTooltip)(linkEl, t("stats.openLink"));
+      (0, import_obsidian16.setIcon)(linkEl, "external-link");
+      (0, import_obsidian16.setTooltip)(linkEl, t2("stats.openLink"));
       linkEl.addEventListener("click", () => window.open(orphan.entry.url, "_blank"));
       if (orphan.kind === "detached") {
         const recoverEl = actions.createDiv({ cls: "opal-stats-itemaction" });
-        (0, import_obsidian17.setIcon)(recoverEl, "rotate-ccw");
-        (0, import_obsidian17.setTooltip)(recoverEl, t("stats.orphan.recover"));
+        (0, import_obsidian16.setIcon)(recoverEl, "rotate-ccw");
+        (0, import_obsidian16.setTooltip)(recoverEl, t2("stats.orphan.recover"));
         recoverEl.addEventListener("click", () => void this.handleRecoverOrphan(orphan.entry, recoverEl));
       }
       const takedownEl = actions.createDiv({
         cls: "opal-stats-itemaction opal-stats-itemaction--danger"
       });
-      (0, import_obsidian17.setIcon)(takedownEl, "trash-2");
-      (0, import_obsidian17.setTooltip)(takedownEl, t("stats.orphan.takedown"));
+      (0, import_obsidian16.setIcon)(takedownEl, "trash-2");
+      (0, import_obsidian16.setTooltip)(takedownEl, t2("stats.orphan.takedown"));
       takedownEl.addEventListener("click", () => void this.handleTakeDownOrphan(orphan.entry, takedownEl));
       const metaRow = item.createDiv({ cls: "opal-stats-itemmeta" });
       const chip = metaRow.createDiv({ cls: "opal-stats-linkchip" });
-      (0, import_obsidian17.setIcon)(chip.createSpan({ cls: "opal-stats-linkchip-icon" }), "link");
+      (0, import_obsidian16.setIcon)(chip.createSpan({ cls: "opal-stats-linkchip-icon" }), "link");
       chip.createSpan({ text: (_a2 = extractPathname(orphan.entry.url)) != null ? _a2 : orphan.entry.url });
-      (0, import_obsidian17.setTooltip)(chip, orphan.entry.url);
+      (0, import_obsidian16.setTooltip)(chip, orphan.entry.url);
       chip.addEventListener("click", () => window.open(orphan.entry.url, "_blank"));
     }
   }
@@ -37816,11 +41095,11 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
       if (unit) valueRow.createSpan({ cls: "opal-stat-card-unit", text: unit });
       el.createDiv({ cls: "opal-stat-card-accent" });
     };
-    card(pageCount.toLocaleString(), "", t("stats.card.pages"), "blue");
+    card(pageCount.toLocaleString(), "", t2("stats.card.pages"), "blue");
     card(
-      totalViews == null ? t("stats.views.unknown") : totalViews.toLocaleString(),
-      totalViews == null ? "" : t("stats.card.unit.views"),
-      t("stats.card.views"),
+      totalViews == null ? t2("stats.views.unknown") : totalViews.toLocaleString(),
+      totalViews == null ? "" : t2("stats.card.unit.views"),
+      t2("stats.card.views"),
       "green"
     );
   }
@@ -37830,7 +41109,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
     header.createDiv({ cls: "opal-stats-listtitle", text: title });
     header.createDiv({
       cls: "opal-stats-listcount",
-      text: t("stats.list.count", { count: count.toLocaleString() })
+      text: t2("stats.list.count", { count: count.toLocaleString() })
     });
   }
   /**
@@ -37842,21 +41121,21 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
   renderUnpublishedSection(parent, rows, countsAvailable) {
     const header = parent.createDiv({ cls: "opal-stats-listheader" });
     const titleRow = header.createDiv({ cls: "opal-stats-listheader-titlerow" });
-    titleRow.createDiv({ cls: "opal-stats-listtitle", text: t("stats.list.unpublished.title") });
+    titleRow.createDiv({ cls: "opal-stats-listtitle", text: t2("stats.list.unpublished.title") });
     const toggle = titleRow.createDiv({ cls: "opal-stats-listheader-action" });
-    (0, import_obsidian17.setIcon)(toggle, "chevron-down");
+    (0, import_obsidian16.setIcon)(toggle, "chevron-down");
     header.createDiv({
       cls: "opal-stats-listcount",
-      text: t("stats.list.count", { count: rows.length.toLocaleString() })
+      text: t2("stats.list.count", { count: rows.length.toLocaleString() })
     });
     const panel = parent.createDiv({ cls: "opal-stats-unpublished-panel" });
     this.renderUnpublishedList(panel, rows, countsAvailable);
     const applyState = () => {
       toggle.toggleClass("is-expanded", this.unpublishedExpanded);
       panel.toggleClass("is-collapsed", !this.unpublishedExpanded);
-      (0, import_obsidian17.setTooltip)(
+      (0, import_obsidian16.setTooltip)(
         toggle,
-        t(this.unpublishedExpanded ? "stats.unpublished.collapse" : "stats.unpublished.expand")
+        t2(this.unpublishedExpanded ? "stats.unpublished.collapse" : "stats.unpublished.expand")
       );
     };
     applyState();
@@ -37871,18 +41150,18 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
     const modes = rows.some((row) => row.lastVisit !== void 0) ? ["views", "recent", "zero"] : ["views", "zero"];
     if (!modes.includes(this.listMode)) this.listMode = "views";
     const controls = parent.createDiv({ cls: "opal-stats-controls" });
-    const select = controls.createEl("select", { cls: "dropdown", attr: { "aria-label": t("stats.list.mode") } });
+    const select = controls.createEl("select", { cls: "dropdown", attr: { "aria-label": t2("stats.list.mode") } });
     for (const mode of modes) {
-      select.createEl("option", { text: t("stats.list." + mode), attr: { value: mode } });
+      select.createEl("option", { text: t2("stats.list." + mode), attr: { value: mode } });
     }
     select.value = this.listMode;
     const results = parent.createDiv();
     const paint = () => {
       results.empty();
       const visible = publishedRows(rows, this.listMode);
-      this.renderListHeader(results, t("stats.list.title"), visible.length);
+      this.renderListHeader(results, t2("stats.list.title"), visible.length);
       if (visible.length) this.renderList(results, visible, true);
-      else results.createDiv({ cls: "opal-stats-notice", text: t("stats.list.noMatch") });
+      else results.createDiv({ cls: "opal-stats-notice", text: t2("stats.list.noMatch") });
     };
     select.addEventListener("change", () => {
       this.listMode = modes[select.selectedIndex];
@@ -37895,7 +41174,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
     const list = parent.createDiv({ cls: "opal-stats-list" });
     for (const row of rows) {
       const item = list.createDiv({ cls: "opal-stats-item" });
-      (0, import_obsidian17.setTooltip)(item, t("stats.openDetail"));
+      (0, import_obsidian16.setTooltip)(item, t2("stats.openDetail"));
       item.addEventListener(
         "click",
         () => new StatsDetailModal(
@@ -37909,54 +41188,54 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
       );
       const titleRow = item.createDiv({ cls: "opal-stats-itemtitle" });
       const nameEl = titleRow.createSpan({ cls: "opal-stats-notename", text: row.title });
-      (0, import_obsidian17.setTooltip)(nameEl, t("stats.openNote"));
-      nameEl.addEventListener("click", (e) => {
-        e.stopPropagation();
+      (0, import_obsidian16.setTooltip)(nameEl, t2("stats.openNote"));
+      nameEl.addEventListener("click", (e2) => {
+        e2.stopPropagation();
         void this.openNote(row.filePath);
       });
       const actions = titleRow.createDiv({ cls: "opal-stats-titleactions" });
       const linkEl = actions.createDiv({ cls: "opal-stats-itemaction" });
-      (0, import_obsidian17.setIcon)(linkEl, "external-link");
-      (0, import_obsidian17.setTooltip)(linkEl, t("stats.openLink"));
-      linkEl.addEventListener("click", (e) => {
-        e.stopPropagation();
+      (0, import_obsidian16.setIcon)(linkEl, "external-link");
+      (0, import_obsidian16.setTooltip)(linkEl, t2("stats.openLink"));
+      linkEl.addEventListener("click", (e2) => {
+        e2.stopPropagation();
         window.open(row.shareLink, "_blank");
       });
       const stopEl = actions.createDiv({
         cls: "opal-stats-itemaction opal-stats-itemaction--danger"
       });
-      (0, import_obsidian17.setIcon)(stopEl, "trash-2");
-      (0, import_obsidian17.setTooltip)(stopEl, t("menu.unpublish"));
-      stopEl.addEventListener("click", (e) => {
-        e.stopPropagation();
+      (0, import_obsidian16.setIcon)(stopEl, "trash-2");
+      (0, import_obsidian16.setTooltip)(stopEl, t2("menu.unpublish"));
+      stopEl.addEventListener("click", (e2) => {
+        e2.stopPropagation();
         void this.handleStopSharing(row.filePath, stopEl);
       });
       const metaRow = item.createDiv({ cls: "opal-stats-itemmeta" });
       const chip = metaRow.createDiv({ cls: "opal-stats-linkchip" });
       const chipIcon = chip.createSpan({ cls: "opal-stats-linkchip-icon" });
-      (0, import_obsidian17.setIcon)(chipIcon, "link");
+      (0, import_obsidian16.setIcon)(chipIcon, "link");
       chip.createSpan({ text: row.path });
-      (0, import_obsidian17.setTooltip)(chip, row.shareLink);
-      chip.addEventListener("click", (e) => {
-        e.stopPropagation();
+      (0, import_obsidian16.setTooltip)(chip, row.shareLink);
+      chip.addEventListener("click", (e2) => {
+        e2.stopPropagation();
         window.open(row.shareLink, "_blank");
       });
       const metaGroup = metaRow.createDiv({ cls: "opal-stats-metagroup" });
       const viewsEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
-      (0, import_obsidian17.setIcon)(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
+      (0, import_obsidian16.setIcon)(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
       viewsEl.createSpan({
-        text: countsAvailable && !row.untracked ? t("stats.viewsCount", { count: row.views.toLocaleString() }) : t("stats.views.unknown")
+        text: countsAvailable && !row.untracked ? t2("stats.viewsCount", { count: row.views.toLocaleString() }) : t2("stats.views.unknown")
       });
       const dateEl = metaGroup.createDiv({ cls: "opal-stats-metaitem" });
-      (0, import_obsidian17.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
+      (0, import_obsidian16.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
       dateEl.createSpan({ text: formatDate(row.publishedAt) });
       if (countsAvailable && !row.untracked && row.lastVisit !== void 0) {
         const time = visitLabel(row.views, row.lastVisit);
         const last = item.createDiv({
           cls: "opal-period-note",
-          text: row.lastVisit ? t("stats.lastVisit", { time }) : time
+          text: row.lastVisit ? t2("stats.lastVisit", { time }) : time
         });
-        if (row.lastVisit) (0, import_obsidian17.setTooltip)(last, row.lastVisit.toLocaleString());
+        if (row.lastVisit) (0, import_obsidian16.setTooltip)(last, row.lastVisit.toLocaleString());
       }
     }
   }
@@ -37976,34 +41255,34 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
       const content = item.createDiv({ cls: "opal-stats-item-content" });
       const titleRow = content.createDiv({ cls: "opal-stats-itemtitle" });
       const nameEl = titleRow.createSpan({ cls: "opal-stats-notename", text: row.title });
-      (0, import_obsidian17.setTooltip)(nameEl, t("stats.openNote"));
+      (0, import_obsidian16.setTooltip)(nameEl, t2("stats.openNote"));
       nameEl.addEventListener("click", () => void this.openNote(row.filePath));
       const viewsKnown = countsAvailable && !row.untracked;
       const viewsEl = titleRow.createDiv({ cls: "opal-stats-metaitem" });
-      (0, import_obsidian17.setIcon)(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
+      (0, import_obsidian16.setIcon)(viewsEl.createSpan({ cls: "opal-stats-metaicon" }), "eye");
       viewsEl.createSpan({
-        text: viewsKnown ? t("stats.viewsCount", { count: row.views.toLocaleString() }) : t("stats.views.unknown")
+        text: viewsKnown ? t2("stats.viewsCount", { count: row.views.toLocaleString() }) : t2("stats.views.unknown")
       });
       const dateEl = titleRow.createDiv({ cls: "opal-stats-metaitem" });
-      (0, import_obsidian17.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
+      (0, import_obsidian16.setIcon)(dateEl.createSpan({ cls: "opal-stats-metaicon" }), "calendar");
       dateEl.createSpan({ text: formatDate(row.publishedAt) });
       const hoverlay = item.createDiv({ cls: "opal-stats-item-hoverlay" });
       const actions = hoverlay.createDiv({ cls: "opal-stats-itemactions" });
       const republishBtn = actions.createDiv({ cls: "opal-stats-itemaction" });
-      (0, import_obsidian17.setIcon)(republishBtn, "rotate-ccw");
-      (0, import_obsidian17.setTooltip)(republishBtn, t("stats.unpublished.republish"));
+      (0, import_obsidian16.setIcon)(republishBtn, "rotate-ccw");
+      (0, import_obsidian16.setTooltip)(republishBtn, t2("stats.unpublished.republish"));
       republishBtn.addEventListener("click", () => void this.handleRepublish(row.filePath, republishBtn));
       const hideBtn = actions.createDiv({
         cls: "opal-stats-itemaction opal-stats-itemaction--danger"
       });
-      (0, import_obsidian17.setIcon)(hideBtn, "eye-off");
-      (0, import_obsidian17.setTooltip)(hideBtn, t("stats.unpublished.hide"));
+      (0, import_obsidian16.setIcon)(hideBtn, "eye-off");
+      (0, import_obsidian16.setTooltip)(hideBtn, t2("stats.unpublished.hide"));
       hideBtn.addEventListener("click", () => void this.handleHide(row.filePath));
     }
     if (rows.length > visibleCount) {
       const loadMoreBtn = parent.createDiv({ cls: "opal-stats-loadmore" });
       loadMoreBtn.setText(
-        t("stats.unpublished.loadMore", { count: (rows.length - visibleCount).toLocaleString() })
+        t2("stats.unpublished.loadMore", { count: (rows.length - visibleCount).toLocaleString() })
       );
       loadMoreBtn.addEventListener("click", () => {
         this.unpublishedVisibleCount += UNPUBLISHED_PAGE_SIZE;
@@ -38018,7 +41297,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
    */
   async handleStopSharing(filePath, trigger) {
     const file = this.app.vault.getAbstractFileByPath(filePath);
-    if (!(file instanceof import_obsidian17.TFile)) return;
+    if (!(file instanceof import_obsidian16.TFile)) return;
     trigger.addClass("is-loading");
     try {
       await this.plugin.unpublishFromStatsUi(file);
@@ -38030,7 +41309,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
   async republishForAnalytics(row) {
     const file = this.app.vault.getFileByPath(row.filePath);
     if (!file || !this.plugin.isPublished(file) || this.plugin.getShareLink(file) !== row.shareLink) {
-      new import_obsidian17.Notice(t("stats.pageChanged"));
+      new import_obsidian16.Notice(t2("stats.pageChanged"));
       return false;
     }
     const published = await this.plugin.republishFromUi(file);
@@ -38046,7 +41325,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
    */
   async handleRepublish(filePath, trigger) {
     const file = this.app.vault.getAbstractFileByPath(filePath);
-    if (!(file instanceof import_obsidian17.TFile)) return;
+    if (!(file instanceof import_obsidian16.TFile)) return;
     trigger.addClass("is-loading");
     try {
       await this.plugin.republishFromUi(file);
@@ -38058,7 +41337,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
   /** Drop a taken-down note's record from the unpublished list, then sync silently (see {@link handleRepublish}). */
   async handleHide(filePath) {
     const file = this.app.vault.getAbstractFileByPath(filePath);
-    if (!(file instanceof import_obsidian17.TFile)) return;
+    if (!(file instanceof import_obsidian16.TFile)) return;
     await this.plugin.hideShareRecordFromUi(file);
     await this.refreshList();
   }
@@ -38078,7 +41357,7 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
     try {
       await this.plugin.takeDownOrphan(entry);
     } catch (error) {
-      new import_obsidian17.Notice(t("toast.stopFailed", { error: error instanceof Error ? error.message : String(error) }));
+      new import_obsidian16.Notice(t2("toast.stopFailed", { error: error instanceof Error ? error.message : String(error) }));
     } finally {
       trigger.removeClass("is-loading");
     }
@@ -38086,14 +41365,14 @@ var ShareStatsView = class extends import_obsidian17.ItemView {
   }
   async openNote(filePath) {
     const file = this.app.vault.getAbstractFileByPath(filePath);
-    if (file instanceof import_obsidian17.TFile) {
+    if (file instanceof import_obsidian16.TFile) {
       await this.app.workspace.getLeaf(false).openFile(file);
     }
   }
 };
 
 // main.ts
-var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
+var ShareOnlinePlugin = class extends import_obsidian17.Plugin {
   constructor() {
     super(...arguments);
     /** Durable record of every page uploaded to OSS — see src/publish/ledger.ts. */
@@ -38106,27 +41385,27 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     this.sharePopover = new SharePopover(this);
     this.addCommand({
       id: "export-current-note-to-desktop",
-      name: t("cmd.exportLocal"),
+      name: t2("cmd.exportLocal"),
       callback: () => this.exportCurrentNote()
     });
     this.addCommand({
       id: "export-current-note-to-oss",
-      name: t("cmd.exportOss"),
+      name: t2("cmd.exportOss"),
       // Reuse the in-popover publish path: open the confirm panel (anchored to the
       // status-bar icon) so the user gets the sub-page hierarchy, checkboxes and cap.
       callback: () => this.sharePopover.openPublishConfirm(this.statusBarEl)
     });
     this.registerView(VIEW_TYPE_SHARE_STATS, (leaf) => new ShareStatsView(leaf, this));
-    this.addRibbonIcon("bar-chart-3", t("stats.ribbon"), () => void this.activateStatsView());
+    this.addRibbonIcon("bar-chart-3", t2("stats.ribbon"), () => void this.activateStatsView());
     this.addCommand({
       id: "open-share-stats",
-      name: t("stats.command"),
+      name: t2("stats.command"),
       callback: () => void this.activateStatsView()
     });
     this.statusBarEl = this.addStatusBarItem();
     this.statusBarEl.addClass("opal-status-bar-btn");
-    (0, import_obsidian18.setTooltip)(this.statusBarEl, t("statusbar.shareNote"));
-    (0, import_obsidian18.setIcon)(this.statusBarEl, "share-2");
+    (0, import_obsidian17.setTooltip)(this.statusBarEl, t2("statusbar.shareNote"));
+    (0, import_obsidian17.setIcon)(this.statusBarEl, "share-2");
     void this.updateStatusBar();
     this.statusBarEl.addEventListener("click", () => void this.sharePopover.toggle(this.statusBarEl));
     this.registerEvent(
@@ -38149,20 +41428,20 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     );
     this.registerEvent(
       this.app.vault.on("rename", (file, oldPath) => {
-        if (file instanceof import_obsidian18.TFile && renameNotePath(this.ledger, oldPath, file.path)) {
+        if (file instanceof import_obsidian17.TFile && renameNotePath(this.ledger, oldPath, file.path)) {
           void this.persist();
           this.refreshStatsView();
         }
       })
     );
     const deletedPaths = /* @__PURE__ */ new Set();
-    const refreshAfterDelete = (0, import_obsidian18.debounce)(() => {
-      const missing = this.ledger.entries.filter((e) => e.live && deletedPaths.has(e.notePath) && !this.app.vault.getFileByPath(e.notePath));
+    const refreshAfterDelete = (0, import_obsidian17.debounce)(() => {
+      const missing = this.ledger.entries.filter((e2) => e2.live && deletedPaths.has(e2.notePath) && !this.app.vault.getFileByPath(e2.notePath));
       deletedPaths.clear();
       this.refreshStatsView();
       if (!missing.length) return;
-      const notice = new import_obsidian18.Notice(t("orphan.deleted", { count: String(missing.length) }), 1e4);
-      const button = notice.messageEl.createEl("button", { text: t("stats.command") });
+      const notice = new import_obsidian17.Notice(t2("orphan.deleted", { count: String(missing.length) }), 1e4);
+      const button = notice.messageEl.createEl("button", { text: t2("stats.command") });
       button.addEventListener("click", () => {
         notice.hide();
         void this.activateStatsView();
@@ -38170,11 +41449,11 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     }, 300, true);
     this.register(() => refreshAfterDelete.cancel());
     this.registerEvent(this.app.vault.on("delete", (file) => {
-      if (!(file instanceof import_obsidian18.TFile) || !this.isMarkdown(file)) return;
+      if (!(file instanceof import_obsidian17.TFile) || !this.isMarkdown(file)) return;
       deletedPaths.add(file.path);
       refreshAfterDelete();
     }));
-    const debouncedStatusRefresh = (0, import_obsidian18.debounce)(() => void this.updateStatusBar(), 500, true);
+    const debouncedStatusRefresh = (0, import_obsidian17.debounce)(() => void this.updateStatusBar(), 500, true);
     this.registerEvent(
       this.app.workspace.on("editor-change", () => debouncedStatusRefresh())
     );
@@ -38208,14 +41487,14 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     setLanguage(this.settings.language);
     this.ledger = normalizeLedger(wrapped ? raw["ledger"] : null);
     if (legacy || goatcounterEndpoint !== void 0 || _oldToken !== void 0 || visitDetails !== void 0) {
-      if (wasEnabled) new import_obsidian18.Notice(t(useBuiltIn ? "stats.migrated" : "stats.customDisabled"), 1e4);
+      if (wasEnabled) new import_obsidian17.Notice(t2(useBuiltIn ? "stats.migrated" : "stats.customDisabled"), 1e4);
       else if (visitDetails === false && this.settings.analyticsProvider === "link-trace") {
-        new import_obsidian18.Notice(t("stats.detailsMigrated"), 1e4);
+        new import_obsidian17.Notice(t2("stats.detailsMigrated"), 1e4);
       }
       try {
         await this.persist();
-      } catch (e) {
-        new import_obsidian18.Notice(t("stats.migrationSaveFailed"));
+      } catch (e2) {
+        new import_obsidian17.Notice(t2("stats.migrationSaveFailed"));
       }
     }
   }
@@ -38317,13 +41596,13 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
         fm["share_hash"] = hash;
         fm["share_status"] = "published";
       });
-    } catch (e) {
+    } catch (e2) {
       this.refreshStatsView();
-      throw new Error(t("orphan.writeFailed", { url }));
+      throw new Error(t2("orphan.writeFailed", { url }));
     }
   }
   requireCurrentFile(file) {
-    if (this.app.vault.getFileByPath(file.path) !== file) throw new Error(t("stats.pageChanged"));
+    if (this.app.vault.getFileByPath(file.path) !== file) throw new Error(t2("stats.pageChanged"));
   }
   /** Close the exact share that was deleted, even if its file disappeared during the request. */
   async takeDownPage(url, file) {
@@ -38333,7 +41612,7 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     if (publishedUrl !== url) {
       const path = sharePath(url);
       if ((entry == null ? void 0 : entry.notePath) !== (file == null ? void 0 : file.path) || !path || path !== sharePath(publishedUrl)) {
-        throw new Error(t("stats.pageChanged"));
+        throw new Error(t2("stats.pageChanged"));
       }
     }
     const deleted = await deletePage(
@@ -38384,9 +41663,9 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     this.statusBarEl.toggleClass("opal-status-published", published && !stale);
     this.statusBarEl.toggleClass("opal-status-stale", published && stale);
     this.statusBarEl.toggleClass("opal-status-detached", detached);
-    (0, import_obsidian18.setTooltip)(
+    (0, import_obsidian17.setTooltip)(
       this.statusBarEl,
-      detached ? t("statusbar.detached") : !published ? t("statusbar.shareNote") : stale ? t("statusbar.stale") : t("statusbar.published")
+      detached ? t2("statusbar.detached") : !published ? t2("statusbar.shareNote") : stale ? t2("statusbar.stale") : t2("statusbar.published")
     );
   }
   // ── Orphan ("ghost page") recovery ────────────────────────────────────
@@ -38396,17 +41675,17 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
       this.ledger,
       (path) => {
         var _a2;
-        const f = this.app.vault.getAbstractFileByPath(path);
-        return f instanceof import_obsidian18.TFile ? (_a2 = this.app.metadataCache.getFileCache(f)) == null ? void 0 : _a2.frontmatter : null;
+        const f2 = this.app.vault.getAbstractFileByPath(path);
+        return f2 instanceof import_obsidian17.TFile ? (_a2 = this.app.metadataCache.getFileCache(f2)) == null ? void 0 : _a2.frontmatter : null;
       },
-      (path) => this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian18.TFile
+      (path) => this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian17.TFile
     );
   }
   /** Write the publish frontmatter a detached note lost back from the ledger record. */
   async recoverOrphan(entry) {
     const file = this.app.vault.getAbstractFileByPath(entry.notePath);
-    if (!(file instanceof import_obsidian18.TFile)) {
-      new import_obsidian18.Notice(t("orphan.recover.missing"));
+    if (!(file instanceof import_obsidian17.TFile)) {
+      new import_obsidian17.Notice(t2("orphan.recover.missing"));
       return;
     }
     let restored = false;
@@ -38420,20 +41699,20 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     });
     void this.updateStatusBar();
     this.refreshStatsView();
-    new import_obsidian18.Notice(t(restored ? "orphan.recover.done" : "stats.pageChanged"));
+    new import_obsidian17.Notice(t2(restored ? "orphan.recover.done" : "stats.pageChanged"));
   }
   /** Take a ghost page down on OSS and close out its ledger record. */
   async takeDownOrphan(entry) {
     const file = this.app.vault.getFileByPath(entry.notePath);
     if (!entry.live || file && this.isPublished(file) && this.getShareLink(file) === entry.url) {
-      new import_obsidian18.Notice(t("stats.pageChanged"));
+      new import_obsidian17.Notice(t2("stats.pageChanged"));
       this.refreshStatsView();
       return;
     }
     if (!await this.takeDownPage(entry.url, file)) return;
     void this.updateStatusBar();
     this.refreshStatsView();
-    new import_obsidian18.Notice(t("orphan.takedown.done"));
+    new import_obsidian17.Notice(t2("orphan.takedown.done"));
   }
   /** True when a publish route is selected and its credentials are all present. */
   isPublishReady() {
@@ -38445,7 +41724,7 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     var _a2, _b2, _c;
     const shareHash = publishedHash != null ? publishedHash : (_b2 = (_a2 = this.app.metadataCache.getFileCache(file)) == null ? void 0 : _a2.frontmatter) == null ? void 0 : _b2["share_hash"];
     if (typeof shareHash !== "string" && typeof shareHash !== "number") return true;
-    const view = this.app.workspace.getActiveViewOfType(import_obsidian18.MarkdownView);
+    const view = this.app.workspace.getActiveViewOfType(import_obsidian17.MarkdownView);
     const raw = ((_c = view == null ? void 0 : view.file) == null ? void 0 : _c.path) === file.path && view.getMode() === "source" && view.editor ? view.editor.getValue() : await this.app.vault.cachedRead(file);
     return noteHash(raw, readNoteStyles(raw)) !== String(shareHash);
   }
@@ -38463,11 +41742,11 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
    */
   publishFromUi(file, subNotes) {
     if (this.settings.storageProvider === "none") {
-      new import_obsidian18.Notice(t("notice.noRoute"));
+      new import_obsidian17.Notice(t2("notice.noRoute"));
       return;
     }
     if (!this.isPublishReady()) {
-      new import_obsidian18.Notice(t("notice.routeNotConfigured"));
+      new import_obsidian17.Notice(t2("notice.routeNotConfigured"));
       return;
     }
     const existingUrl = this.getShareLink(file);
@@ -38482,13 +41761,13 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     await this.exportFile(file);
   }
   // ── Actions ──────────────────────────────────────────────────────────
-  async doPublish(file, subNotes, existingName, successText = t("toast.publishSuccess"), copyToClipboard = true, updateExisting = false, silent = false) {
-    const total = (updateExisting ? subNotes.length : subNotes.filter((sn) => !this.isPublished(sn.file)).length) + 1;
+  async doPublish(file, subNotes, existingName, successText = t2("toast.publishSuccess"), copyToClipboard = true, updateExisting = false, silent = false) {
+    const total = (updateExisting ? subNotes.length : subNotes.filter((sn2) => !this.isPublished(sn2.file)).length) + 1;
     let done = 0;
     const progress = (label) => {
       if (!silent) this.sharePopover.showProgress(this.statusBarEl, label, done, total);
     };
-    progress(t("toast.progress.rendering"));
+    progress(t2("toast.progress.rendering"));
     try {
       const usedNames = await listPublishedNames(this.settings);
       const mainName = existingName != null ? existingName : generateUniqueName(usedNames, this.settings.pageLinkLength);
@@ -38504,12 +41783,12 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
           const config = await registerPage(this.app.secretStorage, link);
           if (!config.details && !warnedDetails) {
             warnedDetails = true;
-            new import_obsidian18.Notice(t("stats.detailsUnavailable"));
+            new import_obsidian17.Notice(t2("stats.detailsUnavailable"));
           }
           return config;
-        } catch (e) {
+        } catch (e2) {
           unavailable = true;
-          new import_obsidian18.Notice(t("stats.registrationFailed"));
+          new import_obsidian17.Notice(t2("stats.registrationFailed"));
           return void 0;
         }
       };
@@ -38525,42 +41804,42 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
       subFolderMap.set(file.basename, mainName);
       subFolderMap.set(file.path.replace(/\.md$/i, ""), mainName);
       const pending2 = [];
-      for (const sn of subNotes) {
-        const reuseName = sn.shareLink ? extractNoteName(sn.shareLink) : void 0;
-        if (reuseName && !updateExisting && this.isPublished(sn.file)) {
+      for (const sn2 of subNotes) {
+        const reuseName = sn2.shareLink ? extractNoteName(sn2.shareLink) : void 0;
+        if (reuseName && !updateExisting && this.isPublished(sn2.file)) {
           usedNames.add(reuseName);
-          subFolderMap.set(sn.file.basename, reuseName);
-          subFolderMap.set(sn.file.path.replace(/\.md$/i, ""), reuseName);
+          subFolderMap.set(sn2.file.basename, reuseName);
+          subFolderMap.set(sn2.file.path.replace(/\.md$/i, ""), reuseName);
           pending2.push(null);
         } else {
           const noteName = reuseName != null ? reuseName : generateUniqueName(usedNames, this.settings.pageLinkLength);
           if (reuseName) usedNames.add(reuseName);
-          const subResult = await prepareExport(this.app, this.app.vault, sn.file, noteName, katexBase, await analyticsFor(noteName), pageTitle(sn.file.basename));
-          subFolderMap.set(sn.file.basename, subResult.noteName);
-          subFolderMap.set(sn.file.path.replace(/\.md$/i, ""), subResult.noteName);
-          pending2.push({ file: sn.file, result: subResult });
+          const subResult = await prepareExport(this.app, this.app.vault, sn2.file, noteName, katexBase, await analyticsFor(noteName), pageTitle(sn2.file.basename));
+          subFolderMap.set(sn2.file.basename, subResult.noteName);
+          subFolderMap.set(sn2.file.path.replace(/\.md$/i, ""), subResult.noteName);
+          pending2.push({ file: sn2.file, result: subResult });
         }
       }
-      for (const p of pending2) {
-        if (!p) continue;
-        if (p.result.hasMath) await ensureKatex();
-        progress(t("toast.progress.subPage", { done: String(done + 1), total: String(total) }));
-        const subHtml = rewriteInternalLinks(p.result.html, subFolderMap, false, pageTitle);
-        this.requireCurrentFile(p.file);
+      for (const p2 of pending2) {
+        if (!p2) continue;
+        if (p2.result.hasMath) await ensureKatex();
+        progress(t2("toast.progress.subPage", { done: String(done + 1), total: String(total) }));
+        const subHtml = rewriteInternalLinks(p2.result.html, subFolderMap, false, pageTitle);
+        this.requireCurrentFile(p2.file);
         const subPage = await uploadPage(
           this.settings,
           this.app.vault,
-          p.result.noteName,
+          p2.result.noteName,
           subHtml,
-          p.result.images
+          p2.result.images
         );
-        await this.setShareMeta(p.file, subPage, p.result.bodyHash, true);
+        await this.setShareMeta(p2.file, subPage, p2.result.bodyHash, true);
         done++;
-        progress(t("toast.progress.subPage", { done: String(done), total: String(total) }));
+        progress(t2("toast.progress.subPage", { done: String(done), total: String(total) }));
       }
       const mainHtml = rewriteInternalLinks(result.html, subFolderMap, false, pageTitle);
       if (result.hasMath) await ensureKatex();
-      progress(t("toast.progress.mainPage"));
+      progress(t2("toast.progress.mainPage"));
       this.requireCurrentFile(file);
       const page = await uploadPage(
         this.settings,
@@ -38576,12 +41855,12 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
       if (copyToClipboard) {
         await navigator.clipboard.writeText(url);
       }
-      if (silent) new import_obsidian18.Notice(successText);
+      if (silent) new import_obsidian17.Notice(successText);
       else await this.sharePopover.showResult(this.statusBarEl, file, successText, { url, bodyHash: result.bodyHash });
       return true;
     } catch (err2) {
-      const msg = t("toast.publishFailed", { error: err2.message });
-      if (silent) new import_obsidian18.Notice(msg);
+      const msg = t2("toast.publishFailed", { error: err2.message });
+      if (silent) new import_obsidian17.Notice(msg);
       else this.sharePopover.showError(this.statusBarEl, msg);
       console.error(err2);
       return false;
@@ -38594,22 +41873,22 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
     const progress = (label) => {
       if (!silent) this.sharePopover.showProgress(this.statusBarEl, label, done, total);
     };
-    progress(t("toast.stopping"));
+    progress(t2("toast.stopping"));
     try {
       const failedSubs = [];
-      for (const sn of subNotesToDelete) {
-        progress(t("toast.progress.deleteSub", { done: String(done + 1), total: String(total) }));
+      for (const sn2 of subNotesToDelete) {
+        progress(t2("toast.progress.deleteSub", { done: String(done + 1), total: String(total) }));
         try {
-          if (!await this.takeDownPage(sn.shareLink, sn.file)) failedSubs.push(sn.file.basename);
+          if (!await this.takeDownPage(sn2.shareLink, sn2.file)) failedSubs.push(sn2.file.basename);
         } catch (err2) {
-          console.error(`\u5220\u9664\u4E8C\u7EA7\u7B14\u8BB0\u5931\u8D25 (${sn.file.basename}):`, err2);
-          failedSubs.push(sn.file.basename);
+          console.error(`\u5220\u9664\u4E8C\u7EA7\u7B14\u8BB0\u5931\u8D25 (${sn2.file.basename}):`, err2);
+          failedSubs.push(sn2.file.basename);
         }
         done++;
-        progress(t("toast.progress.deleteSub", { done: String(done), total: String(total) }));
+        progress(t2("toast.progress.deleteSub", { done: String(done), total: String(total) }));
       }
       if (mainUrl) {
-        progress(t("toast.progress.deleteMain"));
+        progress(t2("toast.progress.deleteMain"));
         if (!await this.takeDownPage(mainUrl, file)) {
           if (!silent) this.sharePopover.close();
           this.refreshStatsView();
@@ -38618,12 +41897,12 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
       }
       void this.updateStatusBar();
       this.refreshStatsView();
-      const successText = failedSubs.length > 0 ? t("toast.stoppedWithWarn", { names: failedSubs.join("\u3001") }) : t("toast.stopped");
-      if (silent) new import_obsidian18.Notice(successText);
+      const successText = failedSubs.length > 0 ? t2("toast.stoppedWithWarn", { names: failedSubs.join("\u3001") }) : t2("toast.stopped");
+      if (silent) new import_obsidian17.Notice(successText);
       else await this.sharePopover.showResult(this.statusBarEl, file, successText, null);
     } catch (err2) {
-      const msg = t("toast.stopFailed", { error: err2.message });
-      if (silent) new import_obsidian18.Notice(msg);
+      const msg = t2("toast.stopFailed", { error: err2.message });
+      if (silent) new import_obsidian17.Notice(msg);
       else this.sharePopover.showError(this.statusBarEl, msg);
       console.error(err2);
     }
@@ -38632,12 +41911,12 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
   async collectSubNotes(file) {
     if (this.settings.exportLevel <= 1) return [];
     const { nodes } = await collectSubNoteTree(this.app, file, this.settings.exportLevel - 1);
-    return flattenSubTree(nodes).map((n) => ({ file: n.file, shareLink: n.shareLink }));
+    return flattenSubTree(nodes).map((n2) => ({ file: n2.file, shareLink: n2.shareLink }));
   }
-  async updateNote(file, successText = t("toast.updateSuccess"), silent = false) {
+  async updateNote(file, successText = t2("toast.updateSuccess"), silent = false) {
     const existingUrl = this.getShareLink(file);
     const existingName = existingUrl ? extractNoteName(existingUrl) : void 0;
-    const subNotes = (await this.collectSubNotes(file)).filter((sn) => this.isPublished(sn.file));
+    const subNotes = (await this.collectSubNotes(file)).filter((sn2) => this.isPublished(sn2.file));
     return this.doPublish(file, subNotes, existingName, successText, false, true, silent);
   }
   async updateFromUi(file) {
@@ -38645,7 +41924,7 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
   }
   /** Update a live page or restore a taken-down page from the stats view. */
   async republishFromUi(file) {
-    const success = t(this.isPublished(file) ? "toast.updateSuccess" : "toast.republishSuccess");
+    const success = t2(this.isPublished(file) ? "toast.updateSuccess" : "toast.republishSuccess");
     return this.updateNote(file, success, true);
   }
   /**
@@ -38657,13 +41936,13 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
    * row shows its own progress spinner (see {@link doPublish}'s `silent`).
    */
   async unpublishFromStatsUi(file) {
-    const subNotes = (await this.collectSubNotes(file)).filter((sn) => this.isPublished(sn.file));
+    const subNotes = (await this.collectSubNotes(file)).filter((sn2) => this.isPublished(sn2.file));
     await this.doUnpublish(file, subNotes, true);
   }
   async exportCurrentNote() {
     const file = this.app.workspace.getActiveFile();
     if (!this.isMarkdown(file)) {
-      new import_obsidian18.Notice(t("notice.onlyMarkdown.publish"));
+      new import_obsidian17.Notice(t2("notice.onlyMarkdown.publish"));
       return;
     }
     await this.exportFile(file);
@@ -38675,12 +41954,12 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
   triggerDownload(zip, fileName) {
     const blob = new Blob([zip], { type: "application/zip" });
     const url = URL.createObjectURL(blob);
-    const a = createEl("a", { href: url, attr: { download: fileName } });
-    a.click();
+    const a2 = createEl("a", { href: url, attr: { download: fileName } });
+    a2.click();
     window.setTimeout(() => URL.revokeObjectURL(url), 1e3);
   }
   async exportFile(file) {
-    this.sharePopover.showBusy(this.statusBarEl, t("toast.exporting"));
+    this.sharePopover.showBusy(this.statusBarEl, t2("toast.exporting"));
     await new Promise(
       (resolve) => window.requestAnimationFrame(() => window.requestAnimationFrame(() => resolve()))
     );
@@ -38694,9 +41973,9 @@ var ShareOnlinePlugin = class extends import_obsidian18.Plugin {
         this.settings.stripUniquePrefix
       );
       this.triggerDownload(zip, `${file.basename}.zip`);
-      await this.sharePopover.showResult(this.statusBarEl, file, t("toast.exportSuccess"));
+      await this.sharePopover.showResult(this.statusBarEl, file, t2("toast.exportSuccess"));
     } catch (err2) {
-      this.sharePopover.showError(this.statusBarEl, t("toast.exportFailed", { error: err2.message }));
+      this.sharePopover.showError(this.statusBarEl, t2("toast.exportFailed", { error: err2.message }));
       console.error(err2);
     }
   }
@@ -38820,4 +42099,7 @@ bowser/src/bowser.js:
    * https://github.com/ded/bowser
    * MIT License | (c) Dustin Diaz 2015
    *)
+
+markdown-it/dist/browser/markdown-it.esm.min.mjs:
+  (*! markdown-it 15.2.2 https://github.com/markdown-it/markdown-it @license MIT *)
 */

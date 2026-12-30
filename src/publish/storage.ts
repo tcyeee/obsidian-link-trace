@@ -1,3 +1,4 @@
+import { readMedia } from "../core/media";
 import { Vault, TFile, requestUrl } from "obsidian";
 import { t } from "../core/i18n";
 import { sharePath } from "../core/share-status";
@@ -55,25 +56,6 @@ export function getStore(settings: ShareOnlineSettings): BlobStore & LogStore {
 	return settings.storageProvider === "tencent"
 		? new TencentStore(settings)
 		: new AliyunStore(settings);
-}
-
-function getMimeType(ext: string): string {
-	const map: Record<string, string> = {
-		png:  "image/png",
-		jpg:  "image/jpeg",
-		jpeg: "image/jpeg",
-		gif:  "image/gif",
-		webp: "image/webp",
-		svg:  "image/svg+xml",
-		bmp:  "image/bmp",
-		avif: "image/avif",
-		mp4:  "video/mp4",
-		webm: "video/webm",
-		mov:  "video/quicktime",
-		m4v:  "video/x-m4v",
-		ogv:  "video/ogg",
-	};
-	return map[ext.toLowerCase()] ?? "application/octet-stream";
 }
 
 /** Public URL of the self-hosted KaTeX directory (hosts katex.min.css/js + fonts). */
@@ -171,9 +153,9 @@ export async function uploadPage(
 
 	const prefix = store.prefix;
 	for (const [exportName, imgFile] of images) {
-		const data = await vault.readBinary(imgFile);
+		const { data, mime } = await readMedia(vault, imgFile);
 		await store.put(`${prefix}/${noteName}/images/${exportName}`, Buffer.from(data), {
-			mime: getMimeType(imgFile.extension),
+			mime,
 			cacheControl: IMAGE_CACHE,
 		});
 	}

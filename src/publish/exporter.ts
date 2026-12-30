@@ -1,3 +1,6 @@
+import { inlineBaseBlocks } from "../render/fences";
+import { stripFrontmatter } from "../core/note-hash";
+import { readMedia } from "../core/media";
 import { App, Vault, TFile } from "obsidian";
 import { zipSync, strToU8 } from "fflate";
 import { renderNote } from "../render/renderer";
@@ -94,7 +97,7 @@ async function collectBaseLinkedNotes(app: App, file: TFile, seen: Set<string>):
 
 	// Inline ```base code blocks: their query resolves to notes too, and the
 	// rendered table links to them, so they must be published as sub-pages.
-	for (const yaml of inlineBaseBlocks(await app.vault.cachedRead(file))) {
+	for (const yaml of inlineBaseBlocks(stripFrontmatter(await app.vault.cachedRead(file)))) {
 		for (const m of queryBaseFilesFromRaw(app, yaml)) {
 			if (m.extension === "md" && m.path !== file.path && !seen.has(m.path)) {
 				seen.add(m.path);
@@ -103,15 +106,6 @@ async function collectBaseLinkedNotes(app: App, file: TFile, seen: Set<string>):
 		}
 	}
 	return result;
-}
-
-/** Extract the YAML body of every ```base fenced code block in a note. */
-function inlineBaseBlocks(content: string): string[] {
-	const out: string[] = [];
-	const re = /^(`{3,})base[ \t]*\r?\n([\s\S]*?)\r?\n\1[ \t]*$/gm;
-	let m: RegExpExecArray | null;
-	while ((m = re.exec(content)) !== null) out.push(m[2]);
-	return out;
 }
 
 /**
@@ -377,7 +371,7 @@ export async function exportToZip(
 	const files: Record<string, Uint8Array> = {};
 	const addImages = async (noteName: string, images: ExportResult["images"]) => {
 		for (const [exportName, imgFile] of images) {
-			files[`${noteName}/images/${exportName}`] = new Uint8Array(await vault.readBinary(imgFile));
+			files[`${noteName}/images/${exportName}`] = new Uint8Array((await readMedia(vault, imgFile)).data);
 		}
 	};
 

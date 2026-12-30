@@ -1,5 +1,6 @@
+import { mediaMime } from "../core/media";
 import { App, TFile, normalizePath, parseYaml, CachedMetadata } from "obsidian";
-import { registerImage } from "./imgs-renderer";
+import { registerImage, resolveVaultMedia } from "./imgs-renderer";
 
 /* ── Types ─────────────────────────────────────────────────────────────── */
 
@@ -743,12 +744,10 @@ function renderCards(
       const imgFmVal = ctx.fm[imgFmKey];
       const raw = (typeof imgFmVal === "string" ? imgFmVal : "").replace(/^\//, "");
       if (raw) {
-        const imgFile =
-          app.vault.getAbstractFileByPath(raw) ??
-          app.metadataCache.getFirstLinkpathDest(raw, contextPath);
-        if (imgFile instanceof TFile) {
+        const imgFile = resolveVaultMedia(app, raw, contextPath);
+        if (imgFile && mediaMime(imgFile.extension)?.startsWith("image/")) {
           const src = images
-            ? `images/${registerImage(imgFile, images)}`
+            ? registerImage(imgFile, images)
             : `app://local/${encodeURIComponent(imgFile.path)}`;
           bannerHtml = `<img class="base-card-banner" src="${src}" alt="${escapeHtml(imgFile.name)}" style="height:${imgHeight}px">`;
         }
